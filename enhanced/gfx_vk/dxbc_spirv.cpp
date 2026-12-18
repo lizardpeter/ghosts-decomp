@@ -3,8 +3,10 @@
 // Taken from lizardpeter/black-ops-2-decomp (shader model 4: vs_4_0, ps_4_0) and extended to what Ghosts' technique
 // sets use, measured on the Store zones (tools/shaders/census.py, docs/vulkan.md "Shaders"): vs_5_0, ps_5_0, hs_5_0 and
 // ds_5_0; 2D / 2D array / 2DMS / 3D / cube float textures, raw buffers, default and comparison samplers, constant
-// buffers, one immediate constant buffer, indexable temps, if / loop. Everything in that set is compiled exactly;
-// anything outside it is an error naming the instruction, never a guess.
+// buffers, one immediate constant buffer, indexable temps, if / loop. And cs_5_0, for the game's compute shaders (GPU
+// skinning and subdivision, docs/vulkan.md): raw and structured buffers read and written, thread group shared memory,
+// the thread ids, barriers and atomics. Everything in that set is compiled exactly; anything outside it is an error
+// naming the instruction, never a guess.
 //
 // Register model. Shader model 4 registers are untyped 4 x 32-bit: instructions say how to read them. Temps are
 // uint vectors here and each read is a bitcast to the instruction's type, so integer bit patterns never pass through
@@ -55,38 +57,48 @@ enum : u32
 	OpDPdxCoarse = 213, OpDPdyCoarse = 214,
 	OpFunctionCall = 57, OpFOrdGreaterThan = 186, OpControlBarrier = 224, OpArrayLength = 68,
 	OpTypeRuntimeArray = 29, OpFunctionParameter = 55,
+	// compute
+	OpUDiv = 134, OpUMod = 137, OpUMulExtended = 151, OpBitReverse = 204, OpBitCount = 205, OpMemoryBarrier = 225,
+	OpAtomicExchange = 229, OpAtomicCompareExchange = 230, OpAtomicIAdd = 234, OpAtomicSMin = 236,
+	OpAtomicUMin = 237, OpAtomicSMax = 238, OpAtomicUMax = 239, OpAtomicAnd = 240, OpAtomicOr = 241,
+	OpAtomicXor = 242,
 };
 enum : u32
 {
 	GlslRoundEven = 2, GlslTrunc = 3, GlslFAbs = 4, GlslSAbs = 5, GlslFloor = 8, GlslCeil = 9, GlslFract = 10,
 	GlslSin = 13, GlslCos = 14, GlslExp2 = 29, GlslLog2 = 30, GlslSqrt = 31, GlslInverseSqrt = 32, GlslUMin = 38,
 	GlslSMin = 39, GlslUMax = 41, GlslSMax = 42, GlslPackHalf2x16 = 58, GlslUnpackHalf2x16 = 62, GlslNMin = 79,
-	GlslNMax = 80, GlslNClamp = 81,
+	GlslNMax = 80, GlslNClamp = 81, GlslFindILsb = 73, GlslFindSMsb = 74, GlslFindUMsb = 75,
 };
 enum : u32
 {
 	DecBlock = 2, DecArrayStride = 6, DecBuiltIn = 11, DecNoPerspective = 13, DecFlat = 14, DecCentroid = 16,
 	DecSample = 17, DecInvariant = 18, DecLocation = 30, DecBinding = 33, DecDescriptorSet = 34, DecOffset = 35,
-	DecNoContraction = 42, DecPatch = 15, DecNonWritable = 24,
+	DecNoContraction = 42, DecPatch = 15, DecNonWritable = 24, DecCoherent = 23,
 };
 enum : u32
 {
-	ScUniformConstant = 0, ScInput = 1, ScUniform = 2, ScOutput = 3, ScPrivate = 6, ScFunction = 7, ScStorageBuffer = 12,
+	ScUniformConstant = 0, ScInput = 1, ScUniform = 2, ScOutput = 3, ScWorkgroup = 4, ScPrivate = 6, ScFunction = 7,
+	ScStorageBuffer = 12,
 };
 enum : u32
 {
 	BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInSampleMask = 20, BuiltInInstanceIndex = 43,
 	BuiltInBaseInstance = 4425, BuiltInPrimitiveId = 7, BuiltInInvocationId = 8, BuiltInTessLevelOuter = 11,
-	BuiltInTessLevelInner = 12, BuiltInTessCoord = 13,
+	BuiltInTessLevelInner = 12, BuiltInTessCoord = 13, BuiltInWorkgroupId = 26, BuiltInLocalInvocationId = 27,
+	BuiltInGlobalInvocationId = 28, BuiltInLocalInvocationIndex = 29,
 };
 // execution models and the tessellation execution modes
-enum : u32 { ExecVertex = 0, ExecTessControl = 1, ExecTessEvaluation = 2, ExecFragment = 4 };
+enum : u32 { ExecVertex = 0, ExecTessControl = 1, ExecTessEvaluation = 2, ExecFragment = 4, ExecGLCompute = 5 };
 enum : u32
 {
 	ModeSpacingEqual = 1, ModeSpacingFractionalEven = 2, ModeSpacingFractionalOdd = 3, ModeVertexOrderCw = 4,
 	ModeVertexOrderCcw = 5, ModeOriginUpperLeft = 7, ModePointMode = 10, ModeTriangles = 22, ModeQuads = 24,
-	ModeIsolines = 25, ModeOutputVertices = 26,
+	ModeIsolines = 25, ModeOutputVertices = 26, ModeLocalSize = 17,
 };
+// SPIR-V scopes and memory semantics (compute)
+enum : u32 { ScopeDevice = 1, ScopeWorkgroup = 2 };
+enum : u32 { SemAcquireRelease = 0x8, SemUniformMemory = 0x40, SemWorkgroupMemory = 0x100 };
 enum : u32 { ImgBias = 1, ImgLod = 2, ImgGrad = 4, ImgConstOffset = 8, ImgSample = 0x40 };
 
 // ---- shader model 4 ----
@@ -115,6 +127,14 @@ enum : u32
 	OP_DCL_TESS_PARTITIONING = 150, OP_DCL_TESS_OUTPUT_PRIMITIVE = 151, OP_DCL_HS_MAX_TESSFACTOR = 152,
 	OP_DCL_HS_FORK_PHASE_INSTANCE_COUNT = 153, OP_DCL_HS_JOIN_PHASE_INSTANCE_COUNT = 154,
 	OP_DCL_RESOURCE_RAW = 161, OP_LD_RAW = 165,
+	// compute shaders
+	OP_UDIV = 78, OP_UMUL = 81, OP_UMAD = 82, OP_BUFINFO = 121, OP_COUNTBITS = 134, OP_FIRSTBIT_HI = 135,
+	OP_FIRSTBIT_LO = 136, OP_FIRSTBIT_SHI = 137, OP_IBFE = 139, OP_BFREV = 141,
+	OP_DCL_THREAD_GROUP = 155, OP_DCL_UAV_TYPED = 156, OP_DCL_UAV_RAW = 157, OP_DCL_UAV_STRUCTURED = 158,
+	OP_DCL_TGSM_RAW = 159, OP_DCL_TGSM_STRUCTURED = 160, OP_DCL_RESOURCE_STRUCTURED = 162,
+	OP_LD_UAV_TYPED = 163, OP_STORE_UAV_TYPED = 164, OP_STORE_RAW = 166, OP_LD_STRUCTURED = 167,
+	OP_STORE_STRUCTURED = 168, OP_ATOMIC_AND = 169, OP_ATOMIC_UMIN = 177, OP_IMM_ATOMIC_ALLOC = 178,
+	OP_IMM_ATOMIC_CONSUME = 179, OP_IMM_ATOMIC_IADD = 180, OP_IMM_ATOMIC_UMIN = 189, OP_SYNC = 190,
 };
 enum : u32
 {
@@ -124,6 +144,8 @@ enum : u32
 	OT_INPUT_PRIMITIVEID = 11, OT_OUTPUT_CONTROL_POINT_ID = 22, OT_INPUT_FORK_INSTANCE_ID = 23,
 	OT_INPUT_JOIN_INSTANCE_ID = 24, OT_INPUT_CONTROL_POINT = 25, OT_OUTPUT_CONTROL_POINT = 26,
 	OT_INPUT_PATCH_CONSTANT = 27, OT_INPUT_DOMAIN_POINT = 28,
+	OT_UNORDERED_ACCESS_VIEW = 30, OT_THREAD_GROUP_SHARED_MEMORY = 31, OT_INPUT_THREAD_ID = 32,
+	OT_INPUT_THREAD_GROUP_ID = 33, OT_INPUT_THREAD_ID_IN_GROUP = 34, OT_INPUT_THREAD_ID_IN_GROUP_FLATTENED = 35,
 };
 enum : u32 { SEL_MASK = 0, SEL_SWIZZLE = 1, SEL_SELECT1 = 2 };
 enum : u32 { MOD_NONE = 0, MOD_NEG = 1, MOD_ABS = 2, MOD_ABSNEG = 3 };
@@ -263,7 +285,14 @@ struct Compiler
 	BaseType inputType[32];
 	bool inputIsPosition[32];
 	u32 outputVar[32];
-	u32 rawVar[32];  // t<n> raw buffers: StorageBuffer { uint[] }
+	u32 rawVar[32];  // t<n> raw and structured buffers: StorageBuffer { uint[] }
+	u32 rawStride[32];  // t<n>: a structured buffer's stride in bytes, 0 raw
+
+	// ---- compute shaders ----
+	bool compute;
+	u32 uavVar[8], uavStride[8];    // u<n>: StorageBuffer { uint[] }; the stride, 0 raw
+	u32 tgsmVar[32], tgsmStride[32], tgsmWords[32];  // g<n>: Workgroup uint[words]; the stride, 0 raw
+	u32 threadIdVar[4];             // vThreadID, vThreadGroupID, vThreadIDInGroup (uint3), vThreadIDInGroupFlattened
 
 	// ---- hull and domain shaders ----
 	// Control points: Input (hull: and Output) arrays of float4, one variable per register, Location = register.
@@ -559,13 +588,22 @@ struct Compiler
 		return n;
 	}
 
+	// The operand's component for destination component i: a one-component operand (vPrim,
+	// vThreadIDInGroupFlattened) has only its x, which every component reads.
+	static u8 Component(const Operand &o, u32 i)
+	{
+		if (o.components == 1)
+			return 0;
+		return o.selection == SEL_SWIZZLE ? o.swizzle[i] : o.selection == SEL_SELECT1 ? o.swizzle[0] : u8(i);
+	}
+
 	// The source components an instruction reads for the destination components in `mask`.
 	static u32 ComponentsForMask(const Operand &o, u32 mask, u8 *components)
 	{
 		u32 n = 0;
 		for (u32 i = 0; i < 4; ++i)
 			if (mask & (1u << i))
-				components[n++] = o.selection == SEL_SWIZZLE ? o.swizzle[i] : o.selection == SEL_SELECT1 ? o.swizzle[0] : u8(i);
+				components[n++] = Component(o, i);
 		return n;
 	}
 
@@ -573,7 +611,7 @@ struct Compiler
 	static void LeadingComponents(const Operand &o, u32 count, u8 *components)
 	{
 		for (u32 i = 0; i < count; ++i)
-			components[i] = o.selection == SEL_SWIZZLE ? o.swizzle[i] : o.selection == SEL_SELECT1 ? o.swizzle[0] : u8(i);
+			components[i] = Component(o, i);
 	}
 
 	Value Index(const Instruction &in, const Operand &o, u32 dimension)
@@ -693,6 +731,9 @@ struct Compiler
 				return Fail("output control point id outside the control point phase", in.offset);
 			out = Cast(ScalarRegister(InvocationId(), T_INT), T_UINT);
 			return true;
+		case OT_INPUT_THREAD_ID: case OT_INPUT_THREAD_GROUP_ID: case OT_INPUT_THREAD_ID_IN_GROUP:
+		case OT_INPUT_THREAD_ID_IN_GROUP_FLATTENED:
+			return ThreadInput(in, o.type, out);
 		case OT_INPUT_PRIMITIVEID:
 		{
 			if (!primitiveIdVar)
@@ -1352,25 +1393,508 @@ struct Compiler
 		return {id, type, 4};
 	}
 
-	// t<reg> as a raw buffer: a read-only storage buffer of uint (ByteAddressBuffer).
-	bool DeclareRawBuffer(u32 reg)
+	// A StorageBuffer block of uint words, at (set, binding): t registers read-only, u registers read-write (a globally
+	// coherent UAV's writes are seen by other thread groups: Coherent).
+	u32 WordBlock(u32 set, u32 binding, bool writable, bool coherent)
 	{
-		if (reg >= 32)
-			return Fail("raw buffer register out of range", 0);
-		if (rawVar[reg])
-			return true;
 		const u32 array = NewId(), block = NewId();
 		Emit(globals, OpTypeRuntimeArray, array, Scalar(T_UINT));
 		Emit(decorations, OpDecorate, array, DecArrayStride, 4);
 		Emit(globals, OpTypeStruct, block, array);
 		Emit(decorations, OpDecorate, block, DecBlock);
 		Emit(decorations, OpMemberDecorate, block, 0, DecOffset, 0);
-		Emit(decorations, OpMemberDecorate, block, 0, DecNonWritable);
-		rawVar[reg] = Global(ScStorageBuffer, block);
-		Emit(decorations, OpDecorate, rawVar[reg], DecDescriptorSet, bindings.bufferSet);
-		Emit(decorations, OpDecorate, rawVar[reg], DecBinding, bindings.bufferBinding + reg);
+		if (!writable)
+			Emit(decorations, OpMemberDecorate, block, 0, DecNonWritable);
+		const u32 var = Global(ScStorageBuffer, block);
+		Emit(decorations, OpDecorate, var, DecDescriptorSet, set);
+		Emit(decorations, OpDecorate, var, DecBinding, binding);
+		if (coherent)
+			Emit(decorations, OpDecorate, var, DecCoherent);
+		return var;
+	}
+
+	// t<reg> as a raw buffer (ByteAddressBuffer, stride 0) or a structured one (StructuredBuffer): a read-only storage
+	// buffer of uint.
+	bool DeclareRawBuffer(u32 reg, u32 stride = 0)
+	{
+		if (reg >= 32)
+			return Fail("raw buffer register out of range", 0);
+		if (stride & 3)
+			return Fail("structured buffer stride not a whole number of words", 0);
+		rawStride[reg] = stride;
+		if (rawVar[reg])
+			return true;
+		rawVar[reg] = WordBlock(bindings.bufferSet, bindings.bufferBinding + reg, false, false);
 		iface.rawBuffers |= 1u << reg;
 		return true;
+	}
+
+	// u<reg>: a raw (RWByteAddressBuffer) or structured (RWStructuredBuffer) unordered access view.
+	bool DeclareUav(u32 reg, u32 stride, bool coherent)
+	{
+		if (!compute)
+			return Fail("an unordered access view outside a compute shader", 0);
+		if (reg >= 8 || uavVar[reg])
+			return Fail("unordered access view register", 0);
+		if (stride & 3)
+			return Fail("structured buffer stride not a whole number of words", 0);
+		uavStride[reg] = stride;
+		uavVar[reg] = WordBlock(bindings.uavSet, bindings.uavBinding + reg, true, coherent);
+		iface.uavBuffers |= 1u << reg;
+		return true;
+	}
+
+	// g<reg>: thread group shared memory of `words` words (raw: stride 0).
+	bool DeclareTgsm(u32 reg, u32 stride, u32 words)
+	{
+		if (!compute || reg >= 32 || tgsmVar[reg] || !words || words > 8192 || (stride & 3))
+			return Fail("thread group shared memory declaration", 0);
+		tgsmStride[reg] = stride;
+		tgsmWords[reg] = words;
+		tgsmVar[reg] = Global(ScWorkgroup, ArrayOf(Scalar(T_UINT), words));
+		return true;
+	}
+
+	// vThreadID, vThreadGroupID, vThreadIDInGroup, vThreadIDInGroupFlattened.
+	bool DeclareThreadInput(u32 type)
+	{
+		if (!compute || type < OT_INPUT_THREAD_ID || type > OT_INPUT_THREAD_ID_IN_GROUP_FLATTENED)
+			return Fail("compute shader input", 0);
+		const u32 k = type - OT_INPUT_THREAD_ID;
+		static const u32 builtIns[4] = {BuiltInGlobalInvocationId, BuiltInWorkgroupId, BuiltInLocalInvocationId,
+		                                BuiltInLocalInvocationIndex};
+		if (!threadIdVar[k])
+			threadIdVar[k] = BuiltIn(ScInput, k == 3 ? Scalar(T_UINT) : Type(T_UINT, 3), builtIns[k]);
+		return true;
+	}
+
+	bool ThreadInput(const Instruction &in, u32 type, Value &out)
+	{
+		const u32 k = type - OT_INPUT_THREAD_ID;
+		if (!threadIdVar[k])
+			return Fail("undeclared thread id input", in.offset);
+		const u32 id = NewId();
+		if (k == 3)
+		{
+			Emit(body, OpLoad, Scalar(T_UINT), id, threadIdVar[k]);
+			out = ScalarRegister(id, T_UINT);
+			return true;
+		}
+		Emit(body, OpLoad, Type(T_UINT, 3), id, threadIdVar[k]);
+		const u32 whole = NewId();
+		Emit(body, OpCompositeConstruct, Type(T_UINT, 4), whole, Extract(id, 0), Extract(id, 1), Extract(id, 2),
+		     Constant(T_UINT, 0));
+		out = {whole, T_UINT, 4};
+		return true;
+	}
+
+	u32 Extract(u32 vector, u32 component)
+	{
+		const u32 id = NewId();
+		Emit(body, OpCompositeExtract, Scalar(T_UINT), id, vector, component);
+		return id;
+	}
+
+	// ---- buffers of words: t, u and g registers ----
+	struct WordBuffer
+	{
+		u32 var, storage, stride, words;  // words: g registers' size; storage buffers' comes from OpArrayLength
+		bool writable;
+	};
+
+	bool BufferOperand(const Instruction &in, const Operand &o, bool write, WordBuffer &b)
+	{
+		const u32 reg = o.index[0].immediate;
+		if (o.dimension != 1 || o.index[0].relative >= 0)
+			return Fail("buffer register at a computed index", in.offset);
+		if (o.type == OT_RESOURCE && !write && reg < 32 && rawVar[reg])
+			b = {rawVar[reg], ScStorageBuffer, rawStride[reg], 0, false};
+		else if (o.type == OT_UNORDERED_ACCESS_VIEW && reg < 8 && uavVar[reg])
+			b = {uavVar[reg], ScStorageBuffer, uavStride[reg], 0, true};
+		else if (o.type == OT_THREAD_GROUP_SHARED_MEMORY && reg < 32 && tgsmVar[reg])
+			b = {tgsmVar[reg], ScWorkgroup, tgsmStride[reg], tgsmWords[reg], true};
+		else
+			return Fail(write ? "a write to something not declared as a writable raw or structured buffer"
+			                  : "a read from something not declared as a raw or structured buffer", in.offset);
+		return true;
+	}
+
+	u32 WordCount(const WordBuffer &b)
+	{
+		if (b.storage == ScWorkgroup)
+			return Constant(T_UINT, b.words);
+		const u32 length = NewId();
+		Emit(body, OpArrayLength, Scalar(T_UINT), length, b.var, 0);
+		return length;
+	}
+
+	u32 WordPointer(const WordBuffer &b, u32 index)
+	{
+		const u32 pointer = NewId();
+		if (b.storage == ScWorkgroup)
+			Emit(body, OpAccessChain, Pointer(ScWorkgroup, Scalar(T_UINT)), pointer, b.var, index);
+		else
+			Emit(body, OpAccessChain, Pointer(ScStorageBuffer, Scalar(T_UINT)), pointer, b.var, Constant(T_INT, 0),
+			     index);
+		return pointer;
+	}
+
+	// The first word an access reaches: a raw buffer's byte address / 4; a structured one's (index * stride + byte
+	// offset) / 4, the index and offset in the operand's first two components (an atomic's address) or in two
+	// operands (ld_structured, store_structured).
+	Value FirstWord(const Instruction &in, const WordBuffer &b, u32 operand, bool twoOperands)
+	{
+		Value bytes;
+		if (!b.stride)
+			bytes = Scalar(in, operand, T_UINT);
+		else
+		{
+			Value index, offset;
+			if (twoOperands)
+			{
+				index = Scalar(in, operand, T_UINT);
+				offset = Scalar(in, operand + 1, T_UINT);
+			}
+			else
+			{
+				const Value both = Leading(in, operand, 2, T_UINT);
+				static const u8 x[1] = {0}, y[1] = {1};
+				index = Shuffle(both, x, 1);
+				offset = Shuffle(both, y, 1);
+			}
+			bytes = Binary(OpIAdd, T_UINT, Binary(OpIMul, T_UINT, index, {Constant(T_UINT, b.stride), T_UINT, 1}),
+			               offset);
+		}
+		return Binary(OpShiftRightLogical, T_UINT, bytes, {Constant(T_UINT, 2), T_UINT, 1});
+	}
+
+	// if (index < the buffer's words) { ... }: what Direct3D does with an access past the end (reads give 0, writes
+	// and atomics do nothing). Returns the merge label; the caller emits the guarded code, then EndInside.
+	u32 BeginInside(const WordBuffer &b, u32 index)
+	{
+		const u32 inside = NewId(), taken = NewId(), next = NewId();
+		Emit(body, OpULessThan, Scalar(T_BOOL), inside, index, WordCount(b));
+		Emit(body, OpSelectionMerge, next, 0);
+		Emit(body, OpBranchConditional, inside, taken, next);
+		Label(taken);
+		return next;
+	}
+
+	void EndInside(u32 next)
+	{
+		Branch(next);
+		Label(next);
+	}
+
+	// `count` words from `first` + components[i] into a uint4's leading components (0 past the end)
+	Value LoadWords(const WordBuffer &b, Value first, const u8 *components, u32 count)
+	{
+		const u32 words = NewId();
+		Emit(locals, OpVariable, Pointer(ScFunction, Type(T_UINT, 4)), words, ScFunction);
+		Emit(body, OpStore, words, Splat(T_UINT, 4, 0));
+		for (u32 i = 0; i < count; ++i)
+		{
+			const Value index = Binary(OpIAdd, T_UINT, first, {Constant(T_UINT, components[i]), T_UINT, 1});
+			const u32 next = BeginInside(b, index.id);
+			const u32 word = NewId(), slot = NewId();
+			Emit(body, OpLoad, Scalar(T_UINT), word, WordPointer(b, index.id));
+			Emit(body, OpAccessChain, Pointer(ScFunction, Scalar(T_UINT)), slot, words, Constant(T_INT, i));
+			Emit(body, OpStore, slot, word);
+			EndInside(next);
+		}
+		const u32 loaded = NewId();
+		Emit(body, OpLoad, Type(T_UINT, 4), loaded, words);
+		return {loaded, T_UINT, 4};
+	}
+
+	// ld_raw / ld_structured dest, address..., buffer: the words at the first word + c for each destination
+	// component, c the buffer operand's swizzle for that component.
+	bool LoadBuffer(const Instruction &in, bool structured)
+	{
+		if (!Needs(in, structured ? 4 : 3))
+			return false;
+		const Operand &dest = in.operands[0];
+		const Operand &resource = in.operands[structured ? 3 : 2];
+		WordBuffer b;
+		if (!BufferOperand(in, resource, false, b))
+			return false;
+		if ((b.stride != 0) != structured)
+			return Fail(structured ? "ld_structured from a raw buffer" : "ld_raw from a structured buffer", in.offset);
+		const u32 n = Popcount(DestMask(dest));
+		if (!n)
+			return true;
+		u8 components[4];
+		const u32 count = ComponentsForMask(resource, DestMask(dest), components);
+		const Value first = FirstWord(in, b, 1, true);
+		static const u8 leading[4] = {0, 1, 2, 3};
+		return Write(in, dest, Shuffle(LoadWords(b, first, components, count), leading, count));
+	}
+
+	// store_raw / store_structured buffer (its mask: the words written), address..., value: word first + i gets the
+	// value's next component for each component i of the mask.
+	bool StoreBuffer(const Instruction &in, bool structured)
+	{
+		if (!Needs(in, structured ? 4 : 3))
+			return false;
+		const Operand &target = in.operands[0];
+		WordBuffer b;
+		if (!BufferOperand(in, target, true, b))
+			return false;
+		if ((b.stride != 0) != structured)
+			return Fail(structured ? "store_structured to a raw buffer" : "store_raw to a structured buffer", in.offset);
+		const u32 mask = target.components == 4 && target.selection == SEL_MASK ? target.mask : 0;
+		if (!mask)
+			return Fail("buffer store without a write mask", in.offset);
+		const Value first = FirstWord(in, b, 1, true);
+		const Value value = SourceFor(in, structured ? 3 : 2, target, T_UINT);
+		u32 k = 0;
+		for (u32 i = 0; i < 4; ++i)
+		{
+			if (!(mask & (1u << i)))
+				continue;
+			const Value index = Binary(OpIAdd, T_UINT, first, {Constant(T_UINT, i), T_UINT, 1});
+			const u32 word = value.count == 1 ? value.id : Extract(value.id, k);
+			++k;
+			const u32 next = BeginInside(b, index.id);
+			Emit(body, OpStore, WordPointer(b, index.id), word);
+			EndInside(next);
+		}
+		return true;
+	}
+
+	// atomic_* buffer, address, value(s) and imm_atomic_* dest, buffer, address, value(s): one word, read, changed and
+	// written without another thread between; imm_ returns what it held. Past the end: nothing changes and 0 is
+	// returned.
+	bool Atomic(const Instruction &in)
+	{
+		const bool immediate = in.opcode >= OP_IMM_ATOMIC_IADD;
+		const u32 kind = immediate ? in.opcode - OP_IMM_ATOMIC_IADD : in.opcode - OP_ATOMIC_AND;
+		// atomic_: and or xor cmp_store iadd imax imin umax umin; imm_atomic_: iadd and or xor exch cmp_exch imax
+		// imin umax umin
+		static const u32 plainOps[9] = {OpAtomicAnd, OpAtomicOr, OpAtomicXor, OpAtomicCompareExchange, OpAtomicIAdd,
+		                                OpAtomicSMax, OpAtomicSMin, OpAtomicUMax, OpAtomicUMin};
+		static const u32 immOps[10] = {OpAtomicIAdd, OpAtomicAnd, OpAtomicOr, OpAtomicXor, OpAtomicExchange,
+		                               OpAtomicCompareExchange, OpAtomicSMax, OpAtomicSMin, OpAtomicUMax, OpAtomicUMin};
+		const u32 op = immediate ? immOps[kind] : plainOps[kind];
+		const bool compare = op == OpAtomicCompareExchange;
+		const u32 first = immediate ? 1 : 0;  // the buffer operand
+		if (!Needs(in, first + (compare ? 4 : 3)))
+			return false;
+		WordBuffer b;
+		if (!BufferOperand(in, in.operands[first], true, b))
+			return false;
+		const Value index = FirstWord(in, b, first + 1, false);
+		const Value value = Scalar(in, first + (compare ? 3 : 2), T_UINT);
+		const Value comparator = compare ? Scalar(in, first + 2, T_UINT) : Value{0, T_UINT, 1};
+		const u32 scope = Constant(T_UINT, b.storage == ScWorkgroup ? ScopeWorkgroup : ScopeDevice);
+		const u32 relaxed = Constant(T_UINT, 0);
+		u32 result = 0;
+		if (immediate)
+		{
+			result = NewId();
+			Emit(locals, OpVariable, Pointer(ScFunction, Scalar(T_UINT)), result, ScFunction);
+			Emit(body, OpStore, result, Constant(T_UINT, 0));
+		}
+		const u32 next = BeginInside(b, index.id);
+		const u32 pointer = WordPointer(b, index.id), original = NewId();
+		if (compare)
+			Emit(body, op, Scalar(T_UINT), original, pointer, scope, relaxed, relaxed, value.id, comparator.id);
+		else
+			Emit(body, op, Scalar(T_UINT), original, pointer, scope, relaxed, value.id);
+		if (immediate)
+			Emit(body, OpStore, result, original);
+		EndInside(next);
+		if (!immediate)
+			return true;
+		const Operand &dest = in.operands[0];
+		const u32 n = Popcount(DestMask(dest));
+		if (!n)
+			return true;
+		const u32 loaded = NewId();
+		Emit(body, OpLoad, Scalar(T_UINT), loaded, result);
+		return Write(in, dest, Splat({loaded, T_UINT, 1}, n));
+	}
+
+	// sync: a barrier for the thread group's threads (OpControlBarrier) and/or a memory barrier on shared memory
+	// (thread group) and unordered access views (thread group or device scope).
+	bool Sync(const Instruction &in)
+	{
+		const u32 flags = (in.token >> 11) & 0xF;  // threads in group, shared memory, UAVs (group), UAVs (global)
+		if (!compute)
+			return Fail("sync outside a compute shader", in.offset);
+		u32 semantics = 0;
+		if (flags & 2)
+			semantics |= SemWorkgroupMemory;
+		if (flags & 0xC)
+			semantics |= SemUniformMemory;
+		if (semantics)
+			semantics |= SemAcquireRelease;
+		const u32 memoryScope = Constant(T_UINT, (flags & 8) ? ScopeDevice : ScopeWorkgroup);
+		if (flags & 1)
+			Emit(body, OpControlBarrier, Constant(T_UINT, ScopeWorkgroup), memoryScope, Constant(T_UINT, semantics));
+		else if (semantics)
+			Emit(body, OpMemoryBarrier, memoryScope, Constant(T_UINT, semantics));
+		return true;
+	}
+
+	// bufinfo dest, buffer: a raw buffer's size in bytes, a structured one's element count, in every written component
+	bool BufInfo(const Instruction &in)
+	{
+		if (!Needs(in, 2))
+			return false;
+		WordBuffer b;
+		if (!BufferOperand(in, in.operands[1], in.operands[1].type != OT_RESOURCE, b) || b.storage == ScWorkgroup)
+			return Fail("bufinfo of something not a raw or structured buffer", in.offset);
+		const u32 n = Popcount(DestMask(in.operands[0]));
+		if (!n)
+			return true;
+		const Value bytes = Binary(OpShiftLeftLogical, T_UINT, {WordCount(b), T_UINT, 1}, {Constant(T_UINT, 2), T_UINT, 1});
+		const Value info = b.stride ? Binary(OpUDiv, T_UINT, bytes, {Constant(T_UINT, b.stride), T_UINT, 1}) : bytes;
+		return Write(in, in.operands[0], Splat(info, n));
+	}
+
+	// The compute shader instructions, and the integer ones its code uses. handled: the opcode is one of them.
+	bool CompileCompute(const Instruction &in, bool &handled)
+	{
+		handled = true;
+		const Operand &dest = in.operands[0];
+		const u32 n = Popcount(DestMask(dest));
+		const u8 c = u8(n);
+		auto k = [&](u32 bits) { return Value{Splat(T_UINT, n, bits), T_UINT, c}; };
+		switch (in.opcode)
+		{
+		case OP_LD_STRUCTURED:
+			return LoadBuffer(in, true);
+		case OP_STORE_RAW: case OP_STORE_STRUCTURED:
+			return StoreBuffer(in, in.opcode == OP_STORE_STRUCTURED);
+		case OP_SYNC:
+			return Sync(in);
+		case OP_BUFINFO:
+			return BufInfo(in);
+		case OP_IMM_ATOMIC_ALLOC: case OP_IMM_ATOMIC_CONSUME:
+			return Fail("append / consume buffer counter", in.offset);
+		case OP_LD_UAV_TYPED: case OP_STORE_UAV_TYPED:
+			return Fail("typed unordered access view", in.offset);
+		case OP_UDIV:
+		{
+			// udiv quotient, remainder, a, b: Direct3D gives 0xFFFFFFFF for both when b is 0
+			if (!Needs(in, 4))
+				return false;
+			for (u32 which = 0; which < 2; ++which)
+			{
+				const Operand &out = in.operands[which];
+				const u32 m = Popcount(DestMask(out));
+				if (!m)
+					continue;
+				const Value a = SourceFor(in, 2, out, T_UINT), b = SourceFor(in, 3, out, T_UINT);
+				const Value zero = {Splat(T_UINT, m, 0), T_UINT, u8(m)};
+				const Value all = {Splat(T_UINT, m, 0xFFFFFFFFu), T_UINT, u8(m)};
+				const Value byZero = Binary(OpIEqual, T_BOOL, b, zero);
+				// a divisor of 1 where it is 0, so the division itself is defined
+				const Value safe = Select(byZero, {Splat(T_UINT, m, 1), T_UINT, u8(m)}, b);
+				const Value r = Binary(which ? OpUMod : OpUDiv, T_UINT, a, safe);
+				if (!Write(in, out, Select(byZero, all, r)))
+					return false;
+			}
+			return true;
+		}
+		case OP_UMUL:
+		{
+			// umul high, low, a, b
+			if (!Needs(in, 4))
+				return false;
+			for (u32 which = 0; which < 2; ++which)
+			{
+				const Operand &out = in.operands[which];
+				const u32 m = Popcount(DestMask(out));
+				if (!m)
+					continue;
+				const Value a = SourceFor(in, 2, out, T_UINT), b = SourceFor(in, 3, out, T_UINT);
+				if (which == 1)
+				{
+					if (!Write(in, out, Binary(OpIMul, T_UINT, a, b)))
+						return false;
+					continue;
+				}
+				const u32 pair = NewId(), type = NewId(), high = NewId();
+				Emit(globals, OpTypeStruct, type, Type(T_UINT, m), Type(T_UINT, m));
+				Emit(body, OpUMulExtended, type, pair, a.id, b.id);
+				Emit(body, OpCompositeExtract, Type(T_UINT, m), high, pair, 1);
+				if (!Write(in, out, {high, T_UINT, u8(m)}))
+					return false;
+			}
+			return true;
+		}
+		case OP_UMAD:
+		{
+			if (!Needs(in, 4))
+				return false;
+			if (!n)
+				return true;
+			const Value product = Binary(OpIMul, T_UINT, Source(in, 1, T_UINT), Source(in, 2, T_UINT));
+			return Write(in, dest, Binary(OpIAdd, T_UINT, product, Source(in, 3, T_UINT)));
+		}
+		case OP_COUNTBITS: case OP_BFREV:
+		{
+			if (!Needs(in, 2))
+				return false;
+			if (!n)
+				return true;
+			return Write(in, dest, Unary(in.opcode == OP_COUNTBITS ? OpBitCount : OpBitReverse, T_UINT,
+			                             Source(in, 1, T_UINT)));
+		}
+		case OP_FIRSTBIT_LO:
+		{
+			// the lowest set bit's index, 0xFFFFFFFF for 0 (FindILsb's -1)
+			if (!Needs(in, 2))
+				return false;
+			if (!n)
+				return true;
+			return Write(in, dest, Cast(Ext(GlslFindILsb, T_INT, n, Source(in, 1, T_UINT).id), T_UINT));
+		}
+		case OP_FIRSTBIT_HI: case OP_FIRSTBIT_SHI:
+		{
+			// Counted from the most significant bit: the first set bit (hi), or the first bit that differs from the
+			// sign (shi); 0xFFFFFFFF when there is none (0; for shi also 0xFFFFFFFF). FindUMsb / FindSMsb count from
+			// the least significant bit and give -1 for none.
+			if (!Needs(in, 2))
+				return false;
+			if (!n)
+				return true;
+			const bool sign = in.opcode == OP_FIRSTBIT_SHI;
+			const Value v = Source(in, 1, sign ? T_INT : T_UINT);
+			const Value msb = Cast(Ext(sign ? GlslFindSMsb : GlslFindUMsb, T_INT, n, v.id), T_UINT);
+			const Value none = Binary(OpIEqual, T_BOOL, msb, k(0xFFFFFFFFu));
+			return Write(in, dest, Select(none, k(0xFFFFFFFFu), Binary(OpISub, T_UINT, k(31), msb)));
+		}
+		case OP_IBFE:
+		{
+			// ibfe dest, width, offset, source (Direct3D's definition): 0 if width & 31 is 0; else if width + offset
+			// < 32, (source << (32 - (width + offset))) >> (32 - width) arithmetic; else source >> offset arithmetic
+			if (!Needs(in, 4))
+				return false;
+			if (!n)
+				return true;
+			const Value five = k(31), thirtyTwo = k(32);
+			const Value width = Binary(OpBitwiseAnd, T_UINT, Source(in, 1, T_UINT), five);
+			const Value offset = Binary(OpBitwiseAnd, T_UINT, Source(in, 2, T_UINT), five);
+			const Value source = Source(in, 3, T_INT);
+			const Value sum = Binary(OpIAdd, T_UINT, width, offset);
+			const Value left = Binary(OpBitwiseAnd, T_UINT, Binary(OpISub, T_UINT, thirtyTwo, sum), five);
+			const Value right = Binary(OpBitwiseAnd, T_UINT, Binary(OpISub, T_UINT, thirtyTwo, width), five);
+			const Value inside = Binary(OpShiftRightArithmetic, T_INT,
+				Binary(OpShiftLeftLogical, T_INT, source, left), right);
+			const Value past = Binary(OpShiftRightArithmetic, T_INT, source, offset);
+			const Value fits = Binary(OpULessThan, T_BOOL, sum, thirtyTwo);
+			const Value empty = Binary(OpIEqual, T_BOOL, width, k(0));
+			return Write(in, dest, Select(empty, k(0), Cast(Select(fits, inside, past), T_UINT)));
+		}
+		}
+		if ((in.opcode >= OP_ATOMIC_AND && in.opcode <= OP_ATOMIC_UMIN) ||
+			(in.opcode >= OP_IMM_ATOMIC_IADD && in.opcode <= OP_IMM_ATOMIC_UMIN))
+			return Atomic(in);
+		handled = false;
+		return false;
 	}
 
 	// The hull shader's entry point: the control point phase (or a pass-through) for this invocation's control point;
@@ -2268,48 +2792,10 @@ struct Compiler
 			return true;
 		}
 		case OP_LD_RAW:
-		{
-			// ld_raw dest, byte address, t#: the words at address / 4 + c (c the resource swizzle's component for each
-			// destination component); a word past the buffer's end reads 0 (Direct3D's rule for out-of-range reads).
-			if (!Needs(in, 3))
-				return false;
-			const Operand &resource = in.operands[2];
-			const u32 reg = resource.index[0].immediate;
-			if (resource.type != OT_RESOURCE || resource.dimension != 1 || resource.index[0].relative >= 0 || reg >= 32 ||
-				!rawVar[reg])
-				return Fail("ld_raw from something not declared as a raw buffer", in.offset);
-			if (!n)
-				return true;
-			u8 components[4];
-			const u32 count = ComponentsForMask(resource, DestMask(dest), components);
-			const Value address = Scalar(in, 1, T_UINT);
-			const Value base = Binary(OpShiftRightLogical, T_UINT, address, {Constant(T_UINT, 2), T_UINT, 1});
-			const u32 length = NewId(), words = NewId();
-			Emit(body, OpArrayLength, Scalar(T_UINT), length, rawVar[reg], 0);
-			Emit(locals, OpVariable, Pointer(ScFunction, Type(T_UINT, 4)), words, ScFunction);
-			Emit(body, OpStore, words, Splat(T_UINT, 4, 0));
-			for (u32 i = 0; i < count; ++i)
-			{
-				const Value index = Binary(OpIAdd, T_UINT, base, {Constant(T_UINT, components[i]), T_UINT, 1});
-				const u32 inside = NewId(), taken = NewId(), next = NewId();
-				Emit(body, OpULessThan, Scalar(T_BOOL), inside, index.id, length);
-				Emit(body, OpSelectionMerge, next, 0);
-				Emit(body, OpBranchConditional, inside, taken, next);
-				Label(taken);
-				const u32 pointer = NewId(), word = NewId(), slot = NewId();
-				Emit(body, OpAccessChain, Pointer(ScStorageBuffer, Scalar(T_UINT)), pointer, rawVar[reg], Constant(T_INT, 0),
-				     index.id);
-				Emit(body, OpLoad, Scalar(T_UINT), word, pointer);
-				Emit(body, OpAccessChain, Pointer(ScFunction, Scalar(T_UINT)), slot, words, Constant(T_INT, i));
-				Emit(body, OpStore, slot, word);
-				Branch(next);
-				Label(next);
-			}
-			const u32 loaded = NewId();
-			Emit(body, OpLoad, Type(T_UINT, 4), loaded, words);
-			static const u8 leading[4] = {0, 1, 2, 3};
-			return Write(in, dest, Shuffle({loaded, T_UINT, 4}, leading, count));
-		}
+			// ld_raw dest, byte address, t# / u# / g#: the words at address / 4 + c (c the buffer swizzle's component
+			// for each destination component); a word past the buffer's end reads 0 (Direct3D's rule for
+			// out-of-range reads).
+			return LoadBuffer(in, false);
 		case OP_RET:
 			Emit(body, OpReturn);
 			terminated = true;
@@ -2343,6 +2829,10 @@ struct Compiler
 			return true;
 		}
 		}
+		bool handled = false;
+		const bool compiled = CompileCompute(in, handled);
+		if (handled)
+			return compiled;
 		return Fail("instruction not handled", in.offset);
 	}
 };
@@ -2451,19 +2941,20 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	const u32 program = version >> 16;
 	const u32 major = (version >> 4) & 0xF;
 	// D3D10_SB_TOKENIZED_PROGRAM_TYPE: 0 pixel, 1 vertex, 2 geometry, 3 hull, 4 domain, 5 compute
-	if (program == 2 || program > 4 || (major != 4 && major != 5) || (program >= 3 && major != 5) ||
+	if (program == 2 || program > 5 || (major != 4 && major != 5) || (program >= 3 && major != 5) ||
 		tokens[1] > tokenCount || tokens[1] < 2)
 	{
-		result.error = "not a vertex, pixel, hull or domain shader of shader model 4 or 5";
+		result.error = "not a vertex, pixel, hull, domain or compute shader of shader model 4 or 5";
 		return false;
 	}
 	c->vertex = program == 1;
 	c->pixel = program == 0;
 	c->hull = program == 3;
 	c->domain = program == 4;
+	c->compute = program == 5;
 	c->tessellation = c->hull || c->domain;
 	c->iface.stage = c->vertex ? SHADER_STAGE_VERTEX : c->pixel ? SHADER_STAGE_PIXEL : c->hull ? SHADER_STAGE_HULL
-	                                                                                    : SHADER_STAGE_DOMAIN;
+	               : c->domain ? SHADER_STAGE_DOMAIN : SHADER_STAGE_COMPUTE;
 	const u32 *begin = tokens + 2, *end = tokens + tokens[1];
 
 	c->glsl = c->NewId();
@@ -2531,7 +3022,7 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		}
 		const bool declaration = (opcode >= OP_DCL_RESOURCE && opcode <= OP_DCL_GLOBAL_FLAGS) ||
 		                         (opcode >= OP_DCL_INPUT_CONTROL_POINT_COUNT && opcode <= OP_DCL_HS_JOIN_PHASE_INSTANCE_COUNT) ||
-		                         opcode == OP_DCL_RESOURCE_RAW;
+		                         (opcode >= OP_DCL_THREAD_GROUP && opcode <= OP_DCL_RESOURCE_STRUCTURED);
 		if (!declaration)
 		{
 			if (c->hull && c->phase == 0)
@@ -2609,6 +3100,49 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 			else
 				c->DeclareRawBuffer(t[2]);
 			break;
+		case OP_DCL_RESOURCE_STRUCTURED:
+			if (length != 4 || ((t[1] >> 12) & 0xFF) != OT_RESOURCE || ((t[1] >> 20) & 3) != 1 || !t[3])
+				c->Fail("structured buffer declaration", offset);
+			else
+				c->DeclareRawBuffer(t[2], t[3]);
+			break;
+		case OP_DCL_THREAD_GROUP:
+			if (!c->compute || length != 4 || !t[1] || !t[2] || !t[3] || t[1] > 1024 || t[2] > 1024 || t[3] > 64 ||
+				t[1] * t[2] * t[3] > 1024)
+				c->Fail("thread group size", offset);
+			else
+				for (u32 i = 0; i < 3; ++i)
+					c->iface.threadGroup[i] = t[1 + i];
+			break;
+		case OP_DCL_UAV_RAW: case OP_DCL_UAV_STRUCTURED:
+		{
+			// the opcode token's bit 16: globally coherent; bit 23: a hidden counter (append / consume), not handled
+			const bool structured = opcode == OP_DCL_UAV_STRUCTURED;
+			if (length != (structured ? 4u : 3u) || ((t[1] >> 12) & 0xFF) != OT_UNORDERED_ACCESS_VIEW ||
+				((t[1] >> 20) & 3) != 1 || (structured && !t[3]) || (token & (1u << 23)))
+				c->Fail("unordered access view declaration", offset);
+			else
+				c->DeclareUav(t[2], structured ? t[3] : 0, (token >> 16) & 1);
+			break;
+		}
+		case OP_DCL_TGSM_RAW:
+			// g<reg>, its size in bytes
+			if (length != 4 || ((t[1] >> 12) & 0xFF) != OT_THREAD_GROUP_SHARED_MEMORY || (t[3] & 3))
+				c->Fail("thread group shared memory declaration", offset);
+			else
+				c->DeclareTgsm(t[2], 0, t[3] / 4);
+			break;
+		case OP_DCL_TGSM_STRUCTURED:
+			// g<reg>, the stride, the element count
+			if (length != 5 || ((t[1] >> 12) & 0xFF) != OT_THREAD_GROUP_SHARED_MEMORY || !t[3] || (t[3] & 3) ||
+				t[4] > 8192 * 4 / t[3])
+				c->Fail("thread group shared memory declaration", offset);
+			else
+				c->DeclareTgsm(t[2], t[3], t[3] / 4 * t[4]);
+			break;
+		case OP_DCL_UAV_TYPED:
+			c->Fail("typed unordered access view", offset);
+			break;
 		case OP_DCL_TEMPS:
 		{
 			c->tempCount = t[1];
@@ -2674,6 +3208,14 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 				break;
 			}
 			const u32 name = named ? t[length - 1] : 0;
+			if (c->compute)
+			{
+				if (opcode != OP_DCL_INPUT || o.dimension != 0)
+					c->Fail("compute shader input declaration", offset);
+				else
+					c->DeclareThreadInput(o.type);
+				break;
+			}
 			if (c->tessellation)
 			{
 				c->DeclareTessellationIO(opcode != OP_DCL_OUTPUT && opcode != OP_DCL_OUTPUT_SIV, o, named, name, offset);
@@ -2740,6 +3282,8 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		c->Fail("tessellator domain not declared", 0);
 	if (!c->failed && c->domain && !c->cpInputCount)
 		c->Fail("domain shader without an input control point count", 0);
+	if (!c->failed && c->compute && !c->iface.threadGroup[0])
+		c->Fail("compute shader without a thread group size", 0);
 	if (c->failed)
 	{
 		result.error = c->error ? c->error : "out of arena memory";
@@ -2768,7 +3312,8 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	Emit(out, OpExtInstImport, c->glsl, 0x4C534C47u, 0x6474732Eu, 0x3035342Eu, 0u);  // "GLSL.std.450"
 	Emit(out, OpMemoryModel, 0, 1);
 	Push(out, ((5 + c->interfaceCount) << 16) | OpEntryPoint);
-	Push(out, c->vertex ? ExecVertex : c->pixel ? ExecFragment : c->hull ? ExecTessControl : ExecTessEvaluation);
+	Push(out, c->vertex ? ExecVertex : c->pixel ? ExecFragment : c->hull ? ExecTessControl
+	        : c->domain ? ExecTessEvaluation : ExecGLCompute);
 	Push(out, entry);
 	Push(out, 0x6E69616Du);  // "main"
 	Push(out, 0);
@@ -2776,6 +3321,9 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		Push(out, c->interfaceIds[i]);
 	if (c->pixel)
 		Emit(out, OpExecutionMode, entry, ModeOriginUpperLeft);
+	if (c->compute)
+		Emit(out, OpExecutionMode, entry, ModeLocalSize, c->iface.threadGroup[0], c->iface.threadGroup[1],
+		     c->iface.threadGroup[2]);
 	if (c->tessellation)
 	{
 		const ShaderTessDomain d = c->iface.tessDomain;

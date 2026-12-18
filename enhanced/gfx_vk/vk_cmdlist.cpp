@@ -420,7 +420,17 @@ static GfxVkView ViewOf(GfxVkViewObject *object)
 		const GfxVkBufferLocation location = GfxVkBufferObject_Location(object->buffer);
 		view.buffer = location.buffer;
 		view.vkBuffer = location.vkBuffer;
-		const u32 element = 4;  // raw views count 32-bit words; the engine's other buffer views are R32 too
+		// what the view's elements are: a raw view's are 32-bit words; a structured buffer's (format UNKNOWN), its
+		// stride; a typed view's, its format's size
+		const GfxVkBufferDesc *desc = &object->buffer->desc;
+		u32 element = 4;
+		if (object->desc.dimension != GFXVK_VIEW_RAW_BUFFER)
+		{
+			if (!object->desc.format && (desc->misc & GFXVK_MISC_STRUCTURED) && desc->stride)
+				element = desc->stride;
+			else if (object->desc.format && GfxVkFormat_Info(object->desc.format)->blockBytes)
+				element = GfxVkFormat_Info(object->desc.format)->blockBytes;
+		}
 		view.offset = location.offset + (VkDeviceSize)object->desc.firstElement * element;
 		view.range = object->desc.elementCount ? (VkDeviceSize)object->desc.elementCount * element
 			: location.size - (VkDeviceSize)object->desc.firstElement * element;
@@ -647,6 +657,8 @@ void GfxVkCmd_CopyResource(GfxVkCmdList *list, GfxVkObject *dst, GfxVkObject *sr
 		CopyBufferOp *op = PushOp<CopyBufferOp>(list, OP_COPY_BUFFER);
 		if (op && from.vkBuffer && to.vkBuffer)
 			*op = {from.vkBuffer, to.vkBuffer, from.offset, to.offset, from.size < to.size ? from.size : to.size};
+		if (d->desc.usage == GFXVK_USAGE_STAGING)
+			d->readbackFrame = s_submission;
 		return;
 	}
 	GfxVkTextureObject *d = (GfxVkTextureObject *)dst, *s = (GfxVkTextureObject *)src;
@@ -670,6 +682,9 @@ void GfxVkCmd_CopySubresourceRegion(GfxVkCmdList *list, GfxVkObject *dst, u32 ds
 		CopyBufferOp *op = PushOp<CopyBufferOp>(list, OP_COPY_BUFFER);
 		if (op && from.vkBuffer && to.vkBuffer)
 			*op = {from.vkBuffer, to.vkBuffer, from.offset + start, to.offset + x, size};
+		GfxVkBufferObject *d = (GfxVkBufferObject *)dst;
+		if (d->desc.usage == GFXVK_USAGE_STAGING)
+			d->readbackFrame = s_submission;
 		return;
 	}
 	CopyTextureSubresource(list, (GfxVkTextureObject *)dst, dstSubresource, x, y, z, (GfxVkTextureObject *)src,
@@ -752,6 +767,12 @@ void GfxVkTexture_WaitReadback(GfxVkCmdList *immediate, GfxVkTextureObject *text
 {
 	if (texture && texture->readbackFrame && !Finished(texture->readbackFrame))
 		WaitFor(immediate, texture->readbackFrame);
+}
+
+void GfxVkBuffer_WaitReadback(GfxVkCmdList *immediate, GfxVkBufferObject *buffer)
+{
+	if (buffer && buffer->readbackFrame && !Finished(buffer->readbackFrame))
+		WaitFor(immediate, buffer->readbackFrame);
 }
 
 // ---- the frame ----------------------------------------------------------------------------------------------------

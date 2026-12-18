@@ -150,6 +150,8 @@ struct GfxVkBufferObject
 	u64 copyFrame[GFXVK_BUFFER_MAX_COPIES];     // the frame each copy was last taken in, + 1 (0: never)
 	u32 copyCount, current;
 	GfxVkUpload ring;                           // dynamic constant buffers: the current contents
+	u64 readbackFrame;                          // staging: the submission of the last copy into it, which a Map
+	                                            // that reads waits for (0: none)
 	u64 ringFrame;                              // + 1
 	u8 *shadow;                                 // dynamic constant buffers: the contents, for a map that keeps them
 };

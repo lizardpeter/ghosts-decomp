@@ -18,6 +18,32 @@
 
 #include "engine_shaders.h"
 
+struct ComputeBuffer
+{
+	const u32 *words;
+	u32 count, stride;  // stride 0: raw
+};
+struct ComputeUav
+{
+	const u32 *words;
+	u32 count, stride;
+	const u32 *expected;
+	bool sorted;  // filled in an order the device chooses (imm_atomic_ results): compared sorted
+};
+struct ComputeCase
+{
+	const char *name;
+	const unsigned char *code;
+	u32 codeSize;
+	u32 groups[3];
+	u32 srvCount;
+	ComputeBuffer srvs[2];
+	u32 uavCount;
+	ComputeUav uavs[2];
+	u32 constants[4];
+};
+#include "compute_shaders.h"
+
 static int s_failures;
 
 #define CHECK(condition, ...) \
@@ -343,8 +369,151 @@ static int SwapChain()
 	return s_failures ? 1 : 0;
 }
 
+// Compute shaders converted from shader model 5 bytecode (tests/vulkan/compute_shaders.py), run the way the engine
+// runs its GPU skinning and subdivision: buffers with raw and structured views (D3D11 descriptions), unordered access
+// views, a constant buffer, the shader and its slots set on the immediate context, Dispatch; then each UAV is copied
+// to a staging buffer, read back and compared with what Direct3D defines.
+static void SortWords(u32 *words, u32 count)
+{
+	for (u32 i = 1; i < count; i++)
+		for (u32 j = i; j > 0 && words[j - 1] > words[j]; j--)
+		{
+			const u32 swap = words[j];
+			words[j] = words[j - 1];
+			words[j - 1] = swap;
+		}
+}
+
+static ID3D11Buffer *WordBuffer(const u32 *words, u32 count, u32 stride, u32 bind)
+{
+	D3D11_BUFFER_DESC desc = {count * 4, (D3D11_USAGE)USAGE_DEFAULT, bind, 0,
+		stride ? 0x40u : 0x20u,  // D3D11_RESOURCE_MISC_BUFFER_STRUCTURED : _ALLOW_RAW_VIEWS
+		stride};
+	D3D11_SUBRESOURCE_DATA data = {words, 0, 0};
+	ID3D11Buffer *buffer = nullptr;
+	CHECK(VkCreateBuffer(&desc, words ? &data : nullptr, &buffer) >= 0, "a buffer: %s", gfxVk.error);
+	return buffer;
+}
+
+static int Compute()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	enum { BIND_UNORDERED_ACCESS = 0x80, FORMAT_R32_TYPELESS = 39, SRV_BUFFER = 1, SRV_BUFFEREX = 11, UAV_BUFFER = 1 };
+	for (const ComputeCase &c : computeCases)
+	{
+		void *shader = nullptr;
+		const int failuresBefore = s_failures;
+		CHECK(VkCreateShader(GFXVK_CS, c.code, c.codeSize, &shader) >= 0 && VkShaderOf(shader)->shader,
+			"%s: the compute shader: %s", c.name, gfxVk.error);
+		if (s_failures != failuresBefore)
+		{
+			VkRelease(shader);
+			continue;
+		}
+		GfxVkCmdList *list = VkList(immediate);
+		GfxVkCmd_SetShader(list, GFXVK_CS, VkShaderOf(shader));
+		ID3D11Buffer *constants = WordBuffer(c.constants, 4, 0, BIND_CONSTANT_BUFFER);
+		VkSetConstantBuffers(immediate, GFXVK_CS, 0, 1, &constants);
+		ID3D11Buffer *srvBuffers[2] = {};
+		ID3D11ShaderResourceView *srvs[2] = {};
+		for (u32 i = 0; i < c.srvCount; i++)
+		{
+			const ComputeBuffer &b = c.srvs[i];
+			if (!b.count)
+				continue;
+			srvBuffers[i] = WordBuffer(b.words, b.count, b.stride, BIND_SHADER_RESOURCE);
+			D3D11_SHADER_RESOURCE_VIEW_DESC view = {};
+			view.Format = (DXGI_FORMAT)(b.stride ? 0 : FORMAT_R32_TYPELESS);
+			view.ViewDimension = b.stride ? SRV_BUFFER : SRV_BUFFEREX;
+			view.BufferEx.NumElements = b.stride ? b.count * 4 / b.stride : b.count;
+			view.BufferEx.Flags = b.stride ? 0 : 1;  // D3D11_BUFFEREX_SRV_FLAG_RAW
+			CHECK(VkCreateShaderResourceView(srvBuffers[i], &view, &srvs[i]) >= 0, "%s: t%u's view", c.name, i);
+		}
+		VkSetShaderResources(immediate, GFXVK_CS, 0, 2, srvs);
+		ID3D11Buffer *uavBuffers[2] = {}, *staging[2] = {};
+		ID3D11UnorderedAccessView *uavs[2] = {};
+		for (u32 i = 0; i < c.uavCount; i++)
+		{
+			const ComputeUav &b = c.uavs[i];
+			if (!b.count)
+				continue;
+			uavBuffers[i] = WordBuffer(b.words, b.count, b.stride, BIND_UNORDERED_ACCESS);
+			D3D11_UNORDERED_ACCESS_VIEW_DESC view = {};
+			view.Format = (DXGI_FORMAT)(b.stride ? 0 : FORMAT_R32_TYPELESS);
+			view.ViewDimension = UAV_BUFFER;
+			view.Buffer.NumElements = b.stride ? b.count * 4 / b.stride : b.count;
+			view.Buffer.Flags = b.stride ? 0 : 1;  // D3D11_BUFFER_UAV_FLAG_RAW
+			CHECK(VkCreateUnorderedAccessView(uavBuffers[i], &view, &uavs[i]) >= 0, "%s: u%u's view", c.name, i);
+			GfxVkCmd_SetUnorderedAccess(list, GFXVK_CS, i, VkViewOf(uavs[i]));
+			D3D11_BUFFER_DESC read = {b.count * 4, (D3D11_USAGE)USAGE_STAGING, 0, CPU_ACCESS_READ, 0, 0};
+			CHECK(VkCreateBuffer(&read, nullptr, &staging[i]) >= 0, "%s: a staging buffer", c.name);
+		}
+		GfxVkCmd_Dispatch(list, c.groups[0], c.groups[1], c.groups[2]);
+		for (u32 i = 0; i < c.uavCount; i++)
+		{
+			const ComputeUav &b = c.uavs[i];
+			if (!b.count)
+				continue;
+			GfxVkCmd_CopyResource(list, VkResource(staging[i]), VkResource(uavBuffers[i]));
+			D3D11_MAPPED_SUBRESOURCE mapped = {};
+			CHECK(VkMap(immediate, staging[i], 0, MAP_READ, &mapped) >= 0 && mapped.pData, "%s: Map READ", c.name);
+			if (mapped.pData)
+			{
+				u32 got[128], want[128];
+				memcpy(got, mapped.pData, b.count * 4);
+				memcpy(want, b.expected, b.count * 4);
+				if (b.sorted)
+				{
+					SortWords(got, b.count);
+					SortWords(want, b.count);
+				}
+				for (u32 w = 0; w < b.count; w++)
+					CHECK(got[w] == want[w], "%s: u%u word %u%s: 0x%x, expected 0x%x", c.name, i, w,
+						b.sorted ? " (sorted)" : "", got[w], want[w]);
+			}
+			VkUnmap(immediate, staging[i], 0);
+		}
+		// the slots emptied, as the engine does after its compute commands
+		GfxVkCmd_SetShader(list, GFXVK_CS, nullptr);
+		for (u32 i = 0; i < 2; i++)
+			GfxVkCmd_SetUnorderedAccess(list, GFXVK_CS, i, nullptr);
+		ID3D11ShaderResourceView *none[2] = {};
+		VkSetShaderResources(immediate, GFXVK_CS, 0, 2, none);
+		for (u32 i = 0; i < 2; i++)
+		{
+			VkRelease(srvs[i]);
+			VkRelease(srvBuffers[i]);
+			VkRelease(uavs[i]);
+			VkRelease(uavBuffers[i]);
+			VkRelease(staging[i]);
+		}
+		VkRelease(constants);
+		VkRelease(shader);
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+		if (s_failures == failuresBefore)
+			printf("compute %s: ok\n", c.name);
+	}
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	GfxVk_Shutdown();
+	printf(s_failures ? "%d failure(s)\n" : "engine compute: ok\n", s_failures);
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "compute"))
+		return Compute();
 	if (argc > 1 && !strcmp(argv[1], "swapchain"))
 		return SwapChain();
 	GfxVkInitParms parms = {};

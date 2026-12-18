@@ -140,6 +140,22 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
   `PackHalf2x16`, whose rounding Vulkan leaves to the implementation (lavapipe truncates, so it agreed there; a GPU
   rounding to nearest would not). The conversion is now done on the bits.
 
+**Compute shaders** (`tests/vulkan/compute_shaders.py`, run by `tests/vulkan/test_engine.cpp compute` through the
+renderer as the engine drives it: D3D11 buffers with raw and structured views, UAVs, a constant buffer, Dispatch,
+the UAVs read back). Five shaders written from the token format, each result computed in the script from Direct3D's
+definitions: raw buffers (vThreadID, a constant buffer, a read past the end giving 0 and a write past it ignored),
+structured buffers (vThreadGroupID, vThreadIDInGroup, the one-component vThreadIDInGroupFlattened), shared memory
+raw and structured across a `sync`, atomics on u and g registers with the imm_ forms' returns compared sorted, and
+`udiv` (by 0 too), `umul`, `umad`, `countbits`, `bfrev`, `firstbit_lo / hi / shi`, `ibfe`, `bufinfo`. All pass on
+lavapipe under the validation layer. Fourteen deliberate mistakes tried, thirteen caught: thread id built-ins swapped,
+the structured stride ignored, the barrier dropped, imm_ atomics returning the operand, `firstbit_hi` counted from the
+wrong end, `udiv` by 0, `ibfe` shifting logically, one-component operands read past x, an exchange done as an add,
+`imin` done unsigned, structured views' element size, a staging buffer mapped before its copy finished, `bufinfo`
+of a structured buffer in bytes. The thirteenth, a store past a buffer's end unguarded, is discarded by the device's
+robust buffer access anyway. On the way: a structured or typed buffer view's elements were taken as 4 bytes (its
+range and first element now use the stride or the format's size); a staging buffer's Map(READ) didn't wait for the
+copy into it; a one-component source operand read its x only for the first destination component.
+
 **Hull and domain shaders.**
 - All 1,753 convert, and every result passes `spirv-val`.
 - The same test runs them on lavapipe. A hull shader is the control shader between a harness vertex shader
@@ -232,13 +248,19 @@ A shader's pipelines are destroyed with it (the cache is keyed by shader ids, wh
 otherwise pile up map after map until the table is full).
 
 Known gaps, each to close before switch-over:
-- **Compute shaders aren't converted** (a compute shader object is made without a pipeline and its dispatches do
-  nothing). The game has 38, in `code_post_gfx_mp` (31 more in `patch_code_post_gfx`), all loaded by name at start-up
-  (14063B250): GPU skinning (`cs_skinning.hlsl`, used while `r_useComputeSkinning` is on, its default) and Catmull-Clark
-  subdivision (`subdiv.hlsl`, `r_subdiv`, on by default). Until they convert, skinned models and subdivision surfaces
-  are wrong in the Vulkan build; `r_useComputeSkinning 0` and `r_subdiv 0` take the game's own paths without compute
-  (skinning on the CPU, surfaces unsubdivided). Converting them needs those zones' shaders extracted
-  (`tools/shaders/extract.py`) to test against, as the other stages were.
+- **Compute shaders** (GPU skinning, `cs_skinning.hlsl`, while `r_useComputeSkinning` is on, its default; Catmull-Clark
+  subdivision, `subdiv.hlsl`, `r_subdiv`, on by default; 38 in `code_post_gfx_mp`, 31 more in `patch_code_post_gfx`,
+  loaded by name at start-up by 14063B250) now convert: `cs_5_0` with raw and structured buffers on t and u registers,
+  thread group shared memory, the thread ids, `sync`, the atomics, `bufinfo` and the integer instructions compute code
+  uses (below). The game's own compute shaders haven't been converted or run yet: they are in those zones, which this
+  session couldn't reach (`tools/shaders/extract.py`, then the same comparison as the other stages). Typed UAVs and
+  append / consume counters are refused by name if a shader uses them.
+- **The engine's compute and subdivision code isn't all on the boundary yet.** The boundary map only types calls
+  outside `dx` in the renderer's address ranges, and two more areas hold device-layer code: 1401A9000-1401B8000 (the
+  compute command helpers 1401AC0F0-1401ACDD0, subdivision draws 1401ABDC0, 1401B32B0, 1401B6170-1401B7020, and the
+  GameWorks glue, unreachable without the libraries) and 140690000-1406A0000 (draw helpers 140690180-140692CA0).
+  Until they have Vulkan versions, reaching them stops the game with the stray-call error; `r_useComputeSkinning 0`
+  and `r_subdiv 0` keep the first area out of the frame.
 - Occlusion queries always report "visible" (the engine draws what it would otherwise have culled); no MSAA; no
   geometry shaders (the game has none); instance step rates above 1 are ignored (the game's input layouts use
   none); the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the

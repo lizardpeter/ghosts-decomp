@@ -751,8 +751,25 @@ bool GfxDevice::DrawIndexed(u32 indexCount, u32 instanceCount, u32 firstIndex, i
 	return true;
 }
 
-// Compute runs outside the render pass. Direct3D's driver ordered a dispatch against the draws around it; here the
-// pass is ended, and the images the shader reads or writes are moved to the layouts it uses them in.
+// Everything before against everything after, for memory: what a dispatch reads may have been written by anything
+// earlier (a copy, an upload, a draw), and what it writes is read by anything later (GPU skinning's output as vertex
+// buffers).
+static void FullMemoryBarrier(VkCommandBuffer cmd)
+{
+	VkMemoryBarrier2 barrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER_2};
+	barrier.srcStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+	barrier.srcAccessMask = VK_ACCESS_2_MEMORY_WRITE_BIT;
+	barrier.dstStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+	barrier.dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT;
+	VkDependencyInfo dependency = {VK_STRUCTURE_TYPE_DEPENDENCY_INFO};
+	dependency.memoryBarrierCount = 1;
+	dependency.pMemoryBarriers = &barrier;
+	vk.CmdPipelineBarrier2(cmd, &dependency);
+}
+
+// Compute runs outside the render pass. Direct3D's driver ordered a dispatch against the draws, copies and other
+// dispatches around it; here the pass is ended, the images the shader reads or writes are moved to the layouts it
+// uses them in, and memory barriers order it against what comes before and after.
 bool GfxDevice::Dispatch(u32 x, u32 y, u32 z)
 {
 	const GfxVkShader *shader = shaders[GFXVK_CS];
@@ -769,7 +786,9 @@ bool GfxDevice::Dispatch(u32 x, u32 y, u32 z)
 	bindings[GFXVK_CS].dirty = true;
 	if (!BindDescriptors(GFXVK_CS, 1, VK_PIPELINE_BIND_POINT_COMPUTE, shader->computeLayout))
 		return false;
+	FullMemoryBarrier(cmd);
 	vk.CmdDispatch(cmd, x, y, z);
+	FullMemoryBarrier(cmd);
 	dispatchCount++;
 	return true;
 }

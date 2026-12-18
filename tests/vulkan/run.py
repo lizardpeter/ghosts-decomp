@@ -51,6 +51,7 @@ def main():
                     *[ROOT / "enhanced" / "gfx_vk" / s for s in SOURCES],
                     HERE / "platform_host.cpp", HERE / "test_device.cpp", "-ldl", "-o", exe], check=True)
     subprocess.run([sys.executable, HERE / "engine_shaders.py", OUT / "engine_shaders.h"], check=True)
+    subprocess.run([sys.executable, HERE / "compute_shaders.py", OUT / "compute_shaders.h"], check=True)
     engine = OUT / "test_engine"
     subprocess.run(["clang++", "-std=c++17", "-O1", "-g", "-Wall", "-Werror", "-fno-exceptions", "-DIW6_VULKAN",
                     f"-I{ROOT / 'include'}", f"-I{ROOT / 'enhanced' / 'include'}", f"-I{ROOT / 'enhanced' / 'gfx_vk'}",
@@ -62,8 +63,9 @@ def main():
         if "VK_LAYER_KHRONOS_validation" not in layers:
             sys.exit("the Khronos validation layer is not installed (vulkan-validationlayers), or pass --no-validation")
     failed = False
-    for mode in ("offscreen", "objects", "swapchain", "engine", "engine-swapchain"):
-        command = {"engine": [engine], "engine-swapchain": [engine, "swapchain"]}.get(mode, [exe, mode])
+    for mode in ("offscreen", "objects", "swapchain", "engine", "engine-swapchain", "engine-compute"):
+        command = {"engine": [engine], "engine-swapchain": [engine, "swapchain"],
+                   "engine-compute": [engine, "compute"]}.get(mode, [exe, mode])
         r = subprocess.run(command, capture_output=True, text=True)
         out = r.stdout + r.stderr
         print(out.rstrip())

@@ -1,5 +1,6 @@
 // enhanced/include/enhanced/gfx_vk/dxbc_spirv.h: the game's compiled shaders (Direct3D shader model 5 bytecode, as stored in the
-// zones' technique sets: vertex, pixel, hull and domain shaders) compiled to SPIR-V for the Vulkan renderer (docs/vulkan.md).
+// zones' technique sets: vertex, pixel, hull and domain shaders; and the compute shaders of code_post_gfx_mp) compiled to
+// SPIR-V for the Vulkan renderer (docs/vulkan.md).
 //
 // This is an asset conversion done once per shader when a zone loads it, as the D3D11 renderer hands the same bytes
 // to CreateVertexShader / CreatePixelShader / CreateHullShader / CreateDomainShader: no Direct3D call is involved and
@@ -27,10 +28,14 @@ struct ShaderBindings
 	uint32_t constantSet, constantBinding;  // cb0..: uniform blocks of float4
 	uint32_t textureSet, textureBinding;    // t0..: sampled images
 	uint32_t samplerSet, samplerBinding;    // s0..: samplers
-	uint32_t bufferSet, bufferBinding;      // t0..: raw buffers (ByteAddressBuffer): read-only storage buffers of uint
+	uint32_t bufferSet, bufferBinding;      // t0..: raw and structured buffers (ByteAddressBuffer, StructuredBuffer):
+	                                        // read-only storage buffers of uint
+	uint32_t uavSet, uavBinding;            // u0..: raw and structured unordered access views (RWByteAddressBuffer,
+	                                        // RWStructuredBuffer): storage buffers of uint
 };
 
-enum ShaderStage : uint32_t { SHADER_STAGE_VERTEX, SHADER_STAGE_PIXEL, SHADER_STAGE_HULL, SHADER_STAGE_DOMAIN };
+enum ShaderStage : uint32_t { SHADER_STAGE_VERTEX, SHADER_STAGE_PIXEL, SHADER_STAGE_HULL, SHADER_STAGE_DOMAIN,
+	SHADER_STAGE_COMPUTE };
 // Tessellation (hull and domain shaders): D3D11_SB_TESSELLATOR_DOMAIN, _PARTITIONING, _OUTPUT_PRIMITIVE values.
 enum ShaderTessDomain : uint8_t { SHADER_DOMAIN_NONE = 0, SHADER_DOMAIN_ISOLINE = 1, SHADER_DOMAIN_TRI = 2, SHADER_DOMAIN_QUAD = 3 };
 enum ShaderTessPartitioning : uint8_t { SHADER_PARTITION_NONE = 0, SHADER_PARTITION_INTEGER = 1, SHADER_PARTITION_POW2 = 2,
@@ -59,7 +64,10 @@ struct ShaderInterface
 	uint32_t compareTextures;       // bit n: t<n> is sampled with a comparison (its image view must be a depth view)
 	uint32_t samplers;              // bit n: s<n> is declared
 	uint32_t compareSamplers;       // bit n: s<n> is a comparison sampler
-	uint32_t rawBuffers;            // bit n: t<n> is a raw buffer (bound at bufferBinding + n, not as a texture)
+	uint32_t rawBuffers;            // bit n: t<n> is a raw or structured buffer (bound at bufferBinding + n, not as a
+	                                // texture)
+	uint32_t uavBuffers;            // compute: bit n: u<n> is a raw or structured buffer (bound at uavBinding + n)
+	uint32_t threadGroup[3];        // compute: the thread group's size
 	// tessellation: a hull shader's patch sizes and tessellator setup; a domain shader's domain and input patch size
 	uint8_t inputControlPoints, outputControlPoints;
 	ShaderTessDomain tessDomain;
@@ -79,7 +87,7 @@ struct ShaderResult
 	ShaderInterface info;
 };
 
-// Compiles one DXBC container (vs, ps, hs or ds, shader model 4 or 5). False with result.error set when the container is
+// Compiles one DXBC container (vs, ps, hs, ds or cs, shader model 4 or 5). False with result.error set when the container is
 // malformed or uses something not handled; nothing is ever approximated.
 //
 // A hull shader becomes one tessellation control shader: every invocation runs the control-point phase (or passes its

@@ -871,9 +871,9 @@ GfxVkShaderObject *GfxVkShaderObject_Create(GfxVkStage stage, const void *byteco
 			object->inputSignatureSize = isgnSize;
 		}
 	}
-	if (stage == GFXVK_CS || stage == GFXVK_GS)
+	if (stage == GFXVK_GS)
 	{
-		GfxVk_SetError("a compute or geometry shader: the shader converter doesn't take them yet", (int)stage);
+		GfxVk_SetError("a geometry shader: the shader converter doesn't take them (the game has none)", (int)stage);
 		return object;
 	}
 	gfxvk::Arena arena = {(uint8_t *)GfxVkPlatform_Alloc(SHADER_ARENA), SHADER_ARENA, 0};
@@ -883,11 +883,14 @@ GfxVkShaderObject *GfxVkShaderObject_Create(GfxVkStage stage, const void *byteco
 		return object;
 	}
 	gfxvk::ShaderBindings bindings = {};
-	bindings.constantSet = bindings.textureSet = bindings.samplerSet = bindings.bufferSet = stage;
+	// a graphics stage's set is its GfxVkStage, a compute shader's set 0 (gfx_device.h)
+	bindings.constantSet = bindings.textureSet = bindings.samplerSet = bindings.bufferSet = bindings.uavSet =
+		stage == GFXVK_CS ? 0 : stage;
 	bindings.constantBinding = 0;
 	bindings.samplerBinding = GFXVK_BINDING_SAMPLER;
 	bindings.textureBinding = GFXVK_BINDING_RESOURCE;
 	bindings.bufferBinding = GFXVK_BINDING_RESOURCE;
+	bindings.uavBinding = GFXVK_BINDING_UNORDERED;
 	gfxvk::ShaderResult result = {};
 	if (!gfxvk::DxbcToSpirv(bytecode, size, bindings, arena, result))
 	{
@@ -910,6 +913,9 @@ GfxVkShaderObject *GfxVkShaderObject_Create(GfxVkStage stage, const void *byteco
 		else if (result.info.textures & (1u << i))
 			list[count++] = {GFXVK_BINDING_RESOURCE + i, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE};
 	}
+	for (u32 i = 0; i < GFXVK_UNORDERED_SLOTS; i++)
+		if (result.info.uavBuffers & (1u << i))
+			list[count++] = {GFXVK_BINDING_UNORDERED + i, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER};
 	object->inputRegisters = result.info.inputRegisters;
 	const u32 controlPoints = stage == GFXVK_HS ? result.info.inputControlPoints : 0;
 	object->shader = GfxVkShader_Create(stage, result.words, result.wordCount, list, count, controlPoints);

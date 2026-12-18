@@ -68,6 +68,8 @@ bool GfxVkQuery_GetData(GfxVkQueryObject *query, u64 *result);
 void GfxVkQuery_Wait(GfxVkCmdList *immediate, GfxVkQueryObject *query);
 // Waits until the copy into a staging texture's readback buffer has been done (before a Map for reading).
 void GfxVkTexture_WaitReadback(GfxVkCmdList *immediate, GfxVkTextureObject *texture);
+// The same for a staging buffer: a Map that reads waits for the copies into it (Direct3D's Map(READ) does).
+void GfxVkBuffer_WaitReadback(GfxVkCmdList *immediate, GfxVkBufferObject *buffer);
 
 // Appends a worker's list (ExecuteCommandList). The worker's list is left empty, ready to record again.
 void GfxVkCmd_Execute(GfxVkCmdList *list, GfxVkCmdList *worker);
