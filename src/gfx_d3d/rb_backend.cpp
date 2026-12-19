@@ -128,6 +128,17 @@ void sub_1406967E0(ID3D11DeviceContext *context, ID3D11RenderTargetView *renderT
 	ComCall<void>(context, CTX_Unmap, unk_14BAD7080, 0u);
 }
 
+// Store 140696900 (name unknown): what RB_SwapBuffers calls instead of presenting when the frame is no longer read
+// back but sub_1406968F0 says the staging copy still exists: releases it (no null check) and clears it, so the next
+// read back makes a new one. Neither argument is read.
+void sub_140696900(ID3D11DeviceContext *context, ID3D11RenderTargetView *renderTargetView)
+{
+	(void)context;
+	(void)renderTargetView;
+	ComCall<unsigned long>(unk_14BAD7080, UNK_Release);
+	unk_14BAD7080 = nullptr;
+}
+
 // Store 140679260 (PS4 PDB R_Resolve(GfxCmdBufContext, GfxImage *), gfx_d3d/rb_backend.cpp:1978): resolves the
 // bound render target's colour into the image's texture, on the immediate context
 void R_Resolve(GfxCmdBufContext context, GfxImage *image)

@@ -15,6 +15,7 @@
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
 #include "gfx_d3d/r_material.h"
+#include "gfx_d3d/r_scene.h"
 
 struct ID3D11InputLayout;
 struct GfxMeshData;
@@ -202,8 +203,13 @@ struct GfxCmdBufSourceState
 	unsigned char unknown27AC[0x2900 - 0x27AC];   // the rest of viewParms.camera, eyeOffset, shadowLookupMatrix
 	unsigned short constVersions[291];            // 0x2900
 	unsigned char unknown2B46[0x2C10 - 0x2B46];   // matrixVersions, ...
-	const struct GfxPlacement *objectPlacement[3];  // 0x2C10 (0x28F0 in the xb3 server)
-	unsigned char unknown2C28[0x2C80 - 0x2C28];   // skinnedPlacement, objectPlacementPrevFrame, ...
+	const GfxPlacement *objectPlacement[3];       // 0x2C10 (0x28F0 in the xb3 server)
+	unsigned char unknown2C28[8];
+	unsigned int renderFlags;                     // 0x2C30 (0x2910 in the xb3 server)
+	unsigned char unknown2C34[4];
+	GfxScaledPlacement skinnedPlacement;          // 0x2C38
+	const GfxPlacement *objectPlacementPrevFrame;  // 0x2C58
+	GfxScaledPlacement skinnedPlacementPrevFrame;  // 0x2C60
 	int cameraView;                               // 0x2C80 (the xb3 PDB's order: just before viewMode)
 	int viewMode;                                 // 0x2C84 (GfxViewMode)
 	unsigned char unknown2C88[0x2CC0 - 0x2C88];   // sceneDef
@@ -225,6 +231,8 @@ static_assert(sizeof(GfxCmdBufSourceState) == 0x2D10, "GfxCmdBufSourceState (Sto
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.data) == 0x2698, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, cameraOrigin) == 0x27A0, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, objectPlacement) == 0x2C10, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, renderFlags) == 0x2C30, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, skinnedPlacementPrevFrame) == 0x2C60, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, cameraView) == 0x2C80, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, pixelAspect) == 0x2D00, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, renderTargetHeight) == 0x2CE8, "GfxCmdBufSourceState");

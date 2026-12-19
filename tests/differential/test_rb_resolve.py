@@ -214,3 +214,21 @@ def _readback_input(r):
 
 CASES += [case("?sub_1406967E0@@YAXPEAUID3D11DeviceContext@@PEAUID3D11RenderTargetView@@@Z", 0x67E0,
                _readback_input, 150)]
+
+
+# ---- sub_140696900: the read-back frame's staging copy released ------------------------------------------------------
+
+def _release_input(r):
+    import d3dctx
+
+    def setup(w):
+        M["m"] = w.m
+        model = d3dctx.install(w)
+        model.new(d3dctx.VIEW)
+        w.u64(va("unk_14BAD7080"), model.new(d3dctx.RES))
+    return {"args": [r.choice([OBJECTS, 0, r.getrandbits(47)]), r.choice([OBJECTS + 0x40, 0, r.getrandbits(47)])],
+            "setup": setup}
+
+
+CASES += [case("?sub_140696900@@YAXPEAUID3D11DeviceContext@@PEAUID3D11RenderTargetView@@@Z", 0x6900,
+               _release_input, 20)]

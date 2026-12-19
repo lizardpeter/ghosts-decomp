@@ -233,7 +233,8 @@ extern const __m128 g_keepXYZ;                 // universal/com_vector4_const.cp
 extern GfxWorldDraw *g_worldDraw;              // gfx_d3d/r_init.cpp
 extern GfxWorldDpvsStatic *g_worldDpvs;        // gfx_d3d/r_init.cpp
 extern void *unk_14A34B558;                    // rgp.world
-extern const dvar_t *r_mbModelVelocityScalar;  // gfx_d3d/r_subdiv.cpp
+extern const dvar_t *r_mbModelVelocityScalar;      // gfx_d3d/r_subdiv.cpp
+extern const dvar_t *r_mbViewModelVelocityScalar;  // gfx_d3d/r_subdiv.cpp
 
 void R_ChangeDepthHackNearClip(GfxCmdBufSourceState *source, unsigned int depthHackFlags);
 void R_SetPrimType(GfxCmdBufPrimState *primState, unsigned int primType);
@@ -637,5 +638,456 @@ void R_TessSparkSurfList(const GfxDrawListArgs *__restrict listArgs, GfxSparkSur
 		packed = *sparkSurfIter->current;
 		if ((unsigned short)packed != (unsigned short)first)
 			break;
+	}
+}
+
+// ==== R_TessXModelSkinnedDrawSurfList ====
+#define DRAWLISTINFO_CAMERA_VIEW(listInfo) (*(const int *)((const char *)(listInfo) + 0x20))  // GfxDrawListInfo
+#define TECHNIQUE_DEPTH_PREPASS 0
+#define VERTDECL_SKINNED_CACHED_PACKED 8  // what a surface with both flags 0x20 and 0x40 draws with
+#define SKINNED_GROUP_MATERIAL 0xFFFFFFFFC1000000ull  // a draw surface's material and gfx entity bit
+#define SKINNED_GROUP_CUSTOM 0xFFFFFFFFFF000000ull    // and its custom index: the lit draw's group
+
+int XSurfaceGetModelSkinnedCachedVertDeclForSurfaceFlags(unsigned int flags);
+void R_SetObjectPrevFrameScaledPlacement(GfxCmdBufSourceState *source,
+	const GfxScaledPlacement *__restrict placement);
+const void *R_GetMotionblurSurfaceFromOffset(const GfxBackEndData *data, unsigned int offset);
+int R_UpdateMaterialTime(GfxCmdBufSourceState *source, float materialTime);
+int R_UpdateGenericMaterialData(GfxCmdBufSourceState *source, unsigned int genericMaterialData);
+void sub_14065DB20(GfxCmdBufContext context);
+void sub_14065D1A0(GfxCmdBufContext context, unsigned int renderFlags);
+void R_SetModelLightingCoordsForSource(unsigned int handle, GfxCmdBufSourceState *source);
+void R_SetModelAmbientColorForSource(const float *const ambientColor, GfxCmdBufSourceState *source);
+
+// 14068FA60's body, inline in the list draw: the surface's index buffer, the skinned cache as the only stream at the
+// surface's offset, its triangles
+static inline void R_DrawSkinnedSurface(GfxCmdBufSourceState *source, GfxCmdBufState *state,
+	const GfxModelSkinnedSurface *modelSurf)
+{
+	const int skinnedCachedOffset = modelSurf->base.skinnedCachedOffset;
+	GfxDrawPrimArgs args;
+	args.primCount = modelSurf->xsurf->triCount;
+	args.baseIndex = 0;
+	args.vertIndexBase = 0;
+	ID3D11Buffer *indexBuffer = modelSurf->xsurf->indexBuffer;
+	if (state->prim.indexBuffer != indexBuffer)
+	{
+		state->prim.indexBuffer = indexBuffer;
+		ComCall<void>(state->prim.device, CTX_IASetIndexBuffer, indexBuffer, 0x39u, 0u);
+	}
+	const GfxVertexBufferState *skinnedCacheVb = BACKEND_SKINNED_CACHE_VB(source->input.data);
+	R_SetStreamSource(&state->prim,
+	                  BACKEND_COMPUTE_SKINNING(source->input.data) ? skinnedCacheVb->rawBuffer : skinnedCacheVb->buffer,
+	                  skinnedCachedOffset, 0x20, 0xFFFF);
+	R_DrawIndexedPrimitive(&state->prim, &args);
+}
+
+static inline const GfxModelSkinnedSurface *R_SkinnedSurfaceForDrawSurf(const GfxBackEndData *data,
+	unsigned long long p0)
+{
+	return (const GfxModelSkinnedSurface *)(BACKEND_SURFS_BUFFER(data) + (unsigned long long)(p0 & 0xFFFF) * 4);
+}
+
+// Store 140692450 (PS4 PDB R_TessXModelSkinnedDrawSurfList, rb_tess.cpp:1921; rb_tessTable's SF_XMODEL_SKINNED):
+// draws a run of skinned model surfaces from the skinned cache. The run shares the first surface's gfx entity
+// state (render flags, material time, generic material data), checked whenever a surface's entity changes.
+// Outside a camera view: full depth range, no depth hack, one pass setup. In a camera view: the entity's view model
+// flag picks the depth hack and range, the Store build's render flags go to the source, and the lit technique sets
+// each surface's lighting, ambient colour and reflection probe (through 14068FA60); the velocity technique gives
+// each surface last frame's skinned vertices (vertex shader resource 5 and the motion blur constant: velocity scale,
+// 0, 32, the surface's offset in last frame's cache).
+void R_TessXModelSkinnedDrawSurfList(const GfxDrawListArgs *__restrict listArgs,
+	GfxDrawSurfIter *__restrict drawSurfIter)
+{
+	const struct GfxDrawListInfo *listInfo = listArgs->listInfo;
+	const int baseTechType = listArgs->baseTechType;
+	const GfxCmdBufContext context = listArgs->context;
+	GfxCmdBufSourceState *source = context.source;
+	GfxCmdBufState *state = context.state;
+	const GfxDrawSurf first = *drawSurfIter->current;
+	const GfxBackEndData *data = source->input.data;
+	const GfxModelSkinnedSurface *modelSurf = R_SkinnedSurfaceForDrawSurf(data, first.packed[0]);
+	const unsigned char surfFlags = (unsigned char)modelSurf->xsurf->flags;
+	const int vertDeclType = XSurfaceGetModelSkinnedCachedVertDeclForSurfaceFlags(surfFlags);
+
+	if (source->objectPlacement[0] != &source->skinnedPlacement.base)
+	{
+		source->objectPlacement[0] = &source->skinnedPlacement.base;
+		R_ChangeObjectScaledPlacement(source, &source->skinnedPlacement);
+	}
+	R_SetObjectPrevFrameScaledPlacement(source, &source->skinnedPlacementPrevFrame);
+	const void *motionblurSurf = nullptr;
+	if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+		motionblurSurf = R_GetMotionblurSurfaceFromOffset(data, modelSurf->base.motionblurSurf);
+	const unsigned int renderFlagsMask = baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY ? 1 : 0x200F;
+	if ((modelSurf->xsurf->flags & 0x60) == 0x60)
+		state->prim.vertDeclType = VERTDECL_SKINNED_CACHED_PACKED;
+	else
+		state->prim.vertDeclType = vertDeclType;
+	R_UpdateVertexDecl(state);
+	const unsigned int gfxEntIndex = modelSurf->base.gfxEntIndex;
+
+	if (!DRAWLISTINFO_CAMERA_VIEW(listInfo))
+	{
+		float materialTime = 0.0f;
+		unsigned int genericMaterialData = 0;
+		if (gfxEntIndex)
+		{
+			materialTime = BACKEND_GFX_ENTS(data)[gfxEntIndex].materialTime;
+			genericMaterialData = BACKEND_GFX_ENTS(data)[gfxEntIndex].genericMaterialData;
+		}
+		const int timeChanged = R_UpdateMaterialTime(source, materialTime);
+		const int dataChanged = R_UpdateGenericMaterialData(source, genericMaterialData);
+		sub_14065DA20(context);
+		if (timeChanged | dataChanged)
+			sub_14065DB20(context);
+		R_ChangeDepthHackNearClip(source, 0);
+		if (state->depthRangeType != GFX_DEPTH_RANGE_FULL)
+			R_ChangeDepthRange(state, GFX_DEPTH_RANGE_FULL);
+		R_SetupPassPerObjectArgs(context);
+		R_SetupPassPerPrimArgs(context);
+		for (;;)
+		{
+			R_DrawSkinnedSurface(source, state, modelSurf);
+			++drawSurfIter->current;
+			if (drawSurfIter->current == drawSurfIter->end)
+				return;
+			const GfxDrawSurf drawSurf = *drawSurfIter->current;
+			if (drawSurf.packed[1] != first.packed[1] ||
+			    (drawSurf.packed[0] & SKINNED_GROUP_MATERIAL) != (first.packed[0] & SKINNED_GROUP_MATERIAL))
+				return;
+			modelSurf = R_SkinnedSurfaceForDrawSurf(data, drawSurf.packed[0]);
+			if ((drawSurf.packed[0] >> 24) & 1)
+			{
+				const unsigned int index = modelSurf->base.gfxEntIndex;
+				if (index != gfxEntIndex &&
+				    (BACKEND_GFX_ENTS(data)[index].materialTime != materialTime ||
+				     BACKEND_GFX_ENTS(data)[index].genericMaterialData != genericMaterialData))
+					return;
+			}
+		}
+	}
+
+	unsigned int renderFlags = 0;
+	float materialTime = 0.0f;
+	unsigned int genericMaterialData = 0;
+	if (gfxEntIndex)
+	{
+		renderFlags = BACKEND_GFX_ENTS(data)[gfxEntIndex].renderFlags & renderFlagsMask;
+		materialTime = BACKEND_GFX_ENTS(data)[gfxEntIndex].materialTime;
+		genericMaterialData = BACKEND_GFX_ENTS(data)[gfxEntIndex].genericMaterialData;
+	}
+	const int timeChanged = R_UpdateMaterialTime(source, materialTime);
+	const int dataChanged = R_UpdateGenericMaterialData(source, genericMaterialData);
+	sub_14065DA20(context);
+	if (timeChanged | dataChanged)
+		sub_14065DB20(context);
+	const unsigned int viewModel = renderFlags & 1;
+	R_ChangeDepthHackNearClip(source, viewModel);
+	GfxDepthRangeType depthRangeType = (GfxDepthRangeType)viewModel;
+	if (state->forceNoDepthHack && viewModel)
+		depthRangeType = GFX_DEPTH_RANGE_SCENE;
+	if (depthRangeType != state->depthRangeType)
+		R_ChangeDepthRange(state, depthRangeType);
+	const unsigned int sourceFlags = source->renderFlags & 0xFFFFDFF1;
+	if (baseTechType == TECHNIQUE_DEPTH_PREPASS)
+	{
+		source->renderFlags = sourceFlags;
+	}
+	else
+	{
+		source->renderFlags = (renderFlags & 0x200E) | sourceFlags;
+		if (renderFlags & 0xF)
+			sub_14065D1A0(context, renderFlags);
+		if (baseTechType == TECHNIQUE_LIGHT_SPOT_SHADOW_CUCOLORIS)
+		{
+			R_SetupPassPerObjectArgs(context);
+			unsigned long long p0 = first.packed[0];
+			for (;;)
+			{
+				R_SetModelLightingCoordsForSource(modelSurf->base.lightingHandle, source);
+				R_SetModelAmbientColorForSource(modelSurf->base.ambientColor, source);
+				R_SetReflectionProbe(context, (unsigned char)(p0 >> 16));
+				R_SetupPassPerPrimArgs(context);
+				sub_14068FA60(context, modelSurf);
+				++drawSurfIter->current;
+				if (drawSurfIter->current == drawSurfIter->end)
+					return;
+				const GfxDrawSurf drawSurf = *drawSurfIter->current;
+				p0 = drawSurf.packed[0];
+				if (drawSurf.packed[1] != first.packed[1] ||
+				    (p0 & SKINNED_GROUP_CUSTOM) != (first.packed[0] & SKINNED_GROUP_CUSTOM))
+					return;
+				modelSurf = R_SkinnedSurfaceForDrawSurf(data, p0);
+				if ((p0 >> 24) & 1)
+				{
+					const unsigned int index = modelSurf->base.gfxEntIndex;
+					if (index != gfxEntIndex &&
+					    ((BACKEND_GFX_ENTS(data)[index].renderFlags & renderFlagsMask) != renderFlags ||
+					     BACKEND_GFX_ENTS(data)[index].materialTime != materialTime ||
+					     BACKEND_GFX_ENTS(data)[index].genericMaterialData != genericMaterialData))
+						return;
+				}
+			}
+		}
+	}
+	R_SetupPassPerObjectArgs(context);
+	if (baseTechType != TECHNIQUE_MOTION_BLUR_VELOCITY)
+		R_SetupPassPerPrimArgs(context);
+	for (;;)
+	{
+		if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+		{
+			const int prevOffset = *(const int *)motionblurSurf;
+			ID3D11ShaderResourceView *prevView =
+				(*(const GfxVertexBufferState *const *)((const char *)source->input.data + 0x150C38))->rawView;
+			ComCall<void>(state->prim.device, CTX_VSSetShaderResources, 5u, 1u, &prevView);
+			const float scale = (viewModel ? r_mbViewModelVelocityScalar : r_mbModelVelocityScalar)->current.value;
+			const float w = (float)prevOffset;
+			float *parms = source->input.consts[MOTIONBLUR_PARMS];
+			if (parms[0] != scale || parms[1] != 0.0f || parms[2] != 32.0f || parms[3] != w)
+			{
+				parms[0] = scale;
+				parms[1] = 0.0f;
+				parms[2] = 32.0f;
+				parms[3] = w;
+				++source->constVersions[MOTIONBLUR_PARMS];
+			}
+			R_SetupPassPerPrimArgs(context);
+		}
+		R_DrawSkinnedSurface(source, state, modelSurf);
+		++drawSurfIter->current;
+		if (drawSurfIter->current == drawSurfIter->end)
+			return;
+		const GfxDrawSurf drawSurf = *drawSurfIter->current;
+		if (drawSurf.packed[1] != first.packed[1] ||
+		    (drawSurf.packed[0] & SKINNED_GROUP_MATERIAL) != (first.packed[0] & SKINNED_GROUP_MATERIAL))
+			return;
+		modelSurf = R_SkinnedSurfaceForDrawSurf(data, drawSurf.packed[0]);
+		if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+			motionblurSurf = R_GetMotionblurSurfaceFromOffset(data, modelSurf->base.motionblurSurf);
+		if ((drawSurf.packed[0] >> 24) & 1)
+		{
+			const unsigned int index = modelSurf->base.gfxEntIndex;
+			if (index != gfxEntIndex &&
+			    ((BACKEND_GFX_ENTS(data)[index].renderFlags & renderFlagsMask) != renderFlags ||
+			     BACKEND_GFX_ENTS(data)[index].materialTime != materialTime ||
+			     BACKEND_GFX_ENTS(data)[index].genericMaterialData != genericMaterialData))
+				return;
+		}
+	}
+}
+
+// ==== sub_140692CA0 ====
+// A skinned model surface drawn subdivided: its subdivision cache offset follows it (Store only)
+struct GfxModelSkinnedSubdivSurface
+{
+	GfxModelSkinnedSurface base;
+	unsigned int subdivCacheOffset;  // +0x30: byte offset of its subdivided vertices in the skinned cache
+};
+
+unsigned int sub_1401B60D0(const XSurface *surf, int subdivLevel);
+unsigned int sub_1401B6080(const XSurface *surf, const GfxStaticModelDrawInst *smodelDrawInst);
+void sub_1401B6D80(GfxCmdBufContext context, const XSurface *surf, int lod, unsigned int cacheOffset,
+	GfxDrawPrimArgs *args);
+void sub_14068FDF0(GfxCmdBufState *state);
+
+// A subdivided skinned surface's draw: the level its subdivision asks for, that level's faces from the skinned cache
+static inline void R_DrawSkinnedSubdivSurface(GfxCmdBufContext context, const GfxModelSkinnedSubdivSurface *modelSurf)
+{
+	const XSurface *surf = modelSurf->base.xsurf;
+	const unsigned char lod = (unsigned char)sub_1401B60D0(surf, modelSurf->base.base.subdivLevel);
+	GfxDrawPrimArgs args;
+	sub_1401B6D80(context, surf, lod, modelSurf->subdivCacheOffset, &args);
+	R_DrawIndexedPrimitive(&context.state->prim, &args);
+}
+
+static inline const GfxModelSkinnedSubdivSurface *R_SkinnedSubdivSurfaceForDrawSurf(const GfxBackEndData *data,
+	unsigned long long p0)
+{
+	return (const GfxModelSkinnedSubdivSurface *)(BACKEND_SURFS_BUFFER(data) + (unsigned long long)(p0 & 0xFFFF) * 4);
+}
+
+// Store 140692CA0 (name unknown; Store only): R_TessXModelSkinnedDrawSurfList for skinned surfaces drawn subdivided
+// (each surface's subdivision level's faces through 1401B6D80; the vertex declaration from the material through
+// 14068FDF0). The velocity technique's previous-frame offset is the level's first vertex in last frame's subdivided
+// cache (the motion blur surface's second word), with 16 in the constant's third component.
+void sub_140692CA0(const GfxDrawListArgs *__restrict listArgs, GfxDrawSurfIter *__restrict drawSurfIter)
+{
+	const struct GfxDrawListInfo *listInfo = listArgs->listInfo;
+	const int baseTechType = listArgs->baseTechType;
+	const GfxCmdBufContext context = listArgs->context;
+	GfxCmdBufSourceState *source = context.source;
+	GfxCmdBufState *state = context.state;
+	const GfxDrawSurf first = *drawSurfIter->current;
+	const GfxBackEndData *data = source->input.data;
+	const GfxModelSkinnedSubdivSurface *modelSurf = R_SkinnedSubdivSurfaceForDrawSurf(data, first.packed[0]);
+
+	if (source->objectPlacement[0] != &source->skinnedPlacement.base)
+	{
+		source->objectPlacement[0] = &source->skinnedPlacement.base;
+		R_ChangeObjectScaledPlacement(source, &source->skinnedPlacement);
+	}
+	R_SetObjectPrevFrameScaledPlacement(source, &source->skinnedPlacementPrevFrame);
+	const void *motionblurSurf = nullptr;
+	if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+		motionblurSurf = R_GetMotionblurSurfaceFromOffset(data, modelSurf->base.base.motionblurSurf);
+	const unsigned int renderFlagsMask = baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY ? 1 : 0x200F;
+	sub_14068FDF0(state);
+	const unsigned int gfxEntIndex = modelSurf->base.base.gfxEntIndex;
+
+	if (!DRAWLISTINFO_CAMERA_VIEW(listInfo))
+	{
+		float materialTime = 0.0f;
+		unsigned int genericMaterialData = 0;
+		if (gfxEntIndex)
+		{
+			genericMaterialData = BACKEND_GFX_ENTS(data)[gfxEntIndex].genericMaterialData;
+			materialTime = BACKEND_GFX_ENTS(data)[gfxEntIndex].materialTime;
+		}
+		const int timeChanged = R_UpdateMaterialTime(source, materialTime);
+		const int dataChanged = R_UpdateGenericMaterialData(source, genericMaterialData);
+		sub_14065DA20(context);
+		if (timeChanged | dataChanged)
+			sub_14065DB20(context);
+		R_ChangeDepthHackNearClip(source, 0);
+		if (state->depthRangeType != GFX_DEPTH_RANGE_FULL)
+			R_ChangeDepthRange(state, GFX_DEPTH_RANGE_FULL);
+		R_SetupPassPerObjectArgs(context);
+		R_SetupPassPerPrimArgs(context);
+		for (;;)
+		{
+			R_DrawSkinnedSubdivSurface(context, modelSurf);
+			++drawSurfIter->current;
+			if (drawSurfIter->current == drawSurfIter->end)
+				return;
+			const GfxDrawSurf drawSurf = *drawSurfIter->current;
+			if (drawSurf.packed[1] != first.packed[1] ||
+			    (drawSurf.packed[0] & SKINNED_GROUP_MATERIAL) != (first.packed[0] & SKINNED_GROUP_MATERIAL))
+				return;
+			modelSurf = R_SkinnedSubdivSurfaceForDrawSurf(data, drawSurf.packed[0]);
+			if ((drawSurf.packed[0] >> 24) & 1)
+			{
+				const unsigned int index = modelSurf->base.base.gfxEntIndex;
+				if (index != gfxEntIndex &&
+				    (BACKEND_GFX_ENTS(data)[index].materialTime != materialTime ||
+				     BACKEND_GFX_ENTS(data)[index].genericMaterialData != genericMaterialData))
+					return;
+			}
+		}
+	}
+
+	unsigned int renderFlags = 0;
+	float materialTime = 0.0f;
+	unsigned int genericMaterialData = 0;
+	if (gfxEntIndex)
+	{
+		renderFlags = BACKEND_GFX_ENTS(data)[gfxEntIndex].renderFlags & renderFlagsMask;
+		materialTime = BACKEND_GFX_ENTS(data)[gfxEntIndex].materialTime;
+		genericMaterialData = BACKEND_GFX_ENTS(data)[gfxEntIndex].genericMaterialData;
+	}
+	const int timeChanged = R_UpdateMaterialTime(source, materialTime);
+	const int dataChanged = R_UpdateGenericMaterialData(source, genericMaterialData);
+	sub_14065DA20(context);
+	if (timeChanged | dataChanged)
+		sub_14065DB20(context);
+	const unsigned int viewModel = renderFlags & 1;
+	R_ChangeDepthHackNearClip(source, viewModel);
+	GfxDepthRangeType depthRangeType = (GfxDepthRangeType)viewModel;
+	if (state->forceNoDepthHack && viewModel)
+		depthRangeType = GFX_DEPTH_RANGE_SCENE;
+	if (depthRangeType != state->depthRangeType)
+		R_ChangeDepthRange(state, depthRangeType);
+	const unsigned int sourceFlags = source->renderFlags & 0xFFFFDFF1;
+	if (baseTechType == TECHNIQUE_DEPTH_PREPASS)
+	{
+		source->renderFlags = sourceFlags;
+	}
+	else
+	{
+		source->renderFlags = (renderFlags & 0x200E) | sourceFlags;
+		if (renderFlags & 0xF)
+			sub_14065D1A0(context, renderFlags);
+		if (baseTechType == TECHNIQUE_LIGHT_SPOT_SHADOW_CUCOLORIS)
+		{
+			R_SetupPassPerObjectArgs(context);
+			unsigned long long p0 = first.packed[0];
+			for (;;)
+			{
+				R_SetModelLightingCoordsForSource(modelSurf->base.base.lightingHandle, source);
+				R_SetModelAmbientColorForSource(modelSurf->base.base.ambientColor, source);
+				R_SetReflectionProbe(context, (unsigned char)(p0 >> 16));
+				R_SetupPassPerPrimArgs(context);
+				R_DrawSkinnedSubdivSurface(context, modelSurf);
+				++drawSurfIter->current;
+				if (drawSurfIter->current == drawSurfIter->end)
+					return;
+				const GfxDrawSurf drawSurf = *drawSurfIter->current;
+				p0 = drawSurf.packed[0];
+				if (drawSurf.packed[1] != first.packed[1] ||
+				    (p0 & SKINNED_GROUP_CUSTOM) != (first.packed[0] & SKINNED_GROUP_CUSTOM))
+					return;
+				modelSurf = R_SkinnedSubdivSurfaceForDrawSurf(data, p0);
+				if ((p0 >> 24) & 1)
+				{
+					const unsigned int index = modelSurf->base.base.gfxEntIndex;
+					if (index != gfxEntIndex &&
+					    ((BACKEND_GFX_ENTS(data)[index].renderFlags & renderFlagsMask) != renderFlags ||
+					     BACKEND_GFX_ENTS(data)[index].materialTime != materialTime ||
+					     BACKEND_GFX_ENTS(data)[index].genericMaterialData != genericMaterialData))
+						return;
+				}
+			}
+		}
+	}
+	R_SetupPassPerObjectArgs(context);
+	if (baseTechType != TECHNIQUE_MOTION_BLUR_VELOCITY)
+		R_SetupPassPerPrimArgs(context);
+	for (;;)
+	{
+		if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+		{
+			const XSurface *surf = modelSurf->base.xsurf;
+			const unsigned char lod = (unsigned char)sub_1401B60D0(surf, modelSurf->base.base.subdivLevel);
+			const XSurfaceSubdivLevel *level = &surf->subdiv->levels[lod];
+			const int prevBase = ((const int *)motionblurSurf)[1];
+			const GfxVertexBufferState *prevCache =
+				*(const GfxVertexBufferState *const *)((const char *)source->input.data + 0x150C38);
+			const unsigned int prevOffset = (sub_1401B6080(surf, nullptr) + 0x10) * level->vertOffset + prevBase;
+			ID3D11ShaderResourceView *prevView = prevCache->rawView;
+			ComCall<void>(state->prim.device, CTX_VSSetShaderResources, 5u, 1u, &prevView);
+			const float scale = (viewModel ? r_mbViewModelVelocityScalar : r_mbModelVelocityScalar)->current.value;
+			const float w = (float)(int)prevOffset;
+			float *parms = source->input.consts[MOTIONBLUR_PARMS];
+			if (parms[0] != scale || parms[1] != 0.0f || parms[2] != 16.0f || parms[3] != w)
+			{
+				parms[0] = scale;
+				parms[1] = 0.0f;
+				parms[2] = 16.0f;
+				parms[3] = w;
+				++source->constVersions[MOTIONBLUR_PARMS];
+			}
+			R_SetupPassPerPrimArgs(context);
+		}
+		R_DrawSkinnedSubdivSurface(context, modelSurf);
+		++drawSurfIter->current;
+		if (drawSurfIter->current == drawSurfIter->end)
+			return;
+		const GfxDrawSurf drawSurf = *drawSurfIter->current;
+		if (drawSurf.packed[1] != first.packed[1] ||
+		    (drawSurf.packed[0] & SKINNED_GROUP_MATERIAL) != (first.packed[0] & SKINNED_GROUP_MATERIAL))
+			return;
+		modelSurf = R_SkinnedSubdivSurfaceForDrawSurf(data, drawSurf.packed[0]);
+		if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+			motionblurSurf = R_GetMotionblurSurfaceFromOffset(data, modelSurf->base.base.motionblurSurf);
+		if ((drawSurf.packed[0] >> 24) & 1)
+		{
+			const unsigned int index = modelSurf->base.base.gfxEntIndex;
+			if (index != gfxEntIndex &&
+			    ((BACKEND_GFX_ENTS(data)[index].renderFlags & renderFlagsMask) != renderFlags ||
+			     BACKEND_GFX_ENTS(data)[index].materialTime != materialTime ||
+			     BACKEND_GFX_ENTS(data)[index].genericMaterialData != genericMaterialData))
+				return;
+		}
 	}
 }
