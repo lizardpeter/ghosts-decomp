@@ -510,8 +510,222 @@ static int Compute()
 	return s_failures ? 1 : 0;
 }
 
+// Tessellation through all four graphics stages, as the game's subdivision and displacement draws do it: a patch
+// list of three control points, a hull shader taking its factors from its own constant buffer 0, a domain shader
+// placing each point by its domain coordinate plus an offset from its constant buffer 0 and passing the coordinate
+// on as a colour. Culling is Direct3D's default (back faces, clockwise front). The triangle is clockwise on screen,
+// and an output_triangle_cw hull shader with that placement keeps its facing (Direct3D's samples tessellate their
+// clockwise meshes this way), so the cw draw must show and the ccw one be culled; the plain draw of the same triangle
+// is the control. Read back: the domain shader's offset moved the drawn triangle; inside it every pixel's colour is
+// its barycentric coordinate (the interpolation is linear however finely it was tessellated); a factor of 0 culls
+// the patch, as Direct3D does.
+struct Barycentric
+{
+	float u, v, w;
+};
+
+static Barycentric PixelBarycentric(float x, float y, const float (*p)[2])
+{
+	const float d = (p[1][1] - p[2][1]) * (p[0][0] - p[2][0]) + (p[2][0] - p[1][0]) * (p[0][1] - p[2][1]);
+	const float u = ((p[1][1] - p[2][1]) * (x - p[2][0]) + (p[2][0] - p[1][0]) * (y - p[2][1])) / d;
+	const float v = ((p[2][1] - p[0][1]) * (x - p[2][0]) + (p[0][0] - p[2][0]) * (y - p[2][1])) / d;
+	return {u, v, 1 - u - v};
+}
+
+static int Tessellation()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	enum { CULL_BACK = 3, TOPOLOGY_3_CONTROL_POINT_PATCHLIST = 35 };
+	bool ok = true;
+	void *target = nullptr, *staging = nullptr;
+	ID3D11RenderTargetView *targetView = nullptr;
+	D3D11_TEXTURE2D_DESC t = {};
+	t.Width = t.Height = SIZE;
+	t.MipLevels = t.ArraySize = 1;
+	t.Format = (DXGI_FORMAT)FORMAT_R8G8B8A8_UNORM;
+	t.SampleDesc.Count = 1;
+	t.Usage = (D3D11_USAGE)USAGE_DEFAULT;
+	t.BindFlags = BIND_RENDER_TARGET;
+	ok &= VkCreateTexture2D(&t, nullptr, &target) >= 0;
+	ok &= VkCreateRenderTargetView(target, nullptr, &targetView) >= 0;
+	t.Usage = (D3D11_USAGE)USAGE_STAGING;
+	t.BindFlags = 0;
+	t.CPUAccessFlags = CPU_ACCESS_READ;
+	ok &= VkCreateTexture2D(&t, nullptr, &staging) >= 0;
+
+	// the control points, clockwise on screen in Direct3D's clip space (y up): bottom left, top, bottom right
+	const float points[3][4] = {{-0.5f, -0.5f, 0, 1}, {0, 0.5f, 0, 1}, {0.5f, -0.5f, 0, 1}};
+	D3D11_BUFFER_DESC b = {sizeof(points), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_VERTEX_BUFFER, 0, 0, 0};
+	D3D11_SUBRESOURCE_DATA data = {points, 0, 0};
+	ID3D11Buffer *vertices = nullptr, *hullConstants = nullptr, *domainConstants = nullptr;
+	ok &= VkCreateBuffer(&b, &data, &vertices) >= 0;
+	D3D11_BUFFER_DESC c = {16, (D3D11_USAGE)USAGE_DYNAMIC, BIND_CONSTANT_BUFFER, CPU_ACCESS_WRITE, 0, 0};
+	ok &= VkCreateBuffer(&c, nullptr, &hullConstants) >= 0;
+	ok &= VkCreateBuffer(&c, nullptr, &domainConstants) >= 0;
+
+	void *vs = nullptr, *plain = nullptr, *hsCw = nullptr, *hsCcw = nullptr, *ds = nullptr, *ps = nullptr;
+	ok &= VkCreateShader(GFXVK_VS, tessVertexShader, sizeof(tessVertexShader), &vs) >= 0;
+	ok &= VkCreateShader(GFXVK_VS, plainVertexShader, sizeof(plainVertexShader), &plain) >= 0;
+	ok &= VkCreateShader(GFXVK_HS, tessHullShaderCw, sizeof(tessHullShaderCw), &hsCw) >= 0;
+	ok &= VkCreateShader(GFXVK_HS, tessHullShaderCcw, sizeof(tessHullShaderCcw), &hsCcw) >= 0;
+	ok &= VkCreateShader(GFXVK_DS, tessDomainShader, sizeof(tessDomainShader), &ds) >= 0;
+	ok &= VkCreateShader(GFXVK_PS, tessPixelShader, sizeof(tessPixelShader), &ps) >= 0;
+	ID3D11InputLayout *layout = nullptr;
+	const D3D11_INPUT_ELEMENT_DESC element = {"POSITION", 0, FORMAT_R32G32B32A32_FLOAT, 0, 0, 0, 0};
+	ok &= VkCreateInputLayout(&element, 1, tessVertexShader, sizeof(tessVertexShader), &layout) >= 0;
+
+	D3D11_RASTERIZER_DESC r = {};
+	r.FillMode = FILL_SOLID;
+	r.CullMode = CULL_BACK;
+	r.DepthClipEnable = 1;
+	ID3D11RasterizerState *culling = nullptr;
+	ok &= VkCreateRasterizerState(&r, &culling) >= 0;
+	D3D11_BLEND_DESC bl = {};
+	bl.RenderTarget[0].SrcBlend = bl.RenderTarget[0].SrcBlendAlpha = 2;
+	bl.RenderTarget[0].DestBlend = bl.RenderTarget[0].DestBlendAlpha = 1;
+	bl.RenderTarget[0].BlendOp = bl.RenderTarget[0].BlendOpAlpha = 1;
+	bl.RenderTarget[0].RenderTargetWriteMask = 0xF;
+	ID3D11BlendState *blend = nullptr;
+	ok &= VkCreateBlendState(&bl, &blend) >= 0;
+	D3D11_DEPTH_STENCIL_DESC d = {};
+	d.DepthFunc = 8;
+	ID3D11DepthStencilState *noDepth = nullptr;
+	ok &= VkCreateDepthStencilState(&d, &noDepth) >= 0;
+	CHECK(ok, "creating the tessellation scene: %s", gfxVk.error);
+	if (!ok)
+		return 1;
+
+	struct Case
+	{
+		const char *name;
+		void *hull;     // null: the plain draw, no tessellation
+		float factor;
+		float offset;   // clip-space x the domain shader adds
+		bool drawn;
+	};
+	const Case cases[] = {
+		{"plain", nullptr, 0, 0, true},
+		{"triangle_cw, factor 4", hsCw, 4, 0.25f, true},
+		{"triangle_cw, factor 1", hsCw, 1, -0.25f, true},
+		{"triangle_cw, factor 7", hsCw, 7, 0, true},
+		{"triangle_ccw", hsCcw, 4, 0.25f, false},
+		{"triangle_cw, factor 0", hsCw, 0, 0.25f, false},
+	};
+	for (const Case &k : cases)
+	{
+		const int failuresBefore = s_failures;
+		GfxVkCmdList *list = VkList(immediate);
+		const float clear[4] = {0, 0, 0, 0};
+		GfxVkCmd_ClearColor(list, VkViewOf(targetView), clear);
+		const float hullValues[4] = {k.factor, k.factor, k.factor, k.factor};
+		const float domainValues[4] = {k.offset, 0, 0, 0};
+		D3D11_MAPPED_SUBRESOURCE mapped = {};
+		CHECK(VkMap(immediate, hullConstants, 0, MAP_WRITE_DISCARD, &mapped) >= 0, "Map");
+		memcpy(mapped.pData, hullValues, sizeof(hullValues));
+		VkUnmap(immediate, hullConstants, 0);
+		CHECK(VkMap(immediate, domainConstants, 0, MAP_WRITE_DISCARD, &mapped) >= 0, "Map");
+		memcpy(mapped.pData, domainValues, sizeof(domainValues));
+		VkUnmap(immediate, domainConstants, 0);
+
+		VkSetRenderTargets(immediate, 1, &targetView, nullptr);
+		const D3D11_VIEWPORT viewport = {0, 0, SIZE, SIZE, 0, 1};
+		VkSetViewports(immediate, 1, &viewport);
+		GfxVkCmd_SetRasterizer(list, VkObject<GfxVkRasterizerObject>(culling, GFXVK_OBJECT_RASTERIZER));
+		GfxVkCmd_SetBlend(list, VkObject<GfxVkBlendObject>(blend, GFXVK_OBJECT_BLEND));
+		GfxVkCmd_SetDepthStencil(list, VkObject<GfxVkDepthStencilObject>(noDepth, GFXVK_OBJECT_DEPTH_STENCIL), 0);
+		GfxVkCmd_SetShader(list, GFXVK_VS, VkShaderOf(k.hull ? vs : plain));
+		GfxVkCmd_SetShader(list, GFXVK_HS, k.hull ? VkShaderOf(k.hull) : nullptr);
+		GfxVkCmd_SetShader(list, GFXVK_DS, k.hull ? VkShaderOf(ds) : nullptr);
+		GfxVkCmd_SetShader(list, GFXVK_PS, VkShaderOf(ps));
+		GfxVkCmd_SetInputLayout(list, VkObject<GfxVkInputLayoutObject>(layout, GFXVK_OBJECT_INPUT_LAYOUT));
+		GfxVkCmd_SetTopology(list, k.hull ? TOPOLOGY_3_CONTROL_POINT_PATCHLIST : TOPOLOGY_TRIANGLELIST);
+		const unsigned int stride = sizeof(points[0]), offset = 0;
+		VkSetVertexBuffers(immediate, 0, 1, &vertices, &stride, &offset);
+		VkSetConstantBuffers(immediate, GFXVK_HS, 0, 1, &hullConstants);
+		VkSetConstantBuffers(immediate, GFXVK_DS, 0, 1, &domainConstants);
+		GfxVkCmd_Draw(list, 3, 1, 0, 0);
+
+		GfxVkCmd_CopyResource(VkImmediateList(), VkResource(staging), VkResource(target));
+		CHECK(VkMap(immediate, staging, 0, MAP_READ, &mapped) >= 0 && mapped.pData, "Map READ");
+		if (mapped.pData)
+		{
+			// the triangle in pixels (Direct3D's viewport: y down from the top), moved by the offset
+			float corners[3][2];
+			for (u32 i = 0; i < 3; i++)
+			{
+				corners[i][0] = (points[i][0] + k.offset + 1) * 0.5f * SIZE;
+				corners[i][1] = (1 - points[i][1]) * 0.5f * SIZE;
+			}
+			u32 drawn = 0, wrong = 0, inside = 0;
+			for (u32 y = 0; y < SIZE; y++)
+				for (u32 x = 0; x < SIZE; x++)
+				{
+					const u8 *p = (const u8 *)mapped.pData + y * mapped.RowPitch + x * 4;
+					const Barycentric at = PixelBarycentric(x + 0.5f, y + 0.5f, corners);
+					// a pixel well inside or well outside the triangle (half a pixel of the edges left out)
+					const float margin = 0.04f;
+					const bool in = at.u > margin && at.v > margin && at.w > margin;
+					const bool out = at.u < -margin || at.v < -margin || at.w < -margin;
+					drawn += p[3] != 0;
+					if (in)
+						inside++;
+					if (!k.drawn || out)
+					{
+						if (p[3] != 0 && (out || !k.drawn))
+							wrong++;
+						continue;
+					}
+					if (!in)
+						continue;
+					const float want[3] = {k.hull ? at.u : 1, k.hull ? at.v : 1, k.hull ? at.w : 1};
+					for (u32 ch = 0; ch < 3; ch++)
+						if (p[ch] < want[ch] * 255 - 3 || p[ch] > want[ch] * 255 + 3 || p[3] != 255)
+						{
+							if (wrong++ < 4)
+								printf("  %s: (%u, %u) is %u %u %u %u, expected %.0f %.0f %.0f 255\n", k.name, x, y,
+									p[0], p[1], p[2], p[3], want[0] * 255, want[1] * 255, want[2] * 255);
+							break;
+						}
+				}
+			CHECK(wrong == 0, "%s: %u pixel(s) wrong (%u drawn, %u inside)", k.name, wrong, drawn, inside);
+			CHECK(k.drawn ? drawn >= inside && inside > 100 : drawn == 0, "%s: %u pixel(s) drawn, %s", k.name,
+				drawn, k.drawn ? "expected the triangle" : "expected none");
+		}
+		VkUnmap(immediate, staging, 0);
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+		if (s_failures == failuresBefore)
+			printf("tessellation %s: ok\n", k.name);
+	}
+	GfxVkCmdList *list = VkImmediateList();
+	GfxVkCmd_SetShader(list, GFXVK_HS, nullptr);
+	GfxVkCmd_SetShader(list, GFXVK_DS, nullptr);
+	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	void *all[] = {targetView, target, staging, vertices, hullConstants, domainConstants, vs, plain, hsCw, hsCcw, ds,
+		ps, layout, culling, blend, noDepth};
+	for (void *object : all)
+		VkRelease(object);
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	CHECK(GfxVkPipelines_Count() == 0, "pipelines left after their shaders: %u", GfxVkPipelines_Count());
+	GfxVk_Shutdown();
+	printf(s_failures ? "%d failure(s)\n" : "engine tessellation: ok\n", s_failures);
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "tessellation"))
+		return Tessellation();
 	if (argc > 1 && !strcmp(argv[1], "compute"))
 		return Compute();
 	if (argc > 1 && !strcmp(argv[1], "swapchain"))

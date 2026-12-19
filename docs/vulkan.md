@@ -190,11 +190,11 @@ copy into it; a one-component source operand read its x only for the first desti
 
 **Not done or not checked:**
 - The device has only run on the software driver, never on a GPU or on Windows.
-- The triangle winding (`output_triangle_cw` as `VertexOrderCw`, with Vulkan's default upper-left domain origin) is
-  not checked: the tests discard rasterization.
-- Converted hull and domain shaders have not been run through `GfxDevice` yet (only through the test runner). The
-  device already has the stages and binds a raw buffer with `SetBuffer` at its `t` slot (binding 32 + n, a storage
-  buffer), which is where the converter puts it when given `bufferBinding = textureBinding`.
+- Converted hull and domain shaders now also run through the renderer the way the engine drives it (the
+  engine-level test's tessellation mode, below), which checks the triangle winding: `output_triangle_cw` as
+  `VertexOrderCw`, with Vulkan's default upper-left domain origin and the renderer's flipped viewport, keeps a
+  clockwise triangle front-facing under Direct3D's default culling, as Direct3D's own samples rely on. Only synthetic
+  shaders run that way; the game's hull and domain shaders have only run in the test runner.
 
 ## The Vulkan build
 
@@ -286,7 +286,14 @@ AddRef and Release through an object's table and the report of any other call or
 byte of memory and pipeline gone once released. A second mode puts the engine's back buffer on a swap chain (a
 headless surface) with both its views, turns v-sync on through the sync interval and asks for a new size as a reset
 does. Four deliberate mistakes in `vk_engine.cpp` (scissor rectangle's left and top swapped, constant buffers bound
-to the wrong stage, a finished list not executed, the worker's ops moved the wrong way) all fail it.
+to the wrong stage, a finished list not executed, the worker's ops moved the wrong way) all fail it. A third mode
+tessellates: a three-control-point patch list through vertex, hull, domain and pixel shaders made from shader model 5
+bytecode, the hull shader's factors and the domain shader's offset each from its own stage's constant buffer 0,
+Direct3D's default culling (back faces, clockwise front). A plain draw of the clockwise triangle is the control;
+`output_triangle_cw` at factors 1, 4 and 7 must draw it (moved by the offset, every inside pixel's colour its
+barycentric coordinate within 3/255), `output_triangle_ccw` and a factor of 0 must draw nothing. Five deliberate
+mistakes (the converter's cw and ccw swapped, the hull or the domain stage's constant buffers bound to another stage,
+the front face reversed, the viewport not flipped) all fail it.
 
 `tests/vulkan/engine.py` runs the Vulkan build's engine-side functions in the differential tests' emulator, with the
 renderer's entry points faked and logged (the emulator has no Vulkan), and checks what they leave in the engine's
