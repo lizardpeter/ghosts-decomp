@@ -80,6 +80,11 @@ void GfxVkBuffer_WaitReadback(GfxVkCmdList *immediate, GfxVkBufferObject *buffer
 void GfxVkCmd_Execute(GfxVkCmdList *list, GfxVkCmdList *worker);
 // Clears the bindings a context keeps (ClearState, and FinishCommandList(FALSE) for a worker's).
 void GfxVkCmd_ClearState(GfxVkCmdList *list);
+// A dynamic buffer given new memory by a Map(WRITE_DISCARD), at its Unmap: the list's bindings that name it are
+// recorded again, so the draws after it see the new contents through them, as Direct3D's do.
+void GfxVkCmd_BufferRenamed(GfxVkCmdList *list, GfxVkBufferObject *buffer);
+// A buffer being destroyed: no list keeps it as bound.
+void GfxVkCmdList_ForgetBuffer(const GfxVkBufferObject *buffer);
 
 // ---- the frame ----------------------------------------------------------------------------------------------
 // Replays the immediate list into the frame being recorded and empties it.

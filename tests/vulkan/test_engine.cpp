@@ -223,7 +223,7 @@ static void Constants(ID3D11DeviceContext *context, Scene *s, float r, float g)
 }
 
 // What the engine binds for a draw, through the same calls its device-layer functions make.
-static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored, ID3D11DepthStencilState *depth = nullptr)
+static void Bind(ID3D11DeviceContext *context, Scene *s, bool scissored, ID3D11DepthStencilState *depth = nullptr)
 {
 	GfxVkCmdList *list = VkList(context);
 	VkSetRenderTargets(context, 1, &s->targetView, s->depthView);
@@ -245,7 +245,12 @@ static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored, ID3D11D
 	VkSetConstantBuffers(context, GFXVK_PS, 0, 1, &s->constants);
 	VkSetShaderResources(context, GFXVK_PS, 0, 1, &s->textureView);
 	VkSetSamplers(context, GFXVK_PS, 0, 1, &s->sampler);
-	GfxVkCmd_Draw(list, 3, 1, 0, 0);
+}
+
+static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored, ID3D11DepthStencilState *depth = nullptr)
+{
+	Bind(context, s, scissored, depth);
+	GfxVkCmd_Draw(VkList(context), 3, 1, 0, 0);
 }
 
 static void CheckPixel(const u8 *row0, u32 pitch, u32 x, u32 y, u8 r, u8 g, u8 b, u8 a, const char *what)
@@ -853,8 +858,138 @@ static int Occlusion()
 	return s_failures ? 1 : 0;
 }
 
+// A dynamic buffer given new memory by Map(WRITE_DISCARD) while it is bound: Direct3D's draws after it see the new
+// contents through the same binding (the engine binds dx.precompiledConstantBuffer once and maps it for every model
+// piece). Then a constant buffer left bound, not mapped again, over frames: its contents stay. And a dynamic vertex
+// buffer discarded while bound: the draw after it uses the new vertices.
+static void ReadBack(ID3D11DeviceContext *immediate, Scene *s, void (*check)(const u8 *, u32, void *), void *user)
+{
+	GfxVkCmd_CopyResource(VkImmediateList(), VkResource(s->staging), VkResource(s->target));
+	D3D11_MAPPED_SUBRESOURCE mapped = {};
+	CHECK(VkMap(immediate, s->staging, 0, MAP_READ, &mapped) >= 0 && mapped.pData, "Map READ");
+	if (mapped.pData)
+		check((const u8 *)mapped.pData, mapped.RowPitch, user);
+	VkUnmap(immediate, s->staging, 0);
+}
+
+static int Rename()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	Scene scene = {};
+	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	const float clear[4] = {0, 0, 0, 0};
+	const D3D11_RECT left = {0, 0, SIZE / 2, SIZE}, right = {SIZE / 2, 0, SIZE, SIZE};
+
+	// bound first, then mapped twice with a draw after each
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), clear);
+	Bind(immediate, &scene, true);
+	Constants(immediate, &scene, 1, 0);
+	VkSetScissorRects(immediate, 1, &left);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	Constants(immediate, &scene, 0, 1);
+	VkSetScissorRects(immediate, 1, &right);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	ReadBack(immediate, &scene, [](const u8 *p, u32 pitch, void *) {
+		CheckPixel(p, pitch, 5, 5, 255, 0, 64, 255, "the first map's draw");
+		CheckPixel(p, pitch, SIZE - 5, 5, 0, 255, 64, 255, "the second map's draw");
+	}, nullptr);
+
+	// mapped once, then drawn in later frames without another map or bind; meanwhile another constant buffer is
+	// mapped every frame, so the frames' upload memory where the first one's contents were is written over
+	D3D11_BUFFER_DESC c = {16, (D3D11_USAGE)USAGE_DYNAMIC, BIND_CONSTANT_BUFFER, CPU_ACCESS_WRITE, 0, 0};
+	ID3D11Buffer *other = nullptr;
+	CHECK(VkCreateBuffer(&c, nullptr, &other) >= 0, "another constant buffer");
+	auto scribble = [&]() {
+		for (u32 i = 0; i < 8; i++)
+		{
+			D3D11_MAPPED_SUBRESOURCE mapped = {};
+			if (VkMap(immediate, other, 0, MAP_WRITE_DISCARD, &mapped) >= 0 && mapped.pData)
+				memset(mapped.pData, 0, 16);
+			VkUnmap(immediate, other, 0);
+		}
+	};
+	Constants(immediate, &scene, 1, 1);
+	for (u32 frame = 0; frame < 2 * GFXVK_FRAMES + 1; frame++)
+	{
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+		scribble();
+	}
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), clear);
+	VkSetScissorRects(immediate, 1, &left);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	ReadBack(immediate, &scene, [](const u8 *p, u32 pitch, void *) {
+		CheckPixel(p, pitch, 5, 5, 255, 255, 64, 255, "frames after its map, still bound");
+	}, nullptr);
+	// bound again in a later frame (its contents from the shadow)
+	for (u32 frame = 0; frame < 2 * GFXVK_FRAMES + 1; frame++)
+	{
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+		scribble();
+	}
+	VkSetConstantBuffers(immediate, GFXVK_PS, 0, 1, nullptr);
+	ID3D11Buffer *none = nullptr;
+	VkSetConstantBuffers(immediate, GFXVK_PS, 0, 1, &none);
+	VkSetConstantBuffers(immediate, GFXVK_PS, 0, 1, &scene.constants);
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), clear);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	ReadBack(immediate, &scene, [](const u8 *p, u32 pitch, void *) {
+		CheckPixel(p, pitch, 5, 5, 255, 255, 64, 255, "bound again frames after its map");
+	}, nullptr);
+
+	// a dynamic vertex buffer: the full-screen triangle, then one off screen, discarded while bound
+	D3D11_BUFFER_DESC b = {3 * sizeof(Vertex), (D3D11_USAGE)USAGE_DYNAMIC, BIND_VERTEX_BUFFER, CPU_ACCESS_WRITE, 0, 0};
+	ID3D11Buffer *dynamic = nullptr;
+	CHECK(VkCreateBuffer(&b, nullptr, &dynamic) >= 0, "a dynamic vertex buffer");
+	const Vertex onScreen[3] = {{{-1, -1, 0, 1}, {1, 1, 1, 1}}, {{-1, 3, 0, 1}, {1, 1, 1, 1}}, {{3, -1, 0, 1}, {1, 1, 1, 1}}};
+	const Vertex offScreen[3] = {{{2, 2, 0, 1}, {1, 1, 1, 1}}, {{2, 3, 0, 1}, {1, 1, 1, 1}}, {{3, 2, 0, 1}, {1, 1, 1, 1}}};
+	auto fill = [&](const Vertex *v) {
+		D3D11_MAPPED_SUBRESOURCE mapped = {};
+		CHECK(VkMap(immediate, dynamic, 0, MAP_WRITE_DISCARD, &mapped) >= 0 && mapped.pData, "Map of the vertices");
+		if (mapped.pData)
+			memcpy(mapped.pData, v, 3 * sizeof(Vertex));
+		VkUnmap(immediate, dynamic, 0);
+	};
+	fill(offScreen);
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), clear);
+	Constants(immediate, &scene, 1, 0);
+	const unsigned int stride = sizeof(Vertex), offset = 0;
+	VkSetVertexBuffers(immediate, 0, 1, &dynamic, &stride, &offset);
+	VkSetScissorRects(immediate, 1, &left);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	fill(onScreen);
+	VkSetScissorRects(immediate, 1, &right);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	ReadBack(immediate, &scene, [](const u8 *p, u32 pitch, void *) {
+		CheckPixel(p, pitch, 5, 5, 0, 0, 0, 0, "the off-screen vertices");
+		CheckPixel(p, pitch, SIZE - 5, 5, 255, 0, 64, 255, "the vertices of the second map");
+	}, nullptr);
+
+	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	VkSetVertexBuffers(immediate, 0, 1, &none, &stride, &offset);
+	VkRelease(dynamic);
+	VkRelease(other);
+	Release(&scene);
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	GfxVk_Shutdown();
+	printf(s_failures ? "%d failure(s)\n" : "engine rename: ok\n", s_failures);
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "rename"))
+		return Rename();
 	if (argc > 1 && !strcmp(argv[1], "occlusion"))
 		return Occlusion();
 	if (argc > 1 && !strcmp(argv[1], "tessellation"))

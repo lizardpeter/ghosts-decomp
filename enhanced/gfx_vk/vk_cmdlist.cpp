@@ -45,12 +45,28 @@ struct OpHeader
 	u32 size;  // bytes, header included
 };
 
+// The buffers a context has bound, as the engine bound them: a Map(WRITE_DISCARD) gives a dynamic buffer new memory
+// (a ring allocation, or another copy), and in Direct3D the draws after it see the new contents through the same
+// binding, so the bindings that name the buffer are recorded again at its Unmap (GfxVkCmd_BufferRenamed).
+struct BoundBuffers
+{
+	GfxVkBufferObject *constants[GFXVK_STAGES][GFXVK_CONSTANT_SLOTS];
+	GfxVkBufferObject *vertex[GFXVK_VERTEX_STREAMS];
+	u32 vertexStride[GFXVK_VERTEX_STREAMS], vertexOffset[GFXVK_VERTEX_STREAMS];
+	GfxVkBufferObject *index;
+	u32 indexFormat, indexOffset;
+};
+
 struct GfxVkCmdList
 {
 	u8 *data;
 	u32 used, capacity;
 	u32 stencilRef;  // what the depth-stencil op last set, for OMSetDepthStencilState's pair
+	BoundBuffers bound;
+	GfxVkCmdList *next;  // every list, for a buffer's destruction (s_lists)
 };
+
+static GfxVkCmdList *s_lists;
 
 // Submissions are counted: a frame's own, and the extra ones a wait for the GPU in mid-frame makes. A query is done
 // once the submission that carried the commands before its End has finished.
@@ -63,15 +79,47 @@ static GfxVkImage s_backBufferMarker;
 
 GfxVkCmdList *GfxVkCmdList_Create()
 {
-	return (GfxVkCmdList *)GfxVkPlatform_Alloc(sizeof(GfxVkCmdList));
+	GfxVkCmdList *list = (GfxVkCmdList *)GfxVkPlatform_Alloc(sizeof(GfxVkCmdList));
+	if (list)
+	{
+		memset(list, 0, sizeof(*list));
+		list->next = s_lists;
+		s_lists = list;
+	}
+	return list;
 }
 
 void GfxVkCmdList_Destroy(GfxVkCmdList *list)
 {
 	if (!list)
 		return;
+	for (GfxVkCmdList **at = &s_lists; *at; at = &(*at)->next)
+		if (*at == list)
+		{
+			*at = list->next;
+			break;
+		}
 	GfxVkPlatform_Free(list->data);
 	GfxVkPlatform_Free(list);
+}
+
+// A buffer being destroyed: no list keeps it as bound (the engine unbinds before releasing, as Direct3D's bindings
+// hold a reference; this keeps a later buffer at the same address from being taken for it)
+void GfxVkCmdList_ForgetBuffer(const GfxVkBufferObject *buffer)
+{
+	for (GfxVkCmdList *list = s_lists; list; list = list->next)
+	{
+		BoundBuffers *b = &list->bound;
+		for (u32 stage = 0; stage < GFXVK_STAGES; stage++)
+			for (u32 slot = 0; slot < GFXVK_CONSTANT_SLOTS; slot++)
+				if (b->constants[stage][slot] == buffer)
+					b->constants[stage][slot] = nullptr;
+		for (u32 slot = 0; slot < GFXVK_VERTEX_STREAMS; slot++)
+			if (b->vertex[slot] == buffer)
+				b->vertex[slot] = nullptr;
+		if (b->index == buffer)
+			b->index = nullptr;
+	}
 }
 
 bool GfxVkCmdList_Empty(const GfxVkCmdList *list)
@@ -358,6 +406,12 @@ void GfxVkCmd_SetTopology(GfxVkCmdList *list, u32 topology)
 
 void GfxVkCmd_SetVertexBuffer(GfxVkCmdList *list, u32 slot, GfxVkBufferObject *buffer, u32 stride, u32 offset)
 {
+	if (slot < GFXVK_VERTEX_STREAMS)
+	{
+		list->bound.vertex[slot] = buffer;
+		list->bound.vertexStride[slot] = stride;
+		list->bound.vertexOffset[slot] = offset;
+	}
 	BufferBindOp *op = PushOp<BufferBindOp>(list, OP_VERTEX_BUFFER);
 	if (!op)
 		return;
@@ -373,6 +427,9 @@ void GfxVkCmd_SetVertexBuffer(GfxVkCmdList *list, u32 slot, GfxVkBufferObject *b
 
 void GfxVkCmd_SetIndexBuffer(GfxVkCmdList *list, GfxVkBufferObject *buffer, u32 format, u32 offset)
 {
+	list->bound.index = buffer;
+	list->bound.indexFormat = format;
+	list->bound.indexOffset = offset;
 	BufferBindOp *op = PushOp<BufferBindOp>(list, OP_INDEX_BUFFER);
 	if (!op)
 		return;
@@ -387,6 +444,8 @@ void GfxVkCmd_SetIndexBuffer(GfxVkCmdList *list, GfxVkBufferObject *buffer, u32 
 
 void GfxVkCmd_SetConstantBuffer(GfxVkCmdList *list, GfxVkStage stage, u32 slot, GfxVkBufferObject *buffer)
 {
+	if (stage < GFXVK_STAGES && slot < GFXVK_CONSTANT_SLOTS)
+		list->bound.constants[stage][slot] = buffer;
 	BufferBindOp *op = PushOp<BufferBindOp>(list, OP_CONSTANTS);
 	if (!op)
 		return;
@@ -394,7 +453,7 @@ void GfxVkCmd_SetConstantBuffer(GfxVkCmdList *list, GfxVkStage stage, u32 slot, 
 	op->slot = slot;
 	if (buffer)
 	{
-		const GfxVkBufferLocation location = GfxVkBufferObject_Location(buffer);
+		const GfxVkBufferLocation location = GfxVkBufferObject_ConstantLocation(buffer);
 		op->buffer = location.vkBuffer;
 		op->offset = location.offset;
 		op->range = location.size;
@@ -714,7 +773,22 @@ void GfxVkCmd_GenerateMips(GfxVkCmdList *list, GfxVkViewObject *view)
 
 void GfxVkCmd_ClearState(GfxVkCmdList *list)
 {
+	memset(&list->bound, 0, sizeof(list->bound));
 	Push(list, OP_CLEAR_STATE, 0);
+}
+
+void GfxVkCmd_BufferRenamed(GfxVkCmdList *list, GfxVkBufferObject *buffer)
+{
+	const BoundBuffers bound = list->bound;  // the Set calls below write it back unchanged
+	for (u32 stage = 0; stage < GFXVK_STAGES; stage++)
+		for (u32 slot = 0; slot < GFXVK_CONSTANT_SLOTS; slot++)
+			if (bound.constants[stage][slot] == buffer)
+				GfxVkCmd_SetConstantBuffer(list, (GfxVkStage)stage, slot, buffer);
+	for (u32 slot = 0; slot < GFXVK_VERTEX_STREAMS; slot++)
+		if (bound.vertex[slot] == buffer)
+			GfxVkCmd_SetVertexBuffer(list, slot, buffer, bound.vertexStride[slot], bound.vertexOffset[slot]);
+	if (bound.index == buffer)
+		GfxVkCmd_SetIndexBuffer(list, buffer, bound.indexFormat, bound.indexOffset);
 }
 
 void GfxVkCmd_Execute(GfxVkCmdList *list, GfxVkCmdList *worker)
@@ -729,6 +803,8 @@ void GfxVkCmd_Execute(GfxVkCmdList *list, GfxVkCmdList *worker)
 	if (ops)
 		memcpy(ops, worker->data, size);
 	worker->used = 0;
+	memset(&worker->bound, 0, sizeof(worker->bound));
+	memset(&list->bound, 0, sizeof(list->bound));
 	Push(list, OP_CLEAR_STATE, 0);
 }
 
@@ -1342,5 +1418,14 @@ bool GfxVkFrame_Present(GfxVkCmdList *immediate)
 	s_frameSubmission[gfxVk.frame] = s_submission++;
 	const bool ok = GfxVk_EndFrame();
 	BeginFrame();
+	// a dynamic constant buffer still bound keeps its contents into the new frame: they go to the new frame's ring
+	// (last frame's will be overwritten), as its binding is recorded again
+	for (u32 stage = 0; stage < GFXVK_STAGES; stage++)
+		for (u32 slot = 0; slot < GFXVK_CONSTANT_SLOTS; slot++)
+		{
+			GfxVkBufferObject *buffer = immediate->bound.constants[stage][slot];
+			if (buffer && buffer->desc.usage == GFXVK_USAGE_DYNAMIC && (buffer->desc.bind & GFXVK_BIND_CONSTANT_BUFFER))
+				GfxVkCmd_SetConstantBuffer(immediate, (GfxVkStage)stage, slot, buffer);
+		}
 	return ok;
 }

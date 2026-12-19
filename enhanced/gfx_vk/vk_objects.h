@@ -154,6 +154,7 @@ struct GfxVkBufferObject
 	                                            // that reads waits for (0: none)
 	u64 ringFrame;                              // + 1
 	u8 *shadow;                                 // dynamic constant buffers: the contents, for a map that keeps them
+	bool renamed;                               // a Map gave it new memory: its bindings follow at the Unmap
 };
 
 // Null with GfxVk_SetError when the description isn't one the renderer makes or the device is out of memory.
@@ -161,6 +162,9 @@ GfxVkBufferObject *GfxVkBufferObject_Create(const GfxVkBufferDesc *desc, const v
 void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType);
 void GfxVkBufferObject_Unmap(GfxVkBufferObject *buffer);
 GfxVkBufferLocation GfxVkBufferObject_Location(const GfxVkBufferObject *buffer);
+// A constant buffer's location for a binding: a dynamic one not mapped this frame gets its last contents (the
+// shadow) in this frame's ring, as Direct3D keeps a buffer's contents until the next discard.
+GfxVkBufferLocation GfxVkBufferObject_ConstantLocation(GfxVkBufferObject *buffer);
 
 // ---- textures ---------------------------------------------------------------------------------------------------
 struct GfxVkTextureDesc

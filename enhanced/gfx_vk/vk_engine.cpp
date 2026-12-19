@@ -592,7 +592,13 @@ void VkUnmap(ID3D11DeviceContext *context, void *resource, unsigned int subresou
 		return;
 	if (object->type == GFXVK_OBJECT_BUFFER)
 	{
-		GfxVkBufferObject_Unmap((GfxVkBufferObject *)object);
+		GfxVkBufferObject *buffer = (GfxVkBufferObject *)object;
+		GfxVkBufferObject_Unmap(buffer);
+		if (buffer->renamed)
+		{
+			buffer->renamed = false;
+			GfxVkCmd_BufferRenamed(VkList(context), buffer);
+		}
 		return;
 	}
 	GfxVkTextureObject *texture = (GfxVkTextureObject *)object;

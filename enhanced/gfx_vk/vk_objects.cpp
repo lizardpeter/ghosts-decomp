@@ -313,6 +313,7 @@ void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType)
 				&buffer->ring))
 			return nullptr;
 		buffer->ringFrame = gfxVk.frameNumber + 1;
+		buffer->renamed = true;
 		return buffer->ring.data;
 	}
 	if (buffer->desc.usage == GFXVK_USAGE_DYNAMIC)
@@ -326,6 +327,7 @@ void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType)
 				return nullptr;
 			}
 			buffer->current = copy;
+			buffer->renamed = true;
 		}
 		buffer->copyFrame[buffer->current] = gfxVk.frameNumber + 1;
 		return buffer->copies[buffer->current].allocation.mapped;
@@ -338,8 +340,21 @@ void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType)
 
 void GfxVkBufferObject_Unmap(GfxVkBufferObject *buffer)
 {
-	// the memory is host-coherent: nothing to flush
-	(void)buffer;
+	// the memory is host-coherent: nothing to flush. A dynamic constant buffer's contents are kept for the frames it
+	// is bound in without being mapped again
+	if (IsRingBuffer(&buffer->desc) && buffer->shadow && buffer->ringFrame == gfxVk.frameNumber + 1)
+		memcpy(buffer->shadow, buffer->ring.data, buffer->desc.size);
+}
+
+GfxVkBufferLocation GfxVkBufferObject_ConstantLocation(GfxVkBufferObject *buffer)
+{
+	if (IsRingBuffer(&buffer->desc) && buffer->ringFrame != gfxVk.frameNumber + 1 && buffer->shadow
+	    && GfxVkUpload_Alloc(buffer->desc.size, gfxVk.properties.limits.minUniformBufferOffsetAlignment, &buffer->ring))
+	{
+		memcpy(buffer->ring.data, buffer->shadow, buffer->desc.size);
+		buffer->ringFrame = gfxVk.frameNumber + 1;
+	}
+	return GfxVkBufferObject_Location(buffer);
 }
 
 GfxVkBufferLocation GfxVkBufferObject_Location(const GfxVkBufferObject *buffer)
@@ -362,6 +377,7 @@ GfxVkBufferLocation GfxVkBufferObject_Location(const GfxVkBufferObject *buffer)
 
 static void DestroyBuffer(GfxVkBufferObject *buffer)
 {
+	GfxVkCmdList_ForgetBuffer(buffer);
 	GfxVkBuffer_Destroy(&buffer->buffer);
 	for (u32 i = 0; i < buffer->copyCount; i++)
 		GfxVkBuffer_Destroy(&buffer->copies[i]);

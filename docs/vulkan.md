@@ -317,6 +317,20 @@ clears it too). GetData on a query never ended (or begun and not ended) answers 
 14067D210's fence loops (`while (GetData(fence) == S_FALSE)`) would have spun for ever on the first frame, before any
 of the 32 fences was issued.
 
+**Dynamic buffers keep Direct3D's binding semantics.** A Map(WRITE_DISCARD) gives a dynamic buffer new memory (a
+ring allocation for a constant buffer, another copy for a vertex or index buffer); in Direct3D the draws after it
+see the new contents through the binding already made. The engine relies on it: it binds
+`dx.precompiledConstantBuffer` once and maps it for every model piece. The renderer recorded a binding's memory when
+it was made, so every piece after the first would have drawn with stale (or, the first time in a frame, no)
+constants. Each command list now keeps the buffers bound to it (constants per stage and slot, vertex streams, index
+buffer); a buffer's Unmap after a discard records those bindings again (`GfxVkCmd_BufferRenamed`). A dynamic
+constant buffer keeps its last contents (its shadow) for the frames it is bound in without a new map: present
+records its bindings again into the new frame's ring, and binding it in a later frame copies the shadow there.
+The engine test's rename mode draws after two maps of a bound constant buffer, frames after a single map (with
+other buffers written over the upload memory meanwhile), after binding it again, and after a discard of a bound
+dynamic vertex buffer; five deliberate mistakes (no rebinding at Unmap, none at present, no shadow copy at bind,
+no shadow kept at Unmap, a vertex buffer's discard not noted) all fail it.
+
 ## The work, in order
 
 1. **Rebuild the rest of the boundary in `src/`,** verified function by function: done (all 206, `--progress`).
