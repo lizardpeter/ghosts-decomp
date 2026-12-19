@@ -312,7 +312,10 @@ whether any sample passed. Until this, every occlusion query answered 1 sample, 
 occlusion mode checks exact counts (2,048 for a half-target draw, 0 behind the depth buffer), the predicates, a
 count read after its pool was reset, a query split by a mid-frame wait, a query begun again and one released unread;
 five of six deliberate mistakes fail it (the sixth, not clearing the cached count at Begin, changes nothing: End
-clears it too).
+clears it too). GetData on a query never ended (or begun and not ended) answers `DXGI_ERROR_INVALID_CALL`, as Direct3D 11 does
+(Wine's d3d11 conformance tests check it on Windows); it had answered S_FALSE, on which RB_SwapBuffers' and
+14067D210's fence loops (`while (GetData(fence) == S_FALSE)`) would have spun for ever on the first frame, before any
+of the 32 fences was issued.
 
 ## The work, in order
 

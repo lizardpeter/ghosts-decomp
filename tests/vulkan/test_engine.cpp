@@ -786,6 +786,15 @@ static int Occlusion()
 	query(2, false);
 	query(3, true);
 	query(4, false);
+	// never issued: Direct3D's DXGI_ERROR_INVALID_CALL, not S_FALSE (the engine's fence loops wait while S_FALSE)
+	D3D11_QUERY_DESC fresh = {QUERY_EVENT, 0};
+	ID3D11Query *unissued = nullptr;
+	CHECK(VkCreateQuery(&fresh, &unissued) >= 0, "an event query");
+	CHECK(VkGetData(immediate, unissued, nullptr, 0, 0) == (HRESULT)0x887A0001, "an event query never issued");
+	VkRelease(unissued);
+	VkBeginQuery(immediate, queries[5]);
+	CHECK(VkGetData(immediate, queries[5], nullptr, 0, 0) == (HRESULT)0x887A0001, "a query begun, not ended");
+	GfxVkCmd_EndQuery(VkList(immediate), VkObject<GfxVkQueryObject>(queries[5], GFXVK_OBJECT_QUERY));
 	// not finished yet: DONOTFLUSH answers S_FALSE
 	u64 early = 0;
 	CHECK(VkGetData(immediate, queries[0], &early, sizeof(early), DONOTFLUSH) == 1, "an unfinished query's GetData");

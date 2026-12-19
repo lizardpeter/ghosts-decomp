@@ -6,6 +6,7 @@
 #include "vk_platform.h"
 
 #define E_INVALIDARG_VK ((HRESULT)0x80070057)
+#define DXGI_ERROR_INVALID_CALL_VK ((HRESULT)0x887A0001)
 #define E_FAIL_VK ((HRESULT)0x80004005)
 
 GfxVkEngineContext gfxVkImmediateContext = {{gfxVkSingletonTable, nullptr}};
@@ -607,6 +608,11 @@ HRESULT VkGetData(ID3D11DeviceContext *context, ID3D11Query *query, void *data, 
 	GfxVkQueryObject *q = VkObject<GfxVkQueryObject>(query, GFXVK_OBJECT_QUERY);
 	if (!q)
 		return E_INVALIDARG_VK;
+	// a query never ended, or begun and not yet ended, has no result to wait for: Direct3D answers
+	// DXGI_ERROR_INVALID_CALL, which ends the engine's fence loops (RB_SwapBuffers, 14067D210) on the 32 fences'
+	// first round, before any was issued
+	if (!q->endFrame)
+		return DXGI_ERROR_INVALID_CALL_VK;
 	u64 result = 0;
 	if (!GfxVkQuery_GetData(q, &result))
 	{

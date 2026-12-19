@@ -140,7 +140,8 @@ HRESULT VkCreateQuery(const D3D11_QUERY_DESC *desc, ID3D11Query **query);
 HRESULT VkMap(ID3D11DeviceContext *context, void *resource, unsigned int subresource, unsigned int type,
 	D3D11_MAPPED_SUBRESOURCE *mapped);
 void VkUnmap(ID3D11DeviceContext *context, void *resource, unsigned int subresource);
-// GetData of a query: S_OK with the result, or S_FALSE while it isn't there. flags 0 waits for the GPU when the
+// GetData of a query: S_OK with the result, S_FALSE while it isn't there, DXGI_ERROR_INVALID_CALL for a query never
+// ended (or begun and not ended). flags 0 waits for the GPU when the
 // query's frame hasn't been submitted, as the engine's loops around GetData expect of Direct3D's flush.
 HRESULT VkGetData(ID3D11DeviceContext *context, ID3D11Query *query, void *data, unsigned int size,
 	unsigned int flags);
