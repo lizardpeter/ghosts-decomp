@@ -14,6 +14,9 @@ partitioning, output triangle_cw or triangle_ccw) copying the control points and
 from its constant buffer 0, a domain shader placing the point by its domain coordinate (cp0 * u + cp1 * v + cp2 * w,
 plus an offset from its own constant buffer 0) and passing the coordinate on as a colour, and a pixel shader writing
 that colour.
+
+The depth mode's pixel shaders write white and a depth from constant buffer 0's x: to oDepth, oDepthGE or oDepthLE
+(the game's motion blur depth masks write oDepth, its SMAA edge detection oDepthLE).
 """
 import struct
 import sys
@@ -148,6 +151,15 @@ def tess_pixel_shader():
     return container(0, decls + op(MOV, o(0), v(1)))
 
 
+OUTPUT_DEPTH, OUTPUT_DEPTH_GREATER_EQUAL, OUTPUT_DEPTH_LESS_EQUAL = 12, 38, 39
+
+
+def depth_pixel_shader(kind):
+    depth = [1 | kind << 12]  # one component, no index
+    decls = op(DCL_CONSTANT_BUFFER, CB_DECL) + op(DCL_OUTPUT, o(0)) + op(DCL_OUTPUT, depth)
+    return container(0, decls + op(MOV, o(0), imm(1.0, 1.0, 1.0, 1.0)) + op(MOV, depth, cb(0, 0, "xxxx")))
+
+
 def array(name, data):
     words = ", ".join(f"0x{b:02x}" for b in data)
     return f"static const unsigned char {name}[{len(data)}] = {{{words}}};\n"
@@ -160,7 +172,10 @@ def main():
                    + array("tessVertexShader", tess_vertex_shader()) + array("plainVertexShader", plain_vertex_shader())
                    + array("tessHullShaderCw", tess_hull_shader(False))
                    + array("tessHullShaderCcw", tess_hull_shader(True))
-                   + array("tessDomainShader", tess_domain_shader()) + array("tessPixelShader", tess_pixel_shader()))
+                   + array("tessDomainShader", tess_domain_shader()) + array("tessPixelShader", tess_pixel_shader())
+                   + array("depthPixelShader", depth_pixel_shader(OUTPUT_DEPTH))
+                   + array("depthGreaterPixelShader", depth_pixel_shader(OUTPUT_DEPTH_GREATER_EQUAL))
+                   + array("depthLessPixelShader", depth_pixel_shader(OUTPUT_DEPTH_LESS_EQUAL)))
 
 
 if __name__ == "__main__":

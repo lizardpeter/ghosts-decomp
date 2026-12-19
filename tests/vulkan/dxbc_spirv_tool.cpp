@@ -43,7 +43,7 @@ int main(int argc, char **argv)
 		if (!o || fwrite(result.words, 4, result.wordCount, o) != result.wordCount)
 			return 2;
 		fclose(o);
-		static const char *const stages[] = {"vs", "ps", "hs", "ds"};
+		static const char *const stages[] = {"vs", "ps", "hs", "ds", "cs"};
 		printf("ok %s %s %u\n", name.c_str(), stages[result.info.stage], result.wordCount);
 	}
 	return failures ? 1 : 0;

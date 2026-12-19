@@ -36,8 +36,12 @@ assert OPCODES.index("DCL_INPUT_CONTROL_POINT_COUNT") == 147 and OPCODES.index("
 OPERAND_TYPES = """TEMP INPUT OUTPUT INDEXABLE_TEMP IMMEDIATE32 IMMEDIATE64 SAMPLER RESOURCE CONSTANT_BUFFER
 IMMEDIATE_CONSTANT_BUFFER LABEL INPUT_PRIMITIVEID OUTPUT_DEPTH NULL RASTERIZER OUTPUT_COVERAGE_MASK STREAM FUNCTION_BODY
 FUNCTION_TABLE INTERFACE FUNCTION_INPUT FUNCTION_OUTPUT OUTPUT_CONTROL_POINT_ID INPUT_FORK_INSTANCE_ID
-INPUT_JOIN_INSTANCE_ID INPUT_CONTROL_POINT OUTPUT_CONTROL_POINT INPUT_PATCH_CONSTANT INPUT_DOMAIN_POINT""".split()
-assert OPERAND_TYPES.index("INPUT_DOMAIN_POINT") == 28
+INPUT_JOIN_INSTANCE_ID INPUT_CONTROL_POINT OUTPUT_CONTROL_POINT INPUT_PATCH_CONSTANT INPUT_DOMAIN_POINT THIS_POINTER
+UNORDERED_ACCESS_VIEW THREAD_GROUP_SHARED_MEMORY INPUT_THREAD_ID INPUT_THREAD_GROUP_ID INPUT_THREAD_ID_IN_GROUP
+INPUT_COVERAGE_MASK INPUT_THREAD_ID_IN_GROUP_FLATTENED INPUT_GS_INSTANCE_ID OUTPUT_DEPTH_GREATER_EQUAL
+OUTPUT_DEPTH_LESS_EQUAL CYCLE_COUNTER""".split()
+assert OPERAND_TYPES.index("INPUT_DOMAIN_POINT") == 28 and OPERAND_TYPES.index("OUTPUT_DEPTH_LESS_EQUAL") == 39
+DEPTH_OUTPUTS = {"OUTPUT_DEPTH", "OUTPUT_DEPTH_GREATER_EQUAL", "OUTPUT_DEPTH_LESS_EQUAL"}
 NAMED_DECLARATIONS = {"DCL_INPUT_SGV", "DCL_INPUT_SIV", "DCL_INPUT_PS_SGV", "DCL_INPUT_PS_SIV", "DCL_OUTPUT_SGV",
                       "DCL_OUTPUT_SIV"}
 OPERAND_DECLARATIONS = NAMED_DECLARATIONS | {"DCL_INPUT", "DCL_INPUT_PS", "DCL_OUTPUT", "DCL_RESOURCE", "DCL_SAMPLER",
@@ -194,6 +198,7 @@ class Shader(Phase):
         self.output_decls = {}   # reg -> {"position"}
         self.instance_id = None  # vs: the input register SV_InstanceID is declared in
         self.coverage_mask = False  # ps: writes oMask
+        self.depth_output = None    # ps: oDepth, oDepthGE or oDepthLE (its operand type)
         self.icb = None
         self.code = []
         self.declarations = []
@@ -315,6 +320,8 @@ class Shader(Phase):
             self.instance_id = ins.operands[0].indices[0][0]
         elif name == "DCL_OUTPUT" and ins.operands[0].type == "OUTPUT_COVERAGE_MASK":
             self.coverage_mask = True
+        elif name == "DCL_OUTPUT" and ins.operands[0].type in DEPTH_OUTPUTS:
+            self.depth_output = ins.operands[0].type
         elif name in ("DCL_INPUT", "DCL_INPUT_PS", "DCL_INPUT_SIV", "DCL_INPUT_PS_SIV"):
             self.input_decls[ins.operands[0].indices[0][0]] = {
                 "interpolation": token >> 11 & 0xF if name.startswith("DCL_INPUT_PS") else 0,
@@ -382,6 +389,7 @@ class Interpreter:
         self.written = {r: 0 for r in p.output_decls}
         self.discarded = np.zeros(P, dtype=bool)
         self.coverage = np.full(P, 0xFFFFFFFF, dtype=np.uint32)  # oMask as last written
+        self.depth = np.zeros(P, dtype=np.uint32)  # oDepth as last written (before any clamp)
         if s.instance_id is not None:  # SV_InstanceID counts from 0 in every draw
             self.inputs[s.instance_id] = np.zeros((P, 4), dtype=np.uint32)
         self.returned = np.zeros(P, dtype=bool)
@@ -507,6 +515,9 @@ class Interpreter:
         if dest.type == "OUTPUT_COVERAGE_MASK":  # no register index
             self.coverage[lanes] = value[lanes, 0]
             return
+        if dest.type in DEPTH_OUTPUTS:
+            self.depth[lanes] = value[lanes, 0]
+            return
         reg = dest.indices[0][0]
         if dest.type == "TEMP":
             target = self.temps[:, reg, :]
@@ -621,13 +632,18 @@ class Interpreter:
             for k in range(1, w):
                 acc = (acc + (a[:, k] * b[:, k]).astype(f32)).astype(f32)
             self._write(ins, d, self._inexact(acc, self.arithmetic_error).reshape(P, 1))
-        elif n in ("SQRT", "RSQ", "EXP", "LOG", "FRC", "ROUND_NE", "ROUND_NI", "ROUND_PI", "ROUND_Z"):
+        elif n in ("SQRT", "RSQ", "RCP", "EXP", "LOG", "FRC", "ROUND_NE", "ROUND_NI", "ROUND_PI", "ROUND_Z"):
             a = _f(self._src(ins, 1, True))
-            r = {"SQRT": lambda: np.sqrt(a), "RSQ": lambda: f32(1) / np.sqrt(a), "EXP": lambda: np.exp2(a),
+            # rcp: Direct3D allows 1 ULP, like div (rcp(+-0) = +-inf, rcp(+-inf) = +-0)
+            r = {"SQRT": lambda: np.sqrt(a), "RSQ": lambda: f32(1) / np.sqrt(a), "RCP": lambda: f32(1) / a,
+                 "EXP": lambda: np.exp2(a),
                  "LOG": lambda: np.log2(a), "FRC": lambda: a - np.floor(a), "ROUND_NE": lambda: np.rint(a),
                  "ROUND_NI": lambda: np.floor(a), "ROUND_PI": lambda: np.ceil(a), "ROUND_Z": lambda: np.trunc(a)}[n]()
             inexact = n in ("SQRT", "RSQ", "EXP", "LOG")
-            self._write(ins, d, self._inexact(r.astype(f32), self.function_error) if inexact else r.astype(f32))
+            if n == "RCP":
+                self._write(ins, d, self._inexact(r.astype(f32), self.arithmetic_error))
+            else:
+                self._write(ins, d, self._inexact(r.astype(f32), self.function_error) if inexact else r.astype(f32))
         elif n in ("DERIV_RTX", "DERIV_RTY"):
             if P != 4:
                 raise Unsupported("derivative outside a pixel quad")

@@ -233,7 +233,17 @@ static GfxVkPipeline *BuildPipeline(const GfxVkPipelineKey *key, const GfxVkShad
 	viewport.scissorCount = 1;
 
 	VkPipelineRasterizationStateCreateInfo raster = {VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO};
-	raster.depthClampEnable = !rasterizer->depthClip && gfxVk.enabled.depthClamp;
+	// Direct3D: depth clamped to the viewport's range, clipped per the state (vk_device.cpp's CreateDevice)
+	VkPipelineRasterizationDepthClipStateCreateInfoEXT clip = {
+		VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT};
+	clip.depthClipEnable = rasterizer->depthClip;
+	if (gfxVk.depthClipControl)
+	{
+		raster.pNext = &clip;
+		raster.depthClampEnable = VK_TRUE;
+	}
+	else
+		raster.depthClampEnable = !rasterizer->depthClip && gfxVk.enabled.depthClamp;
 	raster.polygonMode = gfxVk.enabled.fillModeNonSolid ? rasterizer->polygonMode : VK_POLYGON_MODE_FILL;
 	raster.cullMode = rasterizer->cullMode;
 	// the viewport is flipped (GfxDevice::SetViewport), so winding on screen is Direct3D's

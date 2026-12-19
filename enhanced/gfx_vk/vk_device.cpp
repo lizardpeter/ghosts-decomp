@@ -546,7 +546,7 @@ static bool CreateDevice(bool withSwapChain)
 	VkExtensionProperties available[512];
 	u32 availableCount = 512;
 	vk.EnumerateDeviceExtensionProperties(gfxVk.gpu, nullptr, &availableCount, available);
-	const char *extensions[4];
+	const char *extensions[5];
 	u32 extensionCount = 0;
 	if (withSwapChain)
 	{
@@ -562,7 +562,10 @@ static bool CreateDevice(bool withSwapChain)
 	if (gfxVk.memoryBudget)
 		extensions[extensionCount++] = "VK_EXT_memory_budget";
 
+	const bool hasClipControl = HasName("VK_EXT_depth_clip_enable", available, availableCount);
+	VkPhysicalDeviceDepthClipEnableFeaturesEXT hasClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
 	VkPhysicalDeviceVulkan13Features has13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+	has13.pNext = hasClipControl ? &hasClip : nullptr;
 	VkPhysicalDeviceFeatures2 has = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
 	has.pNext = &has13;
 	vk.GetPhysicalDeviceFeatures2(gfxVk.gpu, &has);
@@ -594,7 +597,17 @@ static bool CreateDevice(bool withSwapChain)
 	e->sampleRateShading = h->sampleRateShading;
 	e->occlusionQueryPrecise = h->occlusionQueryPrecise;
 
+	// Direct3D clamps every pixel's depth (a pixel shader's oDepth too) to the viewport's depth range, and clips
+	// primitives at the near and far planes unless the rasterizer state turns that off. Vulkan does both with depth
+	// clamp on and the clip set apart (VK_EXT_depth_clip_enable); without the extension depth clamp also stops the
+	// clipping, so it is only used where the state turns clipping off (vk_pipeline.cpp)
+	gfxVk.depthClipControl = hasClipControl && hasClip.depthClipEnable && h->depthClamp;
+	if (gfxVk.depthClipControl)
+		extensions[extensionCount++] = "VK_EXT_depth_clip_enable";
+	VkPhysicalDeviceDepthClipEnableFeaturesEXT wantClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
+	wantClip.depthClipEnable = VK_TRUE;
 	VkPhysicalDeviceVulkan13Features want13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+	want13.pNext = gfxVk.depthClipControl ? &wantClip : nullptr;
 	want13.dynamicRendering = VK_TRUE;
 	want13.synchronization2 = VK_TRUE;
 	VkPhysicalDeviceFeatures2 want = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};

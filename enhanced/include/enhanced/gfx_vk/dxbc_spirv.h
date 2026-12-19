@@ -75,6 +75,7 @@ struct ShaderInterface
 	ShaderTessOutput tessOutput;
 	float maxTessFactor;
 	bool readsFragCoord;
+	bool writesDepth;               // pixel: oDepth
 	bool discards;
 };
 

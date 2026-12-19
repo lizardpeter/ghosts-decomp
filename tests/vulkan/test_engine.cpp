@@ -1016,8 +1016,130 @@ static int Rename()
 	return s_failures ? 1 : 0;
 }
 
+// A pixel shader's depth, as Direct3D treats it: oDepth clamped to the viewport's depth range; oDepthLE / oDepthGE
+// clamped to the interpolated depth when on the wrong side of it; and primitives still clipped at the far plane while
+// the rasterizer state's DepthClipEnable is on (not when it is off: clamped instead). Each draw covers the right
+// half under an occlusion query and a depth test against a cleared depth, so its count says which depth it had. The
+// viewport's depth range is [0.2, 0.6]; the triangle's z is 0 (interpolated depth 0.2), 0.5 (0.4) or 1.5 (past the
+// far plane).
+static int Depth()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	Scene scene = {};
+	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	enum { QUERY_OCCLUSION = 1, COMPARISON_LESS = 2, COMPARISON_GREATER = 5 };
+	ID3D11DepthStencilState *less = nullptr, *greater = nullptr;
+	D3D11_DEPTH_STENCIL_DESC d = {};
+	d.DepthEnable = 1;
+	d.DepthFunc = COMPARISON_LESS;
+	CHECK(VkCreateDepthStencilState(&d, &less) >= 0, "the LESS state");
+	d.DepthFunc = COMPARISON_GREATER;
+	CHECK(VkCreateDepthStencilState(&d, &greater) >= 0, "the GREATER state");
+	D3D11_RASTERIZER_DESC r = {};
+	r.FillMode = FILL_SOLID;
+	r.CullMode = CULL_NONE;
+	r.ScissorEnable = 1;
+	ID3D11RasterizerState *unclipped = nullptr;
+	CHECK(VkCreateRasterizerState(&r, &unclipped) >= 0, "the rasterizer state without depth clip");
+	void *shaders[3] = {};
+	CHECK(VkCreateShader(GFXVK_PS, depthPixelShader, sizeof(depthPixelShader), &shaders[0]) >= 0, "oDepth");
+	CHECK(VkCreateShader(GFXVK_PS, depthGreaterPixelShader, sizeof(depthGreaterPixelShader), &shaders[1]) >= 0,
+		"oDepthGE");
+	CHECK(VkCreateShader(GFXVK_PS, depthLessPixelShader, sizeof(depthLessPixelShader), &shaders[2]) >= 0, "oDepthLE");
+	ID3D11Buffer *triangles[2] = {};  // z 0.5, z 1.5
+	for (u32 i = 0; i < 2; i++)
+	{
+		const float z = i ? 1.5f : 0.5f;
+		const Vertex vertices[3] = {
+			{{-1, -1, z, 1}, {1, 1, 1, 1}}, {{-1, 3, z, 1}, {1, 1, 1, 1}}, {{3, -1, z, 1}, {1, 1, 1, 1}}};
+		D3D11_BUFFER_DESC b = {sizeof(vertices), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_VERTEX_BUFFER, 0, 0, 0};
+		D3D11_SUBRESOURCE_DATA data = {vertices, 0, 0};
+		CHECK(VkCreateBuffer(&b, &data, &triangles[i]) >= 0, "a triangle at z %g", z);
+	}
+	D3D11_QUERY_DESC q = {QUERY_OCCLUSION, 0};
+	ID3D11Query *query = nullptr;
+	CHECK(VkCreateQuery(&q, &query) >= 0, "the occlusion query");
+
+	const bool precise = gfxVk.enabled.occlusionQueryPrecise;
+	// shader: 0..2 one of the depth shaders, -1 the scene's (interpolated depth); clear: the depth tested against;
+	// triangle: -1 the scene's (z 0), 0 z 0.5, 1 z 1.5
+	auto count = [&](int shader, float depth, float clear, ID3D11DepthStencilState *test, int triangle, bool clip) {
+		GfxVkCmd_ClearDepthStencil(VkImmediateList(), VkViewOf(scene.depthView), 1, clear, 0);
+		Constants(immediate, &scene, depth, 0);
+		Bind(immediate, &scene, true, test);
+		const D3D11_VIEWPORT viewport = {0, 0, SIZE, SIZE, 0.2f, 0.6f};
+		VkSetViewports(immediate, 1, &viewport);
+		if (!clip)
+			GfxVkCmd_SetRasterizer(VkList(immediate), VkObject<GfxVkRasterizerObject>(unclipped,
+				GFXVK_OBJECT_RASTERIZER));
+		if (shader >= 0)
+			GfxVkCmd_SetShader(VkList(immediate), GFXVK_PS, VkShaderOf(shaders[shader]));
+		if (triangle >= 0)
+		{
+			const unsigned int stride = sizeof(Vertex), offset = 0;
+			VkSetVertexBuffers(immediate, 0, 1, &triangles[triangle], &stride, &offset);
+		}
+		VkBeginQuery(immediate, query);
+		GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+		GfxVkCmd_EndQuery(VkList(immediate), VkObject<GfxVkQueryObject>(query, GFXVK_OBJECT_QUERY));
+		u64 samples = ~0ull;
+		CHECK(VkGetData(immediate, query, &samples, sizeof(samples), 0) == 0, "GetData");
+		return samples;
+	};
+	const u64 full = 32 * 64;
+	auto expect = [&](u64 samples, bool visible, const char *what) {
+		CHECK(visible ? (precise ? samples == full : samples > 0) : samples == 0, "%s: %llu samples, expected %s",
+			what, (unsigned long long)samples, visible ? "all" : "none");
+	};
+	// oDepth 0.9 is clamped to 0.6: in front of 0.7; -0.5 to 0.2: behind 0.1 (GREATER passes), not in front of it
+	expect(count(0, 0.9f, 0.7f, less, -1, true), true, "oDepth 0.9 against LESS 0.7 (clamped to 0.6)");
+	expect(count(0, 0.5f, 0.45f, less, -1, true), false, "oDepth 0.5 against LESS 0.45 (inside the range)");
+	expect(count(0, -0.5f, 0.1f, greater, -1, true), true, "oDepth -0.5 against GREATER 0.1 (clamped to 0.2)");
+	// at an interpolated 0.4: oDepthLE 0.5 becomes 0.4, in front of 0.45; 0.3 stays 0.3, not GREATER than 0.35
+	expect(count(2, 0.5f, 0.45f, less, 0, true), true, "oDepthLE 0.5 against LESS 0.45 (clamped to 0.4)");
+	expect(count(2, 0.3f, 0.35f, greater, 0, true), false, "oDepthLE 0.3 against GREATER 0.35");
+	// oDepthGE 0.3 becomes 0.4, past 0.35; 0.5 stays 0.5, not in front of 0.45
+	expect(count(1, 0.3f, 0.35f, greater, 0, true), true, "oDepthGE 0.3 against GREATER 0.35 (clamped to 0.4)");
+	expect(count(1, 0.5f, 0.45f, less, 0, true), false, "oDepthGE 0.5 against LESS 0.45");
+	// past the far plane: clipped with DepthClipEnable, else clamped to 0.6 (in front of 0.7)
+	expect(count(-1, 1, 0.7f, less, 1, true), false, "a triangle past the far plane, clipped");
+	expect(count(-1, 1, 0.7f, less, 1, false), true, "a triangle past the far plane, depth clip off");
+
+	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	VkRelease(query);
+	for (ID3D11Buffer *triangle : triangles)
+		VkRelease(triangle);
+	for (void *shader : shaders)
+		VkRelease(shader);
+	VkRelease(unclipped);
+	VkRelease(less);
+	VkRelease(greater);
+	Release(&scene);
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	const bool clipControl = gfxVk.depthClipControl;
+	GfxVk_Shutdown();
+	if (s_failures)
+		printf("%d failure(s)\n", s_failures);
+	else
+		printf("engine depth: ok%s\n", clipControl ? "" : " (no VK_EXT_depth_clip_enable on this device)");
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "depth"))
+		return Depth();
 	if (argc > 1 && !strcmp(argv[1], "rename"))
 		return Rename();
 	if (argc > 1 && !strcmp(argv[1], "occlusion"))

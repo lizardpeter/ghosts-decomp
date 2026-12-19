@@ -83,7 +83,7 @@ enum : u32
 };
 enum : u32
 {
-	BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInSampleMask = 20, BuiltInInstanceIndex = 43,
+	BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInSampleMask = 20, BuiltInFragDepth = 22, BuiltInInstanceIndex = 43,
 	BuiltInBaseInstance = 4425, BuiltInPrimitiveId = 7, BuiltInInvocationId = 8, BuiltInTessLevelOuter = 11,
 	BuiltInTessLevelInner = 12, BuiltInTessCoord = 13, BuiltInWorkgroupId = 26, BuiltInLocalInvocationId = 27,
 	BuiltInGlobalInvocationId = 28, BuiltInLocalInvocationIndex = 29,
@@ -93,7 +93,7 @@ enum : u32 { ExecVertex = 0, ExecTessControl = 1, ExecTessEvaluation = 2, ExecFr
 enum : u32
 {
 	ModeSpacingEqual = 1, ModeSpacingFractionalEven = 2, ModeSpacingFractionalOdd = 3, ModeVertexOrderCw = 4,
-	ModeVertexOrderCcw = 5, ModeOriginUpperLeft = 7, ModePointMode = 10, ModeTriangles = 22, ModeQuads = 24,
+	ModeVertexOrderCcw = 5, ModeOriginUpperLeft = 7, ModePointMode = 10, ModeDepthReplacing = 12, ModeDepthGreater = 14, ModeDepthLess = 15, ModeTriangles = 22, ModeQuads = 24,
 	ModeIsolines = 25, ModeOutputVertices = 26, ModeLocalSize = 17,
 };
 // SPIR-V scopes and memory semantics (compute)
@@ -120,7 +120,7 @@ enum : u32
 	OP_DCL_TEMPS = 104, OP_DCL_INDEXABLE_TEMP = 105, OP_DCL_GLOBAL_FLAGS = 106,
 	// shader model 4.1 and 5 (Ghosts)
 	OP_FTOU = 28, OP_LOD = 108, OP_DERIV_RTX_COARSE = 122, OP_DERIV_RTX_FINE = 123, OP_DERIV_RTY_COARSE = 124,
-	OP_DERIV_RTY_FINE = 125, OP_F32TOF16 = 130, OP_F16TOF32 = 131, OP_UBFE = 138, OP_BFI = 140,
+	OP_DERIV_RTY_FINE = 125, OP_RCP = 129, OP_F32TOF16 = 130, OP_F16TOF32 = 131, OP_UBFE = 138, OP_BFI = 140,
 	// hull and domain shaders
 	OP_HS_DECLS = 113, OP_HS_CONTROL_POINT_PHASE = 114, OP_HS_FORK_PHASE = 115, OP_HS_JOIN_PHASE = 116,
 	OP_DCL_INPUT_CONTROL_POINT_COUNT = 147, OP_DCL_OUTPUT_CONTROL_POINT_COUNT = 148, OP_DCL_TESS_DOMAIN = 149,
@@ -140,7 +140,8 @@ enum : u32
 {
 	OT_TEMP = 0, OT_INPUT = 1, OT_OUTPUT = 2, OT_INDEXABLE_TEMP = 3, OT_IMMEDIATE32 = 4, OT_SAMPLER = 6,
 	OT_RESOURCE = 7, OT_CONSTANT_BUFFER = 8, OT_IMMEDIATE_CONSTANT_BUFFER = 9, OT_NULL = 13,
-	OT_OUTPUT_COVERAGE_MASK = 15,
+	OT_OUTPUT_DEPTH = 12, OT_OUTPUT_COVERAGE_MASK = 15, OT_OUTPUT_DEPTH_GREATER_EQUAL = 38,
+	OT_OUTPUT_DEPTH_LESS_EQUAL = 39,
 	OT_INPUT_PRIMITIVEID = 11, OT_OUTPUT_CONTROL_POINT_ID = 22, OT_INPUT_FORK_INSTANCE_ID = 23,
 	OT_INPUT_JOIN_INSTANCE_ID = 24, OT_INPUT_CONTROL_POINT = 25, OT_OUTPUT_CONTROL_POINT = 26,
 	OT_INPUT_PATCH_CONSTANT = 27, OT_INPUT_DOMAIN_POINT = 28,
@@ -278,6 +279,9 @@ struct Compiler
 	bool vertex, pixel, hull, domain;  // the stage
 	bool derivativeControl, imageQuery, drawParameters, tessellation;  // capabilities the module needs
 	u32 sampleMaskVar;  // oMask: Output int[1], BuiltIn SampleMask
+	u32 fragDepthVar;   // oDepth: Output float, BuiltIn FragDepth
+	u32 depthBound;     // oDepthGE / oDepthLE: OT_OUTPUT_DEPTH_GREATER_EQUAL or _LESS_EQUAL; 0 for oDepth
+	u32 depthCoordVar;  // the FragCoord the bound is read from
 	u32 tempCount;
 	u32 tempVar[MAX_TEMPS];
 	struct { u32 var, size; } indexable[MAX_INDEXABLE];
@@ -861,6 +865,31 @@ struct Compiler
 
 	bool Write(const Instruction &in, const Operand &dest, Value v)
 	{
+		if (dest.type == OT_OUTPUT_DEPTH || dest.type == OT_OUTPUT_DEPTH_GREATER_EQUAL ||
+			dest.type == OT_OUTPUT_DEPTH_LESS_EQUAL)
+		{
+			if (!fragDepthVar || dest.type != (depthBound ? depthBound : u32(OT_OUTPUT_DEPTH)))
+				return Fail("undeclared oDepth", in.offset);
+			v = Cast(v, T_FLOAT);
+			if (v.count > 1)
+			{
+				const u32 first = NewId();
+				Emit(body, OpCompositeExtract, Scalar(T_FLOAT), first, v.id, 0);
+				v = {first, T_FLOAT, 1};
+			}
+			if (in.saturate)
+				v = Saturate(v);
+			if (depthBound)
+			{
+				// conservative depth: a value on the wrong side of the interpolated depth is clamped to it
+				const u32 coord = NewId(), z = NewId();
+				Emit(body, OpLoad, Type(T_FLOAT, 4), coord, depthCoordVar);
+				Emit(body, OpCompositeExtract, Scalar(T_FLOAT), z, coord, 2);
+				v = Ext(depthBound == OT_OUTPUT_DEPTH_LESS_EQUAL ? GlslNMin : GlslNMax, T_FLOAT, 1, v.id, z);
+			}
+			Emit(body, OpStore, fragDepthVar, v.id);
+			return true;
+		}
 		if (dest.type == OT_OUTPUT_COVERAGE_MASK)
 		{
 			if (!sampleMaskVar)
@@ -886,6 +915,7 @@ struct Compiler
 		if (in.saturate)
 			v = Saturate(Cast(v, T_FLOAT));
 		u32 variable = 0;
+		u32 outside = 0;  // an indexable temp written at a computed index: whether it was outside the array
 		BaseType type = T_UINT;
 		const u32 reg = dest.index[0].immediate;
 		if (dest.type == OT_TEMP)
@@ -922,11 +952,19 @@ struct Compiler
 		{
 			if (reg >= MAX_INDEXABLE || !indexable[reg].var || dest.dimension != 2)
 				return Fail("undeclared indexable temp", in.offset);
-			if (dest.index[1].relative >= 0)
-				return Fail("indexable temp written at a computed index", in.offset);
-			if (dest.index[1].immediate >= indexable[reg].size)
+			const u32 size = indexable[reg].size;
+			if (dest.index[1].relative < 0 && dest.index[1].immediate >= size)
 				return Fail("constant index outside the array", in.offset);
-			const Value index = Index(in, dest, 1);
+			Value index = Index(in, dest, 1);
+			if (dest.index[1].relative >= 0)
+			{
+				// a computed index can be anything at run time: a write outside the array is dropped (as a read there
+				// is zero, Element): the index is clamped and the element written back unchanged when it was outside
+				const Value asUint = Cast(index, T_UINT);
+				outside = NewId();
+				Emit(body, OpUGreaterThanEqual, Scalar(T_BOOL), outside, asUint.id, Constant(T_UINT, size));
+				index = Ext(GlslUMin, T_UINT, 1, asUint.id, Constant(T_UINT, size - 1));
+			}
 			variable = NewId();
 			Emit(body, OpAccessChain, Pointer(ScFunction, Type(T_UINT, 4)), variable, indexable[reg].var, index.id);
 		}
@@ -937,10 +975,15 @@ struct Compiler
 			v = Splat(v, count);
 		if (v.count != count)
 			return Fail("internal: value width differs from the write mask", in.offset);
+		u32 previous = 0;  // the register as it was, when the write may leave it so
+		if (mask != 0xF || outside)
+		{
+			previous = NewId();
+			Emit(body, OpLoad, Type(type, 4), previous, variable);
+		}
 		if (mask != 0xF)
 		{
-			const u32 old = NewId();
-			Emit(body, OpLoad, Type(type, 4), old, variable);
+			const u32 old = previous;
 			const u32 merged = NewId();
 			if (count == 1)
 			{
@@ -961,6 +1004,12 @@ struct Compiler
 					Push(body, (mask & (1u << i)) ? 4 + next++ : i);
 			}
 			v.id = merged;
+		}
+		if (outside)
+		{
+			const u32 kept = NewId();
+			Emit(body, OpSelect, Type(type, 4), kept, outside, previous, v.id);
+			v.id = kept;
 		}
 		Emit(body, OpStore, variable, v.id);
 		return true;
@@ -1193,6 +1242,25 @@ struct Compiler
 		Emit(globals, OpTypeArray, array, Scalar(T_INT), Constant(T_UINT, 1));
 		sampleMaskVar = Global(ScOutput, array);
 		Emit(decorations, OpDecorate, sampleMaskVar, DecBuiltIn, BuiltInSampleMask);
+		return true;
+	}
+
+	// oDepth: the pixel's depth, replacing the interpolated one (the pipeline clamps it to the viewport's depth range,
+	// as Direct3D does: ShaderInterface::writesDepth). oDepthGE / oDepthLE (type: the operand type) promise a value on
+	// one side of the interpolated depth; Direct3D clamps one that isn't to the interpolated depth.
+	bool DeclareDepth(u32 type)
+	{
+		if (fragDepthVar)
+			return Fail("oDepth declared twice", 0);
+		fragDepthVar = Global(ScOutput, Scalar(T_FLOAT));
+		Emit(decorations, OpDecorate, fragDepthVar, DecBuiltIn, BuiltInFragDepth);
+		if (type != OT_OUTPUT_DEPTH)
+		{
+			depthBound = type;
+			depthCoordVar = Global(ScInput, Type(T_FLOAT, 4));
+			Emit(decorations, OpDecorate, depthCoordVar, DecBuiltIn, BuiltInFragCoord);
+		}
+		iface.writesDepth = true;
 		return true;
 	}
 
@@ -2397,6 +2465,16 @@ struct Compiler
 				Emit(decorations, OpDecorate, id, DecNoContraction);
 			return Write(in, dest, {id, T_FLOAT, 1});
 		}
+		case OP_RCP:
+		{
+			// 1 / x: Direct3D allows 1 ULP (rcp(+-0) = +-inf, rcp(+-inf) = +-0)
+			if (!Needs(in, 2))
+				return false;
+			if (!n)
+				return true;
+			const Value one = {Splat(T_FLOAT, n, 0x3F800000u), T_FLOAT, u8(n)};
+			return Write(in, dest, Binary(OpFDiv, T_FLOAT, one, Source(in, 1, T_FLOAT), true));
+		}
 		case OP_SQRT: case OP_RSQ: case OP_EXP: case OP_LOG: case OP_FRC: case OP_ROUND_NE: case OP_ROUND_NI:
 		case OP_ROUND_PI: case OP_ROUND_Z:
 		{
@@ -3238,6 +3316,12 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 				c->DeclareCoverageMask();
 				break;
 			}
+			if (!input && c->pixel && o.dimension == 0 && (o.type == OT_OUTPUT_DEPTH ||
+				o.type == OT_OUTPUT_DEPTH_GREATER_EQUAL || o.type == OT_OUTPUT_DEPTH_LESS_EQUAL))
+			{
+				c->DeclareDepth(o.type);
+				break;
+			}
 			if (o.type != (input ? OT_INPUT : OT_OUTPUT) || o.dimension != 1)
 			{
 				c->Fail("input or output declaration operand", offset);
@@ -3321,6 +3405,10 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		Push(out, c->interfaceIds[i]);
 	if (c->pixel)
 		Emit(out, OpExecutionMode, entry, ModeOriginUpperLeft);
+	if (c->fragDepthVar)
+		Emit(out, OpExecutionMode, entry, ModeDepthReplacing);
+	if (c->depthBound)
+		Emit(out, OpExecutionMode, entry, c->depthBound == OT_OUTPUT_DEPTH_LESS_EQUAL ? ModeDepthLess : ModeDepthGreater);
 	if (c->compute)
 		Emit(out, OpExecutionMode, entry, ModeLocalSize, c->iface.threadGroup[0], c->iface.threadGroup[1],
 		     c->iface.threadGroup[2]);

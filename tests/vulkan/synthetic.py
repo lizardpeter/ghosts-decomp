@@ -6,8 +6,9 @@
 
 The game's shaders exercise most conversions on random inputs (tests/vulkan/test_shaders.py over the extracted
 shaders), but a few cases never show there: the game's `bfi` only inserts values that fit, its `oMask` comes from an
-alpha dither that random inputs always discard, its coarse derivatives feed only that dither, and `lod`'s result is
-used in ways that hide a swapped component; its hull shaders give equal factors to most edges, never exceed their
+alpha dither that random inputs always discard, its coarse derivatives feed only that dither, `lod`'s result is
+used in ways that hide a swapped component, its `rcp`s never see a zero or an infinity, and its indexable temps
+written at a computed index (compute shaders) never see an index outside the array; its hull shaders give equal factors to most edges, never exceed their
 declared maximum and read raw buffers without a swizzle. Each shader here puts one of those straight into its
 outputs, where the comparison sees it. They are generated, not game data, so CI runs them.
 
@@ -23,13 +24,13 @@ import sys
 from pathlib import Path
 
 # opcodes
-ADD, FTOU, ITOF, LT, MAD, MOV, MOVC, MUL, RET = 0, 28, 43, 49, 50, 54, 55, 56, 62
-DCL_RESOURCE, DCL_SAMPLER, DCL_INPUT_PS, DCL_OUTPUT, DCL_TEMPS = 88, 90, 98, 101, 104
+ADD, AND, FTOU, ITOF, LT, MAD, MOV, MOVC, MUL, RET = 0, 1, 28, 43, 49, 50, 54, 55, 56, 62
+DCL_RESOURCE, DCL_SAMPLER, DCL_INPUT_PS, DCL_OUTPUT, DCL_TEMPS, DCL_INDEXABLE_TEMP = 88, 90, 98, 101, 104, 105
 LOD = 108
 DERIV_RTX_COARSE, DERIV_RTX_FINE, DERIV_RTY_COARSE, DERIV_RTY_FINE = 122, 123, 124, 125
-F32TOF16, F16TOF32, UBFE, BFI = 130, 131, 138, 140
+RCP, F32TOF16, F16TOF32, UBFE, BFI = 129, 130, 131, 138, 140
 # operand types
-TEMP, INPUT, OUTPUT, IMM32, SAMPLER, RESOURCE, COVERAGE = 0, 1, 2, 4, 6, 7, 15
+TEMP, INPUT, OUTPUT, INDEXABLE_TEMP, IMM32, SAMPLER, RESOURCE, COVERAGE = 0, 1, 2, 3, 4, 6, 7, 15
 
 
 def op(opcode, *operands, extra=0):
@@ -57,7 +58,18 @@ def v(i, s="xyzw"): return reg(INPUT, i, swizzle=s)
 def o(i, m=0xF): return reg(OUTPUT, i, m)
 
 
-def shader(code, inputs=(1,), outputs=(0,), temps=2, coverage=False, texture=False):
+def x(array, element, mask=0xF, swizzle=None, relative=None):
+    """x<array>[element]: an indexable temp element, at element + r<relative[0]>.<relative[1]> when `relative` is given."""
+    sel = (0, mask) if swizzle is None else (1, sum("xyzw".index(c) << (2 * k) for k, c in enumerate(swizzle)))
+    token = 2 | sel[0] << 2 | sel[1] << 4 | INDEXABLE_TEMP << 12 | 2 << 20
+    if relative is None:
+        return [token, array, element]
+    temp, component = relative
+    rel = [2 | 2 << 2 | "xyzw".index(component) << 4 | TEMP << 12 | 1 << 20, temp]
+    return [token | 3 << 25, array, element, *rel]  # immediate plus relative
+
+
+def shader(code, inputs=(1,), outputs=(0,), temps=2, coverage=False, texture=False, indexable=()):
     decls = []
     if texture:
         decls += op(DCL_SAMPLER, [0 | SAMPLER << 12 | 1 << 20, 0])
@@ -69,6 +81,8 @@ def shader(code, inputs=(1,), outputs=(0,), temps=2, coverage=False, texture=Fal
     if coverage:
         decls += op(DCL_OUTPUT, [1 | COVERAGE << 12])
     decls += op(DCL_TEMPS, [temps])
+    for i, count in enumerate(indexable):
+        decls += op(DCL_INDEXABLE_TEMP, [i], [count], [4])
     tokens = [0 << 16 | 5 << 4 | 0, 0, *decls, *code, *op(RET)]  # ps_5_0
     tokens[1] = len(tokens)
     shex = struct.pack(f"<{len(tokens)}I", *tokens)
@@ -109,6 +123,22 @@ SHADERS = {
         + op(F32TOF16, o(2), imm(-6e-8, 1e-40, 2.0 ** -14 * 0.99, -0.0))
         + op(F16TOF32, o(3), v(1)) + op(F16TOF32, r(1), imm(0x7BFF, 0x8001, 0x3555, 0x0400)) + op(ADD, o(4), rs(1), rs(1)),
         outputs=(0, 1, 2, 3, 4)),
+    # rcp of the input and of the edges: +-0 (+-infinity), +-infinity (+-0), a float denormal (flushed: infinity)
+    "reciprocal": shader(
+        op(RCP, o(0), v(1)) + op(RCP, o(1), imm(0.0, -0.0, float("inf"), float("-inf")))
+        + op(RCP, o(2), imm(1e-40, 3.0, -0.75, 2.0 ** 126)),
+        outputs=(0, 1, 2)),
+    # indexable temp writes at computed indices, 0..7 into an array of 4 (the game's subdivision compute shaders):
+    # one inside is written, one outside dropped (Direct3D) and the array left as it was; a whole register and a
+    # masked one, the second at the index plus an immediate
+    "indexed_writes": shader(
+        op(MUL, r(0), v(1), imm(1024.0, 1024.0, 1024.0, 1024.0)) + op(FTOU, r(0), rs(0))
+        + op(AND, r(0), rs(0), imm(7, 7, 7, 7))
+        + sum((op(MOV, x(0, k), imm(0.5 + k, 0.25 - k, 2.0 * k, -1.0)) for k in range(4)), [])
+        + op(MOV, x(0, 0, relative=(0, "x")), v(1))
+        + op(MOV, x(0, 1, 0b1010, relative=(0, "y")), imm(7.0, 8.0, 9.0, 10.0))
+        + sum((op(MOV, o(k), x(0, k, swizzle="xyzw")) for k in range(4)), []),
+        outputs=(0, 1, 2, 3), indexable=(4,)),
 }
 
 

@@ -6,7 +6,8 @@ Vulkan shader tests (docs/vulkan.md, "Shaders").
 
 Each zone is walked with every asset loader tools/fastfile has (tools/fastfile/image.py's walk_images), and every
 technique set it holds (asset type 12, not a reference into another zone) is read with
-tools/fastfile/material.py. Each shader is written once as OUT_DIR/<stage>_<sha1>.dxbc; OUT_DIR/shaders.tsv lists
+tools/fastfile/material.py, as is every compute shader asset (type 6: code_post_gfx_mp's, loaded by name at
+start-up by 14063B250). Each shader is written once as OUT_DIR/<stage>_<sha1>.dxbc; OUT_DIR/shaders.tsv lists
 the shader names and the zones each was found in.
 
 The shaders are game data: OUT_DIR belongs outside the repository (e.g. .work/shaders), never in it or in CI.
@@ -21,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fastfile"))
 import image  # noqa: E402
 import material  # noqa: E402
 
+ASSET_TYPE_COMPUTESHADER = 0x06  # tools/fastfile/iw6ff.py: 0x20 bytes, the same layout as a hull shader's
+
 
 def shaders_of(path):
     """(stage, name, program) for each shader of each technique set the zone defines."""
@@ -32,6 +35,12 @@ def shaders_of(path):
         ts = material.read_techset(s, a.header)
         for sh in material.iter_shaders(ts):
             yield sh["stage"], sh["name"], sh["program"]
+    for a in assets:
+        if a.type != ASSET_TYPE_COMPUTESHADER or not a.header:
+            continue
+        sh = material.read_shader(s, a.header, "compute")
+        if sh["program"]:
+            yield "compute", sh["name"], sh["program"]
 
 
 def main():

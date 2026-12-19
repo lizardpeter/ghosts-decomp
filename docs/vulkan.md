@@ -85,6 +85,14 @@ shaders: the `SHEX` chunk, extended opcode tokens, `ftou`, `lod`, coarse and fin
 shifts and masks: SPIR-V's bit-field instructions leave the cases past bit 31 undefined), `SV_InstanceID`
 (`InstanceIndex - BaseInstance`), `oMask`, and 2D array textures.
 
+`patch_code_post_gfx` (the update's replacement post effects, which the table above doesn't count) adds 12 pixel and
+4 vertex shaders of its own. Four needed more: the motion blur depth masks write `oDepth` and SMAA's edge detection
+`oDepthLE` (conservative depth), and two use `rcp`. `oDepth` is `FragDepth` with `DepthReplacing`, clamped by the
+pipeline to the viewport's depth range as Direct3D does (depth clamp always on, the clip kept apart with
+`VK_EXT_depth_clip_enable`); `oDepthLE` / `oDepthGE` add `DepthLess` / `DepthGreater` and clamp a value on the wrong
+side of the interpolated depth to it, as Direct3D does. `tests/vulkan/test_engine.cpp depth` checks all of it with
+occlusion counts; the 16 agree with the reference on their colour outputs.
+
 ### Hull and domain shaders
 
 Ghosts tessellates displaced and subdivided surfaces: 429 triangle hull shaders from one family (three control points
@@ -254,9 +262,13 @@ Known gaps, each to close before switch-over:
   subdivision, `subdiv.hlsl`, `r_subdiv`, on by default; 38 in `code_post_gfx_mp`, 31 more in `patch_code_post_gfx`,
   loaded by name at start-up by 14063B250) now convert: `cs_5_0` with raw and structured buffers on t and u registers,
   thread group shared memory, the thread ids, `sync`, the atomics, `bufinfo` and the integer instructions compute code
-  uses (below). The game's own compute shaders haven't been converted or run yet: they are in those zones, which this
-  session couldn't reach (`tools/shaders/extract.py`, then the same comparison as the other stages). Typed UAVs and
-  append / consume counters are refused by name if a shader uses them.
+  uses (below). `tools/shaders/extract.py` takes them out of the zones with the technique sets: 38 distinct programs
+  (the patch zone's 31 are copies of the base zone's). 35 compile and pass `spirv-val`; the subdivision shaders
+  write indexable temps at computed indices (a write outside the array is dropped, as Direct3D does: checked by
+  `tests/vulkan/synthetic.py`'s `indexed_writes`). The other 3, `cs_bsp_tessfactors.hlsl`, use a typed UAV
+  (`RWBuffer<uint>`) and are refused by name; the PC executable never names them (its strings list the other 35)
+  and creates only raw and structured UAVs, so they are console code. Not yet done: running the 35 against a
+  reference, as the other stages are (`tools/shaders/sm4.py` doesn't interpret compute shaders yet).
 - **The boundary grew.** The map first covered only the renderer's main address ranges; reading what lies outside
   them found more device-layer code reached in ordinary frames: the compute command helpers (1401AC0F0-1401ACDD0),
   the texture memory accounting every image creation and release goes through (1401AFEA0), hull shader constant

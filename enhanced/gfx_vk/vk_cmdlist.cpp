@@ -69,7 +69,7 @@ struct RenamedConstants
 
 enum
 {
-	RENAMED_CONSTANTS = 32,
+	RENAMED_CONSTANTS = 64,  // the engine maps a handful of dynamic constant buffers per context in a frame
 };
 
 struct GfxVkCmdList
