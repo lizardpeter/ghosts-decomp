@@ -30,9 +30,10 @@ UADDC USUBB COUNTBITS FIRSTBIT_HI FIRSTBIT_LO FIRSTBIT_SHI UBFE IBFE BFI BFREV S
 DCL_FUNCTION_TABLE DCL_INTERFACE DCL_INPUT_CONTROL_POINT_COUNT DCL_OUTPUT_CONTROL_POINT_COUNT DCL_TESS_DOMAIN
 DCL_TESS_PARTITIONING DCL_TESS_OUTPUT_PRIMITIVE DCL_HS_MAX_TESSFACTOR DCL_HS_FORK_PHASE_INSTANCE_COUNT
 DCL_HS_JOIN_PHASE_INSTANCE_COUNT DCL_THREAD_GROUP DCL_UAV_TYPED DCL_UAV_RAW DCL_UAV_STRUCTURED DCL_TGSM_RAW
-DCL_TGSM_STRUCTURED DCL_RESOURCE_RAW DCL_RESOURCE_STRUCTURED LD_UAV_TYPED STORE_UAV_TYPED LD_RAW""".split()
+DCL_TGSM_STRUCTURED DCL_RESOURCE_RAW DCL_RESOURCE_STRUCTURED LD_UAV_TYPED STORE_UAV_TYPED LD_RAW STORE_RAW
+LD_STRUCTURED STORE_STRUCTURED""".split()
 assert OPCODES.index("DERIV_RTX_COARSE") == 122 and OPCODES.index("BFI") == 140
-assert OPCODES.index("DCL_INPUT_CONTROL_POINT_COUNT") == 147 and OPCODES.index("LD_RAW") == 165
+assert OPCODES.index("DCL_INPUT_CONTROL_POINT_COUNT") == 147 and OPCODES.index("STORE_STRUCTURED") == 168
 OPERAND_TYPES = """TEMP INPUT OUTPUT INDEXABLE_TEMP IMMEDIATE32 IMMEDIATE64 SAMPLER RESOURCE CONSTANT_BUFFER
 IMMEDIATE_CONSTANT_BUFFER LABEL INPUT_PRIMITIVEID OUTPUT_DEPTH NULL RASTERIZER OUTPUT_COVERAGE_MASK STREAM FUNCTION_BODY
 FUNCTION_TABLE INTERFACE FUNCTION_INPUT FUNCTION_OUTPUT OUTPUT_CONTROL_POINT_ID INPUT_FORK_INSTANCE_ID
@@ -42,6 +43,8 @@ INPUT_COVERAGE_MASK INPUT_THREAD_ID_IN_GROUP_FLATTENED INPUT_GS_INSTANCE_ID OUTP
 OUTPUT_DEPTH_LESS_EQUAL CYCLE_COUNTER""".split()
 assert OPERAND_TYPES.index("INPUT_DOMAIN_POINT") == 28 and OPERAND_TYPES.index("OUTPUT_DEPTH_LESS_EQUAL") == 39
 DEPTH_OUTPUTS = {"OUTPUT_DEPTH", "OUTPUT_DEPTH_GREATER_EQUAL", "OUTPUT_DEPTH_LESS_EQUAL"}
+COMPUTE_INPUTS = ("INPUT_THREAD_ID", "INPUT_THREAD_GROUP_ID", "INPUT_THREAD_ID_IN_GROUP",
+                  "INPUT_THREAD_ID_IN_GROUP_FLATTENED")
 NAMED_DECLARATIONS = {"DCL_INPUT_SGV", "DCL_INPUT_SIV", "DCL_INPUT_PS_SGV", "DCL_INPUT_PS_SIV", "DCL_OUTPUT_SGV",
                       "DCL_OUTPUT_SIV"}
 OPERAND_DECLARATIONS = NAMED_DECLARATIONS | {"DCL_INPUT", "DCL_INPUT_PS", "DCL_OUTPUT", "DCL_RESOURCE", "DCL_SAMPLER",
@@ -163,8 +166,8 @@ class Phase:
 
 
 class Shader(Phase):
-    """A decoded vertex, pixel, hull or domain shader: declarations and code. A hull shader's code is in its phases
-    (self.phases); the others' in the shader itself."""
+    """A decoded vertex, pixel, hull, domain or compute shader: declarations and code. A hull shader's code is in its
+    phases (self.phases); the others' in the shader itself."""
 
     def __init__(self, dxbc: bytes):
         c = chunks(dxbc)
@@ -172,10 +175,10 @@ class Shader(Phase):
         if code is None:
             raise Unsupported("no SHEX or SHDR chunk")
         t = struct.unpack(f"<{len(code) // 4}I", code)
-        self.stage = {0: "ps", 1: "vs", 3: "hs", 4: "ds"}.get(t[0] >> 16)
+        self.stage = {0: "ps", 1: "vs", 3: "hs", 4: "ds", 5: "cs"}.get(t[0] >> 16)
         major = t[0] >> 4 & 0xF
-        if self.stage is None or major not in (4, 5) or (self.stage in ("hs", "ds") and major != 5):
-            raise Unsupported("not a vertex, pixel, hull or domain shader of shader model 4 or 5")
+        if self.stage is None or major not in (4, 5) or (self.stage in ("hs", "ds", "cs") and major != 5):
+            raise Unsupported("not a vertex, pixel, hull, domain or compute shader of shader model 4 or 5")
         super().__init__("main")
         self.inputs = signature(c[b"ISGN"]) if b"ISGN" in c else []
         self.outputs = signature(c[b"OSGN"]) if b"OSGN" in c else []
@@ -190,6 +193,10 @@ class Shader(Phase):
         self.cp_output_regs = {}     # hull: output control point register -> mask written by the control point phase
         self.patch_regs = {}         # hull: patch constant register -> mask (factors not counted); domain: read
         self.raw_buffers = set()
+        self.structured = {}     # t register -> stride (StructuredBuffer)
+        self.uavs = {}           # compute: u register -> stride (0: RWByteAddressBuffer)
+        self.thread_group = None  # compute: (x, y, z)
+        self.thread_inputs = set()  # compute: the thread id operand types declared
         self.reads_primitive_id = False
         self.constant_buffers = {}
         self.textures = {}       # reg -> dimension
@@ -284,6 +291,20 @@ class Shader(Phase):
             target.instances = t[i + 1]
         elif name == "DCL_RESOURCE_RAW":
             self.raw_buffers.add(ins.operands[0].indices[0][0])
+        elif self.stage == "cs" and name == "DCL_THREAD_GROUP":
+            self.thread_group = tuple(t[i + 1:i + 4])
+        elif self.stage == "cs" and name in ("DCL_UAV_RAW", "DCL_UAV_STRUCTURED"):
+            if token >> 23 & 1:
+                raise Unsupported("an append / consume counter")
+            self.uavs[t[i + 2]] = t[i + 3] if name == "DCL_UAV_STRUCTURED" else 0
+        elif self.stage == "cs" and name == "DCL_RESOURCE_STRUCTURED":
+            self.raw_buffers.add(t[i + 2])
+            self.structured[t[i + 2]] = t[i + 3]
+        elif self.stage == "cs" and name == "DCL_INPUT":
+            o = ins.operands[0]
+            if o.type not in COMPUTE_INPUTS:
+                raise Unsupported(f"compute shader input {o.type}")
+            self.thread_inputs.add(o.type)
         elif tess and name in ("DCL_INPUT", "DCL_INPUT_SIV", "DCL_INPUT_SGV"):
             o = ins.operands[0]
             if o.type in ("INPUT_CONTROL_POINT", "INPUT") and len(o.indices) == 2:
@@ -377,9 +398,13 @@ class Interpreter:
         "cp_out" the hull shader's output control points (fork and join phases); "patch" {register: uint32 [4]}
         patch constants (domain shader; join phase); "domain" float32 [P, 3] the domain points; "primitive" the
         patch's primitive id; "instance" the fork or join instance; "raw" {register: uint32 array} raw buffers. In
-        a control point phase lane i is output control point i."""
+        a control point phase lane i is output control point i. Compute shaders: below."""
         s, p, P = self.s, self.p, self.P
         self.tess = tess or {}
+        # compute: tess["raw"] {t register: uint32 words}, tess["uav"] {u register: uint32 words, written in place},
+        # tess["threads"] {thread id operand type: uint32 [P, 4]}; lane i is thread i of the dispatch
+        self.uav_reads, self.uav_writers, self.uav_conflicts, self.uav_log = {}, {}, {}, {}
+        self.racy, self.tainted, self.steps = False, {}, 0
         self.temps = np.zeros((P, max(p.temps, 1), 4), dtype=np.uint32)
         self.indexable = {r: np.zeros((P, n, 4), dtype=np.uint32) for r, n in p.indexable.items()}
         self.inputs = {r: np.ascontiguousarray(v).view(np.uint32).reshape(P, 4) for r, v in inputs.items()}
@@ -398,6 +423,7 @@ class Interpreter:
         with np.errstate(all="ignore"):
             while pc < len(p.code):
                 steps += 1
+                self.steps = steps
                 if steps > 1_000_000:
                     raise Unsupported("shader does not terminate on these inputs")
                 pc = self._step(p.code[pc], pc)
@@ -419,6 +445,64 @@ class Interpreter:
             return np.full(self.P, imm, dtype=np.int64)
         return imm + self._read(rel, rel.leading(1)).view(np.int32)[:, 0].astype(np.int64)
 
+    # ---- compute: buffers ----
+    def _buffer(self, o):
+        """(uint32 words, is a UAV) of a t or u register operand."""
+        reg = o.indices[0][0]
+        if o.type == "UNORDERED_ACCESS_VIEW":
+            return self.tess["uav"][reg], True
+        if o.type == "RESOURCE":
+            return self.tess["raw"][reg], False
+        raise Unsupported(f"buffer operand {o.type}")
+
+    def _first_word(self, ins, res, k, structured):
+        """int64 [P]: the first word an access reaches (byte address / 4)."""
+        if structured:
+            stride = self.s.uavs[res.indices[0][0]] if res.type == "UNORDERED_ACCESS_VIEW" else \
+                self.s.structured[res.indices[0][0]]
+            index = self._read(ins.operands[k], ins.operands[k].leading(1))[:, 0].astype(np.int64)
+            offset = self._read(ins.operands[k + 1], ins.operands[k + 1].leading(1))[:, 0].astype(np.int64)
+            bytes_ = (index * stride + offset) & 0xFFFFFFFF
+        else:
+            bytes_ = self._read(ins.operands[k], ins.operands[k].leading(1))[:, 0].astype(np.int64)
+        return bytes_ >> 2
+
+    def _uav_read(self, reg, idx, lanes):
+        """Threads run in no order Direct3D defines: a thread that reads a UAV word another thread writes (before or
+        after, in the reference's order) may see another value on the device, so everything it writes from that read
+        on is undefined (self.tainted: lane -> the step of its first such read)."""
+        reads = self.uav_reads.setdefault(reg, {})
+        writers = self.uav_writers.setdefault(reg, {})
+        for lane in np.nonzero(lanes)[0]:
+            lane, w = int(lane), int(idx[lane])
+            if w in writers and writers[w][0] != lane:
+                self._taint(lane, self.steps)
+            reads.setdefault(w, {}).setdefault(lane, self.steps)
+
+    def _taint(self, lane, step):
+        self.racy = True
+        self.tainted[lane] = min(self.tainted.get(lane, step), step)
+
+    def _uav_write(self, reg, word, lane, value):
+        writers = self.uav_writers.setdefault(reg, {})
+        for reader, step in self.uav_reads.get(reg, {}).get(word, {}).items():
+            if reader != lane:
+                self._taint(reader, step)
+        if word in writers and writers[word][0] != lane and writers[word][1] != value:
+            self.uav_conflicts.setdefault(reg, set()).add(word)  # two threads, two values: either may stay
+        writers[word] = (lane, value)
+        self.uav_log.setdefault(reg, {}).setdefault(word, []).append((lane, self.steps))
+        self.tess["uav"][reg][word] = value
+
+    def undefined_words(self, reg):
+        """The UAV words whose final value the device may give otherwise: written by two threads with different
+        values, or by a thread after it read what another thread writes."""
+        out = set(self.uav_conflicts.get(reg, ()))
+        for word, log in self.uav_log.get(reg, {}).items():
+            if any(lane in self.tainted and step >= self.tainted[lane] for lane, step in log):
+                out.add(word)
+        return out
+
     def _whole(self, o):
         P = self.P
         t = o.type
@@ -436,6 +520,8 @@ class Interpreter:
             return self.inputs[o.indices[0][0]]
         if t == "INPUT_PATCH_CONSTANT":
             return np.tile(self.tess["patch"][o.indices[0][0]], (P, 1))
+        if t in COMPUTE_INPUTS:
+            return self.tess["threads"][t]
         if t == "INPUT_DOMAIN_POINT":
             d = np.zeros((P, 4), dtype=np.float32)
             d[:, :3] = self.tess["domain"]
@@ -462,7 +548,8 @@ class Interpreter:
             arr = self.indexable[o.indices[0][0]]
             idx = self._index(o.indices[1])
             ok = (idx >= 0) & (idx < arr.shape[1])
-            out = np.full((P, 4), 0x7FC00000, dtype=np.uint32)  # out of range: undefined in Direct3D
+            # out of range: undefined in Direct3D (the variant reads 0, so a result that depends on it isn't compared)
+            out = np.full((P, 4), 0 if self.variant else 0x7FC00000, dtype=np.uint32)
             lanes = np.nonzero(ok)[0]
             out[lanes] = arr[lanes, idx[lanes]]
             return out
@@ -733,18 +820,48 @@ class Interpreter:
             self._write(ins, d, self._src(ins, 1).view(np.int32).astype(f32))
         elif n == "UTOF":
             self._write(ins, d, self._src(ins, 1).astype(f32))
-        elif n == "LD_RAW":
+        elif n in ("LD_RAW", "LD_STRUCTURED"):
             # the words at address / 4 + c, c the resource swizzle's component for each written component; a word
-            # past the buffer's end reads 0
-            buf = self.tess["raw"][ops[2].indices[0][0]]
-            base = self._read(ops[1], ops[1].leading(1))[:, 0].astype(np.int64) >> 2
-            comps = ops[2].comps_for_mask(d.dest_mask())
+            # past the buffer's end reads 0. Structured: address = index * stride + byte offset (two operands)
+            res = ops[3] if n == "LD_STRUCTURED" else ops[2]
+            buf, uav = self._buffer(res)
+            base = self._first_word(ins, res, 1, n == "LD_STRUCTURED")
+            comps = res.comps_for_mask(d.dest_mask())
             r = np.zeros((P, len(comps)), dtype=np.uint32)
+            lanes = self._active()
             for k, c in enumerate(comps):
                 idx = base + c
                 ok = idx < len(buf)
                 r[ok, k] = buf[idx[ok]]
+                if uav:
+                    self._uav_read(res.indices[0][0], idx, ok & lanes)
             self._write(ins, d, r)
+        elif n in ("STORE_RAW", "STORE_STRUCTURED"):
+            # word address / 4 + i for each component i in the mask, the value's components in order; a word past
+            # the end is not written. Two threads writing different values to one word: the order is the device's
+            buf, uav = self._buffer(d)
+            if not uav:
+                raise Unsupported("a store to a buffer that isn't a UAV")
+            structured = n == "STORE_STRUCTURED"
+            base = self._first_word(ins, d, 1, structured)
+            value = self._src(ins, 3 if structured else 2)
+            reg, lanes = d.indices[0][0], np.nonzero(self._active())[0]
+            for k, i in enumerate(c for c in range(4) if d.dest_mask() >> c & 1):
+                idx = base + i
+                for lane in lanes:
+                    if idx[lane] < len(buf):
+                        self._uav_write(reg, int(idx[lane]), int(lane), value[lane, k])
+        elif n == "UDIV":
+            # quotient and remainder; by 0 both are 0xFFFFFFFF
+            results = []
+            for k in (0, 1):
+                if ops[k].dest_mask():
+                    a = self._src(ins, 2, dest=ops[k]).astype(np.uint64)
+                    b = self._src(ins, 3, dest=ops[k]).astype(np.uint64)
+                    safe = np.where(b == 0, 1, b)
+                    results.append((ops[k], np.where(b == 0, 0xFFFFFFFF, a // safe if k == 0 else a % safe)))
+            for dest, r in results:  # both read before either is written
+                self._write(ins, dest, r.astype(np.uint32))
         elif n == "FTOU":
             a = _f(self._src(ins, 1, True)).astype(np.float64)
             r = np.where(np.isnan(a), 0, np.clip(np.trunc(a), 0.0, 4294967295.0)).astype(np.uint64)

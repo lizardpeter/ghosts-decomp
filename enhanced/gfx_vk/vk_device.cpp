@@ -546,7 +546,7 @@ static bool CreateDevice(bool withSwapChain)
 	VkExtensionProperties available[512];
 	u32 availableCount = 512;
 	vk.EnumerateDeviceExtensionProperties(gfxVk.gpu, nullptr, &availableCount, available);
-	const char *extensions[5];
+	const char *extensions[6];
 	u32 extensionCount = 0;
 	if (withSwapChain)
 	{
@@ -564,8 +564,11 @@ static bool CreateDevice(bool withSwapChain)
 
 	const bool hasClipControl = HasName("VK_EXT_depth_clip_enable", available, availableCount);
 	VkPhysicalDeviceDepthClipEnableFeaturesEXT hasClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
+	const bool hasRobustness2 = HasName("VK_EXT_robustness2", available, availableCount);
+	VkPhysicalDeviceRobustness2FeaturesEXT hasRobust = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT};
+	hasClip.pNext = hasRobustness2 ? &hasRobust : nullptr;
 	VkPhysicalDeviceVulkan13Features has13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
-	has13.pNext = hasClipControl ? &hasClip : nullptr;
+	has13.pNext = hasClipControl ? (void *)&hasClip : hasRobustness2 ? (void *)&hasRobust : nullptr;
 	VkPhysicalDeviceFeatures2 has = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
 	has.pNext = &has13;
 	vk.GetPhysicalDeviceFeatures2(gfxVk.gpu, &has);
@@ -604,10 +607,22 @@ static bool CreateDevice(bool withSwapChain)
 	gfxVk.depthClipControl = hasClipControl && hasClip.depthClipEnable && h->depthClamp;
 	if (gfxVk.depthClipControl)
 		extensions[extensionCount++] = "VK_EXT_depth_clip_enable";
+	// Direct3D reads 0 past the end of a bound buffer (a shader declaring more constant rows than the buffer bound
+	// holds, a raw or structured read past the end) and drops writes there; robustBufferAccess2 gives exactly that
+	// (robustBufferAccess alone may return any value from the buffer)
+	gfxVk.robustBuffers = hasRobustness2 && hasRobust.robustBufferAccess2 && h->robustBufferAccess;
+	if (gfxVk.robustBuffers)
+	{
+		extensions[extensionCount++] = "VK_EXT_robustness2";
+		gfxVk.enabled.robustBufferAccess = VK_TRUE;
+	}
+	VkPhysicalDeviceRobustness2FeaturesEXT wantRobust = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT};
+	wantRobust.robustBufferAccess2 = VK_TRUE;
 	VkPhysicalDeviceDepthClipEnableFeaturesEXT wantClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
 	wantClip.depthClipEnable = VK_TRUE;
+	wantClip.pNext = gfxVk.robustBuffers ? &wantRobust : nullptr;
 	VkPhysicalDeviceVulkan13Features want13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
-	want13.pNext = gfxVk.depthClipControl ? &wantClip : nullptr;
+	want13.pNext = gfxVk.depthClipControl ? (void *)&wantClip : gfxVk.robustBuffers ? (void *)&wantRobust : nullptr;
 	want13.dynamicRendering = VK_TRUE;
 	want13.synchronization2 = VK_TRUE;
 	VkPhysicalDeviceFeatures2 want = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};

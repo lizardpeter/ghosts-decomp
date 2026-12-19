@@ -58,7 +58,9 @@ Much more of the boundary is already rebuilt than in BO3 (11.6% there), because 
 A slot past what the layout holds is an error the device reports (`GfxVk_SetError`), never a write past a table.
 
 Direct3D returns 0 for a constant read past a buffer's end; the device has to give the same, which needs
-`robustBufferAccess2` (the shader test runs with it).
+`robustBufferAccess2` (the shader test runs with it). The renderer enables it (`VK_EXT_robustness2`, with
+`robustBufferAccess`) where the GPU has it, which every current Windows driver does; without it such a read is
+undefined. Raw and structured buffer accesses don't depend on it: the converter bounds each one itself.
 
 ### Shaders
 
@@ -267,8 +269,16 @@ Known gaps, each to close before switch-over:
   write indexable temps at computed indices (a write outside the array is dropped, as Direct3D does: checked by
   `tests/vulkan/synthetic.py`'s `indexed_writes`). The other 3, `cs_bsp_tessfactors.hlsl`, use a typed UAV
   (`RWBuffer<uint>`) and are refused by name; the PC executable never names them (its strings list the other 35)
-  and creates only raw and structured UAVs, so they are console code. Not yet done: running the 35 against a
-  reference, as the other stages are (`tools/shaders/sm4.py` doesn't interpret compute shaders yet).
+  and creates only raw and structured UAVs, so they are console code. The 35 agree with the reference
+  (`tests/vulkan/test_compute_shaders.py` on the extracted shaders: `sm4.py` now runs compute shaders, a lane
+  per thread; `tests/vulkan/compute_runner.cpp` dispatches them on the device without robust buffer access, so a
+  missing bounds check would show). Eight runs each, two thread groups, constants and buffers of whole numbers,
+  floats or both; about two million UAV words compared. Not compared: a word two threads write with different
+  values, and what a thread writes after reading a word another thread writes (the subdivision passes read and
+  write one buffer; on random indices threads collide). Deliberate mistakes caught: an out-of-range indexable temp
+  write kept, an out-of-range buffer read giving 7, a store's words shifted. Game data, so not in CI.
+  Still open: Direct3D flushes float32 denormals in arithmetic; neither the converter (`DenormFlushToZero` needs
+  float controls) nor the reference does yet.
 - **The boundary grew.** The map first covered only the renderer's main address ranges; reading what lies outside
   them found more device-layer code reached in ordinary frames: the compute command helpers (1401AC0F0-1401ACDD0),
   the texture memory accounting every image creation and release goes through (1401AFEA0), hull shader constant
