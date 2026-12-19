@@ -277,8 +277,13 @@ Known gaps, each to close before switch-over:
   values, and what a thread writes after reading a word another thread writes (the subdivision passes read and
   write one buffer; on random indices threads collide). Deliberate mistakes caught: an out-of-range indexable temp
   write kept, an out-of-range buffer read giving 7, a store's words shifted. Game data, so not in CI.
-  Still open: Direct3D flushes float32 denormals in arithmetic; neither the converter (`DenormFlushToZero` needs
-  float controls) nor the reference does yet.
+  Denormals: Direct3D flushes float32 denormals to a signed zero on the input and output of every float operation,
+  moves excepted. Where the GPU has `shaderDenormFlushToZeroFloat32` (Vulkan 1.2 float controls) the renderer
+  converts every shader with `DenormFlushToZero` for 32-bit floats (`SHADER_FLAG_FLUSH_DENORMS`); registers are
+  integers, so a move still keeps one. One difference stays: SPIR-V also flushes a denormal read from a float
+  input (a vertex attribute or an interpolant) that the shader only moves. Without the feature the GPU's own
+  handling applies. lavapipe hasn't it and keeps denormals, as the reference does, so the tests run the shaders
+  without the mode; `tests/vulkan/test_shaders.py` validates every shader converted both ways.
 - **The boundary grew.** The map first covered only the renderer's main address ranges; reading what lies outside
   them found more device-layer code reached in ordinary frames: the compute command helpers (1401AC0F0-1401ACDD0),
   the texture memory accounting every image creation and release goes through (1401AFEA0), hull shader constant

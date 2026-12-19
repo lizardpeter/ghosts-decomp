@@ -925,6 +925,7 @@ GfxVkShaderObject *GfxVkShaderObject_Create(GfxVkStage stage, const void *byteco
 	bindings.textureBinding = GFXVK_BINDING_RESOURCE;
 	bindings.bufferBinding = GFXVK_BINDING_RESOURCE;
 	bindings.uavBinding = GFXVK_BINDING_UNORDERED;
+	bindings.flags = gfxVk.flushDenorms ? gfxvk::SHADER_FLAG_FLUSH_DENORMS : 0u;
 	gfxvk::ShaderResult result = {};
 	if (!gfxvk::DxbcToSpirv(bytecode, size, bindings, arena, result))
 	{

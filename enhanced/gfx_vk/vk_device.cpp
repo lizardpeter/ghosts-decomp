@@ -564,6 +564,11 @@ static bool CreateDevice(bool withSwapChain)
 
 	const bool hasClipControl = HasName("VK_EXT_depth_clip_enable", available, availableCount);
 	VkPhysicalDeviceDepthClipEnableFeaturesEXT hasClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
+	VkPhysicalDeviceVulkan12Properties properties12 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES};
+	VkPhysicalDeviceProperties2 properties2 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2};
+	properties2.pNext = &properties12;
+	vk.GetPhysicalDeviceProperties2(gfxVk.gpu, &properties2);
+	gfxVk.flushDenorms = properties12.shaderDenormFlushToZeroFloat32;
 	const bool hasRobustness2 = HasName("VK_EXT_robustness2", available, availableCount);
 	VkPhysicalDeviceRobustness2FeaturesEXT hasRobust = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT};
 	hasClip.pNext = hasRobustness2 ? &hasRobust : nullptr;

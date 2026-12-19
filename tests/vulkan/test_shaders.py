@@ -226,18 +226,23 @@ def main():
     if not files:
         sys.exit("no shaders")
 
-    # 1. compile and validate
-    spv = args.work / "spv"
+    # 1. compile and validate, also as converted for a device that flushes float32 denormals (DenormFlushToZero:
+    # lavapipe hasn't the feature, so those are validated, not run)
+    spv, spv_ftz = args.work / "spv", args.work / "spv-flush-denorms"
     spv.mkdir(exist_ok=True)
+    spv_ftz.mkdir(exist_ok=True)
     failures = []
     for i in range(0, len(files), 500):
         r = subprocess.run([args.work / "dxbc_spirv_tool", spv, *files[i:i + 500]], capture_output=True, text=True)
         failures += [line for line in r.stdout.splitlines() if line.startswith("error")]
+        subprocess.run([args.work / "dxbc_spirv_tool", "--flush-denorms", spv_ftz, *files[i:i + 500]],
+                       capture_output=True, text=True)
     for line in failures[:20]:
         print(line)
     invalid = 0
-    for i in range(0, len(files), 64):
-        batch = [spv / (f.stem + ".spv") for f in files[i:i + 64]]
+    modules = [d / (f.stem + ".spv") for f in files for d in (spv, spv_ftz)]
+    for i in range(0, len(modules), 64):
+        batch = modules[i:i + 64]
         procs = [(m, subprocess.Popen(["spirv-val", "--target-env", "vulkan1.3", m], stderr=subprocess.PIPE, text=True))
                  for m in batch if m.exists()]
         for m, p in procs:

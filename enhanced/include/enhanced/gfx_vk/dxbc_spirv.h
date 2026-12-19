@@ -32,6 +32,15 @@ struct ShaderBindings
 	                                        // read-only storage buffers of uint
 	uint32_t uavSet, uavBinding;            // u0..: raw and structured unordered access views (RWByteAddressBuffer,
 	                                        // RWStructuredBuffer): storage buffers of uint
+	uint32_t flags;                         // SHADER_FLAG_*
+};
+
+enum : uint32_t
+{
+	// Direct3D flushes float32 denormals to a signed zero on the input and output of every float operation (moves
+	// keep them). DenormFlushToZero does that; only where the device has shaderDenormFlushToZeroFloat32, else the
+	// device's own handling applies.
+	SHADER_FLAG_FLUSH_DENORMS = 1u << 0,
 };
 
 enum ShaderStage : uint32_t { SHADER_STAGE_VERTEX, SHADER_STAGE_PIXEL, SHADER_STAGE_HULL, SHADER_STAGE_DOMAIN,

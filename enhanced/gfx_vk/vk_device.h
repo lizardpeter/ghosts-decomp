@@ -199,6 +199,7 @@ struct GfxVkContext
 	VkPhysicalDeviceFeatures enabled;
 	bool lowLatency2;             // VK_NV_low_latency2 (Reflex) is there to use
 	bool memoryBudget;            // VK_EXT_memory_budget likewise
+	bool flushDenorms;            // shaderDenormFlushToZeroFloat32: shaders flush float32 denormals as Direct3D does
 	bool robustBuffers;           // VK_EXT_robustness2's robustBufferAccess2: reads past a bound range give 0
 	bool depthClipControl;        // VK_EXT_depth_clip_enable with depth clamp: Direct3D's depth handling exactly
 	                              // (clamped to the viewport's range always, clipped as the rasterizer state says)

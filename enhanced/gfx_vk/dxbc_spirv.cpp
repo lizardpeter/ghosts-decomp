@@ -3383,6 +3383,8 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	Push(out, c->nextId);
 	Push(out, 0);
 	Emit(out, OpCapability, 1);  // Shader
+	if (bindings.flags & SHADER_FLAG_FLUSH_DENORMS)
+		Emit(out, OpCapability, 4465);  // DenormFlushToZero
 	if (c->iface.discards)
 		Emit(out, OpCapability, 5379);  // DemoteToHelperInvocation
 	if (c->derivativeControl)
@@ -3405,6 +3407,8 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		Push(out, c->interfaceIds[i]);
 	if (c->pixel)
 		Emit(out, OpExecutionMode, entry, ModeOriginUpperLeft);
+	if (bindings.flags & SHADER_FLAG_FLUSH_DENORMS)
+		Emit(out, OpExecutionMode, entry, 4460u, 32u);  // DenormFlushToZero, 32-bit floats
 	if (c->fragDepthVar)
 		Emit(out, OpExecutionMode, entry, ModeDepthReplacing);
 	if (c->depthBound)

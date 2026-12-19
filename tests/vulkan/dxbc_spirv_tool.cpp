@@ -1,21 +1,31 @@
 // tests/vulkan/dxbc_spirv_tool.cpp: runs the shader compiler (enhanced/gfx_vk/dxbc_spirv.cpp) on DXBC files, for
 // tests/vulkan/test_shaders.py. Host build.
 //
-//   dxbc_spirv_tool <out-dir> <shader.dxbc>...   writes <out-dir>/<name>.spv and one line per shader on stdout:
+//   dxbc_spirv_tool [--flush-denorms] <out-dir> <shader.dxbc>...   writes <out-dir>/<name>.spv and one line per
+//   shader on stdout:
 //   ok <name> <stage> <words> | error <name> <token> <message>
 #include "enhanced/gfx_vk/dxbc_spirv.h"
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 #include <vector>
 
 int main(int argc, char **argv)
 {
+	// --flush-denorms: as the renderer converts for a device with shaderDenormFlushToZeroFloat32
+	uint32_t flags = 0;
+	if (argc > 1 && !strcmp(argv[1], "--flush-denorms"))
+	{
+		flags = gfxvk::SHADER_FLAG_FLUSH_DENORMS;
+		++argv;
+		--argc;
+	}
 	if (argc < 3)
 		return 2;
 	std::vector<uint8_t> memory(16u << 20);
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 1, 64};
+	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 1, 64, 0, 0, flags};
 	int failures = 0;
 	for (int i = 2; i < argc; ++i)
 	{
