@@ -272,7 +272,7 @@ Known gaps, each to close before switch-over:
   its subdivided form 140692CA0) and 140696900 are rebuilt, verified and have Vulkan versions: nothing reachable is
   left to rebuild. Only the two `UNREACHABLE` functions stay Direct3D; reaching one would stop the game with the
   stray-call error naming it.
-- Occlusion queries always report "visible" (the engine draws what it would otherwise have culled); no MSAA; no
+- No MSAA; no
   geometry shaders (the game has none); instance step rates above 1 are ignored (the game's input layouts use
   none); the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
 renderer, but loading into the game can only be tried on a Windows PC.
@@ -300,6 +300,19 @@ renderer's entry points faked and logged (the emulator has no Vulkan), and check
 state; the renderer itself runs on a real driver in `tests/vulkan/run.py`. `R_CreateDevice`: 4 tests, and the 7
 deliberate mistakes tried (v-sync on, MSAA left on, r_multiGPU on, the second AMD vendor id missed, deviceLost,
 the swap chain slot or the created flag not set) all fail them.
+
+**Occlusion queries** count samples. Each frame slot has a pool of 4,096 occlusion queries (`GfxVkFrame::occlusion`),
+reset when the slot's command buffer begins; a query takes the next one when its Begin is replayed and is noted
+against it, so that when the slot comes round again the counts still unread are copied into their queries before
+the reset (the engine's flares read theirs up to four queries later). Begin and End are recorded outside rendering,
+so a query spans its draws whatever targets they use; a query still counting when the commands are submitted (a
+wait in mid-frame, or present) ends there, since Vulkan keeps a query in one command buffer. A predicate answers
+whether any sample passed. Until this, every occlusion query answered 1 sample, which the flare code
+(`RB_OcclusionQuery...`, `rb_query.cpp`) reads as 1/256 visible: flares were all but invisible. The engine test's
+occlusion mode checks exact counts (2,048 for a half-target draw, 0 behind the depth buffer), the predicates, a
+count read after its pool was reset, a query split by a mid-frame wait, a query begun again and one released unread;
+five of six deliberate mistakes fail it (the sixth, not clearing the cached count at Begin, changes nothing: End
+clears it too).
 
 ## The work, in order
 

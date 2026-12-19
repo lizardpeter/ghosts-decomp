@@ -656,6 +656,12 @@ static bool CreateFrames()
 		result = vk.CreateDescriptorPool(gfxVk.device, &descriptors, nullptr, &frame->descriptors);
 		if (result != VK_SUCCESS)
 			return Fail("vkCreateDescriptorPool", result);
+		VkQueryPoolCreateInfo queries = {VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};
+		queries.queryType = VK_QUERY_TYPE_OCCLUSION;
+		queries.queryCount = GFXVK_OCCLUSION_QUERIES;
+		result = vk.CreateQueryPool(gfxVk.device, &queries, nullptr, &frame->occlusion);
+		if (result != VK_SUCCESS)
+			return Fail("vkCreateQueryPool", result);
 		const VkBufferUsageFlags usage = VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT
 			| VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_STORAGE_BUFFER_BIT
 			| VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
@@ -898,6 +904,7 @@ void GfxVk_Shutdown()
 		DestroyRetired(frame);
 		GfxVkPlatform_Free(frame->retired);
 		vk.DestroyDescriptorPool(gfxVk.device, frame->descriptors, nullptr);
+		vk.DestroyQueryPool(gfxVk.device, frame->occlusion, nullptr);
 		vk.DestroyFence(gfxVk.device, frame->fence, nullptr);
 		vk.DestroyCommandPool(gfxVk.device, frame->pool, nullptr);
 		if (gfxVk.hasSwapChain)

@@ -350,9 +350,18 @@ struct GfxVkQueryObject
 {
 	GfxVkObject object;
 	u32 kind;
-	u64 endFrame;                      // the submission its End was recorded in (0: never ended)
-	u32 poolSlot;
+	u64 endFrame;      // the submission its End was recorded in (0: never ended)
+	u32 poolSlot;      // occlusion: the frame slot whose pool holds its count,
+	u32 index;         // its query there (GFXVK_QUERY_NONE: none, the pool was full),
+	u64 generation;    // and that pool's generation then (vk_cmdlist.cpp)
 	u64 result;
+	bool active;       // begun and not yet ended, in the frame being replayed
+	bool hasResult;    // result holds the count of its last End
+};
+
+enum
+{
+	GFXVK_QUERY_NONE = ~0u,
 };
 
 GfxVkQueryObject *GfxVkQueryObject_Create(u32 kind);

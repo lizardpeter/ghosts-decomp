@@ -11,6 +11,7 @@ typedef unsigned long long u64;
 
 enum
 {
+	GFXVK_OCCLUSION_QUERIES = 4096,      // occlusion queries a frame may begin
 	GFXVK_FRAMES = 2,                    // frames the CPU may be ahead of the GPU: one being recorded, one in flight
 	GFXVK_MEMORY_BLOCK = 64 << 20,       // device memory is taken from the driver in blocks of this size
 	GFXVK_MAX_BLOCKS = 512,
@@ -145,6 +146,7 @@ struct GfxVkFrame
 	VkCommandBuffer cmd;
 	VkFence fence;
 	VkDescriptorPool descriptors;
+	VkQueryPool occlusion;        // GFXVK_OCCLUSION_QUERIES occlusion queries (vk_cmdlist.cpp)
 	GfxVkBuffer upload;
 	VkDeviceSize uploadUsed;
 	GfxVkRetired *retired;

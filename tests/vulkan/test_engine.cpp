@@ -223,7 +223,7 @@ static void Constants(ID3D11DeviceContext *context, Scene *s, float r, float g)
 }
 
 // What the engine binds for a draw, through the same calls its device-layer functions make.
-static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored)
+static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored, ID3D11DepthStencilState *depth = nullptr)
 {
 	GfxVkCmdList *list = VkList(context);
 	VkSetRenderTargets(context, 1, &s->targetView, s->depthView);
@@ -234,7 +234,8 @@ static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored)
 	GfxVkCmd_SetRasterizer(list, VkObject<GfxVkRasterizerObject>(scissored ? s->scissored : s->solid,
 		GFXVK_OBJECT_RASTERIZER));
 	GfxVkCmd_SetBlend(list, VkObject<GfxVkBlendObject>(s->blend, GFXVK_OBJECT_BLEND));
-	GfxVkCmd_SetDepthStencil(list, VkObject<GfxVkDepthStencilObject>(s->noDepth, GFXVK_OBJECT_DEPTH_STENCIL), 0);
+	GfxVkCmd_SetDepthStencil(list, VkObject<GfxVkDepthStencilObject>(depth ? depth : s->noDepth,
+		GFXVK_OBJECT_DEPTH_STENCIL), 0);
 	GfxVkCmd_SetShader(list, GFXVK_VS, VkShaderOf(s->vs));
 	GfxVkCmd_SetShader(list, GFXVK_PS, VkShaderOf(s->ps));
 	GfxVkCmd_SetInputLayout(list, VkObject<GfxVkInputLayoutObject>(s->layout, GFXVK_OBJECT_INPUT_LAYOUT));
@@ -722,8 +723,131 @@ static int Tessellation()
 	return s_failures ? 1 : 0;
 }
 
+// Occlusion queries, as RB_OcclusionQuery... uses them (enhanced/gfx_vk/rb_query.cpp): Begin, a draw, End, then
+// GetData, waiting (flags 0) or not (DONOTFLUSH) for the count. The draw covers the right half of the target (the
+// scissor rectangle): 32 x 64 = 2048 samples when it passes, none behind the depth buffer. Also: an occlusion
+// predicate's boolean; a count read only after its frame slot was reused (kept in the query when the pool was reset);
+// a query whose commands were submitted in mid-frame between its Begin and End (it ends there with what it counted);
+// a query begun again (its new count replaces the old); a query released with its count unread.
+static u64 QueryCount(ID3D11DeviceContext *context, ID3D11Query *query, unsigned int flags, const char *what)
+{
+	u64 count = ~0ull;
+	const HRESULT hr = VkGetData(context, query, &count, sizeof(count), flags);
+	CHECK(hr == 0, "%s: GetData returned %d", what, (int)hr);
+	return count;
+}
+
+static int Occlusion()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	Scene scene = {};
+	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	enum { QUERY_OCCLUSION = 1, QUERY_OCCLUSION_PREDICATE = 5, COMPARISON_LESS = 2, DONOTFLUSH = 1 };
+	D3D11_DEPTH_STENCIL_DESC d = {};
+	d.DepthEnable = 1;
+	d.DepthFunc = COMPARISON_LESS;
+	ID3D11DepthStencilState *depthTest = nullptr;
+	CHECK(VkCreateDepthStencilState(&d, &depthTest) >= 0, "the depth test state");
+	ID3D11Query *queries[6] = {};
+	const u32 kinds[6] = {QUERY_OCCLUSION, QUERY_OCCLUSION, QUERY_OCCLUSION_PREDICATE, QUERY_OCCLUSION_PREDICATE,
+		QUERY_OCCLUSION, QUERY_OCCLUSION};
+	for (u32 i = 0; i < 6; i++)
+	{
+		D3D11_QUERY_DESC q = {(int)kinds[i], 0};
+		CHECK(VkCreateQuery(&q, &queries[i]) >= 0, "query %u", i);
+	}
+	const bool precise = gfxVk.enabled.occlusionQueryPrecise;
+	const u64 full = 32 * 64;
+	auto visible = [&](u64 count, const char *what) {
+		CHECK(precise ? count == full : count > 0, "%s: %llu samples, expected %llu", what, (unsigned long long)count,
+			(unsigned long long)full);
+	};
+	// the right half drawn with the depth test (clear depth 0: nothing passes LESS) or without one
+	auto draw = [&](bool occluded) { Draw(immediate, &scene, true, occluded ? depthTest : nullptr); };
+	auto query = [&](u32 i, bool occluded) {
+		VkBeginQuery(immediate, queries[i]);
+		draw(occluded);
+		GfxVkCmd_EndQuery(VkList(immediate), VkObject<GfxVkQueryObject>(queries[i], GFXVK_OBJECT_QUERY));
+	};
+	const float clear[4] = {0, 0, 0, 0};
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), clear);
+	GfxVkCmd_ClearDepthStencil(VkImmediateList(), VkViewOf(scene.depthView), 1, 0.0f, 0);
+	Constants(immediate, &scene, 1, 0);
+
+	query(0, false);
+	query(1, true);
+	query(2, false);
+	query(3, true);
+	query(4, false);
+	// not finished yet: DONOTFLUSH answers S_FALSE
+	u64 early = 0;
+	CHECK(VkGetData(immediate, queries[0], &early, sizeof(early), DONOTFLUSH) == 1, "an unfinished query's GetData");
+	visible(QueryCount(immediate, queries[0], 0, "visible"), "visible");
+	CHECK(QueryCount(immediate, queries[1], 0, "occluded") == 0, "occluded: samples passed the depth test");
+	int predicate = -1;
+	CHECK(VkGetData(immediate, queries[2], &predicate, sizeof(predicate), 0) == 0 && predicate == 1,
+		"the visible predicate: %d", predicate);
+	predicate = -1;
+	CHECK(VkGetData(immediate, queries[3], &predicate, sizeof(predicate), 0) == 0 && predicate == 0,
+		"the occluded predicate: %d", predicate);
+
+	// split by a submission in mid-frame: query 5 counts the first draw, a wait submits, the second draw is after it
+	VkBeginQuery(immediate, queries[5]);
+	draw(false);
+	GfxVkCmd_EndQuery(VkImmediateList(), VkObject<GfxVkQueryObject>(scene.event, GFXVK_OBJECT_QUERY));
+	int done = 0;
+	CHECK(VkGetData(immediate, scene.event, &done, sizeof(done), 0) == 0 && done, "the event in between");
+	draw(false);
+	GfxVkCmd_EndQuery(VkList(immediate), VkObject<GfxVkQueryObject>(queries[5], GFXVK_OBJECT_QUERY));
+	visible(QueryCount(immediate, queries[5], 0, "split"), "the split query's first part");
+
+	// query 0 again, occluded this time: its new count replaces the old
+	query(0, true);
+	CHECK(QueryCount(immediate, queries[0], 0, "begun again") == 0, "begun again: the old count stayed");
+	query(1, false);  // released below with its count unread
+
+	// query 4 is read only after its slot's pool was reset: the count was kept in it
+	for (u32 frame = 0; frame < 2 * GFXVK_FRAMES + 1; frame++)
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+	visible(QueryCount(immediate, queries[4], DONOTFLUSH, "read after its pool was reset"),
+		"read after its pool was reset");
+	query(4, false);
+	VkRelease(queries[1]);
+	queries[1] = nullptr;
+	for (u32 frame = 0; frame < 2 * GFXVK_FRAMES + 1; frame++)
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+	visible(QueryCount(immediate, queries[4], DONOTFLUSH, "again after reset"), "again after reset");
+
+	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	for (ID3D11Query *q : queries)
+		if (q)
+			VkRelease(q);
+	VkRelease(depthTest);
+	Release(&scene);
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	GfxVk_Shutdown();
+	if (s_failures)
+		printf("%d failure(s)\n", s_failures);
+	else
+		printf("engine occlusion: ok%s\n", precise ? "" : " (counts not precise on this device: checked > 0)");
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "occlusion"))
+		return Occlusion();
 	if (argc > 1 && !strcmp(argv[1], "tessellation"))
 		return Tessellation();
 	if (argc > 1 && !strcmp(argv[1], "compute"))

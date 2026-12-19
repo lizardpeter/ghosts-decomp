@@ -618,8 +618,10 @@ HRESULT VkGetData(ID3D11DeviceContext *context, ID3D11Query *query, void *data, 
 	}
 	if (data && size)
 	{
-		if (q->kind == GFXVK_QUERY_EVENT || q->kind == GFXVK_QUERY_OCCLUSION_PREDICATE)
+		if (q->kind == GFXVK_QUERY_EVENT)
 			*(int *)data = 1;
+		else if (q->kind == GFXVK_QUERY_OCCLUSION_PREDICATE)
+			*(int *)data = result != 0;
 		else
 			memcpy(data, &result, size < sizeof(result) ? size : sizeof(result));
 	}
@@ -730,11 +732,10 @@ void VkUpdateSubresource(ID3D11DeviceContext *context, void *resource, unsigned 
 	GfxVkCmd_UpdateTexture(VkList(context), (GfxVkTextureObject *)object, subresource, b, data, rowPitch, depthPitch);
 }
 
-// Occlusion queries count nothing yet: their result is "visible" (vk_cmdlist.cpp)
+// An occlusion query's Begin (vk_cmdlist.cpp); other queries have none
 void VkBeginQuery(ID3D11DeviceContext *context, void *query)
 {
-	(void)context;
-	(void)query;
+	GfxVkCmd_BeginQuery(VkList(context), VkObject<GfxVkQueryObject>(query, GFXVK_OBJECT_QUERY));
 }
 
 // Direct3D's Flush sends what was recorded to the GPU; here the frame is submitted whole at present, or at a wait.

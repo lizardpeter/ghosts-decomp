@@ -59,8 +59,13 @@ void GfxVkCmd_Resolve(GfxVkCmdList *list, GfxVkTextureObject *dst, u32 dstSubres
 	u32 srcSubresource);
 void GfxVkCmd_GenerateMips(GfxVkCmdList *list, GfxVkViewObject *view);
 
-// Queries: an event query's End marks it with the frame it was recorded in.
+// Queries: an event query's End marks it with the frame it was recorded in. An occlusion query (or predicate) counts
+// the samples that pass between its Begin and End, in a query of the frame slot's occlusion pool; its result is
+// readable once the submission with its End has finished, and is kept in the query when the slot's pool is reused.
+void GfxVkCmd_BeginQuery(GfxVkCmdList *list, GfxVkQueryObject *query);
 void GfxVkCmd_EndQuery(GfxVkCmdList *list, GfxVkQueryObject *query);
+// A query being destroyed: the pool forgets it.
+void GfxVkQuery_Forget(GfxVkQueryObject *query);
 // Whether the query's result is there (Direct3D's GetData returning S_OK), and the result.
 bool GfxVkQuery_GetData(GfxVkQueryObject *query, u64 *result);
 // Waits until it is: the frame recorded so far is submitted if the query's End is in it (a wait for the GPU in

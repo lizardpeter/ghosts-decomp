@@ -1020,7 +1020,10 @@ GfxVkQueryObject *GfxVkQueryObject_Create(u32 kind)
 {
 	GfxVkQueryObject *query = (GfxVkQueryObject *)NewObject(GFXVK_OBJECT_QUERY);
 	if (query)
+	{
 		query->kind = kind;
+		query->index = GFXVK_QUERY_NONE;
+	}
 	return query;
 }
 
@@ -1063,7 +1066,10 @@ static void DestroyObject(GfxVkObject *object)
 	case GFXVK_OBJECT_COMMAND_LIST:
 		GfxVkCmdList_Destroy(((GfxVkCommandListObject *)object)->list);
 		break;
-	default:  // state objects and layouts are shared and kept; queries own nothing
+	case GFXVK_OBJECT_QUERY:
+		GfxVkQuery_Forget((GfxVkQueryObject *)object);
+		break;
+	default:  // state objects and layouts are shared and kept
 		break;
 	}
 	__atomic_sub_fetch(&s_live[object->type], 1, __ATOMIC_RELAXED);

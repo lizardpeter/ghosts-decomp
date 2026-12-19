@@ -35,6 +35,8 @@ enum OpKind : u32
 	OP_MIPS,
 	OP_CLEAR_STATE,
 	OP_EXECUTE,
+	OP_BEGIN_QUERY,
+	OP_END_QUERY,
 };
 
 struct OpHeader
@@ -731,14 +733,63 @@ void GfxVkCmd_Execute(GfxVkCmdList *list, GfxVkCmdList *worker)
 }
 
 // ---- queries ----------------------------------------------------------------------------------------------------
+// Each frame slot has a pool of occlusion queries, reset when the slot's command buffer begins. A query takes the
+// next one at its Begin (as replayed) and is noted in s_occlusionQueries, so that when the slot comes round again
+// (its frame finished: the fence was waited for) the counts still unread are copied into their queries before the
+// reset. Begin and End are recorded outside rendering (the renderer ends its rendering instance first), so a query
+// spans the draws between them whatever targets they use.
+struct QueryOp
+{
+	GfxVkQueryObject *query;
+};
+
+static GfxVkQueryObject *s_occlusionQueries[GFXVK_FRAMES][GFXVK_OCCLUSION_QUERIES];
+static u32 s_occlusionUsed[GFXVK_FRAMES];
+static u64 s_occlusionGeneration[GFXVK_FRAMES];  // bumped at each reset of the slot's pool
+static bool s_occlusionFull;                      // reported once
+
+static bool IsOcclusion(const GfxVkQueryObject *query)
+{
+	return query->kind == GFXVK_QUERY_OCCLUSION || query->kind == GFXVK_QUERY_OCCLUSION_PREDICATE;
+}
+
+static bool InPool(const GfxVkQueryObject *query)
+{
+	return query->index != GFXVK_QUERY_NONE && query->generation == s_occlusionGeneration[query->poolSlot];
+}
+
+void GfxVkQuery_Forget(GfxVkQueryObject *query)
+{
+	if (query && IsOcclusion(query) && InPool(query)
+	    && s_occlusionQueries[query->poolSlot][query->index] == query)
+		s_occlusionQueries[query->poolSlot][query->index] = nullptr;
+}
+
+void GfxVkCmd_BeginQuery(GfxVkCmdList *list, GfxVkQueryObject *query)
+{
+	if (!query || !IsOcclusion(query))
+		return;
+	QueryOp *op = PushOp<QueryOp>(list, OP_BEGIN_QUERY);
+	if (op)
+		op->query = query;
+	query->endFrame = 0;
+	query->hasResult = false;
+}
 
 void GfxVkCmd_EndQuery(GfxVkCmdList *list, GfxVkQueryObject *query)
 {
-	(void)list;
 	if (!query)
 		return;
 	query->endFrame = s_submission;
-	query->result = query->kind == GFXVK_QUERY_EVENT ? 1 : 1;
+	if (!IsOcclusion(query))
+	{
+		query->result = 1;
+		return;
+	}
+	QueryOp *op = PushOp<QueryOp>(list, OP_END_QUERY);
+	if (op)
+		op->query = query;
+	query->hasResult = false;
 }
 
 static bool Finished(u64 submission)
@@ -752,6 +803,18 @@ bool GfxVkQuery_GetData(GfxVkQueryObject *query, u64 *result)
 {
 	if (!query || !query->endFrame || !Finished(query->endFrame))
 		return false;
+	if (IsOcclusion(query) && !query->hasResult)
+	{
+		// finished but its pool not yet reused: read its count there
+		if (!InPool(query) || query->active)
+			return false;
+		u64 count = 0;
+		if (vk.GetQueryPoolResults(gfxVk.device, gfxVk.frames[query->poolSlot].occlusion, query->index, 1,
+			    sizeof(count), &count, sizeof(count), VK_QUERY_RESULT_64_BIT) != VK_SUCCESS)
+			return false;
+		query->result = count;
+		query->hasResult = true;
+	}
 	if (result)
 		*result = query->result;
 	return true;
@@ -893,6 +956,90 @@ static void GenerateMips(VkCommandBuffer cmd, GfxVkImage *image, u32 firstMip, u
 		image->lastWrote = true;
 		GfxVkImage_Access(cmd, image, VK_IMAGE_LAYOUT_GENERAL, true);
 	}
+}
+
+// Replayed Begin: the next query of the slot's pool. A full pool (more than GFXVK_OCCLUSION_QUERIES in a frame) is
+// reported once; such a query counts nothing and reads 0.
+static void ReplayBeginQuery(VkCommandBuffer cmd, GfxVkQueryObject *query)
+{
+	const u32 slot = gfxVk.frame;
+	GfxVkQuery_Forget(query);
+	query->active = false;
+	query->index = GFXVK_QUERY_NONE;
+	if (s_occlusionUsed[slot] >= GFXVK_OCCLUSION_QUERIES)
+	{
+		if (!s_occlusionFull)
+			GfxVk_SetError("more occlusion queries in a frame than the pool holds", GFXVK_OCCLUSION_QUERIES);
+		s_occlusionFull = true;
+		return;
+	}
+	s_device.EndRendering();
+	query->poolSlot = slot;
+	query->index = s_occlusionUsed[slot]++;
+	query->generation = s_occlusionGeneration[slot];
+	s_occlusionQueries[slot][query->index] = query;
+	const bool precise = query->kind == GFXVK_QUERY_OCCLUSION && gfxVk.enabled.occlusionQueryPrecise;
+	vk.CmdBeginQuery(cmd, gfxVk.frames[slot].occlusion, query->index, precise ? VK_QUERY_CONTROL_PRECISE_BIT : 0);
+	query->active = true;
+}
+
+static void ReplayEndQuery(VkCommandBuffer cmd, GfxVkQueryObject *query)
+{
+	query->endFrame = s_submission;
+	if (query->index == GFXVK_QUERY_NONE)
+	{
+		query->result = 0;
+		query->hasResult = true;
+		return;
+	}
+	if (!query->active)
+		return;
+	s_device.EndRendering();
+	vk.CmdEndQuery(cmd, gfxVk.frames[query->poolSlot].occlusion, query->index);
+	query->active = false;
+}
+
+// A query is begun and ended in one command buffer: one still counting when the commands are submitted (in
+// mid-frame or at present) ends there, with what it has counted; its End later only marks when it was read.
+static void EndActiveQueries(VkCommandBuffer cmd)
+{
+	const u32 slot = gfxVk.frame;
+	for (u32 i = 0; i < s_occlusionUsed[slot]; i++)
+	{
+		GfxVkQueryObject *query = s_occlusionQueries[slot][i];
+		if (query && query->active)
+		{
+			vk.CmdEndQuery(cmd, gfxVk.frames[slot].occlusion, i);
+			query->active = false;
+		}
+	}
+}
+
+// The slot's frame has finished: the counts not yet read go into their queries, and the pool is reset for the frame
+// beginning in `cmd`.
+static void RecycleOcclusion(VkCommandBuffer cmd)
+{
+	const u32 slot = gfxVk.frame;
+	const u32 used = s_occlusionUsed[slot];
+	if (used)
+	{
+		static u64 counts[GFXVK_OCCLUSION_QUERIES];
+		const VkResult result = vk.GetQueryPoolResults(gfxVk.device, gfxVk.frames[slot].occlusion, 0, used,
+			sizeof(counts), counts, sizeof(u64), VK_QUERY_RESULT_64_BIT);
+		for (u32 i = 0; i < used; i++)
+		{
+			GfxVkQueryObject *query = s_occlusionQueries[slot][i];
+			if (query && !query->hasResult && result == VK_SUCCESS)
+			{
+				query->result = counts[i];
+				query->hasResult = true;
+			}
+			s_occlusionQueries[slot][i] = nullptr;
+		}
+	}
+	s_occlusionUsed[slot] = 0;
+	s_occlusionGeneration[slot]++;
+	vk.CmdResetQueryPool(cmd, gfxVk.frames[slot].occlusion, 0, GFXVK_OCCLUSION_QUERIES);
 }
 
 static void Replay(const u8 *data, u32 used)
@@ -1104,6 +1251,12 @@ static void Replay(const u8 *data, u32 used)
 		case OP_CLEAR_STATE:
 			ResetBindings();
 			break;
+		case OP_BEGIN_QUERY:
+			ReplayBeginQuery(cmd, ((const QueryOp *)payload)->query);
+			break;
+		case OP_END_QUERY:
+			ReplayEndQuery(cmd, ((const QueryOp *)payload)->query);
+			break;
 		case OP_EXECUTE:
 			Replay((const u8 *)payload, header->size - (u32)sizeof(OpHeader));
 			break;
@@ -1126,6 +1279,7 @@ static void BeginFrame()
 	if (s_frameSubmission[gfxVk.frame] > s_completedSubmission)
 		s_completedSubmission = s_frameSubmission[gfxVk.frame];
 	GfxVkObjects_CollectReleased();
+	RecycleOcclusion(cmd);
 	s_device.Continue(cmd);
 	ApplyStates();
 }
@@ -1145,6 +1299,7 @@ static void WaitFor(GfxVkCmdList *immediate, u64 submission)
 	{
 		GfxVkFrame_Flush(immediate);
 		s_device.EndRendering();
+		EndActiveQueries(s_device.Commands());
 		const VkCommandBuffer cmd = GfxVk_SubmitMidFrame();
 		s_completedSubmission = s_submission++;
 		s_device.Continue(cmd);
@@ -1181,6 +1336,7 @@ bool GfxVkFrame_Present(GfxVkCmdList *immediate)
 {
 	GfxVkFrame_Flush(immediate);
 	s_device.EndRendering();
+	EndActiveQueries(s_device.Commands());
 	if (s_presentImage && GfxVk_BackBuffer())
 		BlitToSwapChain(s_device.Commands(), s_presentImage, GfxVk_BackBuffer());
 	s_frameSubmission[gfxVk.frame] = s_submission++;
