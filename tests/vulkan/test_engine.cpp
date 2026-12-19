@@ -943,6 +943,36 @@ static int Rename()
 		CheckPixel(p, pitch, 5, 5, 255, 255, 64, 255, "bound again frames after its map");
 	}, nullptr);
 
+	// two contexts mapping the same constant buffer at once (the engine's workers map the shared constant buffers on
+	// their own deferred contexts): each draws with its own contents. The worker's map is open while the immediate
+	// context maps and unmaps the buffer, and the immediate context binds it after the worker's unmap.
+	ID3D11DeviceContext *worker = nullptr;
+	CHECK(VkCreateDeferredContext(0, &worker) >= 0 && worker, "a deferred context");
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), clear);
+	Bind(worker, &scene, true);
+	D3D11_MAPPED_SUBRESOURCE workerMap = {};
+	CHECK(VkMap(worker, scene.constants, 0, MAP_WRITE_DISCARD, &workerMap) >= 0 && workerMap.pData, "the worker's map");
+	const float green[4] = {0, 1, 0, 1};
+	if (workerMap.pData)
+		memcpy(workerMap.pData, green, sizeof(green));
+	Constants(immediate, &scene, 1, 0);
+	VkUnmap(worker, scene.constants, 0);
+	Bind(immediate, &scene, true);  // bound after the worker's map: the immediate context's own contents still
+	VkSetScissorRects(worker, 1, &right);
+	GfxVkCmd_Draw(VkList(worker), 3, 1, 0, 0);
+	VkSetScissorRects(immediate, 1, &left);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	ID3D11CommandList *workerList = nullptr;
+	CHECK(VkFinishCommandList(worker, 0, &workerList) >= 0 && workerList, "FinishCommandList");
+	VkExecuteCommandList(immediate, workerList, 0);
+	VkRelease(workerList);
+	ReadBack(immediate, &scene, [](const u8 *p, u32 pitch, void *) {
+		CheckPixel(p, pitch, 5, 5, 255, 0, 64, 255, "the immediate context's contents");
+		CheckPixel(p, pitch, SIZE - 5, 5, 0, 255, 64, 255, "the worker's contents");
+	}, nullptr);
+	VkRelease(worker);
+	Bind(immediate, &scene, true);  // the executed list left the immediate context's state cleared
+
 	// a dynamic vertex buffer: the full-screen triangle, then one off screen, discarded while bound
 	D3D11_BUFFER_DESC b = {3 * sizeof(Vertex), (D3D11_USAGE)USAGE_DYNAMIC, BIND_VERTEX_BUFFER, CPU_ACCESS_WRITE, 0, 0};
 	ID3D11Buffer *dynamic = nullptr;

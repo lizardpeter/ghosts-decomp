@@ -323,13 +323,18 @@ see the new contents through the binding already made. The engine relies on it: 
 `dx.precompiledConstantBuffer` once and maps it for every model piece. The renderer recorded a binding's memory when
 it was made, so every piece after the first would have drawn with stale (or, the first time in a frame, no)
 constants. Each command list now keeps the buffers bound to it (constants per stage and slot, vertex streams, index
-buffer); a buffer's Unmap after a discard records those bindings again (`GfxVkCmd_BufferRenamed`). A dynamic
+buffer); a buffer's Unmap after a discard records those bindings again (`GfxVkCmd_BufferRenamed`). Direct3D renames
+a buffer for the context that discards it, and the engine's workers map the shared constant buffers on their own
+deferred contexts (65 per frame) at once, so a dynamic constant buffer's renamed memory belongs to the context that
+mapped it (`GfxVkCmd_MapConstants`): that context's bindings use it, other contexts' don't see it until they bind
+the buffer after its Unmap (they then get its last contents). A dynamic
 constant buffer keeps its last contents (its shadow) for the frames it is bound in without a new map: present
 records its bindings again into the new frame's ring, and binding it in a later frame copies the shadow there.
 The engine test's rename mode draws after two maps of a bound constant buffer, frames after a single map (with
 other buffers written over the upload memory meanwhile), after binding it again, and after a discard of a bound
-dynamic vertex buffer; five deliberate mistakes (no rebinding at Unmap, none at present, no shadow copy at bind,
-no shadow kept at Unmap, a vertex buffer's discard not noted) all fail it.
+dynamic vertex buffer, and with a worker's map of the same buffer open while the immediate context maps, unmaps and
+binds it; six deliberate mistakes (no rebinding at Unmap, none at present, no shadow copy at bind,
+no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own renamed memory ignored) all fail it.
 
 ## The work, in order
 

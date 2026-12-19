@@ -149,7 +149,7 @@ struct GfxVkBufferObject
 	GfxVkBuffer copies[GFXVK_BUFFER_MAX_COPIES];  // dynamic, not constant
 	u64 copyFrame[GFXVK_BUFFER_MAX_COPIES];     // the frame each copy was last taken in, + 1 (0: never)
 	u32 copyCount, current;
-	GfxVkUpload ring;                           // dynamic constant buffers: the current contents
+	GfxVkUpload ring;                           // dynamic constant buffers: the shadow's copy in this frame's ring
 	u64 readbackFrame;                          // staging: the submission of the last copy into it, which a Map
 	                                            // that reads waits for (0: none)
 	u64 ringFrame;                              // + 1
@@ -162,9 +162,13 @@ GfxVkBufferObject *GfxVkBufferObject_Create(const GfxVkBufferDesc *desc, const v
 void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType);
 void GfxVkBufferObject_Unmap(GfxVkBufferObject *buffer);
 GfxVkBufferLocation GfxVkBufferObject_Location(const GfxVkBufferObject *buffer);
-// A constant buffer's location for a binding: a dynamic one not mapped this frame gets its last contents (the
-// shadow) in this frame's ring, as Direct3D keeps a buffer's contents until the next discard.
+// A constant buffer's location for a binding outside the context that last mapped it this frame: a dynamic one gets
+// its last contents (the shadow) in this frame's ring, as Direct3D keeps a buffer's contents until the next discard.
 GfxVkBufferLocation GfxVkBufferObject_ConstantLocation(GfxVkBufferObject *buffer);
+// Whether it is a dynamic constant buffer (its maps go through a context: GfxVkCmd_MapConstants)
+bool GfxVkBufferObject_IsRing(const GfxVkBufferObject *buffer);
+// A dynamic constant buffer's new contents, kept as its last (the shadow)
+void GfxVkBufferObject_KeepContents(GfxVkBufferObject *buffer, const void *data);
 
 // ---- textures ---------------------------------------------------------------------------------------------------
 struct GfxVkTextureDesc

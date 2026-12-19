@@ -570,7 +570,8 @@ HRESULT VkMap(ID3D11DeviceContext *context, void *resource, unsigned int subreso
 		GfxVkBufferObject *buffer = (GfxVkBufferObject *)object;
 		if (type == D3D11_MAP_READ || type == D3D11_MAP_READ_WRITE)
 			GfxVkBuffer_WaitReadback(VkImmediateList(), buffer);
-		mapped->pData = GfxVkBufferObject_Map(buffer, (u32)type);
+		mapped->pData = GfxVkBufferObject_IsRing(buffer) ? GfxVkCmd_MapConstants(VkList(context), buffer)
+			: GfxVkBufferObject_Map(buffer, (u32)type);
 		mapped->RowPitch = mapped->DepthPitch = buffer->desc.size;
 		return mapped->pData ? 0 : E_OUTOFMEMORY;
 	}
@@ -593,6 +594,11 @@ void VkUnmap(ID3D11DeviceContext *context, void *resource, unsigned int subresou
 	if (object->type == GFXVK_OBJECT_BUFFER)
 	{
 		GfxVkBufferObject *buffer = (GfxVkBufferObject *)object;
+		if (GfxVkBufferObject_IsRing(buffer))
+		{
+			GfxVkCmd_UnmapConstants(VkList(context), buffer);
+			return;
+		}
 		GfxVkBufferObject_Unmap(buffer);
 		if (buffer->renamed)
 		{

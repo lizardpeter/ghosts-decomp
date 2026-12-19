@@ -83,6 +83,11 @@ void GfxVkCmd_ClearState(GfxVkCmdList *list);
 // A dynamic buffer given new memory by a Map(WRITE_DISCARD), at its Unmap: the list's bindings that name it are
 // recorded again, so the draws after it see the new contents through them, as Direct3D's do.
 void GfxVkCmd_BufferRenamed(GfxVkCmdList *list, GfxVkBufferObject *buffer);
+// A dynamic constant buffer's Map(WRITE_DISCARD) through a context: new memory in this frame's ring, the context's
+// own (Direct3D renames per context); its Unmap keeps the contents as the buffer's last and records the context's
+// bindings of it again.
+void *GfxVkCmd_MapConstants(GfxVkCmdList *list, GfxVkBufferObject *buffer);
+void GfxVkCmd_UnmapConstants(GfxVkCmdList *list, GfxVkBufferObject *buffer);
 // A buffer being destroyed: no list keeps it as bound.
 void GfxVkCmdList_ForgetBuffer(const GfxVkBufferObject *buffer);
 

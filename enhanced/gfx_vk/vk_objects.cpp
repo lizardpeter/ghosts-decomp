@@ -308,13 +308,9 @@ void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType)
 {
 	if (IsRingBuffer(&buffer->desc))
 	{
-		// Direct3D allows only discards of a constant buffer; the contents go to this frame's ring
-		if (!GfxVkUpload_Alloc(buffer->desc.size, gfxVk.properties.limits.minUniformBufferOffsetAlignment,
-				&buffer->ring))
-			return nullptr;
-		buffer->ringFrame = gfxVk.frameNumber + 1;
-		buffer->renamed = true;
-		return buffer->ring.data;
+		// mapped through a context (GfxVkCmd_MapConstants), which keeps its own renamed memory
+		GfxVk_SetError("a dynamic constant buffer mapped without its context", (int)buffer->desc.size);
+		return nullptr;
 	}
 	if (buffer->desc.usage == GFXVK_USAGE_DYNAMIC)
 	{
@@ -340,21 +336,43 @@ void *GfxVkBufferObject_Map(GfxVkBufferObject *buffer, u32 mapType)
 
 void GfxVkBufferObject_Unmap(GfxVkBufferObject *buffer)
 {
-	// the memory is host-coherent: nothing to flush. A dynamic constant buffer's contents are kept for the frames it
-	// is bound in without being mapped again
-	if (IsRingBuffer(&buffer->desc) && buffer->shadow && buffer->ringFrame == gfxVk.frameNumber + 1)
-		memcpy(buffer->shadow, buffer->ring.data, buffer->desc.size);
+	// the memory is host-coherent: nothing to flush
+	(void)buffer;
+}
+
+bool GfxVkBufferObject_IsRing(const GfxVkBufferObject *buffer)
+{
+	return IsRingBuffer(&buffer->desc);
+}
+
+// A dynamic constant buffer's shared state (its shadow and the copy of it in this frame's ring) is written from
+// whichever thread maps or binds it
+static GfxVkLock s_shadowLock;
+
+void GfxVkBufferObject_KeepContents(GfxVkBufferObject *buffer, const void *data)
+{
+	if (!buffer->shadow)
+		return;
+	GfxVkLock_Take(&s_shadowLock);
+	memcpy(buffer->shadow, data, buffer->desc.size);
+	buffer->ringFrame = 0;  // the frame's copy of the old contents no longer stands for the buffer
+	GfxVkLock_Give(&s_shadowLock);
 }
 
 GfxVkBufferLocation GfxVkBufferObject_ConstantLocation(GfxVkBufferObject *buffer)
 {
-	if (IsRingBuffer(&buffer->desc) && buffer->ringFrame != gfxVk.frameNumber + 1 && buffer->shadow
+	if (!IsRingBuffer(&buffer->desc))
+		return GfxVkBufferObject_Location(buffer);
+	GfxVkLock_Take(&s_shadowLock);
+	if (buffer->ringFrame != gfxVk.frameNumber + 1 && buffer->shadow
 	    && GfxVkUpload_Alloc(buffer->desc.size, gfxVk.properties.limits.minUniformBufferOffsetAlignment, &buffer->ring))
 	{
 		memcpy(buffer->ring.data, buffer->shadow, buffer->desc.size);
 		buffer->ringFrame = gfxVk.frameNumber + 1;
 	}
-	return GfxVkBufferObject_Location(buffer);
+	const GfxVkBufferLocation location = GfxVkBufferObject_Location(buffer);
+	GfxVkLock_Give(&s_shadowLock);
+	return location;
 }
 
 GfxVkBufferLocation GfxVkBufferObject_Location(const GfxVkBufferObject *buffer)

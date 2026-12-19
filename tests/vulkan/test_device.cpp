@@ -403,15 +403,21 @@ static int Objects()
 	CHECK(dynamic->copyCount == settled && settled <= 3 * (GFXVK_FRAMES + 1),
 		"copies are reused once the GPU is done: %u copies, then %u", settled, dynamic->copyCount);
 
-	// a dynamic constant buffer lives in the frame's upload ring
+	// a dynamic constant buffer lives in the frame's upload ring, each discard through a context new space there;
+	// mapped without a context it is refused
 	GfxVkBufferDesc cd = {256, GFXVK_USAGE_DYNAMIC, GFXVK_BIND_CONSTANT_BUFFER, GFXVK_CPU_ACCESS_WRITE, 0, 0};
 	GfxVkBufferObject *constants = GfxVkBufferObject_Create(&cd, nullptr);
-	void *c0 = GfxVkBufferObject_Map(constants, GFXVK_MAP_WRITE_DISCARD);
-	const GfxVkBufferLocation l0 = GfxVkBufferObject_Location(constants);
-	void *c1 = GfxVkBufferObject_Map(constants, GFXVK_MAP_WRITE_DISCARD);
-	const GfxVkBufferLocation l1 = GfxVkBufferObject_Location(constants);
-	CHECK(c0 && c1 && c0 != c1 && l0.vkBuffer == gfxVk.frames[gfxVk.frame].upload.buffer && l1.offset != l0.offset,
+	u8 *c0 = (u8 *)GfxVkCmd_MapConstants(immediate, constants);
+	u8 *c1 = (u8 *)GfxVkCmd_MapConstants(immediate, constants);
+	const u8 *ring = (const u8 *)gfxVk.frames[gfxVk.frame].upload.allocation.mapped;
+	const VkDeviceSize ringSize = gfxVk.frames[gfxVk.frame].upload.size;
+	CHECK(c0 && c1 && c0 != c1 && c0 >= ring && c0 < ring + ringSize && c1 >= ring && c1 < ring + ringSize,
 		"constant buffer discards are new ring space");
+	if (c1)
+		memset(c1, 0, 256);
+	GfxVkCmd_UnmapConstants(immediate, constants);
+	CHECK(!GfxVkBufferObject_Map(constants, GFXVK_MAP_WRITE_DISCARD), "a constant buffer mapped without a context");
+	gfxVk.error[0] = 0;
 
 	// a texture with data and two mips; mip 0 updated in part; mip 1 cleared through a render target view; both
 	// copied into a staging texture and read back after a wait in mid-frame

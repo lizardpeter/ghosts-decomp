@@ -57,12 +57,29 @@ struct BoundBuffers
 	u32 indexFormat, indexOffset;
 };
 
+// A dynamic constant buffer mapped through this context in this frame: Direct3D renames a buffer for the context
+// that discards it (workers map the same buffers on their own deferred contexts at once), so the renamed memory is
+// the context's, and its bindings in this context use it
+struct RenamedConstants
+{
+	GfxVkBufferObject *buffer;
+	GfxVkUpload upload;
+	u64 frame;  // gfxVk.frameNumber + 1 when it was mapped
+};
+
+enum
+{
+	RENAMED_CONSTANTS = 32,
+};
+
 struct GfxVkCmdList
 {
 	u8 *data;
 	u32 used, capacity;
 	u32 stencilRef;  // what the depth-stencil op last set, for OMSetDepthStencilState's pair
 	BoundBuffers bound;
+	RenamedConstants renamed[RENAMED_CONSTANTS];
+	u32 nextRenamed;
 	GfxVkCmdList *next;  // every list, for a buffer's destruction (s_lists)
 };
 
@@ -119,7 +136,51 @@ void GfxVkCmdList_ForgetBuffer(const GfxVkBufferObject *buffer)
 				b->vertex[slot] = nullptr;
 		if (b->index == buffer)
 			b->index = nullptr;
+		for (u32 i = 0; i < RENAMED_CONSTANTS; i++)
+			if (list->renamed[i].buffer == buffer)
+				list->renamed[i].buffer = nullptr;
 	}
+}
+
+static RenamedConstants *FindRenamed(GfxVkCmdList *list, const GfxVkBufferObject *buffer)
+{
+	for (u32 i = 0; i < RENAMED_CONSTANTS; i++)
+		if (list->renamed[i].buffer == buffer && list->renamed[i].frame == gfxVk.frameNumber + 1)
+			return &list->renamed[i];
+	return nullptr;
+}
+
+void *GfxVkCmd_MapConstants(GfxVkCmdList *list, GfxVkBufferObject *buffer)
+{
+	RenamedConstants *entry = FindRenamed(list, buffer);
+	if (!entry)
+	{
+		// a free entry, or one from an earlier frame, or else the oldest taken
+		for (u32 i = 0; i < RENAMED_CONSTANTS && !entry; i++)
+			if (!list->renamed[i].buffer || list->renamed[i].frame != gfxVk.frameNumber + 1)
+				entry = &list->renamed[i];
+		if (!entry)
+		{
+			entry = &list->renamed[list->nextRenamed];
+			list->nextRenamed = (list->nextRenamed + 1) % RENAMED_CONSTANTS;
+		}
+	}
+	GfxVkUpload upload;
+	if (!GfxVkUpload_Alloc(buffer->desc.size, gfxVk.properties.limits.minUniformBufferOffsetAlignment, &upload))
+		return nullptr;
+	entry->buffer = buffer;
+	entry->upload = upload;
+	entry->frame = gfxVk.frameNumber + 1;
+	return upload.data;
+}
+
+void GfxVkCmd_UnmapConstants(GfxVkCmdList *list, GfxVkBufferObject *buffer)
+{
+	RenamedConstants *entry = FindRenamed(list, buffer);
+	if (!entry)
+		return;
+	GfxVkBufferObject_KeepContents(buffer, entry->upload.data);
+	GfxVkCmd_BufferRenamed(list, buffer);
 }
 
 bool GfxVkCmdList_Empty(const GfxVkCmdList *list)
@@ -453,10 +514,12 @@ void GfxVkCmd_SetConstantBuffer(GfxVkCmdList *list, GfxVkStage stage, u32 slot, 
 	op->slot = slot;
 	if (buffer)
 	{
-		const GfxVkBufferLocation location = GfxVkBufferObject_ConstantLocation(buffer);
-		op->buffer = location.vkBuffer;
-		op->offset = location.offset;
-		op->range = location.size;
+		const RenamedConstants *entry = FindRenamed(list, buffer);
+		const GfxVkBufferLocation location = entry ? GfxVkBufferLocation{}
+			: GfxVkBufferObject_ConstantLocation(buffer);
+		op->buffer = entry ? entry->upload.buffer : location.vkBuffer;
+		op->offset = entry ? entry->upload.offset : location.offset;
+		op->range = buffer->desc.size;
 	}
 }
 
