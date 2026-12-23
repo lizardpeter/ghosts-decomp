@@ -8,9 +8,10 @@ platform file, since the enhanced DLL does not link it until switch-over.
 Needs clang++, glslangValidator (for the tests' own GLSL shaders: the game's are converted from its DXBC, never
 compiled from GLSL) and a Vulkan 1.3 driver; CI uses Mesa's software driver (lavapipe). The renderer sources are the
 ones the game DLL is built from; only the operating-system file differs (tests/vulkan/platform_host.cpp).
-Fails on a failed check or on any message from the Khronos validation layer, which must be installed unless
+Fails on a failed check or on any error from the Khronos validation layer (synchronization validation on), which must be installed unless
 --no-validation is given.
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -62,6 +63,13 @@ def main():
         layers = subprocess.run(["vulkaninfo", "--summary"], capture_output=True, text=True).stdout
         if "VK_LAYER_KHRONOS_validation" not in layers:
             sys.exit("the Khronos validation layer is not installed (vulkan-validationlayers), or pass --no-validation")
+    # synchronization validation too: the hazards between commands that a GPU, unlike lavapipe, runs at once
+    (OUT / "vk_layer_settings.txt").write_text(
+        "khronos_validation.enables = VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT\n"
+        "khronos_validation.debug_action = VK_DBG_LAYER_ACTION_LOG_MSG\n"
+        "khronos_validation.report_flags = error\n"
+        "khronos_validation.log_filename = stdout\n")
+    env = dict(os.environ, VK_LAYER_SETTINGS_PATH=str(OUT))
     failed = False
     for mode in ("offscreen", "objects", "swapchain", "engine", "engine-swapchain", "engine-compute",
                  "engine-tessellation", "engine-occlusion", "engine-rename", "engine-depth", "engine-loading",
@@ -71,10 +79,10 @@ def main():
                    "engine-occlusion": [engine, "occlusion"], "engine-rename": [engine, "rename"],
                    "engine-depth": [engine, "depth"],
                    "engine-loading": [engine, "loading"], "engine-targets": [engine, "targets"]}.get(mode, [exe, mode])
-        r = subprocess.run(command, capture_output=True, text=True)
+        r = subprocess.run(command, capture_output=True, text=True, env=env)
         out = r.stdout + r.stderr
         print(out.rstrip())
-        messages = [l for l in out.splitlines() if "VUID" in l or "Validation Error" in l or "Validation Warning" in l]
+        messages = [l for l in out.splitlines() if "VUID" in l or "SYNC-HAZARD" in l or "Validation Error" in l or "Validation Warning" in l]
         if r.returncode or messages:
             failed = True
             print(f"FAILED {mode}: exit {r.returncode}, {len(messages)} validation message(s)")

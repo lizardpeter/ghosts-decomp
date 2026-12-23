@@ -186,7 +186,9 @@ static LayoutUse UseOf(VkImageLayout layout)
 		return {VK_PIPELINE_STAGE_2_COPY_BIT | VK_PIPELINE_STAGE_2_BLIT_BIT | VK_PIPELINE_STAGE_2_RESOLVE_BIT
 			| VK_PIPELINE_STAGE_2_CLEAR_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT};
 	case VK_IMAGE_LAYOUT_PRESENT_SRC_KHR:
-		return {VK_PIPELINE_STAGE_2_NONE, VK_ACCESS_2_NONE};
+		// the transition must finish before the frame's semaphore is signaled for the present: it has to be in the
+		// signal's scope (every command), which a barrier to no stage isn't
+		return {VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_NONE};
 	default:  // GENERAL: everything: attachments that shaders also read, storage images, copies and clears
 		return {shaders | depth | VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_2_COPY_BIT
 			| VK_PIPELINE_STAGE_2_BLIT_BIT | VK_PIPELINE_STAGE_2_RESOLVE_BIT | VK_PIPELINE_STAGE_2_CLEAR_BIT,
@@ -230,7 +232,11 @@ void GfxVkImage_Access(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout lay
 		image->lastWrote |= write;
 		return;
 	}
-	const LayoutUse from = UseOf(image->layout);
+	LayoutUse from = UseOf(image->layout);
+	// a swap chain image just acquired: the transition waits for the acquire's semaphore, whose wait covers every
+	// command; from no stage it could overwrite the image while it is still shown
+	if (!image->ownsImage && image->layout == VK_IMAGE_LAYOUT_UNDEFINED)
+		from.stages = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
 	const LayoutUse to = UseOf(layout);
 	VkImageMemoryBarrier2 barrier = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2};
 	barrier.srcStageMask = from.stages;
