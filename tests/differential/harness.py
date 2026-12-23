@@ -431,6 +431,13 @@ class Machine:
             elif name.split("!", 1)[1] == "__stdio_common_vsscanf":
                 self._import_fns[name.lower()] = self._vsscanf
         self.imports_called = []
+        # a fake may end the run with emu_stop (what the original does never to return): not the instruction limit
+        self._stopped, stop = False, self.mu.emu_stop
+
+        def emu_stop():
+            self._stopped = True
+            stop()
+        self.mu.emu_stop = emu_stop
         # Writes into any mapped image (the original's globals) are journaled so each call can be
         # rolled back and its side effects compared: see call().
         self.images = images
@@ -693,11 +700,12 @@ class Machine:
         mu.reg_write(UC_X86_REG_RBP, 0)
         mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
         self._journal = {}
+        self._stopped = False
         try:
             mu.emu_start(va, SENTINEL, count=limit)
             # stopped by the instruction limit: not a result (an endless loop in both runs would pass as equal)
             rip = mu.reg_read(UC_X86_REG_RIP)
-            fault = None if rip == SENTINEL else f"fault: instruction limit reached at {rip:#x}"
+            fault = None if rip == SENTINEL or self._stopped else f"fault: instruction limit reached at {rip:#x}"
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
