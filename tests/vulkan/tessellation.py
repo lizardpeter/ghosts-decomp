@@ -17,8 +17,8 @@ import numpy as np
 import sm4
 
 HULL_ROWS = 3 + 32 + 32 * 32  # per patch: tessellated?, outer levels, inner levels, patch constants, control points
-DOMAIN_ROWS = 18              # per domain point: its coordinate, the position, output registers 0..15
-PATCH_LOCATIONS = 16          # patch constant register n is at location 16 + n (enhanced/gfx_vk/dxbc_spirv.cpp)
+DOMAIN_ROWS = 34              # per domain point: its coordinate, the position, output registers 0..31
+LAST_PATCH_LOCATION = 31      # patch constant register n is at location 31 - n (enhanced/gfx_vk/dxbc_spirv.cpp)
 # the domain shader test's levels: edges of different lengths, so the points are not symmetric
 DOMAIN_LEVELS = {"tri": ([2, 3, 4, 0], [3, 0]), "quad": ([2, 3, 4, 2], [3, 2]), "isoline": ([2, 3, 0, 0], [0, 0])}
 RELEVANT = {"tri": (3, 1), "quad": (4, 2), "isoline": (2, 0)}  # outer and inner levels the domain uses
@@ -50,7 +50,7 @@ def hull_evaluation(sh: sm4.Shader) -> str:
     for r in sorted(sh.cp_output_regs):
         lines.append(f"layout(location = {r}) in vec4 cp{r}[];")
     for r in sorted(sh.patch_regs):
-        lines.append(f"layout(location = {PATCH_LOCATIONS + r}) patch in vec4 pc{r};")
+        lines.append(f"layout(location = {LAST_PATCH_LOCATION - r}) patch in vec4 pc{r};")
     lines += ["layout(set = 2, binding = 2, std430) buffer Results { vec4 rows[]; } results;",
               "void main()", "{",
               f"\tconst uint base = uint(gl_PrimitiveID) * {HULL_ROWS}u;",
@@ -74,7 +74,7 @@ def domain_control(sh: sm4.Shader) -> str:
     for r in sorted(sh.cp_input_regs):
         lines.append(f"layout(location = {r}) out vec4 cp{r}[];")
     for r in sorted(sh.patch_regs):
-        lines.append(f"layout(location = {PATCH_LOCATIONS + r}) patch out vec4 pc{r};")
+        lines.append(f"layout(location = {LAST_PATCH_LOCATION - r}) patch out vec4 pc{r};")
     lines += ["void main()", "{"]
     for r in sorted(sh.cp_input_regs):
         lines.append(f"\tcp{r}[gl_InvocationID] = t.controlPoints[0][gl_InvocationID][{r}];")
@@ -224,7 +224,7 @@ def domain(sh, consts, tex, cp, pc, raw, points, function_error=0.0, arithmetic_
     if not n:
         return values, mask
     cp_in = {r: np.ascontiguousarray(cp[0, :sh.cp_inputs, r]).view(np.uint32) for r in range(16)}
-    patch = {r: np.ascontiguousarray(pc[0, r]).view(np.uint32) for r in range(16)}
+    patch = {r: np.ascontiguousarray(pc[0, r]).view(np.uint32) for r in range(32)}
     run = sm4.Interpreter(sh, n, function_error, arithmetic_error, variant).run(
         {}, consts, tex, {"cp_in": cp_in, "patch": patch, "domain": points, "primitive": 0,
                           "raw": {r: raw[r] for r in sh.raw_buffers}})

@@ -1363,20 +1363,34 @@ struct Compiler
 		return id;
 	}
 
-	// Locations: control point register n at n, patch constant register n at PATCH_LOCATIONS + n. Validators differ on
-	// whether Patch variables have a location space of their own (spirv-val: yes; glslang's linker: no), so the two
-	// never overlap; each stage works the numbers out from its own registers alone.
-	static const u32 PATCH_LOCATIONS = 16;
+	// Locations: control point register n at n, patch constant register n at LAST_PATCH_LOCATION - n, so the two grow
+	// toward each other: the four-layer displaced world surfaces use patch constant registers up to 17 (on
+	// mp_chasm), with control point registers up to 9. Validators differ on whether Patch variables have a location
+	// space of their own (spirv-val: yes; glslang's linker: no), so the two may not overlap: tessLocations holds the
+	// locations taken between the hull and domain stages. Each stage works the numbers out from its own registers
+	// alone; the hull shader declares everything the domain shader reads, so it sees any overlap.
+	static const u32 LAST_PATCH_LOCATION = 31;
+	u32 tessLocations = 0;
+
+	bool TakeTessLocation(u32 location)
+	{
+		if (tessLocations & (1u << location))
+			return Fail("control point and patch constant registers overlap", 0);
+		tessLocations |= 1u << location;
+		return true;
+	}
 
 	// Control point register <reg> of the input patch: Input float4[cpInputCount] at Location reg.
 	bool DeclareControlPointInput(u32 reg)
 	{
-		if (reg >= PATCH_LOCATIONS)
-			return Fail("control point register past 15", 0);
+		if (reg >= 32)
+			return Fail("control point register out of range", 0);
 		if (cpInputVar[reg])
 			return true;
 		if (!cpInputCount)
 			return Fail("control point input before its count", 0);
+		if (domain && !TakeTessLocation(reg))
+			return false;
 		cpInputVar[reg] = Global(ScInput, ArrayOf(Type(T_FLOAT, 4), cpInputCount));
 		Emit(decorations, OpDecorate, cpInputVar[reg], DecLocation, reg);
 		iface.inputRegisters |= 1u << reg;
@@ -1387,12 +1401,14 @@ struct Compiler
 	// Control point register <reg> of the hull shader's output patch: Output float4[cpOutputCount] at Location reg.
 	bool DeclareControlPointOutput(u32 reg)
 	{
-		if (reg >= PATCH_LOCATIONS)
-			return Fail("control point register past 15", 0);
+		if (reg >= 32)
+			return Fail("control point register out of range", 0);
 		if (cpOutputVar[reg])
 			return true;
 		if (!cpOutputCount)
 			return Fail("control point output before its count", 0);
+		if (!TakeTessLocation(reg))
+			return false;
 		cpOutputVar[reg] = Global(ScOutput, ArrayOf(Type(T_FLOAT, 4), cpOutputCount));
 		Emit(decorations, OpDecorate, cpOutputVar[reg], DecLocation, reg);
 		iface.outputRegisters |= 1u << reg;
@@ -1418,10 +1434,10 @@ struct Compiler
 			return false;
 		if (patchVar[reg])
 			return true;
-		if (reg >= 32 - PATCH_LOCATIONS)
-			return Fail("patch constant register past 15", 0);
+		if (!TakeTessLocation(LAST_PATCH_LOCATION - reg))
+			return false;
 		patchVar[reg] = Global(hull ? ScOutput : ScInput, Type(T_FLOAT, 4));
-		Emit(decorations, OpDecorate, patchVar[reg], DecLocation, PATCH_LOCATIONS + reg);
+		Emit(decorations, OpDecorate, patchVar[reg], DecLocation, LAST_PATCH_LOCATION - reg);
 		Emit(decorations, OpDecorate, patchVar[reg], DecPatch);
 		iface.patchConstants |= 1u << reg;
 		return true;

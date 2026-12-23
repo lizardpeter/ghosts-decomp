@@ -105,7 +105,7 @@ shaders. How they become Vulkan's two tessellation stages (`enhanced/gfx_vk/dxbc
 | Direct3D | Vulkan |
 | --- | --- |
 | Hull shader: control-point, fork and join phases | One tessellation control shader. Each phase is a function with its own registers. Every invocation runs the control-point phase for its own output control point (or copies its input control point when there is no such phase); after a barrier, invocation 0 runs each fork and join phase instance in turn. |
-| Patch constants (the fork phases' `o#`) | Private registers while the phases run, then copied to `Patch` outputs at location 16 + n. Control-point registers are at location n: the two never share a location, because not every validator gives `Patch` variables a location space of their own (spirv-val does, glslang's linker doesn't). |
+| Patch constants (the fork phases' `o#`) | Private registers while the phases run, then copied to `Patch` outputs at location 31 − n. Control-point registers are at location n, and conversion fails if the two would share a location, because not every validator gives `Patch` variables a location space of their own (spirv-val does, glslang's linker doesn't). |
 | `SV_TessFactor`, `SV_InsideTessFactor` | `TessLevelOuter` / `TessLevelInner`, in the same edge order (u = 0, v = 0, then w = 0 or u = 1, v = 1; [Microsoft](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sv-tessfactor)), clamped to `dcl_hs_max_tessfactor`. |
 | Domain, partitioning, output primitive | Execution modes: the domain on both stages, spacing and winding on the control shader, as Direct3D declares them on the hull shader. Integer partitioning is `SpacingEqual`; pow2 partitioning (no Vulkan equivalent) is refused, and the game doesn't use it. |
 | `vDomain`, `vPrim`, `vOutputControlPointID`, `vForkInstanceID` | `TessCoord`, `PrimitiveId`, `InvocationId`, the instance the entry point is running. |
@@ -389,6 +389,12 @@ running it found, none of which the tests had:
   vectors) were added. The 46 still refused are MSAA versions (the renderer leaves MSAA off), and the three
   console-only `cs_bsp_tessfactors` programs. A random 900 of the rest and all 245
   hull shaders agree with the reference (the whole set takes hours).
+- **Shaders of the other maps.** The technique set zones of 34 more maps (all but Prison Break, Extinction's
+  included) hold 50,837 further distinct programs. Six, the hull and domain shaders of displaced surfaces with four
+  layers on `mp_chasm`, were refused: they use patch constant registers 16 and 17, which had no location.
+  With locations counted down from 31 all of them convert to valid SPIR-V, and of a sample of 1,500 (250 hull, 250
+  domain, 250 vertex, 750 pixel, two runs each) none disagrees with the reference; four are undecided, using input
+  registers past v15, which the test doesn't provide.
 
 What stops a local match without help, outside the renderer: `direct_host` passes `mapIsPreloaded` as true to
 SV_StartMap (1404BADC0), which skips loading the map's zones ("Couldn't find the bsp"); start-up `+commands` are

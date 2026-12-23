@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes small pixel and hull shaders, as DXBC, for what the game's shaders don't reach with random inputs.
+"""Writes small pixel, hull and domain shaders, as DXBC, for what the game's shaders don't reach with random inputs.
 
     python3 tests/vulkan/synthetic.py <out-dir>
     python3 tests/vulkan/test_shaders.py <out-dir>
@@ -159,6 +159,7 @@ DCL_INPUT, DCL_OUTPUT_SIV, ISHL, LD_RAW = 95, 103, 41, 165
 DCL_IN_CP, DCL_OUT_CP, DCL_DOMAIN, DCL_PARTITIONING, DCL_PRIMITIVE, DCL_MAX_FACTOR, DCL_RESOURCE_RAW = (
     147, 148, 149, 150, 151, 152, 161)
 INPUT_PRIMITIVEID, OUTPUT_CONTROL_POINT_ID, OUTPUT_CONTROL_POINT = 11, 22, 26
+INPUT_CONTROL_POINT, INPUT_PATCH_CONSTANT, INPUT_DOMAIN_POINT = 25, 27, 28
 
 
 def cp_reg(kind, cp, r, mask=0xF, swizzle=None, relative=None):
@@ -181,11 +182,12 @@ def container(tokens):
     return b"DXBC" + bytes(16) + struct.pack("<III", 1, 36 + len(chunk), 1) + struct.pack("<I", 36) + chunk
 
 
-def hull_shader(quad):
+def hull_shader(quad, constants=None):
     """Three (four) control points; the control point phase doubles each input control point's register 0 (reading
     it at the output control point id); the fork phase computes every edge and inside factor from a different output
     control point component (1 + 8 v^2, past the declared maximum for some inputs), and fills two patch constants
-    from a raw buffer: at a constant address with a swizzle, and at an address from the primitive id."""
+    from a raw buffer: at a constant address with a swizzle, and at an address from the primitive id. They are the
+    two registers after the factors', or <constants> and the next."""
     n = 4 if quad else 3
     max_factor = 5.5 if quad else 7.25
     t = [3 << 16 | 5 << 4, 0]  # hs_5_0
@@ -211,29 +213,53 @@ def hull_shader(quad):
     names = [11, 12, 13, 14, 15, 16] if quad else [17, 18, 19, 20]
     for k, name in enumerate(names):
         t += op(DCL_OUTPUT_SIV, o(k, 1), [name])
-    t += op(DCL_OUTPUT, o(len(names))) + op(DCL_OUTPUT, o(len(names) + 1))
+    first = constants or len(names)
+    t += op(DCL_OUTPUT, o(first)) + op(DCL_OUTPUT, o(first + 1))
     t += op(DCL_TEMPS, [2])
     for k in range(len(names)):
         src = cp_reg(OUTPUT_CONTROL_POINT, k % n, 0, swizzle="xyzw"[k % 4] * 4)
         t += op(MUL, r(0, 1), src, src)
         t += op(MAD, o(k, 1), rs(0, "xxxx"), imm(8.0, 8.0, 8.0, 8.0), imm(1.0, 1.0, 1.0, 1.0))
     raw = lambda swz: [2 | 1 << 2 | sum("xyzw".index(c) << (2 * i) for i, c in enumerate(swz)) << 4 | RESOURCE << 12 | 1 << 20, 0]
-    t += op(LD_RAW, o(len(names)), imm(4, 4, 4, 4), raw("yzwx"))
+    t += op(LD_RAW, o(first), imm(4, 4, 4, 4), raw("yzwx"))
     t += op(ISHL, r(1, 1), scalar(INPUT_PRIMITIVEID), imm(3, 3, 3, 3))
-    t += op(LD_RAW, o(len(names) + 1), rs(1, "xxxx"), raw("wzyx"))
+    t += op(LD_RAW, o(first + 1), rs(1, "xxxx"), raw("wzyx"))
     t += op(RET)
     return container(t)
 
 
 SHADERS["hull_tri"] = hull_shader(False)
 SHADERS["hull_quad"] = hull_shader(True)
+# Registers 16 and 17, as the displaced world surfaces with four layers have on mp_chasm.
+SHADERS["hull_high_constants"] = hull_shader(False, constants=16)
+
+
+def domain_shader():
+    """Control point register 9 with patch constant registers 16 and 17, and an output in register 16."""
+    point = [2 | 1 << 2 | 0x24 << 4 | INPUT_DOMAIN_POINT << 12]
+    constant = lambda n: [2 | 1 << 2 | 0xE4 << 4 | INPUT_PATCH_CONSTANT << 12 | 1 << 20, n]
+    t = [4 << 16 | 5 << 4, 0]  # ds_5_0
+    t += op(DCL_IN_CP, extra=3 << 11) + op(DCL_DOMAIN, extra=2 << 11)
+    t += op(DCL_INPUT, [2 | 0x7 << 4 | INPUT_DOMAIN_POINT << 12])
+    t += op(DCL_INPUT, cp_reg(INPUT_CONTROL_POINT, 3, 9))
+    t += op(DCL_INPUT, [2 | 0xF << 4 | INPUT_PATCH_CONSTANT << 12 | 1 << 20, 16])
+    t += op(DCL_INPUT, [2 | 0xF << 4 | INPUT_PATCH_CONSTANT << 12 | 1 << 20, 17])
+    t += op(DCL_OUTPUT_SIV, o(0), [1]) + op(DCL_OUTPUT, o(1)) + op(DCL_OUTPUT, o(16))
+    t += op(MAD, o(0), cp_reg(INPUT_CONTROL_POINT, 1, 9, swizzle="xyzw"), point, constant(16))
+    t += op(MOV, o(1), constant(17))
+    t += op(ADD, o(16), constant(16), cp_reg(INPUT_CONTROL_POINT, 2, 9, swizzle="wzyx"))
+    t += op(RET)
+    return container(t)
+
+
+SHADERS["domain_high_constants"] = domain_shader()
 
 
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "build/synthetic-shaders")
     out.mkdir(parents=True, exist_ok=True)
     for name, data in SHADERS.items():
-        (out / (f"{name}.dxbc" if name.startswith("hull_") else f"pixel_{name}.dxbc")).write_bytes(data)
+        (out / (f"{name}.dxbc" if name.startswith(("hull_", "domain_")) else f"pixel_{name}.dxbc")).write_bytes(data)
     print(f"{len(SHADERS)} shaders in {out}")
 
 

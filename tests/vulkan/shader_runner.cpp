@@ -270,6 +270,8 @@ void Submit()
 	CHECK(vkQueueWaitIdle(queue));
 }
 
+const uint32_t HULL_ROWS = 3 + 32 + 32 * 32, FEEDBACK_ROWS = 1 + 32, DOMAIN_ROWS = 1 + FEEDBACK_ROWS, MAX_POINTS = 512;
+
 // Marks a vertex shader's outputs for capture: the position at offset 0 and output register o at 16 * (1 + o).
 std::vector<uint32_t> WithTransformFeedback(const uint32_t *words, uint32_t count)
 {
@@ -311,7 +313,7 @@ std::vector<uint32_t> WithTransformFeedback(const uint32_t *words, uint32_t coun
 		if (!v.output || (!v.position && v.location < 0))
 			continue;
 		const uint32_t offset = v.position ? 0 : 16 * (1 + uint32_t(v.location));
-		extra.insert(extra.end(), {(4u << 16) | 71, v.id, 36, 0, (4u << 16) | 71, v.id, 37, 17 * 16, (4u << 16) | 71, v.id, 35, offset});
+		extra.insert(extra.end(), {(4u << 16) | 71, v.id, 36, 0, (4u << 16) | 71, v.id, 37, FEEDBACK_ROWS * 16, (4u << 16) | 71, v.id, 35, offset});
 	}
 	std::vector<uint32_t> out(words, words + 5);
 	out.insert(out.end(), {(2u << 16) | 17, 53});  // OpCapability TransformFeedback
@@ -385,7 +387,6 @@ struct Result
 	std::vector<float> values;  // rows * 4
 };
 
-const uint32_t HULL_ROWS = 3 + 32 + 32 * 32, DOMAIN_ROWS = 18, MAX_POINTS = 512;
 
 Image targets[8];
 Buffer constantBuffers[14], inputBuffer, readback, vertexBuffer;
@@ -493,7 +494,7 @@ bool RunTessellation(const Case &c, const gfxvk::ShaderResult &shader, VkPipelin
 	const bool ran = pipelines[0] && (hull || pipelines[1]);
 	if (!ran)
 		fprintf(stderr, "%s: pipeline creation failed\n", c.path.c_str());
-	const VkDeviceSize feedbackSize = VkDeviceSize(MAX_POINTS) * 17 * 16;
+	const VkDeviceSize feedbackSize = VkDeviceSize(MAX_POINTS) * FEEDBACK_ROWS * 16;
 	if (ran)
 	{
 		memset(hullResults.mapped, 0, 2 * HULL_ROWS * 16);
@@ -537,7 +538,7 @@ bool RunTessellation(const Case &c, const gfxvk::ShaderResult &shader, VkPipelin
 		while (points < MAX_POINTS)
 		{
 			uint32_t bits;
-			memcpy(&bits, coords + points * 17 * 4 + 4, 4);  // the coordinate is the harness's location 0: row 1
+			memcpy(&bits, coords + points * FEEDBACK_ROWS * 4 + 4, 4);  // the coordinate is the harness's location 0: row 1
 			if (bits == 0xFFFFFFFFu)
 				break;
 			++points;
@@ -545,8 +546,8 @@ bool RunTessellation(const Case &c, const gfxvk::ShaderResult &shader, VkPipelin
 		result.values.resize(size_t(points) * DOMAIN_ROWS * 4);
 		for (uint32_t p = 0; p < points; ++p)
 		{
-			memcpy(&result.values[p * DOMAIN_ROWS * 4], coords + p * 17 * 4 + 4, 16);
-			memcpy(&result.values[p * DOMAIN_ROWS * 4 + 4], outputs + p * 17 * 4, 17 * 16);
+			memcpy(&result.values[p * DOMAIN_ROWS * 4], coords + p * FEEDBACK_ROWS * 4 + 4, 16);
+			memcpy(&result.values[p * DOMAIN_ROWS * 4 + 4], outputs + p * FEEDBACK_ROWS * 4, FEEDBACK_ROWS * 16);
 		}
 	}
 	for (VkPipeline pipeline : pipelines)
@@ -581,7 +582,7 @@ bool Run(const Case &c, Result &result)
 	}
 	const gfxvk::ShaderInterface &info = shader.info;
 	const bool vertex = info.stage == gfxvk::SHADER_STAGE_VERTEX;
-	if (info.inputRegisters >> 16 || info.outputRegisters >> (info.stage == gfxvk::SHADER_STAGE_PIXEL ? 8 : 16))
+	if (info.inputRegisters >> 16 || (info.stage != gfxvk::SHADER_STAGE_DOMAIN && info.outputRegisters >> (info.stage == gfxvk::SHADER_STAGE_PIXEL ? 8 : 16)))
 	{
 		fprintf(stderr, "%s: more registers than the runner provides\n", c.path.c_str());
 		result.status = 2;
@@ -903,7 +904,7 @@ bool Run(const Case &c, Result &result)
 		vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout, 0, 3, sets, 0, nullptr);
 		if (vertex)
 		{
-			const VkDeviceSize zero = 0, size = 17 * 16;
+			const VkDeviceSize zero = 0, size = FEEDBACK_ROWS * 16;
 			vkCmdBindVertexBuffers(cmd, 0, 1, &vertexBuffer.buffer, &zero);
 			BindTransformFeedbackBuffers(cmd, 0, 1, &readback.buffer, &zero, &size);
 			BeginTransformFeedback(cmd, 0, 0, nullptr, nullptr);
@@ -971,8 +972,8 @@ int main(int argc, char **argv)
 	hullResults = MakeBuffer(2 * HULL_ROWS * 16, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
 	for (Buffer &b : rawBuffers)
 		b = MakeBuffer(sizeof(Case::raw[0]), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
-	coordFeedback = MakeBuffer(MAX_POINTS * 17 * 16, VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
-	domainFeedback = MakeBuffer(MAX_POINTS * 17 * 16, VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
+	coordFeedback = MakeBuffer(MAX_POINTS * FEEDBACK_ROWS * 16, VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
+	domainFeedback = MakeBuffer(MAX_POINTS * FEEDBACK_ROWS * 16, VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
 	{
 		FILE *f = fopen(argv[3], "rb");
 		if (!f)
