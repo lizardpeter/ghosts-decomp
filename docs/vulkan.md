@@ -237,7 +237,7 @@ repo, then checked and finished by hand where the call has no one-to-one counter
   always presents itself and never hands the present to `MainWndProc`. The game still learns that its window gained
   or lost the focus from `WM_USER`, which `RB_SwapBuffers` posts after an activation: the window has a procedure of
   its own (`enhanced/gfx_vk/win_wndproc.cpp`) that handles that message without a swap chain and gives every other
-  one to `MainWndProc`. And `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
+  one to `MainWndProc`. `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
   leave. A device reset asks for the swap chain again at the window's size, and a sync interval that differs from
   the swap chain's v-sync (`r_vsync`) for one with the other present mode; either is made at the start of the next
   frame. A window that is resized, minimized or otherwise out of date is not an error: the swap chain is made again
@@ -368,13 +368,13 @@ no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own re
 ## Running it in the game
 
 `tools/renderer/package_vulkan.py` makes a package that runs the Vulkan renderer: the enhanced game's package
-(`tools/offline/package.py`: 68 entry jumps) plus a jump at the entry of every function `enhanced/gfx_vk/` replaces
+(`tools/offline/package.py`: 74 entry jumps) plus a jump at the entry of every function `enhanced/gfx_vk/` replaces
 (235). Without them the exe goes on drawing with Direct3D 11, whatever the DLL holds.
 
 It has run under Wine 9 on lavapipe (Mesa's software Vulkan driver, no GPU), 1280x720: start-up, the main menu, the
-Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, and the HUD
-and minimap, about 3 frames a second. Not yet: a real GPU or Windows, another map, weapons in hand (the loadout is
-empty without stats), other players, a match's end, a window resize, or a comparison with Direct3D's picture. What
+Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, a weapon
+in hand, and the HUD and minimap, about 3 frames a second. Not yet: a real GPU or Windows, another map, other
+players, a match's end, a window resize, or a comparison with Direct3D's picture. What
 running it found, none of which the tests had:
 - **A Win32 import the exe doesn't have** (`GetModuleHandleA`) linked to a trap and crashed at the surface. A
   `--vulkan` build now fails when the renderer uses a symbol that would.
@@ -398,10 +398,9 @@ running it found, none of which the tests had:
   domain, 250 vertex, 750 pixel, two runs each) none disagrees with the reference; four are undecided, using input
   registers past v15, which the test doesn't provide.
 
-What stops a local match without help, outside the renderer: `direct_host` passes `mapIsPreloaded` as true to
-SV_StartMap (1404BADC0), which skips loading the map's zones ("Couldn't find the bsp"); start-up `+commands` are
-never run; and CL_MapLoading (140315D70) waits in 14044EF90 for ever for the player's stats from Demonware. The
-runs above set the two flags that say the stats arrived (146A5EEB0, 146A6A6D4) and the argument in a test copy.
+Those runs had help from a test kit: it set the two flags that say the stats arrived, and changed `direct_host`'s
+`mapIsPreloaded` argument. P0060-P0062 replaced both with fixes, and `+direct_host` on the command line now starts
+the match by itself, weapons included ([direct-connect.md](direct-connect.md), "A local match from the command line").
 
 ## The work, in order
 

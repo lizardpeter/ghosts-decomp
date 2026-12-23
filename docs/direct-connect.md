@@ -46,9 +46,8 @@ loader-worker state without running a network game. The rule is removed after
 the bounded test, and any optional desktop capture requires `-Screenshot`.
 See [native-launch.md](native-launch.md) for exact invocation and privacy.
 
-Normal `+direct_player` execution remains deferred by the original engine;
-P0029 independently prepares a validated custom local identity during
-`NET_Init`, but does not start a map or bypass incomplete asset loading.
+`+commands` run at the end of Com_Init (P0062, "A local match from the command line" below). P0029 prepares the
+same local identity earlier, during `NET_Init`.
 
 The launcher verifies package hashes and prepares a persistent local profile.
 With `-Menu` it passes only `direct_player` at startup; the normal original
@@ -68,11 +67,41 @@ Actual Windows startup attempts use the native debug observer and authentic star
 [native-launch.md](native-launch.md). The renderer and authentic menu have been verified visually on Windows CI;
 a fatal UI FastFile read and completed game join remain unresolved.
 
+## A local match from the command line
+
+    iw6mp64_enhanced.exe +set fs_homepath <folder> +direct_player <16 hex digits> "Name" +direct_host 127.0.0.1:27016 mp_prisonbreak war
+
+starts the game, loads the map and reaches the team menu, then the class menu with the default loadouts, then the
+match with the class's weapon in hand. Seen in the real game under Wine with the Vulkan build; not yet on Windows.
+Three things stopped it:
+
+- **The map's zones weren't loaded** (P0060). SV_StartMap's third argument is `mapIsPreloaded`, and `direct_host`
+  passed true. SV_SpawnServer (1404C2640) then skips every load. True is for a party's start, whose clients have
+  loaded the map already.
+- **The engine waited for ever for the player's stats** (P0061, B0120). They are two Demonware user files, `mpdata`
+  (mp/playerdata.def, 0x93FC bytes at 146A55AB4) and `mpdataex` (mp/playerdata_ex.def, 0x2414 bytes at 146A682C0),
+  each a CRC-32 followed by the data compressed. CL_MapLoading calls 14044EF90, which doesn't return until the flags
+  146A5EEB0 and 146A6A6D4 say both are there. `enhanced/direct/stats.cpp` keeps the files in
+  `fs_homepath/players2` and replaces the transfer only. The engine's completion functions (14045E1C0, 14045DF40)
+  do the rest, as for a downloaded file: "no such file" (error 1000) makes them build the default stats
+  (LiveStorage_ResetStats 140454DB0: the definition's version, `mp/stats_init.cfg`, the default loadouts), a damaged
+  file gives the engine's own message and a reset, and an old version is converted. The front end reads them as soon
+  as the zones they need are loaded. The engine's upload (14045E9B0) writes them, wherever the engine calls it.
+- **No `+command` was ever run** (P0062), `+set` included. Com_Init (140461550) splits the line at each `+` and
+  blanks every part that doesn't start with one of four prefixes (the table at 140999198: `connect_lobby `,
+  `coreMode `, `aliensMode `, `squadVsSquadMode `), so Com_AddStartupCommands (14045F590) finds nothing to run. The
+  package makes the last prefix empty. The commands run after the engine's start-up, so a `+set` of a dvar that can
+  only be set at start-up is still refused; `fs_homepath` alone is read from the line when it is registered. A line
+  holds at most 31 commands.
+
+Start-up commands run before the front end's zones are loaded, so `direct_host` waits, a frame at a time, until they
+and the stats are (`IW6D:DIRECT_HOST_WAITING`). `connect`, `direct_listen` and `direct_key` don't wait.
+
 ## What is connected
 
 The direct profile retains all 31 P0011 vendor guards, the ten P0018 vendor integrity/reporting guards,
-the P0022 local asset-root replacement and all 58 original import redirects. Its total is 59 entry
-replacements, including 14 direct identity/transport entries and three P0024 local-platform entries. See [vendor-disconnection.md](vendor-disconnection.md). Original WinHTTP,
+the P0022 local asset-root replacement and all 58 original import redirects. P0060-P0062 (above) add five entries for
+the stats, one for `fs_homepath` and one changed table pointer. See [vendor-disconnection.md](vendor-disconnection.md). Original WinHTTP,
 XCurl, GDK runtime loading, DNS, socket creation/sends and the selected account/reporting/process/broker paths
 remain unavailable. The replacement transport has private Winsock imports in the DLL; they do not go through
 the original IAT. Only this explicit opt-in profile opens game sockets. It is not run inside the network-disabled

@@ -21,3 +21,5 @@ ReadFileEx
 GetLastError
 GetEnvironmentVariableA
 GetFinalPathNameByHandleA
+MoveFileExA
+FlushFileBuffers

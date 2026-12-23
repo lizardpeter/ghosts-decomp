@@ -28,7 +28,7 @@ def main():
         image=(directory/'iw6mp64_enhanced.exe').read_bytes()
         dll_image=(directory/'recon.dll').read_bytes()
         assert not detachment_audit.audit_package(image, manifest, dll_image)
-        assert len(detachment_audit.DIRECT_ENTRIES)==len(package.DIRECT)==22
+        assert len(detachment_audit.DIRECT_ENTRIES)==len(package.DIRECT)==28
         # No direct gameplay entry may quietly revert to its original vendor
         # address-handle, matchmaking or Xbox-dependent implementation.
         for missing in (0x140469E70, 0x1405A8830, 0x1405A9E50, 0x14054B1B0):
@@ -229,7 +229,7 @@ def main():
         assert not map_calls
         settings.clear()
         result=call(dll.exports['Iw6DirectHost'],[b'0.0.0.0:27016\0',b'mp_prisonbreak\0',b'war\0'],fakes={0x1404BADC0:start_map})
-        assert result[0]==3 and map_calls==[(0,b'mp_prisonbreak',1,0)]
+        assert result[0]==3 and map_calls==[(0,b'mp_prisonbreak',0,0)]
         assert native_markers[-1]==b'IW6D:DIRECT_MAP_START_REQUESTED',native_markers
         assert settings==[(b'g_gametype',b'war'),(b'ui_gametype',b'war')]
         # Original LUI CheckGameLicense had unconditionally attempted an

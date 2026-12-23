@@ -50,6 +50,9 @@ DIRECT_ENTRIES = {
     0x1401A7DB0, 0x1401A7E10, 0x14054C360, 0x14054C0F0,
     0x140469E70, 0x140469EC0, 0x140469F20,
     0x1405A8830, 0x1405A8980, 0x1405A9E50, 0x1405A87E0,
+    # P0061: the player's stats from local files
+    0x14045DC40, 0x1405D9200, 0x14044EF90, 0x14044B8A0, 0x14045E9B0,
+    0x140548F80,  # P0062: fs_homepath from the command line
 }
 # An unexpected direct import from one of these SDK/HTTP providers is a build
 # error. Windows itself may load other providers for unrelated local features.
@@ -205,7 +208,7 @@ def audit_package(image, manifest, dll_image=None):
         errors.append("Cannot inspect packaged function guards: %s" % error)
     # A correct manifest cannot omit one of the documented vendor entry
     # boundaries and still be accepted. Validate all 42 common redirects,
-    # then all 22 additional direct-mode game/local-session redirects.
+    # then all 28 additional direct-mode game/local-session redirects.
     for label, required in (
         ("GDK", GDK_ENTRIES),
         ("Demonware authentication/lobby/telemetry", DEMONWARE_AND_TELEMETRY_ENTRIES),

@@ -75,3 +75,28 @@ extern "C" int Iw6DirectLoadStartupProfile()
     Iw6DirectStartupMilestone("IW6D:LOCAL_PROFILE_PREPARED");
     return 1;
 }
+
+// P0062: 140548F80 Sys_DefaultHomePath, which answers null (the installation folder). fs_homepath is a start-up-only
+// dvar, registered with this default before Com_Init runs the command line, and this build has no early pass over the
+// line's +set commands: by the time "+set fs_homepath" runs the dvar refuses it. So its value is the default. Without
+// it every profile's configs and stats would be in the installation.
+extern "C" const char *Iw6DirectHomePath()
+{
+    static char path[200]; // leaves room for "/players2/<file>" in the engine's 256-byte paths
+    const int count = *(int *)0x146A7E7C0;                      // com_numConsoleLines
+    const char *const *const lines = (const char *const *)0x146A7E7D0; // com_consoleLines
+    const char *result = nullptr;
+    for (int i = 0; i < count && i < 32; ++i)
+    {
+        char word[16], name[32], value[sizeof(path)];
+        const char *cursor = lines[i], *end = cursor;
+        while (*end && *end != '\n') ++end;
+        if (NextToken(cursor, end, word, sizeof(word)) != 1 || !Same(word, "set") ||
+            NextToken(cursor, end, name, sizeof(name)) != 1 || !Same(name, "fs_homepath") ||
+            NextToken(cursor, end, value, sizeof(value)) != 1) continue;
+        unsigned int n = 0;
+        do path[n] = value[n]; while (value[n++]);
+        result = path;
+    }
+    return result;
+}
