@@ -586,11 +586,16 @@ static bool CreateDevice(bool withSwapChain)
 	hasClip.pNext = hasRobustness2 ? &hasRobust : nullptr;
 	VkPhysicalDeviceVulkan13Features has13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
 	has13.pNext = hasClipControl ? (void *)&hasClip : hasRobustness2 ? (void *)&hasRobust : nullptr;
+	VkPhysicalDeviceVulkan11Features has11 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
+	has11.pNext = &has13;
 	VkPhysicalDeviceFeatures2 has = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
-	has.pNext = &has13;
+	has.pNext = &has11;
 	vk.GetPhysicalDeviceFeatures2(gfxVk.gpu, &has);
 	if (!has13.dynamicRendering || !has13.synchronization2)
 		return Fail("the GPU lacks dynamic rendering or synchronization2");
+	// the converted shaders: discard demotes to a helper invocation, SV_InstanceID needs the base instance
+	if (!has13.shaderDemoteToHelperInvocation || !has11.shaderDrawParameters)
+		return Fail("the GPU lacks demote to helper invocation or shader draw parameters");
 
 	// What the game's shaders and passes use (analysis/<build>/renderer): each is enabled where the GPU has it.
 	// Tessellation and geometry shaders, compute with storage images and buffers, independent and dual-source blend.
@@ -644,9 +649,13 @@ static bool CreateDevice(bool withSwapChain)
 	want13.pNext = gfxVk.depthClipControl ? (void *)&wantClip : gfxVk.robustBuffers ? (void *)&wantRobust : nullptr;
 	want13.dynamicRendering = VK_TRUE;
 	want13.synchronization2 = VK_TRUE;
+	want13.shaderDemoteToHelperInvocation = VK_TRUE;
 	want13.robustImageAccess = has13.robustImageAccess;  // a texel fetch outside a texture gives 0, as in Direct3D
+	VkPhysicalDeviceVulkan11Features want11 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
+	want11.pNext = &want13;
+	want11.shaderDrawParameters = VK_TRUE;
 	VkPhysicalDeviceFeatures2 want = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
-	want.pNext = &want13;
+	want.pNext = &want11;
 	want.features = gfxVk.enabled;
 
 	float priority = 1.0f;

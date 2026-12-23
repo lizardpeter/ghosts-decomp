@@ -742,9 +742,11 @@ static void CopyTextureSubresource(GfxVkCmdList *list, GfxVkTextureObject *dst, 
 		op->src = &src->image;
 		op->regionCount = 1;
 		VkImageCopy *r = &op->regions[0];
-		r->srcSubresource = {CopyAspect(&src->image), srcMip,
+		// depth and stencil both, between images of one format
+		const bool whole = src->image.format == dst->image.format;
+		r->srcSubresource = {whole ? src->image.aspect : CopyAspect(&src->image), srcMip,
 			src->desc.dimension == 3 ? 0 : SliceOf(src, srcSub), 1};
-		r->dstSubresource = {CopyAspect(&dst->image), MipOf(dst, dstSub),
+		r->dstSubresource = {whole ? dst->image.aspect : CopyAspect(&dst->image), MipOf(dst, dstSub),
 			dst->desc.dimension == 3 ? 0 : SliceOf(dst, dstSub), 1};
 		r->srcOffset = {(int)sx, (int)sy, (int)sz};
 		r->dstOffset = {(int)x, (int)y, (int)z};
