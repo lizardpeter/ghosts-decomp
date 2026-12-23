@@ -247,6 +247,7 @@ def pair(reference, target, rare):
                 i, j = i - 1, j - 1
                 path.append((i, j))
         path.reverse()
+        paired = set(path)
         kept = {}
         for i, j in path:
             s, w = S[i, j], W[i, j]
@@ -261,7 +262,7 @@ def pair(reference, target, rare):
                     continue
                 before = kept.get(i - 1, (None,))[0] == j - 1 and by_target.get(j - 1) == i - 1
                 after = kept.get(i + 1, (None,))[0] == j + 1
-                run = [k for k in range(i, n) if (k, j + k - i) in path_set(path)]
+                run = [k for k in range(i, n) if (k, j + k - i) in paired]
                 if before and after or before and closes(run, i, j, kept):
                     new[i] = (j, "order")
             if not new:
@@ -283,14 +284,6 @@ def pair(reference, target, rare):
         if k not in best or (total[best[k][1].va], best[k][3]) < (total[va], row[3]):
             best[k] = row
     return sorted(((*row, total[row[1].va]) for row in best.values()), key=lambda r: r[1].va)
-
-
-def path_set(path, _memo={}):
-    key = id(path)
-    if key not in _memo:
-        _memo.clear()
-        _memo[key] = set(path)
-    return _memo[key]
 
 
 def closes(run, i, j, kept):
