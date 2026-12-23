@@ -284,6 +284,12 @@ def main():
         (u.startswith("__imp_") and u[6:] in dll_imports))]
     asm = ["\t.text"]
     hybrid = ["symbol\tkind\tva"]
+    # The Vulkan renderer runs in the game, not only under the harness: nothing it uses may link to a trap (below).
+    renderer = {}
+    for o in objs if vulkan else []:
+        if "gfx_vk" in o.parts:
+            for p in nm(o, "--undefined-only"):
+                renderer.setdefault(p[-1], o.stem)
     ref_build = symbols.reference_build()
     # TLS: an original TLS variable sits at its offset in this build's TLS block. A build without a PDB knows the
     # block from its exe and its variables from identifications; a TLS variable it hasn't identified gets the
@@ -331,6 +337,11 @@ def main():
     (BUILD / "hybrid.s").write_text("\n".join(asm) + "\n")
     run("clang", TRIPLE, "-c", BUILD / "hybrid.s", "-o", BUILD / "hybrid.obj")
     (BUILD / "hybrid.tsv").write_text("\n".join(hybrid) + "\n")
+    traps = [(h.split("\t")[0], h.split("\t")[1]) for h in hybrid if "\tunresolved" in h]
+    traps = [f"{name} ({kind}, used by {renderer[name]}.cpp)" for name, kind in traps if name in renderer]
+    if traps:
+        sys.exit("the Vulkan renderer uses symbols this build doesn't have (a Win32 function goes in "
+                 "tools/recon/lib/*.def):\n  " + "\n  ".join(traps))
 
     dll = BUILD / "recon.dll"
     run("lld-link", "/dll", *( ["/entry:Iw6OfflineDllMain"] if offline else ["/noentry"] ), "/nodefaultlib", "/base:0x180000000", "/fixed", f"/out:{dll}",

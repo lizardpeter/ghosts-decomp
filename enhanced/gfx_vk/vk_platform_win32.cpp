@@ -13,7 +13,7 @@
 extern "C" {
 __declspec(dllimport) void *__stdcall LoadLibraryA(const char *name);
 __declspec(dllimport) void *__stdcall GetProcAddress(void *module, const char *name);
-__declspec(dllimport) void *__stdcall GetModuleHandleA(const char *name);
+__declspec(dllimport) void *__stdcall GetModuleHandleW(const unsigned short *name);
 __declspec(dllimport) void __stdcall OutputDebugStringA(const char *text);
 void *malloc(unsigned long long size);
 void *realloc(void *block, unsigned long long size);
@@ -80,7 +80,7 @@ VkResult GfxVkPlatform_CreateSurface(VkInstance instance, void *window, VkSurfac
 	info.sType = (VkStructureType)1000009000;  // VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR
 	info.pNext = nullptr;
 	info.flags = 0;
-	info.hinstance = (HINSTANCE)GetModuleHandleA(nullptr);
+	info.hinstance = (HINSTANCE)GetModuleHandleW(nullptr);
 	info.hwnd = (HWND)window;
 	return create(instance, &info, nullptr, surface);
 }
