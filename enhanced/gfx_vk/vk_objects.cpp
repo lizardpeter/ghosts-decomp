@@ -106,12 +106,32 @@ u32 GfxVkObject_AddRef(void *pointer)
 	switch (Kind(pointer, 1, __builtin_return_address(0)))
 	{
 	case 1:
-		return __atomic_add_fetch(&((GfxVkObject *)pointer)->refs, 1, __ATOMIC_ACQ_REL);
+		return __atomic_add_fetch(&((GfxVkObject *)pointer)->refs, 1, __ATOMIC_ACQ_REL)
+			- __atomic_load_n(&((GfxVkObject *)pointer)->holds, __ATOMIC_ACQUIRE);
 	case 2:
 		return 1;
 	default:
 		return 0;
 	}
+}
+
+// A view keeps its resource alive, as in Direct3D, without showing in the count the engine gets: it releases model
+// buffers before (or without waiting for) their views and counts the memory as freed only when Release answers 0
+// (R_ReleaseBuffer, 140602800).
+static void Hold(void *pointer)
+{
+	GfxVkObject *resource = (GfxVkObject *)pointer;
+	__atomic_add_fetch(&resource->holds, 1, __ATOMIC_ACQ_REL);
+	__atomic_add_fetch(&resource->refs, 1, __ATOMIC_ACQ_REL);
+}
+
+static void DropHold(void *pointer)
+{
+	GfxVkObject *resource = (GfxVkObject *)pointer;
+	if (!resource)
+		return;
+	__atomic_sub_fetch(&resource->holds, 1, __ATOMIC_ACQ_REL);
+	GfxVkObject_Release(resource);
 }
 
 // The frame each released object waits for is kept in its `refs` field once the count is zero: no reference
@@ -138,15 +158,14 @@ u32 GfxVkObject_Release(void *pointer)
 	GfxVkObject *object = (GfxVkObject *)pointer;
 	const u32 refs = __atomic_sub_fetch(&object->refs, 1, __ATOMIC_ACQ_REL);
 	if (refs)
-		return refs;
-	// A view's hold on its resource ends now, as in Direct3D, not when the view is destroyed frames later: the engine
-	// releases a buffer after its view and counts the memory as freed only when Release answers 0 (R_ReleaseBuffer).
-	// The view can still be read through until then: a resource's own destruction waits for the frame the same way,
-	// and its Vulkan image is retired for GFXVK_FRAMES more.
+		return refs - __atomic_load_n(&object->holds, __ATOMIC_ACQUIRE);
+	// The view's hold ends now, not when the view is destroyed frames later. It can still be read through until then:
+	// the resource's own destruction waits for the frame the same way, and its Vulkan image is retired for
+	// GFXVK_FRAMES more.
 	if (object->type == GFXVK_OBJECT_VIEW)
 	{
-		GfxVkObject_Release(((GfxVkViewObject *)object)->texture);
-		GfxVkObject_Release(((GfxVkViewObject *)object)->buffer);
+		DropHold(((GfxVkViewObject *)object)->texture);
+		DropHold(((GfxVkViewObject *)object)->buffer);
 	}
 	GfxVkLock_Take(&s_deadLock);
 	object->refs = (u32)gfxVk.frameNumber;
@@ -759,7 +778,7 @@ GfxVkViewObject *GfxVkViewObject_CreateForTexture(GfxVkViewKind kind, GfxVkTextu
 	view->desc = desc;
 	view->texture = texture;
 	view->image = image;
-	GfxVkObject_AddRef(texture);
+	Hold(texture);
 	VkImageViewType type = ViewType(desc.dimension, image);
 	if (kind != GFXVK_VIEW_SHADER_RESOURCE && type == VK_IMAGE_VIEW_TYPE_CUBE)
 		type = VK_IMAGE_VIEW_TYPE_2D_ARRAY;
@@ -800,7 +819,7 @@ GfxVkViewObject *GfxVkViewObject_CreateForBuffer(GfxVkViewKind kind, GfxVkBuffer
 	if (desc)
 		view->desc = *desc;
 	view->buffer = buffer;
-	GfxVkObject_AddRef(buffer);
+	Hold(buffer);
 	return view;
 }
 
