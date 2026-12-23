@@ -373,9 +373,9 @@ no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own re
 
 It has run under Wine 9 on lavapipe (Mesa's software Vulkan driver, no GPU), 1280x720: start-up, the main menu, the
 Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, a weapon
-in hand, and the HUD and minimap, about 3 frames a second. Not yet: a real GPU or Windows, another map, other
-players, a match's end, a window resize, or a comparison with Direct3D's picture. What
-running it found, none of which the tests had:
+in hand, and the HUD and minimap, about 3 frames a second. Chasm too, started by the command line alone: firing,
+reloading, walking and mouse look (600 counts turned the view 5.94 degrees, as they should). Not yet: a real GPU or
+Windows, the other maps, other players, a match's end or a window resize. What running it found, none of which the tests had:
 - **A Win32 import the exe doesn't have** (`GetModuleHandleA`) linked to a trap and crashed at the surface. A
   `--vulkan` build now fails when the renderer uses a symbol that would.
 - **The frame's retired list and upload ring changed hands without their locks.** The render thread walked the list
