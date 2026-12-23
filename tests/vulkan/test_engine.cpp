@@ -11,6 +11,8 @@
 // Release through their tables and report any other call, a foreign pointer handed to Release is reported, a
 // released deferred context is freed, and everything released is destroyed: objects, memory, and the pipelines
 // built for the released shaders.
+#include <thread>
+#include <atomic>
 #include <stdio.h>
 #include <string.h>
 
@@ -1136,8 +1138,69 @@ static int Depth()
 	return s_failures ? 1 : 0;
 }
 
+// Zone loading: threads that make and free buffers with initial data (each upload retires a staging buffer) while the
+// render thread draws and presents. A frame's retired list and upload ring are shared by them all.
+static int Loading()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	Scene scene = {};
+	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	std::atomic<bool> stop{false};
+	std::atomic<int> made{0}, failed{0};
+	auto load = [&] {
+		Vertex vertices[3] = {};
+		D3D11_BUFFER_DESC b = {sizeof(vertices), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_VERTEX_BUFFER, 0, 0, 0};
+		D3D11_SUBRESOURCE_DATA data = {vertices, 0, 0};
+		while (!stop)
+		{
+			ID3D11Buffer *buffers[100] = {};
+			for (ID3D11Buffer *&buffer : buffers)
+				failed += VkCreateBuffer(&b, &data, &buffer) < 0;
+			for (ID3D11Buffer *buffer : buffers)
+				if (buffer)
+					VkRelease(buffer);
+			made += 100;
+		}
+	};
+	std::thread threads[2] = {std::thread(load), std::thread(load)};
+	int frames = 0;
+	for (; frames < 200 || (made < 20000 && frames < 20000); frames++)
+	{
+		Constants(immediate, &scene, 1, 0);
+		Bind(immediate, &scene, true, nullptr);
+		GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	}
+	stop = true;
+	for (std::thread &thread : threads)
+		thread.join();
+	CHECK(failed == 0, "%d buffers not made: %s", failed.load(), gfxVk.error);
+	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	Release(&scene);
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	GfxVk_Shutdown();
+	if (s_failures)
+		printf("%d failure(s)\n", s_failures);
+	else
+		printf("engine loading: ok (%d buffers over %d frames)\n", made.load(), frames);
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "loading"))
+		return Loading();
 	if (argc > 1 && !strcmp(argv[1], "depth"))
 		return Depth();
 	if (argc > 1 && !strcmp(argv[1], "rename"))

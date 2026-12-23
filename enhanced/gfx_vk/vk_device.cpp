@@ -274,8 +274,12 @@ u64 GfxVkMemory_BytesReserved()
 
 // ---- retiring resources ------------------------------------------------------------------------------------
 // A buffer or image the engine frees may still be read by commands already recorded or queued. It is put on the
-// recording frame's list and destroyed when that frame slot comes round again, after its fence.
+// recording frame's list and destroyed when that frame slot comes round again, after its fence. Any thread retires
+// (zone loading frees a staging buffer for every upload), so the render thread never walks a list the others can
+// reach: BeginFrame makes a slot current and takes its old list in one step, under the lock.
 static GfxVkLock s_retireLock;
+static GfxVkRetired *s_spareList;  // the list last destroyed, empty: the next slot's
+static u32 s_spareCapacity;
 
 static void Retire(const GfxVkRetired *item)
 {
@@ -298,11 +302,11 @@ static void Retire(const GfxVkRetired *item)
 	Unlock(&s_retireLock);
 }
 
-static void DestroyRetired(GfxVkFrame *frame)
+static void DestroyRetired(GfxVkRetired *list, u32 count)
 {
-	for (u32 i = 0; i < frame->retiredCount; i++)
+	for (u32 i = 0; i < count; i++)
 	{
-		GfxVkRetired *item = &frame->retired[i];
+		GfxVkRetired *item = &list[i];
 		if (item->view)
 			vk.DestroyImageView(gfxVk.device, item->view, nullptr);
 		if (item->buffer)
@@ -311,7 +315,6 @@ static void DestroyRetired(GfxVkFrame *frame)
 			vk.DestroyImage(gfxVk.device, item->image, nullptr);
 		GfxVkMemory_Free(&item->allocation);
 	}
-	frame->retiredCount = 0;
 }
 
 void GfxVkBuffer_Destroy(GfxVkBuffer *buffer)
@@ -935,7 +938,7 @@ void GfxVk_Shutdown()
 	for (u32 i = 0; i < GFXVK_FRAMES; i++)
 	{
 		GfxVkFrame *frame = &gfxVk.frames[i];
-		DestroyRetired(frame);
+		DestroyRetired(frame->retired, frame->retiredCount);
 		GfxVkPlatform_Free(frame->retired);
 		vk.DestroyDescriptorPool(gfxVk.device, frame->descriptors, nullptr);
 		vk.DestroyQueryPool(gfxVk.device, frame->occlusion, nullptr);
@@ -949,6 +952,9 @@ void GfxVk_Shutdown()
 		DestroySwapChainViews();
 		vk.DestroySwapchainKHR(gfxVk.device, gfxVk.swap.swapchain, nullptr);
 	}
+	GfxVkPlatform_Free(s_spareList);
+	s_spareList = nullptr;
+	s_spareCapacity = 0;
 	vk.DestroyDevice(gfxVk.device, nullptr);
 	if (gfxVk.swap.surface)
 		vk.DestroySurfaceKHR(gfxVk.instance, gfxVk.swap.surface, nullptr);
@@ -991,22 +997,36 @@ static void AcquireImage()
 
 VkCommandBuffer GfxVk_BeginFrame()
 {
-	gfxVk.frame = (gfxVk.frame + 1) % GFXVK_FRAMES;
-	gfxVk.frameNumber++;
-	GfxVkFrame *frame = &gfxVk.frames[gfxVk.frame];
+	const u32 next = (gfxVk.frame + 1) % GFXVK_FRAMES;
+	GfxVkFrame *frame = &gfxVk.frames[next];
 	if (frame->submitted)
 	{
 		vk.WaitForFences(gfxVk.device, 1, &frame->fence, VK_TRUE, ~0ull);
 		vk.ResetFences(gfxVk.device, 1, &frame->fence);
 		frame->submitted = false;
 	}
+	// The slot is free. Making it current, emptying its upload ring and taking its retired list are one step for the
+	// threads that allocate from the ring and retire resources: they see the old slot or the new one, emptied.
+	Lock(&s_uploadLock);
+	Lock(&s_retireLock);
+	GfxVkRetired *retired = frame->retired;
+	const u32 retiredCount = frame->retiredCount, retiredCapacity = frame->retiredCapacity;
+	frame->retired = s_spareList;
+	frame->retiredCapacity = s_spareCapacity;
+	frame->retiredCount = 0;
+	frame->uploadUsed = 0;
+	gfxVk.frame = next;
+	gfxVk.frameNumber++;
+	Unlock(&s_retireLock);
+	Unlock(&s_uploadLock);
 	// every frame up to this slot's previous one has finished
 	if (gfxVk.frameNumber > GFXVK_FRAMES)
 		gfxVk.completedFrame = gfxVk.frameNumber - GFXVK_FRAMES;
-	DestroyRetired(frame);
+	DestroyRetired(retired, retiredCount);
+	s_spareList = retired;
+	s_spareCapacity = retiredCapacity;
 	vk.ResetCommandPool(gfxVk.device, frame->pool, 0);
 	vk.ResetDescriptorPool(gfxVk.device, frame->descriptors, 0);
-	frame->uploadUsed = 0;
 	frame->acquireWaited = false;
 	VkCommandBufferBeginInfo begin = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
 	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
