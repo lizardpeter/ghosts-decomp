@@ -13,6 +13,7 @@
 #include <iw6_static.h>
 
 #include "client/client.h"
+#include "client/screen_placement.h"
 #include "gfx_d3d/r_font.h"
 #include "qcommon/cmd.h"
 #include "qcommon/dvar.h"
@@ -20,24 +21,12 @@
 
 #define IW6_SOURCE "client/cl_keys.cpp"
 
-// The Store's placement (the PS4 server's PDB); a screen's scales, position and the edges things are aligned to
-struct ScreenPlacement
-{
-	float scaleVirtualToReal[2];
-	float scaleVirtualToFull[2];
-	float scaleRealToVirtual[2];
-	float realViewportPosition[2];
-	float realViewportSize[2];
-	// the edges follow
-};
-
 // Elsewhere in the client (Store build; docs/input.md, "The key path")
 extern const dvar_t *cl_bypassMouseInput;      // client_mp/cl_main_mp.cpp
 extern bool unk_14416A0F9[1];                  // per local client: Escape in game opens the main menu, not the in-game one (name unknown)
 void Message_Key(LocalClientNum_t localClientNum, int key);
 bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int ch);
 Font_s *UI_GetFontHandle(const ScreenPlacement *scrPlace, int fontEnum, float scale);  // ui_mp/ui_main_mp.cpp
-const ScreenPlacement *ScrPlace_GetActivePlacement(LocalClientNum_t localClientNum);   // client/screen_placement.cpp
 float ScrPlace_HiResGetScaleX();
 float ScrPlace_HiResGetScaleY();
 void CL_DrawTextWithCursor(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,

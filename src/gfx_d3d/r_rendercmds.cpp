@@ -21,7 +21,9 @@
 #include <string.h>
 
 #include "gfx_d3d/r_buffers.h"
+#include "gfx_d3d/r_draw2d.h"
 #include "gfx_d3d/r_dx.h"
+#include "gfx_d3d/r_material.h"
 #include "gfx_d3d/r_rendercmds.h"
 #include "qcommon/dvar.h"
 #include "qcommon/threads.h"
@@ -31,7 +33,8 @@
 IW6_STATIC int g_databaseReady2 IW6_AT("", "g_databaseReady2");
 IW6_STATIC unsigned int s_smpFrame IW6_AT("", "s_smpFrame");        // which of s_backEndData the front end fills
 IW6_STATIC unsigned int g_frameIndex IW6_AT("", "g_frameIndex");    // flipped by R_EndFrame
-IW6_STATIC void *s_cmdList IW6_AT("", "s_cmdList");                 // the front end's command list
+IW6_STATIC GfxCmdArray *s_cmdList IW6_AT("", "s_cmdList");          // the front end's command list
+IW6_STATIC unsigned long long s_renderCmdBufferSize IW6_AT("", "s_renderCmdBufferSize");
 IW6_STATIC unsigned char s_backEndData[2 * 0x645080] IW6_AT("", "s_backEndData");  // GfxBackEndData[2]
 
 extern const dvar_t *r_smp_backend;           // gfx_d3d/r_dvars.cpp
@@ -134,7 +137,7 @@ void R_ToggleSmpFrame()
 	FRONT(0x150C69, bool) = r_useComputeSkinning->current.enabled || (r_subdiv->current.enabled && asyncCompute);
 	sub_14063D540();
 	FRONT(0x150C40, GfxVertexBufferState *)->used = 0;
-	s_cmdList = FRONT(0x150CE0, void *);
+	s_cmdList = FRONT(0x150CE0, GfxCmdArray *);
 	FRONT(0x150AEC, int) = 0;
 	FRONT(0x150AF0, int) = 0;
 	FRONT(0x150AF4, int) = 0;
@@ -338,4 +341,119 @@ int R_PopRemoteScreenUpdate()
 		r_glob.screenUpdateNotify = 0;
 	}
 	return remoteScreenUpdateNesting;
+}
+
+// ==== the 2D commands (names, prototypes and order: the 360 client's, x360_mp_0909, gfx_d3d/r_rendercmds.cpp) ====
+
+extern Material *unk_14A34B478;                    // rgp.defaultMaterial
+bool Material_IsDefault(const Material *material);  // gfx_d3d/r_material.cpp
+
+// gfx_d3d/r_rendercmds.cpp:1550 on the 360 (inlined into every command's function in the Store build). Room for a command
+// that isn't one of the critical ones (below 9), for which the list's last 8 KB are kept; null when there is none.
+static void *R_GetCommandBuffer(unsigned int renderCmd, unsigned long long bytes)
+{
+	if (s_cmdList->usedCritical - s_cmdList->usedTotal + s_renderCmdBufferSize - 0x2000 < bytes)
+	{
+		s_cmdList->lastCmd = nullptr;
+		return nullptr;
+	}
+	GfxCmdHeader *header = (GfxCmdHeader *)&s_cmdList->cmds[s_cmdList->usedTotal];
+	s_cmdList->lastCmd = header;
+	s_cmdList->usedTotal += bytes;
+	header->id = (unsigned short)renderCmd;
+	header->byteCount = (unsigned short)bytes;
+	return header;
+}
+
+// Store 14064B940, gfx_d3d/r_rendercmds.cpp:2170 on the 360. A material that is for the scene (it has a lit or an
+// emissive technique) or needs the resolved scene (stateFlags 0x10) is drawn as the default material.
+void R_AddCmdDrawStretchPic(float x, float y, float w, float h, float s0, float t0, float s1, float t1,
+                            const float *const color, Material *material)
+{
+	Material *drawn = material ? material : unk_14A34B478;
+	if ((drawn->techniqueSet->techniques[7] || drawn->techniqueSet->techniques[3]) && !Material_IsDefault(drawn))
+		drawn = unk_14A34B478;
+	else if (drawn->stateFlags & 0x10)
+		drawn = unk_14A34B478;
+
+	GfxCmdStretchPic *cmd = (GfxCmdStretchPic *)R_GetCommandBuffer(RC_STRETCH_PIC, sizeof(GfxCmdStretchPic));
+	if (!cmd)
+		return;
+	cmd->material = drawn;
+	cmd->x = x;
+	cmd->y = y;
+	cmd->w = w;
+	cmd->h = h;
+	cmd->s0 = s0;
+	cmd->t0 = t0;
+	cmd->s1 = s1;
+	cmd->t1 = t1;
+	R_ConvertColorToBytes(color, cmd->color);
+}
+
+// Store 14064AF00, gfx_d3d/r_rendercmds.cpp:2317 on the 360. An empty text is drawn for its cursor only.
+GfxCmdDrawText2D *AddBaseDrawTextCmd(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
+                                     float yScale, float rotation, const float *const color, int style, int cursorPos,
+                                     char cursor)
+{
+	if (!*text && cursorPos < 0)
+		return nullptr;
+	const int len = (int)strlen(text);
+	GfxCmdDrawText2D *cmd =
+		(GfxCmdDrawText2D *)R_GetCommandBuffer(RC_DRAW_TEXT_2D, ((long long)(len + 1) + 0x5F) & ~3ull);
+	if (!cmd)
+		return nullptr;
+	cmd->x = x;
+	cmd->y = y;
+	cmd->rotation = rotation;
+	cmd->font = font;
+	cmd->xScale = xScale;
+	cmd->yScale = yScale;
+	R_ConvertColorToBytes(color, cmd->color);
+	cmd->maxChars = maxChars;
+	cmd->renderFlags = 0;
+	switch (style)  // the menus' text styles
+	{
+	case 3:
+		cmd->renderFlags = 4;
+		break;
+	case 6:
+		cmd->renderFlags = 0xC;
+		break;
+	case 7:
+		cmd->renderFlags = 0x400;
+		break;
+	case 8:
+		cmd->renderFlags = 0xC00;
+		break;
+	case 0x80:
+		cmd->renderFlags = 1;
+		break;
+	case 0x84:
+		cmd->renderFlags = 5;
+		break;
+	}
+	if (cursorPos >= 0)
+	{
+		cmd->cursorPos = cursorPos;
+		cmd->renderFlags |= 2;
+		cmd->cursorLetter = cursor;
+	}
+	memcpy(cmd->text, text, len);
+	cmd->text[len] = 0;
+	return cmd;
+}
+
+// Store 14064BDD0, gfx_d3d/r_rendercmds.cpp:2425 on the 360
+void R_AddCmdDrawText(const char *text, int maxChars, Font_s *font, float x, float y, float xScale, float yScale,
+                      float rotation, const float *const color, int style)
+{
+	AddBaseDrawTextCmd(text, maxChars, font, x, y, xScale, yScale, rotation, color, style, -1, 0);
+}
+
+// Store 14064BF50
+void R_AddCmdDrawTextWithCursor(const char *text, int maxChars, Font_s *font, float x, float y, float xScale, float yScale,
+                                float rotation, const float *const color, int style, int cursorPos, char cursor)
+{
+	AddBaseDrawTextCmd(text, maxChars, font, x, y, xScale, yScale, rotation, color, style, cursorPos, cursor);
 }

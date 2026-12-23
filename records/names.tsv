@@ -2757,7 +2757,8 @@ iw6mp64_MSStore_ship	140508670	function	?UI_GetFontHandle@@YAPEAUFont_s@@PEBUScr
 iw6mp64_MSStore_ship	140313BA0	function	?CL_DrawTextWithCursor@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMMQEBMHHD@Z	CL_DrawTextWithCursor	client_mp/cl_main_mp.cpp	360 code	0.95	CL_DrawText with a cursor's position and letter
 iw6mp64_MSStore_ship	140313870	function	?CL_DrawText@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMMQEBMH@Z	CL_DrawText	client_mp/cl_main_mp.cpp	360 code	0.95	places a text, then R_AddCmdDrawText
 iw6mp64_MSStore_ship	140313930	function	?CL_DrawTextPhysical@@YAXPEBDHPEAUFont_s@@MMMMQEBMH@Z	CL_DrawTextPhysical	client_mp/cl_main_mp.cpp	360 code	0.95	R_AddCmdDrawText with no rotation
-iw6mp64_MSStore_ship	140344130	function	?ScrPlace_ApplyRect@@YAXPEBUScreenPlacement@@PEAM111HH@Z	ScrPlace_ApplyRect	client/screen_placement.cpp	360 code	0.95	moves and scales x, y, w and h by the two alignments
+iw6mp64_MSStore_ship	140344130	function	?ScrPlace_ApplyRectWithoutSplitScreenScaling@@YAXPEBUScreenPlacement@@PEAM111HH@Z	ScrPlace_ApplyRectWithoutSplitScreenScaling	client/screen_placement.cpp	360 code	0.95	moves and scales x, y, w and h by the two alignments
+iw6mp64_MSStore_ship	140344000	function	?ScrPlace_ApplyRect@@YAXPEBUScreenPlacement@@PEAM111HH@Z	ScrPlace_ApplyRect	client/screen_placement.cpp	360 code	0.95	moves and scales x, y, w and h by the two alignments
 iw6mp64_MSStore_ship	1404F1540	function	?SEH_DecodeLetter@@YAIPEBDPEAH@Z	SEH_DecodeLetter	stringed/stringed_hooks.cpp	pdb-code	0.95	GetGlyphFromUTF8, 0 and one byte for what isn't UTF-8
 iw6mp64_MSStore_ship	1404F1E70	function	?SEH_ReadCharFromString@@YAIPEAPEBD@Z	SEH_ReadCharFromString	stringed/stringed_hooks.cpp	pdb-code	0.95	the same, moving the text pointer
 iw6mp64_MSStore_ship	1404F1DD0	function	?SEH_PrintStrlen@@YAHPEBD@Z	SEH_PrintStrlen	stringed/stringed_hooks.cpp	pdb-code	0.95	counts letters without color codes and line ends
@@ -2797,3 +2798,23 @@ iw6mp64_MSStore_ship	146B435A0	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@
 iw6mp64_MSStore_ship	146B435B8	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_SetA_f_VAR	Dvar_SetA_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "seta"
 iw6mp64_MSStore_ship	146B435D0	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Reset_f_VAR	Dvar_Reset_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "reset"
 iw6mp64_MSStore_ship	146B435E8	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_SetFromDvar_f_VAR	Dvar_SetFromDvar_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "setfromdvar"
+iw6mp64_MSStore_ship	140344570	function	?ScrPlace_ApplyX@@YAMPEBUScreenPlacement@@MH@Z	ScrPlace_ApplyX	client/screen_placement.cpp	360 code	0.95	the 360's switch on the alignment with x's scales; Con_CheckResize calls it for its left and right edges
+iw6mp64_MSStore_ship	140344690	function	?ScrPlace_ApplyY@@YAMPEBUScreenPlacement@@MH@Z	ScrPlace_ApplyY	client/screen_placement.cpp	360 code	0.95	the same for y
+iw6mp64_MSStore_ship	140344A10	function	?ScrPlace_GetFullPlacement@@YAPEBUScreenPlacement@@XZ	ScrPlace_GetFullPlacement	client/screen_placement.cpp	360 code	0.85	Con_CheckResize's placement (the 360's Con_DrawConsole passes it one)
+iw6mp64_MSStore_ship	1442D3F10	data	iw6s@client/screen_placement.cpp@@scrPlaceFull	scrPlaceFull	client/screen_placement.cpp	360 code	0.85	what ScrPlace_GetFullPlacement returns
+iw6mp64_MSStore_ship	14A37D56C	data	?unk_14A37D56C@@3PAMA	unk_14A37D56C	gfx_d3d	unnamed	0	name unknown: two floats, the tiled screenshot's scale (ScrPlace_ApplyRect's last step)
+iw6mp64_MSStore_ship	14A37D574	data	?unk_14A37D574@@3PAMA	unk_14A37D574	gfx_d3d	unnamed	0	name unknown: two floats, the tiled screenshot's tile (ScrPlace_ApplyRect's last step)
+iw6mp64_MSStore_ship	14066A490	function	?R_ConvertColorToBytes@@YAXQEBMQEAE@Z	R_ConvertColorToBytes	gfx_d3d/r_utils.cpp	360 code	0.95	four floats to four bytes, rounded with floor and clamped; -1 for null
+iw6mp64_MSStore_ship	14A3AE190	data	iw6s@gfx_d3d/r_rendercmds.cpp@@s_renderCmdBufferSize	s_renderCmdBufferSize	gfx_d3d/r_rendercmds.cpp	360 code	0.9	the PS4 server's s_renderCmdBufferSize, R_GetCommandBuffer's limit (less 0x2000 for commands from 9 on)
+iw6mp64_MSStore_ship	14064B940	function	?R_AddCmdDrawStretchPic@@YAXMMMMMMMMQEBMPEAUMaterial@@@Z	R_AddCmdDrawStretchPic	gfx_d3d/r_rendercmds.cpp	360 code	0.95	command 9, 0x38 bytes: material, rectangle, texture coordinates, color
+iw6mp64_MSStore_ship	14064AF00	function	?AddBaseDrawTextCmd@@YAPEAUGfxCmdDrawText2D@@PEBDHPEAUFont_s@@MMMMMQEBMHHD@Z	AddBaseDrawTextCmd	gfx_d3d/r_rendercmds.cpp	360 code	0.95	command 0x11 with the text behind it; the 360's style switch
+iw6mp64_MSStore_ship	14064BDD0	function	?R_AddCmdDrawText@@YAXPEBDHPEAUFont_s@@MMMMMQEBMH@Z	R_AddCmdDrawText	gfx_d3d/r_rendercmds.cpp	360 code	0.95	AddBaseDrawTextCmd without a cursor
+iw6mp64_MSStore_ship	14064BF50	function	?R_AddCmdDrawTextWithCursor@@YAXPEBDHPEAUFont_s@@MMMMMQEBMHHD@Z	R_AddCmdDrawTextWithCursor	gfx_d3d/r_rendercmds.cpp	360 code	0.95	AddBaseDrawTextCmd with a cursor's position and letter
+iw6mp64_MSStore_ship	14A34B478	data	?unk_14A34B478@@3PEAUMaterial@@EA	unk_14A34B478	gfx_d3d	unnamed	0	rgp.defaultMaterial: what R_AddCmdDrawStretchPic draws for no material
+iw6mp64_MSStore_ship	14063B440	function	?Material_IsDefault@@YA_NPEBUMaterial@@@Z	Material_IsDefault	gfx_d3d/r_material.cpp	360 code	0.9	compares the texture, constant and technique set pointers with the default material's
+iw6mp64_MSStore_ship	14063B480	function	?Material_Process2DTextureCoordsForAtlasing@@YAXPEBUMaterial@@PEAM111@Z	Material_Process2DTextureCoordsForAtlasing	gfx_d3d/r_material.cpp	360 code	0.95	rows, columns, r_atlasAnimFPS, TextureAtlas_GetCoords_ByIndex
+iw6mp64_MSStore_ship	14A2E2510	data	?r_atlasAnimFPS@@3PEBUdvar_t@@EB	r_atlasAnimFPS	gfx_d3d/r_dvars.cpp	string	0.95	Dvar_RegisterInt("r_atlasAnimFPS") stored here
+iw6mp64_MSStore_ship	14A37D50C	data	?unk_14A37D50C@@3IA	unk_14A37D50C	gfx_d3d	unnamed	0	name unknown: the 2D materials' time in ms
+iw6mp64_MSStore_ship	140548C60	function	?TextureAtlas_GetCoords_ByIndex@@YAXIIIAEAM000@Z	TextureAtlas_GetCoords_ByIndex	universal/textureatlas.cpp	360 code	0.9	the 360's, called by Material_Process2DTextureCoordsForAtlasing with the same arguments
+iw6mp64_MSStore_ship	1403094E0	function	?Con_CheckResize@@YAXXZ	Con_CheckResize	client/cl_console.cpp	360 code	0.95	the console's rectangle and lines from cl_modifiedDebugPlacement, ScrPlace_ApplyX/Y and the console font
+iw6mp64_MSStore_ship	143E909A0	data	iw6s@client/cl_console.cpp@@con	con	client/cl_console.cpp	360 code	0.9	the console's structure: Con_CheckResize writes +0x208 to +0x223

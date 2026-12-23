@@ -287,3 +287,47 @@ int sub_140693CB0()
 	return prewarmed;
 }
 // ==== END states ====
+
+// ==== 2D drawing (names: the 360 client's, x360_mp_0909, gfx_d3d/r_material.cpp) ====
+
+extern Material *unk_14A34B478;       // rgp.defaultMaterial
+extern const dvar_t *r_atlasAnimFPS;  // gfx_d3d/r_dvars.cpp: the frames a second of a material with several pictures
+extern unsigned int unk_14A37D50C;    // the 2D materials' time in ms (name unknown)
+void TextureAtlas_GetCoords_ByIndex(unsigned int index, unsigned int atlasRowCount, unsigned int atlasColumnCount,
+                                    float &s0, float &ds, float &t0, float &dt);  // universal/textureatlas.cpp
+
+// Store 14063B440. Whether a material has the default one's contents (a missing material's stand-in is a copy of it).
+bool Material_IsDefault(const Material *material)
+{
+	return material->textureTable == unk_14A34B478->textureTable && material->constantTable == unk_14A34B478->constantTable &&
+	       material->techniqueSet == unk_14A34B478->techniqueSet;
+}
+
+// Store 14063B480, gfx_d3d/r_material.cpp:3185 on the 360. The part of a material with several pictures to show now.
+void Material_Process2DTextureCoordsForAtlasing(const Material *material, float *s0, float *s1, float *t0, float *t1)
+{
+	if (!material)
+		return;
+	const unsigned int columnCount = material->info.textureAtlasColumnCount;
+	if (columnCount == 1)
+	{
+		if (material->info.textureAtlasRowCount == 1)
+			return;
+	}
+	else if (columnCount == 0)
+	{
+		return;
+	}
+	const unsigned int rowCount = material->info.textureAtlasRowCount;
+	const int fps = r_atlasAnimFPS->current.integer;
+	if (rowCount == 0 || fps < 1)
+		return;
+	const unsigned int period = columnCount * rowCount * 1000 / (unsigned int)fps;
+	const unsigned int index = unk_14A37D50C % period * (unsigned int)fps / 1000;
+	float sBase, ds, tBase, dt;
+	TextureAtlas_GetCoords_ByIndex(index, columnCount, rowCount, sBase, ds, tBase, dt);
+	*s0 = ds * *s0 + sBase;
+	*s1 = ds * *s1 + sBase;
+	*t0 = dt * *t0 + tBase;
+	*t1 = dt * *t1 + tBase;
+}
