@@ -109,7 +109,6 @@ iw6_ds_ps4	1400ACAF0	matches	src/client/cl_gamepad.cpp	differential test (emulat
 iw6_ds_ps4	1400AC560	matches	src/client/cl_gamepad.cpp	differential test (emulated, original vs recon)
 iw6_ds_ps4	1400AC770	matches	src/client/cl_gamepad.cpp	differential test (emulated, original vs recon)
 iw6_ds_ps4	1400AC7B0	matches	src/client/cl_gamepad.cpp	differential test (emulated, original vs recon)
-iw6_ds_ps4	1400AC8B0	matches	src/client/cl_gamepad.cpp	differential test (emulated, original vs recon)
 iw6_ds_ps4	1400ACCF0	compiles	src/client_mp/cl_input.cpp	the server build doesn't queue the reliable command the Store build's CL_UseReload sends first; src follows the Store build and matches there
 iw6_ds_ps4	1400ACBF0	matches	src/client_mp/cl_input.cpp	differential test (emulated, original vs recon)
 iw6_ds_ps4	1400ACB70	matches	src/client_mp/cl_input.cpp	differential test (emulated, original vs recon)
@@ -1303,3 +1302,10 @@ iw6mp64_MSStore_ship	140632B70	matches	src/gfx_d3d/r_init.cpp	differential test 
 iw6mp64_MSStore_ship	140460380	matches	src/qcommon/common.cpp	differential test against the Store build (emulated; every callee a logged fake, setjmp returning once or twice)
 iw6mp64_MSStore_ship	140460400	matches	src/qcommon/common.cpp	differential test against the Store build (emulated; every callee a logged fake, setjmp returning once or twice)
 iw6mp64_MSStore_ship	140463320	matches	src/qcommon/common.cpp	differential test against the Store build (emulated; the jump back into it, which ends in Sys_Error, is not tested)
+iw6mp64_MSStore_ship	140674A80	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated; every callee a logged fake, the loop left after a few passes)
+iw6mp64_MSStore_ship	140674970	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated; every callee a logged fake)
+iw6mp64_MSStore_ship	1406700E0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated; every callee a logged fake)
+iw6mp64_MSStore_ship	1406700D0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated; every callee a logged fake)
+iw6_ds_ps4	1400AC8B0	compiles	src/client/cl_gamepad.cpp	the server build has no LUI, no logo to stop, no CL_KeyEvent for other keys and other binding numbers; src follows the Store build and matches there
+iw6mp64_MSStore_ship	14030AAB0	matches	src/client/cl_gamepad.cpp	differential test against the Store build (emulated; the key takers, bindings, LUI and menus faked and logged)
+iw6mp64_MSStore_ship	140310760	matches	src/client/cl_keys.cpp	differential test against the Store build (emulated; CL_GamepadButtonEvent faked and logged)

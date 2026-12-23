@@ -6,7 +6,9 @@ modelled).
     python3 tests/vulkan/window_procedure.py
 
 What must hold: WM_USER (which RB_SwapBuffers posts after an activation) tells the input code whether the window has
-the focus, releases the held keys and leaves the window where it is; it reaches no Direct3D swap chain; every other message goes to the original window procedure unchanged.
+the focus, releases the held keys, takes exclusive fullscreen with it and gives it back without it, minimizing the
+window only when it had it; it reaches no Direct3D swap chain; every other message goes to the rebuilt original window
+procedure unchanged.
 """
 import importlib.util
 import struct
@@ -33,7 +35,7 @@ def args(mu):
     return tuple(mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
 
 
-def message(env, msg, focus=WINDOW, mode=1, show=1, hook=0, wparam=0, lparam=0):
+def message(env, msg, focus=WINDOW, mode=1, show=1, hook=0, wparam=0, lparam=0, held=0):
     calls = []
     m = env.machine
     dx, wv = env.va("?dx@@3UDxGlobals@@A"), env.va("?g_wv@@3UWinVars_t@@A")
@@ -68,7 +70,9 @@ def message(env, msg, focus=WINDOW, mode=1, show=1, hook=0, wparam=0, lparam=0):
         return call
     result = env.call(PROC, [WINDOW, msg, wparam, lparam], "int64", setup=setup, fakes={
         ORIGINAL: fake("MainWndProc", 55), "?IN_Activate@@YAXH@Z": fake("IN_Activate"),
-        0x140310760: fake("Key_ClearStates"),
+        "?Key_ClearStates@@YAXW4LocalClientNum_t@@@Z": fake("Key_ClearStates"),
+        "?R_VkEnterFullscreen@@YA_NXZ": fake("enter fullscreen", 1), "?R_VkLeaveFullscreen@@YA_NXZ": fake("leave fullscreen", held),
+        "?IN_TimeMessage@@YAXI_K_J@Z": lambda mu: None,
         "?sub_140535730@@YAXXZ": fake("became active")})
     written = result[2]
 
@@ -107,6 +111,15 @@ def test_the_window_stays_where_it_is(env):
         for mode in (0, 1, 2):
             _, calls, _ = message(env, WM_USER, focus=focus, mode=mode)
             assert "ShowWindow" not in names(calls), calls
+
+
+def test_exclusive_fullscreen(env):
+    _, calls, _ = message(env, WM_USER)
+    assert "enter fullscreen" in names(calls) and "leave fullscreen" not in names(calls), calls
+    _, calls, _ = message(env, WM_USER, focus=OTHER)
+    assert "leave fullscreen" in names(calls) and "enter fullscreen" not in names(calls), calls
+    _, calls, _ = message(env, WM_USER, focus=OTHER, held=1)
+    assert [c[1] for c in calls if c[0] == "ShowWindow"] == [(WINDOW, 6)], calls  # SW_MINIMIZE
 
 
 def test_minimized_window(env):

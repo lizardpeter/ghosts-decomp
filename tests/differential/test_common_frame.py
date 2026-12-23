@@ -89,7 +89,7 @@ def _setup(s):
         w.u32(TLS_BLOCK + MODIFIED_FLAGS, s["flags"])
         w.u32(va("clientUIActives") + 8, s["connection"])
         w.u32(va("unk_1442B53B8"), s["invite"])
-        w.u32(va("unk_1442D406C"), s["block"])
+        w.u32(va("cl_multi_gamepads_enabled"), s["block"])
         w.u32(va("cls") + 0x118, s["frametime"])
         cheat = static(SRC, "s_gamePadCheat")
         function, command, menu, sound = s["cheat"]

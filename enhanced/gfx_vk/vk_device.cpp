@@ -467,12 +467,18 @@ static bool CreateInstance(const GfxVkInitParms *parms, const char *surfaceExten
 	const char *missing = GfxVk_LoadGlobalFunctions();
 	if (missing)
 		return Fail(missing);
-	const char *extensions[2];
+	const char *extensions[3];
 	u32 extensionCount = 0;
 	if (surfaceExtension)
 	{
 		extensions[extensionCount++] = "VK_KHR_surface";
 		extensions[extensionCount++] = surfaceExtension;
+		VkExtensionProperties available[64];
+		u32 count = 64;
+		vk.EnumerateInstanceExtensionProperties(nullptr, &count, available);
+		gfxVk.surfaceCapabilities2 = HasName("VK_KHR_get_surface_capabilities2", available, count);
+		if (gfxVk.surfaceCapabilities2)
+			extensions[extensionCount++] = "VK_KHR_get_surface_capabilities2";
 	}
 	const char *layers[1];
 	u32 layerCount = 0;
@@ -558,7 +564,7 @@ static bool CreateDevice(bool withSwapChain)
 	VkExtensionProperties available[512];
 	u32 availableCount = 512;
 	vk.EnumerateDeviceExtensionProperties(gfxVk.gpu, nullptr, &availableCount, available);
-	const char *extensions[6];
+	const char *extensions[9];
 	u32 extensionCount = 0;
 	if (withSwapChain)
 	{
@@ -574,6 +580,15 @@ static bool CreateDevice(bool withSwapChain)
 	if (gfxVk.memoryBudget)
 		extensions[extensionCount++] = "VK_EXT_memory_budget";
 
+	// Exclusive fullscreen; lists VK_KHR_win32_surface among what it needs, so only Windows drivers have it
+	gfxVk.fullScreenExclusive = withSwapChain && gfxVk.surfaceCapabilities2
+		&& HasName("VK_EXT_full_screen_exclusive", available, availableCount);
+	if (gfxVk.fullScreenExclusive)
+		extensions[extensionCount++] = "VK_EXT_full_screen_exclusive";
+	// The frame waits for the display with these (GfxVk_WaitForPresent)
+	const bool hasPresentWait = withSwapChain && HasName("VK_KHR_present_id", available, availableCount)
+		&& HasName("VK_KHR_present_wait", available, availableCount);
+
 	const bool hasClipControl = HasName("VK_EXT_depth_clip_enable", available, availableCount);
 	VkPhysicalDeviceDepthClipEnableFeaturesEXT hasClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
 	VkPhysicalDeviceVulkan12Properties properties12 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES};
@@ -588,8 +603,12 @@ static bool CreateDevice(bool withSwapChain)
 	has13.pNext = hasClipControl ? (void *)&hasClip : hasRobustness2 ? (void *)&hasRobust : nullptr;
 	VkPhysicalDeviceVulkan11Features has11 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
 	has11.pNext = &has13;
+	VkPhysicalDevicePresentWaitFeaturesKHR hasWait = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR};
+	hasWait.pNext = &has11;
+	VkPhysicalDevicePresentIdFeaturesKHR hasId = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR};
+	hasId.pNext = &hasWait;
 	VkPhysicalDeviceFeatures2 has = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
-	has.pNext = &has11;
+	has.pNext = hasPresentWait ? (void *)&hasId : &has11;
 	vk.GetPhysicalDeviceFeatures2(gfxVk.gpu, &has);
 	if (!has13.dynamicRendering || !has13.synchronization2)
 		return Fail("the GPU lacks dynamic rendering or synchronization2");
@@ -654,8 +673,20 @@ static bool CreateDevice(bool withSwapChain)
 	VkPhysicalDeviceVulkan11Features want11 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
 	want11.pNext = &want13;
 	want11.shaderDrawParameters = VK_TRUE;
+	gfxVk.presentWait = hasPresentWait && hasId.presentId && hasWait.presentWait;
+	if (gfxVk.presentWait)
+	{
+		extensions[extensionCount++] = "VK_KHR_present_id";
+		extensions[extensionCount++] = "VK_KHR_present_wait";
+	}
+	VkPhysicalDevicePresentWaitFeaturesKHR wantWait = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR};
+	wantWait.pNext = &want11;
+	wantWait.presentWait = VK_TRUE;
+	VkPhysicalDevicePresentIdFeaturesKHR wantId = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR};
+	wantId.pNext = &wantWait;
+	wantId.presentId = VK_TRUE;
 	VkPhysicalDeviceFeatures2 want = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
-	want.pNext = &want11;
+	want.pNext = gfxVk.presentWait ? (void *)&wantId : &want11;
 	want.features = gfxVk.enabled;
 
 	float priority = 1.0f;
@@ -672,7 +703,8 @@ static bool CreateDevice(bool withSwapChain)
 	VkResult result = vk.CreateDevice(gfxVk.gpu, &info, nullptr, &gfxVk.device);
 	if (result != VK_SUCCESS)
 		return Fail("vkCreateDevice", result);
-	const char *missing = GfxVk_LoadDeviceFunctions(gfxVk.device, withSwapChain);
+	const char *missing = GfxVk_LoadDeviceFunctions(gfxVk.device, withSwapChain, gfxVk.presentWait,
+		gfxVk.fullScreenExclusive);
 	if (missing)
 		return Fail(missing);
 	vk.GetDeviceQueue(gfxVk.device, gfxVk.queueFamily, 0, &gfxVk.queue);
@@ -770,6 +802,66 @@ void GfxVk_RequestSwapChain(u32 width, u32 height, bool vsync)
 	gfxVk.swap.remake = true;
 }
 
+bool GfxVk_RequestExclusive(void *monitor)
+{
+	GfxVkSwapChain *swap = &gfxVk.swap;
+	if (!gfxVk.fullScreenExclusive)
+		return false;
+	swap->exclusiveMonitor = monitor;
+	__atomic_store_n(&swap->exclusiveChanged, true, __ATOMIC_RELEASE);
+	return true;
+}
+
+static void ReleaseExclusive()
+{
+	GfxVkSwapChain *swap = &gfxVk.swap;
+	if (!swap->exclusiveHeld)
+		return;
+	swap->exclusiveHeld = false;
+	if (swap->swapchain)
+		vk.ReleaseFullScreenExclusiveModeEXT(gfxVk.device, swap->swapchain);
+}
+
+// Before a frame's acquire: a new request makes the swap chain again
+static void UpdateExclusiveRequest()
+{
+	GfxVkSwapChain *swap = &gfxVk.swap;
+	if (__atomic_exchange_n(&swap->exclusiveChanged, false, __ATOMIC_ACQ_REL))
+	{
+		swap->exclusiveRefused = false;
+		swap->exclusiveTries = 0;
+		swap->remake = true;
+	}
+}
+
+// After it: takes the display when it was asked for and isn't held
+static void TakeExclusive()
+{
+	GfxVkSwapChain *swap = &gfxVk.swap;
+	if (!swap->exclusiveMonitor || swap->exclusiveHeld || swap->exclusiveRefused || !swap->swapchain)
+		return;
+	const VkResult result = vk.AcquireFullScreenExclusiveModeEXT(gfxVk.device, swap->swapchain);
+	if (result == VK_SUCCESS)
+	{
+		swap->exclusiveHeld = true;
+		swap->exclusiveTries = 0;
+	}
+	else if (++swap->exclusiveTries >= GFXVK_EXCLUSIVE_TRIES)
+	{
+		swap->exclusiveRefused = true;
+	}
+}
+
+// Whether a result says that the display was taken away (another window came in front); the swap chain is made again
+static bool LostExclusive(VkResult result)
+{
+	if (result != VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)
+		return false;
+	gfxVk.swap.exclusiveHeld = false;
+	gfxVk.swap.remake = true;
+	return true;
+}
+
 bool GfxVk_ResizeSwapChain(u32 width, u32 height, bool vsync)
 {
 	GfxVkSwapChain *swap = &gfxVk.swap;
@@ -826,14 +918,41 @@ bool GfxVk_ResizeSwapChain(u32 width, u32 height, bool vsync)
 	info.presentMode = swap->presentMode;
 	info.clipped = VK_TRUE;
 	info.oldSwapchain = swap->swapchain;
-	VkSwapchainKHR created;
+	GfxVkFullScreenExclusiveMonitor monitor = {};
+	monitor.sType = VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT;
+	monitor.hmonitor = swap->exclusiveMonitor;
+	GfxVkFullScreenExclusiveInfo exclusive = {};
+	exclusive.sType = VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT;
+	exclusive.pNext = &monitor;
+	exclusive.fullScreenExclusive = GFXVK_FULL_SCREEN_EXCLUSIVE_APPLICATION_CONTROLLED;
+	if (monitor.hmonitor && !swap->exclusiveRefused)
+		info.pNext = &exclusive;
+	ReleaseExclusive();  // the new swap chain takes the display for itself
+	VkSwapchainKHR created = VK_NULL_HANDLE;
 	result = vk.CreateSwapchainKHR(gfxVk.device, &info, nullptr, &created);
-	if (result != VK_SUCCESS)
-		return Fail("vkCreateSwapchainKHR", result);
 	DestroySwapChainViews();
+	Lock(&swap->waitLock);
+	// the old one is retired whether or not the new one could be made
 	if (swap->swapchain)
 		vk.DestroySwapchainKHR(gfxVk.device, swap->swapchain, nullptr);
 	swap->swapchain = created;
+	swap->presentId = 0;
+	Unlock(&swap->waitLock);
+	if (result != VK_SUCCESS && info.pNext)
+	{
+		// the driver has the extension but won't make an exclusive swap chain for this window: an ordinary one
+		swap->exclusiveRefused = true;
+		info.pNext = nullptr;
+		info.oldSwapchain = VK_NULL_HANDLE;
+		result = vk.CreateSwapchainKHR(gfxVk.device, &info, nullptr, &created);
+		if (result == VK_SUCCESS)
+			swap->swapchain = created;
+	}
+	if (result != VK_SUCCESS)
+	{
+		swap->swapchain = VK_NULL_HANDLE;
+		return Fail("vkCreateSwapchainKHR", result);
+	}
 
 	VkImage images[GFXVK_MAX_SWAP_IMAGES];
 	u32 count = GFXVK_MAX_SWAP_IMAGES;
@@ -877,6 +996,20 @@ static bool CreateSwapChain(const GfxVkInitParms *parms)
 	}
 	gfxVk.hasSwapChain = true;
 	return GfxVk_ResizeSwapChain(parms->width, parms->height, parms->vsync);
+}
+
+bool GfxVk_WaitForPresent(u32 behind, u64 timeoutNs)
+{
+	GfxVkSwapChain *swap = &gfxVk.swap;
+	VkResult result = VK_SUCCESS;
+	if (!gfxVk.presentWait)
+		return true;
+	Lock(&swap->waitLock);
+	const u64 last = swap->presentId;
+	if (swap->swapchain && last > behind)
+		result = vk.WaitForPresentKHR(gfxVk.device, swap->swapchain, last - behind, timeoutNs);
+	Unlock(&swap->waitLock);
+	return result != VK_TIMEOUT;
 }
 
 GfxVkImage *GfxVk_BackBuffer()
@@ -970,6 +1103,7 @@ void GfxVk_Shutdown()
 	}
 	if (gfxVk.hasSwapChain)
 	{
+		ReleaseExclusive();
 		DestroySwapChainViews();
 		vk.DestroySwapchainKHR(gfxVk.device, gfxVk.swap.swapchain, nullptr);
 	}
@@ -990,6 +1124,7 @@ void GfxVk_Shutdown()
 static void AcquireImage()
 {
 	GfxVkSwapChain *swap = &gfxVk.swap;
+	UpdateExclusiveRequest();
 	for (int attempt = 0; attempt < 2; attempt++)
 	{
 		if ((swap->remake || !swap->swapchain)
@@ -997,6 +1132,7 @@ static void AcquireImage()
 			return;
 		if (!swap->swapchain || swap->remake)
 			return;  // minimized
+		TakeExclusive();
 		const VkResult result = vk.AcquireNextImageKHR(gfxVk.device, swap->swapchain, ~0ull,
 			swap->acquired[gfxVk.frame], VK_NULL_HANDLE, &swap->current);
 		if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
@@ -1007,7 +1143,7 @@ static void AcquireImage()
 			swap->images[swap->current].layout = VK_IMAGE_LAYOUT_UNDEFINED;
 			return;
 		}
-		if (result != VK_ERROR_OUT_OF_DATE_KHR)
+		if (result != VK_ERROR_OUT_OF_DATE_KHR && !LostExclusive(result))
 		{
 			GfxVk_SetError("vkAcquireNextImageKHR", result);
 			return;
@@ -1100,12 +1236,23 @@ bool GfxVk_EndFrame()
 		present.swapchainCount = 1;
 		present.pSwapchains = &gfxVk.swap.swapchain;
 		present.pImageIndices = &gfxVk.swap.current;
+		const uint64_t id = gfxVk.swap.presentId + 1;
+		VkPresentIdKHR presentId = {VK_STRUCTURE_TYPE_PRESENT_ID_KHR};
+		presentId.swapchainCount = 1;
+		presentId.pPresentIds = &id;
+		if (gfxVk.presentWait)
+			present.pNext = &presentId;
 		Lock(&s_queueLock);
 		result = vk.QueuePresentKHR(gfxVk.queue, &present);
 		Unlock(&s_queueLock);
+		// a present that failed is never on screen: only one that was queued may be waited for
+		if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
+			gfxVk.swap.presentId = id;
 		gfxVk.swap.imageAcquired = false;
 		if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR)
 			gfxVk.swap.remake = true;  // the window changed: made again before the next acquire
+		else if (LostExclusive(result))
+			;
 		else if (result != VK_SUCCESS)
 			return Fail("vkQueuePresentKHR", result);
 	}

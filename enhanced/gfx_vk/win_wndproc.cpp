@@ -1,12 +1,12 @@
-// The game window's procedure over Vulkan (win32/win_wndproc.cpp, MainWndProc 140552660, which is not reconstructed).
+// The game window's procedure over Vulkan (win32/win_wndproc.cpp, MainWndProc 140552660).
 //
 // WM_ACTIVATE and WM_ACTIVATEAPP only set g_wv.activationStateChanged; RB_SwapBuffers answers by posting WM_USER, and
 // that message is where the game learns whether its window has the focus: without it the mouse is never read, and keys
-// held while the window loses the focus stay down. The original's WM_USER branch also switches exclusive fullscreen and
-// presents, through the Direct3D swap chain. Over Vulkan there is no exclusive fullscreen and RB_SwapBuffers has
-// presented already, so this procedure handles WM_USER itself, line for line but for the swap chain and the device
-// lock that guards it, and gives every other message to the original. The original also minimizes a fullscreen window
-// that loses the focus and restores it after, which exclusive fullscreen needs; a borderless window stays where it is.
+// held while the window loses the focus stay down. The original's WM_USER branch also switches the Direct3D swap chain's
+// exclusive fullscreen and presents. Over Vulkan RB_SwapBuffers has presented already, so this procedure handles
+// WM_USER itself and gives every other message to the rebuilt original. What it does about fullscreen is the same, through
+// r_fullscreen.cpp: a window that loses the focus gives the display back and is minimized, one that gets it again is
+// restored and takes it again. Where the display can't be taken the window is a borderless one and stays where it is.
 
 #include <windows.h>
 
@@ -14,11 +14,13 @@
 #include "gfx_d3d/r_dx.h"
 #include "win32/win_local.h"
 
+#include "r_fullscreen.h"
 #include "vk_engine.h"
 
 #define WM_USER 0x0400
 #define GWLP_WNDPROC (-4)
 #define ES_DISPLAY_REQUIRED 2
+#define SW_MINIMIZE 6
 
 struct WindowPlacement  // WINDOWPLACEMENT
 {
@@ -35,31 +37,36 @@ extern "C" {
 unsigned int SetThreadExecutionState(unsigned int esFlags);
 BOOL GetWindowPlacement(HWND hWnd, WindowPlacement *lpwndpl);
 HWND GetFocus();
+BOOL ShowWindow(HWND hWnd, int nCmdShow);
 BOOL UnhookWindowsHookEx(HHOOK hhk);
 LRESULT DefWindowProcA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
 long long SetWindowLongPtrA(HWND hWnd, int nIndex, long long dwNewLong);
 }
 
-LRESULT MainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
+LRESULT MainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);  // src/win32/win_wndproc.cpp
+void IN_TimeMessage(UINT uMsg, WPARAM wParam, LPARAM lParam);              // gfx_vk/win_keytime.cpp
+void Key_ClearStates(LocalClientNum_t localClientNum);                    // client/cl_keys.cpp
 void sub_140535730();  // name unknown: runs 14054FE20 twice when the game becomes active
-
-// Key_ClearStates, the original's: src/client/cl_keys.cpp and CL_GamepadButtonEvent under it are the PS4 server's, which
-// numbers the bindings differently, so releasing a key through them would run the wrong "-" command here
-static void (*const OriginalKeyClearStates)(LocalClientNum_t) = (void (*)(LocalClientNum_t))0x140310760;
 
 LRESULT VkMainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
+	IN_TimeMessage(uMsg, wParam, lParam);
 	if (uMsg != WM_USER)
 		return MainWndProc(hWnd, uMsg, wParam, lParam);
 
+	const HWND window = dx.windows[dx.targetWindowIndex].hwnd;
 	SetThreadExecutionState(ES_DISPLAY_REQUIRED);
 	WindowPlacement placement;
 	placement.length = sizeof(placement);
 	placement.showCmd = 1;  // SW_SHOWNORMAL, if the call fails
-	GetWindowPlacement(dx.windows[dx.targetWindowIndex].hwnd, &placement);
-	const bool hasFocus = GetFocus() == dx.windows[dx.targetWindowIndex].hwnd;
+	GetWindowPlacement(window, &placement);
+	const bool hasFocus = GetFocus() == window;
+	if (hasFocus)
+		R_VkEnterFullscreen();
+	else if (R_VkLeaveFullscreen())
+		ShowWindow(window, SW_MINIMIZE);
 	g_wv.isMinimized = (placement.showCmd & ~2u) == 0;
-	OriginalKeyClearStates(LOCAL_CLIENT_0);
+	Key_ClearStates(LOCAL_CLIENT_0);
 	g_wv.hasFocus = hasFocus;
 	// as in the original, which tests isMinimized the wrong way round; only WM_MOVE reads activeApp
 	if (hasFocus && g_wv.isMinimized)
@@ -72,7 +79,7 @@ LRESULT VkMainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		g_wv.activeApp = 0;
 	}
 	IN_Activate(g_wv.hasFocus);
-	// (the original also calls 14054D000 and drops its result: a test without side effects)
+	// (the original also calls Sys_AllowVidRestart and drops its result: a test without side effects)
 	if (g_wv.lowLevelKeyboardHook)
 	{
 		UnhookWindowsHookEx(g_wv.lowLevelKeyboardHook);

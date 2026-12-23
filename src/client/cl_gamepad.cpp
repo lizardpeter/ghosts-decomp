@@ -22,6 +22,14 @@ IW6_STATIC const char *inputTypeNames[GPAD_MAP_COUNT] IW6_AT("", "inputTypeNames
 IW6_STATIC GpadAxesGlob gaGlobs[1] IW6_AT("", "gaGlobs");
 IW6_STATIC int lastGamepadEventTimeGlobal IW6_AT("", "lastGamepadEventTimeGlobal");
 
+void CL_KeyEvent(LocalClientNum_t localClientNum, int key, int down, unsigned int time);  // client/cl_keys.cpp
+void CL_StopLogoOrCinematic(LocalClientNum_t localClientNum);
+bool CL_IsGamepadEnabled(LocalClientNum_t localClientNum);
+bool sub_1402D5F10(LocalClientNum_t localClientNum, int key);           // cgame: scrolls the scoreboard
+bool sub_140222E90();                                                   // LUI: always true in the Store build
+void sub_140222ED0(LocalClientNum_t localClientNum, int controllerIndex, int key, int down, int keyCatchers);  // LUI key event
+int sub_1405038E0(LocalClientNum_t localClientNum);                     // ui: a menu has the keys (name unknown)
+
 // 1400ACB30  client/cl_gamepad.cpp:173
 void CL_InitGamepadCommands()
 {
@@ -160,14 +168,42 @@ bool CL_CheckForIgnoreDueToRepeat(LocalClientNum_t localClientNum, int key, int 
 	return repeatCount > 1;
 }
 
-// 1400AC8B0  client/cl_gamepad.cpp:732
+// Store 14030AAB0  (PS4 PDB client/cl_gamepad.cpp:732; the server's, 1400AC8B0, has no LUI, no logo to stop and other
+// binding numbers). A gamepad button went down or up; any other key goes to CL_KeyEvent.
 void CL_GamepadButtonEvent(LocalClientNum_t localClientNum, int controllerIndex, int key, int down, unsigned int time)
 {
+	switch (key)
+	{
+	case K_BUTTON_A:
+	case K_BUTTON_B:
+	case K_BUTTON_X:
+	case K_BUTTON_Y:
+	case K_BUTTON_LSHLDR:
+	case K_BUTTON_RSHLDR:
+	case K_BUTTON_START:
+	case K_BUTTON_BACK:
+	case K_BUTTON_LSTICK:
+	case K_BUTTON_RSTICK:
+	case K_BUTTON_LTRIG:
+	case K_BUTTON_RTRIG:
+	case K_DPAD_UP:
+	case K_DPAD_DOWN:
+	case K_DPAD_LEFT:
+	case K_DPAD_RIGHT:
+	case K_APAD_UP:
+	case K_APAD_DOWN:
+	case K_APAD_LEFT:
+	case K_APAD_RIGHT:
+		break;
+	default:
+		CL_KeyEvent(localClientNum, key, down, time);
+		return;
+	}
+
 	clientUIActive_t *uiGlobals = CL_GetLocalClientUIGlobals(localClientNum);
 	PlayerKeyState *keyState = &playerKeys[localClientNum];
-
-	const uiMenuCommand_t activeMenu =
-		(uiGlobals->keyCatchers & KEYCATCH_UI) ? UI_GetActiveMenu(localClientNum) : UIMENU_NONE;
+	const uiMenuCommand_t activeMenu = (uiGlobals->keyCatchers & (KEYCATCH_UI | KEYCATCH_UNKNOWN_40))
+		? UI_GetActiveMenu(localClientNum) : UIMENU_NONE;
 
 	// d-pad debounce outside menus: a press at right angles to the last one is ignored for a while
 	if (down && activeMenu == UIMENU_NONE && key >= K_DPAD_UP && key <= K_DPAD_RIGHT)
@@ -187,7 +223,7 @@ void CL_GamepadButtonEvent(LocalClientNum_t localClientNum, int controllerIndex,
 	const int prevDown = ks->down;
 	ks->down = down;
 
-	if (time && connectionState < CA_CONNECTING)
+	if (time && (unsigned int)connectionState < CA_CONNECTING)
 		lastGamepadEventTimeGlobal = Sys_Milliseconds();
 
 	if (!down)
@@ -209,31 +245,43 @@ void CL_GamepadButtonEvent(LocalClientNum_t localClientNum, int controllerIndex,
 	{
 		if (key == K_BUTTON_B || key == K_BUTTON_X)
 			keyState->locSelInputState = LOC_SEL_INPUT_CANCEL;
-		else if (key == K_BUTTON_A || ks->binding == 1 || ks->binding == 33)  // "+attack", "+attack_akimbo_accessible"
+		else if (key == K_BUTTON_A || ks->binding == 1 || ks->binding == 39)  // "+attack", "+attack_akimbo_accessible"
 			keyState->locSelInputState = LOC_SEL_INPUT_CONFIRM;
 		return;
 	}
 
 	keyState->locSelInputState = LOC_SEL_INPUT_NONE;
+	if (down && (key == K_BUTTON_A || key == K_BUTTON_START)
+	    && (connectionState == CA_CINEMATIC || connectionState == CA_LOGO))
+	{
+		CL_StopLogoOrCinematic(localClientNum);
+		return;
+	}
+	if (activeMenu == UIMENU_SCOREBOARD && down && sub_1402D5F10(localClientNum, key))
+		return;  // the scoreboard scrolled
+
+	// LUI sees the button first; while it or a menu has the keys a press goes no further
+	bool uiHasKey = false;
+	if (cls.uiStarted && sub_140222E90() && CL_IsGamepadEnabled(localClientNum))
+	{
+		uiHasKey = (uiGlobals->keyCatchers & KEYCATCH_UNKNOWN_40) || sub_1405038E0(localClientNum);
+		sub_140222ED0(localClientNum, controllerIndex, key, down, uiGlobals->keyCatchers);
+	}
 	if (!down)
 	{
-		// releasing a key runs the "-" half of a "+" command (odd entries of g_bindCommands up to "-sprint_zoom")
+		// releasing a key runs the "-" half of a "+" command, whoever has the keys
 		const int binding = ks->binding;
-		if (binding < 39 && (binding & 1))
+		if (binding < 0x55 && (binding & 1))
 			CL_ExecBinding(localClientNum, binding + 1, key, prevDown);
 		if ((uiGlobals->keyCatchers & KEYCATCH_UI) && cls.uiStarted)
 			UI_KeyEvent(localClientNum, key, 0);
 		return;
 	}
 
-	if ((key == K_BUTTON_A || key == K_BUTTON_START) && (connectionState == CA_CINEMATIC || connectionState == CA_LOGO))
-		return;
-	if (connectionState == CA_DISCONNECTED)
+	if (uiHasKey || connectionState == CA_DISCONNECTED)
 		return;
 	const int binding = ks->binding;
-	if (!binding)
-		return;
-	if (CG_TranslateGamepadButton(localClientNum, key, binding))
+	if (!binding || CG_TranslateGamepadButton(localClientNum, key, binding))
 		return;
 	CL_ExecBinding(localClientNum, binding, key, 0);
 }

@@ -211,7 +211,7 @@ CASES = [
     {"symbol": "?Key_Bind_f@@YAXXZ", "ret": "void", "inputs": inputs(2092, _command(_bind_args))},
     {"symbol": "?Key_SwapBind_f@@YAXXZ", "ret": "void", "inputs": inputs(2163, _command(_swap_args))},
     {"symbol": "?CL_InitKeyCommands@@YAXXZ", "ret": "void", "inputs": inputs(2356, _plain(lambda r: []), 20)},
-    {"symbol": "?Key_ClearStates@@YAXW4LocalClientNum_t@@@Z", "ret": "void",
+    {"symbol": "?Key_ClearStates@@YAXW4LocalClientNum_t@@@Z", "build": "iw6_ds_ps4", "ret": "void",
      "observe": {"?CL_GamepadButtonEvent@@YAXW4LocalClientNum_t@@HHHI@Z": "iiii"},
      "inputs": inputs(3157, _plain(lambda r: [0], **{"?Com_ErrorEntering@@YA_NXZ": _error_entering}), 100)},
     {"symbol": "?CL_GetKeyBindingInternal@@YAHW4LocalClientNum_t@@PEBDQEAY0IA@DH@Z", "ret": "int",
@@ -235,7 +235,8 @@ CASES = [
      "inputs": inputs(579, _plain(lambda r: [0, r.choice([20, 21, 22, 23, 28, 29, 30, 31, 1, 5, 200]),
                                              r.choice([0, 1, 2, 3, 10, 40, -1]), r.choice([0, 100, 500, r.randint(-100, 2500)])],
                                   **{"?Dvar_GetInt@@YAHPEBD@Z": _dvar_ints}), 600)},
-    {"symbol": "?CL_GamepadButtonEvent@@YAXW4LocalClientNum_t@@HHHI@Z", "ret": "void",
+    # (the Store build's, which src follows, is in test_cl_gamepad_buttons.py)
+    {"symbol": "?CL_GamepadButtonEvent@@YAXW4LocalClientNum_t@@HHHI@Z", "build": "iw6_ds_ps4", "ret": "void",
      # CL_ExecBinding is empty in the server build: check what it is called with
      "observe": {"?CL_ExecBinding@@YAXW4LocalClientNum_t@@HHH@Z": "iiii", "?UI_KeyEvent@@YAXW4LocalClientNum_t@@HH@Z": "iii",
                  "?CG_TranslateGamepadButton@@YA_NW4LocalClientNum_t@@HH@Z": "iii"},

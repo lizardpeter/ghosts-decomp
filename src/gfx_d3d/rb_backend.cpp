@@ -458,3 +458,194 @@ void sub_140670A10()
 	}
 	unk_140BCB000 = 1;
 }
+
+// ---- The render thread (docs/frame.md, "The render thread") -----------------------------------------------------------
+
+extern const dvar_t *r_smp_backend;
+extern const dvar_t *sys_smp_allowed;
+extern const dvar_t *r_scaleViewport;
+extern int unk_14A37D568;
+extern int unk_14BACB584;               // the render thread is in the back end's frame (its error recovery reads it)
+extern GfxBackEndData *unk_14BACB590;   // the frame the render thread took last
+extern unsigned long long unk_14BACB0C8;
+extern float unk_14B89E2E0;             // r_scaleViewport's value for the frame being drawn
+extern __declspec(thread) int unk_1408EF0E4;  // set to 0xFFFFE977 on the render thread (name unknown)
+
+extern "C" {
+__attribute__((returns_twice)) int __intrinsic_setjmp(void *buf, void *frame);
+}
+void *Sys_GetValue(int valueIndex);
+void Sys_CheckSuspendThread();
+void DB_StreamKickoff();
+int sub_14046F100();                    // the render thread's wake event is set, without waiting
+void sub_14046FF50();                   // waits for it, 10 ms at a time
+int sub_14046F320();                    // the main thread wants the device
+void sub_14046FB70();                   // the render thread runs again
+void sub_14046FB80();                   // the render thread has paused
+int sub_14046F570();                    // the main thread has given the device back
+void sub_14046FFD0();                   // waits for that
+void Sys_RenderCompleted();
+void *Sys_RendererSleep();
+bool R_CheckLostDevice();
+void R_ProcessWorkerCmdsWithTimeout(int (*isDone)(), int timeout);
+void SCR_UpdateScreen();
+int sub_140693FC0();                    // the occlusion queries of the frame (rb_query)
+void sub_1406029C0(int);                // the cinematic's frame (r_cinematic)
+void sub_140632160();
+void sub_140632190();
+void RB_SwapBuffers();
+void sub_140670450();
+int sub_1406700D0();
+
+// Inlined: the render thread takes the device's critical section (0x2B) back, announcing that it waits for it
+static void RB_TakeDevice()
+{
+	_InterlockedIncrement(&unk_14BACB588);
+	sub_14046F720();
+	_InterlockedDecrement(&unk_14BACB588);
+}
+
+// Store 1406700D0 (name unknown): an isDone that is always 1
+int sub_1406700D0()
+{
+	return 1;
+}
+
+// Store 1406700E0 (name unknown; inlined into sub_140674970): the back end's frame begins
+void sub_1406700E0(GfxBackEndData *data)
+{
+	backEndData = data;
+	if (((GfxBackEndIssueState *)((char *)data + GFX_BACKEND_ISSUE_STATE))->drawType & 1)
+	{
+		if (!unk_14A37D568)
+			++r_glob.backEndFrameCount;
+		if (!dx.deviceLost)
+			unk_14B89E2E0 = r_scaleViewport->current.value;
+		sub_140693FC0();
+		sub_1406029C0(0);
+		unk_14BACB0C8 = 0;
+	}
+}
+
+// Store 140674970 (XB360 PDB RB_RenderCommandFrame, gfx_d3d/rb_backend.cpp:7998): one frame on the render thread: the
+// back end, the frame reported done, then the present. A frame the front end never finished isn't presented.
+void sub_140674970(GfxBackEndData *data)
+{
+	unsigned int drawType = 0;
+
+	unk_14BACB584 = 1;
+	if (!R_CheckLostDevice())
+	{
+		unk_14BACB584 = 0;
+		Sys_RenderCompleted();
+		R_ProcessWorkerCmdsWithTimeout(sub_1406700D0, 1);
+		return;
+	}
+	sub_1406700E0(data);
+	sub_140670A10();
+	sub_140670450();
+	const GfxBackEndIssueState *issue = (const GfxBackEndIssueState *)((const char *)backEndData + GFX_BACKEND_ISSUE_STATE);
+	if (issue->finishReady)
+		drawType = issue->drawType;
+	backEndData = nullptr;
+	unk_14BACB584 = 0;
+	Sys_RenderCompleted();
+	R_ProcessWorkerCmdsWithTimeout(sub_1406700D0, 1);
+	if (drawType & 2)
+	{
+		sub_140632160();
+		RB_SwapBuffers();
+		sub_140632190();
+	}
+}
+
+// Inlined: the frame the front end handed over, if any
+static void RB_RenderHandedFrame()
+{
+	unk_14BACB590 = (GfxBackEndData *)Sys_RendererSleep();
+	if (unk_14BACB590)
+		sub_140674970(unk_14BACB590);
+}
+
+// Store 140674A80 (XB360 PDB RB_RenderThread, gfx_d3d/rb_backend.cpp:8442): the render thread. It never polls: with
+// nothing to do it waits for the wake event 10 ms at a time, or between worker commands 1 ms at a time.
+void RB_RenderThread(unsigned int threadContext)
+{
+	RB_TakeDevice();
+	while (__intrinsic_setjmp(Sys_GetValue(2), __builtin_frame_address(0)))
+	{
+		// Com_Error on this thread: the immediate context's lock is given up as often as it was taken
+		while (dx.immediateContextThreadId == GetCurrentThreadId())
+			R_UnlockImmediateContext();
+		if (r_glob.isRenderingRemoteUpdate)
+		{
+			do
+			{
+				Sys_CheckSuspendThread();
+				sub_14046F660();
+				DB_StreamKickoff();
+				RB_TakeDevice();
+				Sys_Sleep(1);
+			} while (r_glob.remoteScreenUpdateNesting);
+			r_glob.isRenderingRemoteUpdate = false;
+			r_glob.screenUpdateNotify = 1;
+		}
+		if (unk_14BACB584)
+		{
+			unk_14BACB584 = 0;
+			Sys_RenderCompleted();
+		}
+	}
+	bool started = r_glob.startedRenderThread;
+	unk_1408EF0E4 = (int)0xFFFFE977;
+	while (!started)
+	{
+		sub_14046F660();
+		Sys_Sleep(1);
+		RB_TakeDevice();
+		started = r_glob.startedRenderThread;
+	}
+	for (;;)
+	{
+		if (sys_smp_allowed->current.enabled)
+			R_ProcessWorkerCmdsWithTimeout(sub_14046F100, 1);
+		else
+			sub_14046FF50();
+		if (sub_14046F320())
+		{
+			// the main thread takes the device: the frame in hand first, then paused until it gives it back
+			RB_RenderHandedFrame();
+			++r_glob.unknown04;
+			sub_14046F660();
+			sub_14046FB80();
+			if (sys_smp_allowed->current.enabled && r_smp_backend->current.enabled)
+				R_ProcessWorkerCmdsWithTimeout(sub_14046F570, 1);
+			else
+				sub_14046FFD0();
+			RB_TakeDevice();
+			--r_glob.unknown04;
+			sub_14046FB70();
+		}
+		if (r_glob.remoteScreenUpdateNesting)
+		{
+			RB_RenderHandedFrame();
+			if (r_glob.remoteScreenUpdateNesting)
+			{
+				// the main thread is loading: the loading screen is drawn from here
+				r_glob.screenUpdateNotify = 1;
+				r_glob.isRenderingRemoteUpdate = true;
+				do
+				{
+					Sys_CheckSuspendThread();
+					SCR_UpdateScreen();
+					sub_14046F660();
+					DB_StreamKickoff();
+					RB_TakeDevice();
+				} while (r_glob.remoteScreenUpdateNesting);
+				r_glob.isRenderingRemoteUpdate = false;
+				r_glob.screenUpdateNotify = 1;
+			}
+		}
+		RB_RenderHandedFrame();
+	}
+}

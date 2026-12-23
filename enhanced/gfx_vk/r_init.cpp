@@ -391,6 +391,7 @@ void R_AbortRenderCommands();
 
 // ---- this file ----
 
+#include "r_fullscreen.h"
 #include "vk_engine.h"
 
 // Store 140631810 (lineage: Black Ops' R_MonitorEnumCallback, r_init.cpp:1676): finds the monitor of a given index
@@ -848,8 +849,9 @@ static bool R_FullscreenRect(RECT *rc)
 // Store 14062F930 (lineage: Black Ops' R_CreateGameWindow, r_init.cpp:2272, with R_CreateWindow, R_InitHardware and
 // R_StoreWindowSettings inlined): the game window, the device, the renderer's resources, then shows the window.
 // The window is created windowed (a borderless popup, or a captioned window). Vulkan: fullscreen, which the original
-// leaves to the Direct3D swap chain, is a borderless window over the whole monitor r_monitor names; the present scales
-// the picture from the chosen resolution to it.
+// leaves to the Direct3D swap chain, is a borderless window over the whole monitor r_monitor names, which then takes the
+// display (R_VkEnterFullscreen: exclusive fullscreen at the chosen resolution and refresh rate); where the driver has no
+// exclusive fullscreen the present scales the picture from the chosen resolution to the window.
 bool R_CreateGameWindow(GfxWindowParms *wndParms)
 {
 	unsigned int style;
@@ -871,6 +873,7 @@ bool R_CreateGameWindow(GfxWindowParms *wndParms)
 		rc.left = 0;
 		rc.top = 0;
 	}
+	R_VkRegisterRefreshRates(wndParms);
 	const int clientWidth = rc.right;
 	const int clientHeight = rc.bottom;
 	AdjustWindowRectEx(&rc, style, 0, 0);
@@ -929,9 +932,10 @@ bool R_CreateGameWindow(GfxWindowParms *wndParms)
 		if (r_smp_worker_thread[threadIndex]->current.enabled)
 			sub_14046F6D0(threadIndex + 2);
 	}
-	// (the faithful one leaves exclusive fullscreen here; the Vulkan swap chain has none)
+	// (the faithful one leaves exclusive fullscreen here; the window procedure enters it)
 	dx.targetWindowIndex = 0;
 	ShowWindow(wndParms->hwnd, SW_SHOW);
+	R_VkEnterFullscreen();
 	sub_140550190();
 	return true;
 }
@@ -1268,6 +1272,7 @@ void R_Shutdown(int destroyWindow, int isRestart)
 	R_UnlockSkinnedCache();
 	if (destroyWindow)
 	{
+		R_VkLeaveFullscreen();  // the monitor's own mode back before the window goes
 		sub_140316750();
 		zoneInfo.name = nullptr;
 		zoneInfo.allocFlags = 0;
@@ -1329,6 +1334,9 @@ void R_Shutdown(int destroyWindow, int isRestart)
 // the 32 swap fences and issues it again for this frame. When the swap chain's fullscreen state doesn't match
 // r_displayMode, or the window was (de)activated, the present goes to the window procedure (WM_USER), which switches
 // the fullscreen state first.
+extern "C" BOOL SetEvent(void *hEvent);
+extern void *backendEvent[2] __asm__("iw6s@qcommon/threads.cpp@@backendEvent");
+
 void RB_SwapBuffers()
 {
 	int syncInterval;
@@ -1355,9 +1363,10 @@ void RB_SwapBuffers()
 	else
 	{
 		// Vulkan: always presented here. The faithful one hands the present to the window procedure (WM_USER) to
-		// switch exclusive fullscreen first when it doesn't match r_displayMode or the window was (de)activated; the
-		// Vulkan swap chain has no exclusive fullscreen. The message is still how the game learns that its window
-		// gained or lost the focus, so an activation posts it (gfx_vk/win_wndproc.cpp), after the present.
+		// switch exclusive fullscreen first when it doesn't match r_displayMode or the window was (de)activated; here
+		// the renderer switches it between frames, when the window procedure has asked (r_fullscreen.cpp). The message
+		// is still how the game learns that its window gained or lost the focus, so an activation posts it
+		// (gfx_vk/win_wndproc.cpp), after the present.
 		(void)fullscreen;
 		hr = VkSwapChainPresent(dx.windows[dx.targetWindowIndex].swapChain, (unsigned int)syncInterval);
 		if (unk_149D62D6C)
@@ -1398,6 +1407,9 @@ void RB_SwapBuffers()
 	sub_14062EC80(unk_14A385398);
 	R_UnlockImmediateContext();
 	*unk_14A107B60 = 0;
+	// Vulkan: the main thread waits for this present (R_SyncGpu, r_sync.cpp); without a signal its 1 ms wait for worker
+	// commands would run out first
+	SetEvent(backendEvent[0]);
 }
 
 static_assert(__builtin_offsetof(DxGlobals, immediateContextLockCount) == 0x18, "DxGlobals layout (Store)");

@@ -225,7 +225,6 @@ extern float com_lastFrameTimeFloat[3];
 extern int com_frameTime;
 extern int g_maxFpsWaitTime;                // gfx_d3d/r_init.cpp: R_SyncGpu sleeps it
 extern char com_errorMessage[4096];
-extern int unk_1442D406C;
 extern char unk_1442D03F0[];
 extern int unk_1442B53B8;
 IW6_STATIC int g_comErrorRemoteScreenUpdateNesting IW6_AT("", "g_comErrorRemoteScreenUpdateNesting");
@@ -427,7 +426,7 @@ static void Com_UpdateAllGamePadCheats(LocalClientNum_t localClientNum)
 {
 	GamePadCheat *cheat = &s_gamePadCheat;
 
-	if (unk_1442D406C || !cheat->buttons[0] || (!cheat->function && !cheat->command))
+	if (cl_multi_gamepads_enabled || !cheat->buttons[0] || (!cheat->function && !cheat->command))
 		return;
 	if (cheat->menu && cheat->menu[0])
 	{
