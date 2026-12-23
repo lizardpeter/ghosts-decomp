@@ -41,13 +41,14 @@ def main():
     if not dll.is_file():
         parser.error("canonical enhanced DLL is missing: " + str(dll))
 
-    # The packaging step verifies the original SHA, DLL profile, all 59
+    # The packaging step verifies the original SHA, DLL profile, all
     # pinned entry redirects, final IAT and replacement DLL exports.
     manifest = package(original, dll, args.output, mode="direct")
     if manifest["exe_name"] != "iw6mp64_enhanced.exe" or manifest["mode"] != "direct":
         raise RuntimeError("enhanced package returned an unexpected profile")
     print("Enhanced executable:", args.output / manifest["exe_name"])
-    print("Includes: normal enhancements + local identity + direct UDP + vendor guards")
+    print("Runs: raw mouse input + local identity + direct UDP + vendor guards")
+    print("Linked, not run yet: the enhancements missing from ENHANCED in tools/offline/package.py")
     print("Native map/game join and whole-process vendor isolation: NOT VERIFIED")
 
 

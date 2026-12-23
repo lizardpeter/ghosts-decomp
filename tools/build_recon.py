@@ -129,7 +129,10 @@ def import_slots(build):
     import pefile
     path = Path(os.environ.get("IW6_ORIGINALS", ROOT / ".work" / "originals")) / f"{build}.exe"
     if not path.exists():
-        return {}
+        # Without them the build would still link, wrongly: Win32 calls to traps, tolower to whatever function the
+        # matcher took for the reference's own copy of it.
+        sys.exit(f"missing {path}: a build without a MAP takes its imports from its exe (tools/fetch_originals.py "
+                 f"{build} {path.parent})")
     pe = pefile.PE(str(path), fast_load=True)
     pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     return {imp.name.decode(): imp.address for d in getattr(pe, "DIRECTORY_ENTRY_IMPORT", [])
@@ -271,7 +274,7 @@ def main():
     # server) links to a trap: a function to ud2, data to address 0. A test that reaches it fails instead of
     # running the wrong code. Imports (Win32, and the CRT for a build that links it dynamically) go through the
     # exe's import address table.
-    slots = import_slots(build)
+    slots = {} if reference else import_slots(build)
     # The enhanced build may call Win32 functions the original exe doesn't import: real DLL imports, from
     # tools/recon/lib/*.def (the harness stubs recon.dll's imports like the original's)
     import_libs, dll_imports = [], set()

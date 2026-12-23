@@ -28,13 +28,16 @@ void IN_ClampMouseMove(POINT *curPos);
 void IN_Startup();
 const dvar_t *Dvar_RegisterBool(const char *dvarName, bool value, unsigned int flags, const char *description);
 void CL_RegisterMouseDvars();  // enhanced/client_mp/cl_input.cpp
+void Sys_Error(const char *error, ...);
 
 // Store 14054ACD0, plus the raw input thread and the mouse dvars
 void IN_Init()
 {
 	in_mouse = Dvar_RegisterBool("in_mouse", true, 3, "Initialize the mouse drivers");
 	CL_RegisterMouseDvars();
-	IN_StartRawInput();
+	// there is no other way to aim, so don't start a game that can't be aimed without saying why
+	if (!IN_StartRawInput())
+		Sys_Error("Raw mouse input couldn't be started: Windows refused to register the mouse for it.");
 	IN_Startup();
 }
 
