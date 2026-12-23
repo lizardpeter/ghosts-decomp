@@ -1432,3 +1432,4 @@ iw6mp64_MSStore_ship	140313BA0	matches	src/client_mp/cl_main_mp.cpp	tests/differ
 iw6mp64_MSStore_ship	140313C80	matches	src/client_mp/cl_main_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
 iw6mp64_MSStore_ship	140305770	matches	src/client_mp/cl_cgame_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
 iw6mp64_MSStore_ship	1403094E0	matches	src/client/cl_console.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14064C1E0	matches	src/gfx_d3d/r_rendercmds.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked

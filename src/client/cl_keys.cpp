@@ -637,6 +637,18 @@ void Key_SwapBind_f()
 	Key_SetBinding(LOCAL_CLIENT_0, keys[1], bindings[0]);
 }
 
+// The Store build has no developer console; what the 360 client does for one at these two places is done by these functions, so
+// that enhanced/client/cl_console.cpp can. A key: true if the console took it.
+bool CL_ConsoleKeyEvent(LocalClientNum_t localClientNum, int key, int down)
+{
+	return false;
+}
+
+// (360 client, client/cl_keys.cpp)
+void CL_ConsoleCharEvent(LocalClientNum_t localClientNum, int key)
+{
+}
+
 // Store 14030F710 (Black Ops' CL_KeyEvent, client/cl_keys.cpp:2219: lineage). A key or mouse button went down or up
 // (Com_EventLoop's SE_KEY, or CL_GamepadButtonEvent for keys that aren't gamepad buttons). Updates the key state,
 // then gives the key to the first taker: location selection, Escape, LUI (which sees every key unless the console
@@ -691,6 +703,9 @@ void CL_KeyEvent(LocalClientNum_t localClientNum, int key, int down, unsigned in
 		if (keyState->anyKeyDown < 0)
 			keyState->anyKeyDown = 0;
 	}
+
+	if (CL_ConsoleKeyEvent(localClientNum, key, down))
+		return;
 
 	// selecting a location (airstrike map): Escape cancels, a fire key confirms, everything else is eaten
 	if ((uiGlobals->keyCatchers & KEYCATCH_LOCATION_SELECTION) && down > 0)
@@ -834,7 +849,10 @@ void CL_CharEvent(LocalClientNum_t localClientNum, int key)
 		return;
 	const int keyCatchers = CL_GetLocalClientUIGlobals(localClientNum)->keyCatchers;
 	if (keyCatchers & KEYCATCH_CONSOLE)
+	{
+		CL_ConsoleCharEvent(localClientNum, key);
 		return;
+	}
 	if (keyCatchers & KEYCATCH_MESSAGE)
 	{
 		Field_CharEvent(localClientNum, sub_140344A20(localClientNum), &playerKeys[localClientNum].chatField, key);

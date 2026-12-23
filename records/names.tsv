@@ -2818,3 +2818,5 @@ iw6mp64_MSStore_ship	14A37D50C	data	?unk_14A37D50C@@3IA	unk_14A37D50C	gfx_d3d	un
 iw6mp64_MSStore_ship	140548C60	function	?TextureAtlas_GetCoords_ByIndex@@YAXIIIAEAM000@Z	TextureAtlas_GetCoords_ByIndex	universal/textureatlas.cpp	360 code	0.9	the 360's, called by Material_Process2DTextureCoordsForAtlasing with the same arguments
 iw6mp64_MSStore_ship	1403094E0	function	?Con_CheckResize@@YAXXZ	Con_CheckResize	client/cl_console.cpp	360 code	0.95	the console's rectangle and lines from cl_modifiedDebugPlacement, ScrPlace_ApplyX/Y and the console font
 iw6mp64_MSStore_ship	143E909A0	data	iw6s@client/cl_console.cpp@@con	con	client/cl_console.cpp	360 code	0.9	the console's structure: Con_CheckResize writes +0x208 to +0x223
+iw6mp64_MSStore_ship	14064C1E0	function	?R_AddCmdProjectionSet2D@@YAXXZ	R_AddCmdProjectionSet2D	gfx_d3d/r_rendercmds.cpp	360 code	0.9	command 0x19, 8 bytes, the projection 0; SCR_DrawScreenField calls it where the 360's does
+iw6mp64_MSStore_ship	140437BB0	function	getBuildNumber	getBuildNumber	qcommon/buildnumber_mp.c	360 code	0.9	"%d %s" of the build number and its date

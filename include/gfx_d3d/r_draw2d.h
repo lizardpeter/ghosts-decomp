@@ -19,6 +19,7 @@ struct GfxCmdArray
 };
 #define RC_STRETCH_PIC 9
 #define RC_DRAW_TEXT_2D 0x11
+#define RC_PROJECTION_SET 0x19
 
 struct GfxCmdStretchPic  // 0x38
 {
@@ -50,6 +51,7 @@ struct GfxCmdDrawText2D  // the text follows
 static_assert(__builtin_offsetof(GfxCmdDrawText2D, font) == 0x10, "GfxCmdDrawText2D");
 static_assert(__builtin_offsetof(GfxCmdDrawText2D, text) == 0x5C, "GfxCmdDrawText2D");
 
+void R_AddCmdProjectionSet2D();
 void R_AddCmdDrawStretchPic(float x, float y, float w, float h, float s0, float t0, float s1, float t1,
                             const float *const color, Material *material);
 void R_AddCmdDrawText(const char *text, int maxChars, Font_s *font, float x, float y, float xScale, float yScale,

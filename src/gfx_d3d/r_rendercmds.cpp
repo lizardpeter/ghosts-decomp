@@ -391,6 +391,19 @@ void R_AddCmdDrawStretchPic(float x, float y, float w, float h, float s0, float 
 	R_ConvertColorToBytes(color, cmd->color);
 }
 
+// Store 14064C1E0. What follows is in the window's pixels.
+void R_AddCmdProjectionSet2D()
+{
+	struct GfxCmdProjectionSet
+	{
+		GfxCmdHeader header;
+		int projection;
+	};
+	GfxCmdProjectionSet *cmd = (GfxCmdProjectionSet *)R_GetCommandBuffer(RC_PROJECTION_SET, sizeof(GfxCmdProjectionSet));
+	if (cmd)
+		cmd->projection = 0;
+}
+
 // Store 14064AF00, gfx_d3d/r_rendercmds.cpp:2317 on the 360. An empty text is drawn for its cursor only.
 GfxCmdDrawText2D *AddBaseDrawTextCmd(const char *text, int maxChars, Font_s *font, float x, float y, float xScale,
                                      float yScale, float rotation, const float *const color, int style, int cursorPos,

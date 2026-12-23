@@ -135,6 +135,7 @@ CASES = [
     case("?R_AddCmdDrawText@@YAXPEBDHPEAUFont_s@@MMMMMQEBMH@Z", 2425, 200, lambda r: text(r) + F(r, 5) + [color(r), style(r)]),
     case("?R_AddCmdDrawTextWithCursor@@YAXPEBDHPEAUFont_s@@MMMMMQEBMHHD@Z", 2500, 200,
          lambda r: text(r) + F(r, 5) + [color(r), style(r), r.choice([-1, 0, 7]), ord("|")]),
+    case("?R_AddCmdProjectionSet2D@@YAXXZ", 8, 40, lambda r: []),
     case("?Material_IsDefault@@YA_NPEBUMaterial@@@Z", 3, 60, lambda r: [r.choice([MATERIAL, MATERIAL, DEFAULT])], "char"),
     case("?Material_Process2DTextureCoordsForAtlasing@@YAXPEBUMaterial@@PEAM111@Z", 3185, 400, lambda r: [material(r)] + rect(r)),
     case(f"?ScrPlace_ApplyX@@YAM{SCR}MH@Z", 369, 400, lambda r: [placement(r), ("f", number(r)), align(r)], "float"),
