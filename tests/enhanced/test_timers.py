@@ -78,7 +78,7 @@ def _repeats_run(env, pattern, total, original=False):
             queued.append(t)
             return None
         fakes = {"?Sys_Milliseconds@@YAHXZ": lambda mu, t=t: t, US: lambda mu, t=t: t * 1000,
-                 "?sub_140460E10@@YAMXZ": scale, "?sub_14028EEA0@@YAIH_N@Z": lambda mu: 0,
+                 "?sub_140460E10@@YAMXZ": scale, "?BG_GetWeaponFireType@@YA?AW4weapFireType_t@@TWeapon@@_N@Z": lambda mu: 0,
                  "?sub_1402F6560@@YAXH_KHH_N111H@Z": handler}
 
         def setup(m):

@@ -219,7 +219,7 @@ void CG_AddViewWeapon(LocalClientNum_t localClientNum)
 
 // A repeating event (name unknown): 64 at 143E8EF80. The first 0x20 bytes are the event 1402F6560 is called with
 // (weapon at +0x10, its alternate flag at +0x19); every `interval` ms of its own clock it is queued, at most until
-// the weapon's count (14028EEA0, 1..4) is reached when `counted` is clear; 300 ms after its start it ends.
+// the weapon's fire type (BG_GetWeaponFireType, 1..4) is reached when `counted` is clear; 300 ms after its start it ends.
 struct TimedRepeat
 {
 	unsigned char event[0x20];
@@ -252,7 +252,7 @@ extern const dvar_t *cl_paused;
 extern "C" void Com_Memcpy(void *dest, const void *src, const unsigned int count);  // universal/com_shared.cpp
 int Sys_Milliseconds();
 float sub_140460E10();                                 // the game's timescale (name unknown)
-unsigned int sub_14028EEA0(int weapon, bool isAlternate);  // the weapon's repeat count, 1..4 (name unknown)
+weapFireType_t BG_GetWeaponFireType(Weapon weapon, bool isAlternate);  // bgame/bg_weapons_util.cpp
 void sub_1402F6560(int a, unsigned long long b, int weapon, int d, bool e, bool isAlternate, bool g, bool h, int i);
 
 // Store 1402FB790 (name unknown): from CG_DrawActiveFrame once a frame. Advances every active repeat by the wall
@@ -280,7 +280,7 @@ void sub_1402FB790()
 		}
 		if (!t->counted)
 		{
-			const unsigned int limit = sub_14028EEA0(*(const int *)&t->event[0x10], t->event[0x19]);
+			const unsigned int limit = BG_GetWeaponFireType(*(const Weapon *)&t->event[0x10], t->event[0x19]);
 			if (limit - 1 <= 3 && t->count >= limit)
 			{
 				t->count = 0;
