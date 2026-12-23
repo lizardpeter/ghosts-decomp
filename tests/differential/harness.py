@@ -179,6 +179,15 @@ def _unary(fn, single):
     return run
 
 
+def _case(first, shift):
+    """tolower or toupper in the C locale: the 26 letters from `first` move by `shift`; everything else, the negative
+    values of signed chars from 0x80 included, comes back as it is."""
+    def run(mu):
+        c = mu.reg_read(UC_X86_REG_RCX) & 0xFFFFFFFF
+        mu.reg_write(UC_X86_REG_RAX, c + shift if first <= c < first + 26 else c)
+    return run
+
+
 # CRT routines a build imports (the Store build links the CRT dynamically): exact Python versions, so code that
 # rounds or takes square roots through an import gets real results. Both runs reach the same stub.
 CRT_IMPORTS = {
@@ -188,6 +197,7 @@ CRT_IMPORTS = {
     "atan2": _atan2(False), "atan2f": _atan2(True),
     **{name + suffix: _unary(getattr(math, name), suffix == "f")
        for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log", "log10") for suffix in ("", "f")},
+    "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
 }
 
 
@@ -281,7 +291,7 @@ class Machine:
                 self.mu.mem_write(slot, struct.pack("<Q", stub))
         self.mu.hook_add(UC_HOOK_CODE, self._on_stub, begin=STUBS, end=STUBS + STUBS_SIZE - 1)
         for name in self._stub_names.values():
-            if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith("api-ms-win-crt-math"):
+            if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith(("api-ms-win-crt-math", "api-ms-win-crt-string")):
                 self._import_fns[name.lower()] = CRT_IMPORTS[name.split("!", 1)[1]]
             # memory routines (VCRUNTIME140.dll in the Store build) really copy and fill, with their writes journaled
             # like an instruction's, so they are compared and rolled back
@@ -357,7 +367,8 @@ class Machine:
 
     def on_import(self, name, fn):
         """fn(mu) runs when the original calls import `name` ("user32.dll!GetCursorPos"); it may set RAX and
-        write through the argument registers. Without one, an import returns 0."""
+        write through the argument registers. Without one, an import returns 0 (but for CRT_IMPORTS and the memory
+        routines)."""
         self._import_fns[name.lower()] = fn
 
     def _on_stub(self, mu, address, size, user):

@@ -6,7 +6,7 @@ the enhanced function must do and checks it. The Store exe and build/<build>/enh
 together as in tests/differential, so enhanced code still runs on the original's data and engine.
 
     python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced
-    python3 tests/enhanced/run.py [-k name]
+    python3 tests/enhanced/run.py [-k part of file.test name]
 
 Each tests/enhanced/test_*.py defines functions test_<name>(env); env.call(symbol, args, ...) runs an export of
 the enhanced DLL (or an original function by name) and returns the harness's (value, buffers, globals written,
@@ -77,7 +77,7 @@ def main():
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         for name in sorted(n for n in dir(mod) if n.startswith("test_")):
-            if only and only not in name:
+            if only and only not in f"{path.stem}.{name}":
                 continue
             try:
                 getattr(mod, name)(env)
@@ -88,6 +88,8 @@ def main():
                 traceback.print_exc(limit=3)
                 failed += 1
     print(f"{passed}/{passed + failed} passed")
+    if not passed + failed:
+        sys.exit(f"no test matches {only}")
     sys.exit(1 if failed else 0)
 
 
