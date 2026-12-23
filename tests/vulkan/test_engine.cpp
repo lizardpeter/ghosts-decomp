@@ -1211,7 +1211,8 @@ static int Loading()
 
 // Render targets as Direct3D treats them: a clear converts its colour to the view's format (an sRGB view of a
 // typeless texture: 0.5 is stored as 188), a slot left unbound below a bound one drops what the shader writes there
-// without moving the others, and a bound target the pixel shader has no output for keeps its contents.
+// without moving the others, and a bound target the pixel shader has no output for keeps its contents. And an unbound texture slot
+// reads 0 whatever kind of texture the shader declares there.
 static int Targets()
 {
 	GfxVkInitParms parms = {};
@@ -1270,7 +1271,19 @@ static int Targets()
 	check(target, 255, 0, 64, 255, "the target the shader writes");
 	check(typeless, 188, 0, 255, 128, "the target the shader has no output for");
 
+	// a shader that declares a cube texture, with nothing bound in its slot, reads 0 there
+	void *cubeShader = nullptr;
+	CHECK(VkCreateShader(GFXVK_PS, cubePixelShader, sizeof(cubePixelShader), &cubeShader) >= 0, "the cube shader");
+	Bind(immediate, &scene, false);
+	GfxVkCmd_SetShader(VkImmediateList(), GFXVK_PS, VkShaderOf(cubeShader));
+	ID3D11ShaderResourceView *noTexture = nullptr;
+	VkSetShaderResources(immediate, GFXVK_PS, 0, 1, &noTexture);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	check(target, 255, 0, 0, 255, "an unbound cube texture");
+	Bind(immediate, &scene, false);
+
 	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	VkRelease(cubeShader);
 	VkRelease(srgb);
 	VkRelease(typeless);
 	Release(&scene);

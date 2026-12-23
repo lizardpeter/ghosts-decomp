@@ -544,6 +544,12 @@ bool GfxDevice::PrepareImages(u32 firstStage, u32 stageCount)
 	return true;
 }
 
+// What an unbound buffer slot holds
+static VkDescriptorBufferInfo NullBuffer()
+{
+	return {gfxVk.nullDescriptors ? VK_NULL_HANDLE : gfxVk.nullBuffer.buffer, 0, VK_WHOLE_SIZE};
+}
+
 bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPoint bindPoint,
 	VkPipelineLayout layout)
 {
@@ -591,11 +597,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 				buffers[i].offset = b->constantOffset[binding];
 				buffers[i].range = b->constantRange[binding];
 				if (!buffers[i].buffer)
-				{
-					buffers[i].buffer = gfxVk.nullBuffer.buffer;
-					buffers[i].offset = 0;
-					buffers[i].range = gfxVk.nullBuffer.size;
-				}
+					buffers[i] = NullBuffer();
 			}
 			else if (type == VK_DESCRIPTOR_TYPE_SAMPLER)
 			{
@@ -618,7 +620,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 				}
 				else
 				{
-					images[i].imageView = gfxVk.nullImage.view;
+					images[i].imageView = gfxVk.nullDescriptors ? VK_NULL_HANDLE : gfxVk.nullImage.view;
 					images[i].imageLayout = VK_IMAGE_LAYOUT_GENERAL;
 				}
 			}
@@ -634,11 +636,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 					buffers[i].range = view->range ? view->range : VK_WHOLE_SIZE;
 				}
 				else
-				{
-					buffers[i].buffer = gfxVk.nullBuffer.buffer;
-					buffers[i].offset = 0;
-					buffers[i].range = VK_WHOLE_SIZE;
-				}
+					buffers[i] = NullBuffer();
 			}
 		}
 		vk.UpdateDescriptorSets(gfxVk.device, shader->bindingCount, writes, 0, nullptr);
