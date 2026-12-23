@@ -66,7 +66,7 @@ def main():
         result=m.call(dll.exports['Iw6DirectHost'],[b'0.0.0.0:27016\0',b'MP_PRISONBREAK\0',b'war\0'],setup=setup,fakes=fakes)
         assert result[0]==3,(result[0],events)
         assert events==[('setting',b'g_gametype',b'war'),('setting',b'ui_gametype',b'war'),
-                        ('asset',b'mp_prisonbreak'),('prepare',b'mp_prisonbreak'),('spawn',b'mp_prisonbreak',1,0,0,0)],events
+                        ('asset',b'mp_prisonbreak'),('prepare',b'mp_prisonbreak'),('spawn',b'mp_prisonbreak',0,0,0,0)],events
         events.clear()
         absent={**fakes,0x14036C020:lambda mu:0}
         result=m.call(dll.exports['Iw6DirectHost'],[b'0.0.0.0:27016\0',b'mp_prisonbreak\0',b'war\0'],setup=setup,fakes=absent)

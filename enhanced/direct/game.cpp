@@ -109,8 +109,10 @@ extern "C" int Iw6DirectBeginJoin(const char *endpoint)
     return lastResult = 1;
 }
 
-// Store SV_StartMap has an extra fourth boolean compared with the reference
-// prototype. Call the reviewed original ABI, preserving asset/entitlement checks.
+// SV_StartMap(localClientNum, map, mapIsPreloaded, migrate): the Store build passes migrate here where the reference
+// build has SV_StartMapForParty set sv_migrate first. mapIsPreloaded goes on to SV_SpawnServer (1404C2640), which then
+// doesn't load the map's zones: true is for the party's start, whose clients have loaded them already. Nothing has
+// here, so it is false, as SV_Map_f's default is. The asset and entitlement checks are the original's.
 extern "C" int Iw6DirectHost(const char *bind, const char *map, const char *gametype)
 {
     netadr_s address;
@@ -128,7 +130,7 @@ extern "C" int Iw6DirectHost(const char *bind, const char *map, const char *game
     // Map startup may reject missing/unavailable content or fail before spawn.
     // Result 3 means only that the request was made, not that a game is ready.
     OutputDebugStringA("IW6D:DIRECT_MAP_START_REQUESTED");
-    ((void (*)(LocalClientNum_t, const char *, bool, bool))0x1404BADC0)(LOCAL_CLIENT_0, map, true, false);
+    ((void (*)(LocalClientNum_t, const char *, bool, bool))0x1404BADC0)(LOCAL_CLIENT_0, map, false, false);
     return lastResult = 3;
 }
 
