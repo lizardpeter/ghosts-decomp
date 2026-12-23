@@ -73,6 +73,8 @@ a fatal UI FastFile read and completed game join remain unresolved.
 
 starts the game, loads the map and reaches the team menu, then the class menu with the default loadouts, then the
 match with the class's weapon in hand. Seen in the real game under Wine with the Vulkan build; not yet on Windows.
+So were stats saved by one run (`statsReset` in the menu) and read back by the next. Not seen yet: stats changed by
+playing a match to its end, or a class edited in the menu, being saved.
 Three things stopped it:
 
 - **The map's zones weren't loaded** (P0060). SV_StartMap's third argument is `mapIsPreloaded`, and `direct_host`
