@@ -24,6 +24,8 @@ code is in the Vulkan build (enhanced/gfx_vk, docs/vulkan.md); the Direct3D buil
 - `Com_Frame` 140460380, `Com_Frame_Try_Block_Function` 140460400, `Com_StartHunkUsers` 140463320
   (src/qcommon/common.cpp). `Com_FrameLimit` there is part of the original body, a function of its own so that the
   enhanced build can replace only it.
+- `CL_GamepadButtonEvent` 14030AAB0 (src/client/cl_gamepad.cpp) and `Key_ClearStates` 140310760, which the window
+  procedure calls; the source was the PS4 server's.
 - `RB_RenderThread` 140674A80 and its frame 140674970, 1406700E0, 1406700D0 (src/gfx_d3d/rb_backend.cpp).
 
 Still to rebuild around them: `Com_EnterError` 14045FA80, `Com_ErrorCleanup` 14045FB80, `CL_ExecBinding` 14030BC00,
@@ -40,6 +42,8 @@ Still to rebuild around them: `Com_EnterError` 14045FA80, `Com_ErrorCleanup` 140
 3. `com_maxfps`: `Com_FrameLimit` says when the frame starts, to the microsecond.
 4. The keys and buttons that arrived meanwhile (P0009).
 
+The patches depend on each other: P0080 needs the enhanced clock (`Sys_Milliseconds` 14054FE20, P0026) installed too,
+because com_frameTime is then on that clock, and a cap above 100 needs P0013. P0084 does nothing without P0080.
 `com_frameStartUs` is only new when the enhanced `Com_Frame_Try_Block_Function` is installed. Without it `R_SyncGpu` waits
 the original's `g_maxFpsWaitTime` milliseconds.
 

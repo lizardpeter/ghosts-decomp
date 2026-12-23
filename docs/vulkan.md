@@ -232,15 +232,15 @@ repo, then checked and finished by hand where the call has no one-to-one counter
 
 - **The swap chain.** The engine draws into a back buffer of the renderer's own, an R8G8B8A8_UNORM texture at the
   swap chain's size whose views may also be sRGB (`R_InitFrameBufferRenderTarget` makes both views); `Present`
-  copies it onto the swap chain image with a blit, which also converts to the swap chain's format. There is no
-  exclusive fullscreen: with `r_displayMode` "fullscreen" `R_CreateGameWindow` makes a borderless window over the whole
-  monitor (`r_monitor`), the present scales the picture from the chosen resolution to it, and it stays up when it loses
-  the focus. So `RB_SwapBuffers`
-  always presents itself and never hands the present to `MainWndProc`. The game still learns that its window gained
-  or lost the focus from `WM_USER`, which `RB_SwapBuffers` posts after an activation: the window has a procedure of
-  its own (`enhanced/gfx_vk/win_wndproc.cpp`) that handles that message without a swap chain and gives every other
-  one to `MainWndProc`. `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
-  leave. A device reset asks for the swap chain again at the window's size, and a sync interval that differs from
+  copies it onto the swap chain image with a blit, which also converts to the swap chain's format. Fullscreen
+  (`r_displayMode` "fullscreen") is exclusive where the driver has `VK_EXT_full_screen_exclusive`: `R_CreateGameWindow`
+  makes a borderless window over the monitor `r_monitor` names, `enhanced/gfx_vk/r_fullscreen.cpp` sets the monitor's mode and
+  asks for the display, and the thread that presents makes the swap chain again and takes it before its next frame
+  (docs/enhancement-display-timing.md). Without the extension the window stays borderless and the present scales the
+  picture from the chosen resolution to it. `RB_SwapBuffers` always presents itself and never hands the present to
+  `MainWndProc`. The game still learns that its window gained or lost the focus from `WM_USER`, which `RB_SwapBuffers`
+  posts after an activation: the window has a procedure of its own (`enhanced/gfx_vk/win_wndproc.cpp`) that handles that
+  message, giving the display back or taking it again, and gives every other one to the rebuilt `MainWndProc`. A device reset asks for the swap chain again at the window's size, and a sync interval that differs from
   the swap chain's v-sync (`r_vsync`) for one with the other present mode; either is made at the start of the next
   frame. A window that is resized, minimized or otherwise out of date is not an error: the swap chain is made again
   before the next acquire (once more if the acquire itself finds it out of date), and a frame without an image (a

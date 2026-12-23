@@ -110,7 +110,8 @@ def _thread_inputs(seed, n=300):
             "?sub_14046F660@@YAXXZ": logged_fake("sub_14046F660", ""),
             "?sub_14046F720@@YAXXZ": logged_fake("sub_14046F720", ""),
             "?DB_StreamKickoff@@YAXXZ": _count_down("DB_StreamKickoff", nesting),
-            "?SCR_UpdateScreen@@YAXXZ": logged_fake("SCR_UpdateScreen", ""),
+            "?SCR_UpdateScreen@@YAXXZ": lambda mu: CURRENT["m"].observed.append(
+                ("call", "SCR_UpdateScreen", bytes(mu.mem_read(va(GLOB) + REMOTE, 8)))),
             "?sub_14046F320@@YAHXZ": logged_fake("sub_14046F320", "", lambda mu, left=left: left["finish"].pop(0)
                                                 if left["finish"] else 0),
             "?sub_14046FB70@@YAXXZ": logged_fake("sub_14046FB70", ""),

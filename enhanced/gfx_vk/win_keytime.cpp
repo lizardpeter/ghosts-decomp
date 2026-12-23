@@ -9,12 +9,14 @@
 // Here each key message leaves the time its key changed, on Sys_Milliseconds' clock, for the button that the key
 // presses (IN_KeyDown, IN_KeyUp). The time is the one the raw input thread saw the change at, which doesn't wait for the
 // game to pump its messages; for a key it didn't see, the time the message was handled. A time that isn't close to the
-// frame (a key event left over from a stall) isn't used. Events in the queue carry the same time (g_wv.sysMsgTime).
+// frame (a key event left over from a stall) isn't used, and none is before the enhanced Com_Frame runs (P0080), whose
+// com_frameTime is on this clock. Events in the queue carry the same time (g_wv.sysMsgTime).
 
 #include <windows.h>
 
 #include "client/client.h"
 #include "client_mp/client_mp.h"
+#include "enhanced/frame_limit.h"
 #include "enhanced/raw_input.h"
 #include "win32/win_local.h"
 
@@ -107,6 +109,8 @@ static unsigned int IN_ButtonTime(int key, bool down, unsigned int frameTime)
 {
 	if (frameTime != (unsigned int)com_frameTime || key < 0 || key >= 256)
 		return frameTime;  // not a key's own time (CL_UseReload and the like give 0)
+	if ((int)(com_frameStartUs / 1000) != com_frameTime)
+		return frameTime;  // the original's Com_Frame counts com_frameTime, on a clock that began at another moment
 	KeyTime *keyTime = &in_keyTimes[key][down];
 	const int age = (int)(frameTime - (unsigned int)keyTime->time);
 	const bool valid = keyTime->valid && age <= KEY_MATCH_MSEC && age >= -KEY_MATCH_MSEC && keyTime->time;

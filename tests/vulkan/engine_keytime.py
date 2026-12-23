@@ -21,7 +21,8 @@ W_LPARAM = 0x110001
 
 
 class Keys:
-    def __init__(self, env, focus=1):
+    def __init__(self, env, focus=1, exact=True):
+        self.exact = exact  # the enhanced Com_Frame sets com_frameTime
         self.env, self.focus, self.mem = env, focus, {}
         self.button = bytes(0x14)
 
@@ -36,6 +37,7 @@ class Keys:
             w.u32(va("g_wv") + 0x28, self.focus)
             w.u32(va("com_frameTime"), frame & 0xFFFFFFFF)
             w.u32(va("frame_msec"), frame_msec)
+            w.write(env.data("com_frameStartUs"), struct.pack("<q", frame * 1000 + 300 if self.exact else 0))
             w.m.mu.mem_write(BUTTON, button[0])
             w.m.on_import("user32.dll!MapVirtualKeyA", lambda mu: _ret(mu, 0))
         value, _, written, _ = env.call(symbol, args, ret, setup, {MILLIS: lambda mu: now})
@@ -104,6 +106,13 @@ def test_repeats_and_missed_changes(env):
     k.raw(3000, True)
     k.message(3400, True)                # too far apart to be the same press
     assert k.sys_msg_time() == 3400
+
+
+def test_nothing_without_the_exact_frame_time(env):
+    k = Keys(env, exact=False)
+    k.message(1003, True)
+    k.call(DOWN, [BUTTON, K_W, 1000], 1005, frame=1000)
+    assert struct.unpack("<I", k.button[8:12])[0] == 1000, k.button
 
 
 def test_other_times_are_kept(env):
