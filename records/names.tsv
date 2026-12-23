@@ -2728,3 +2728,4 @@ iw6mp64_MSStore_ship	149BED150	data	iw6s@universal/dvar.cpp@@g_dvarCritSect	g_dv
 iw6mp64_MSStore_ship	140BC7200	data	iw6s@universal/dvar.cpp@@isCheatOverride	isCheatOverride	universal/dvar.cpp	pdb-code	0.95	stored by Dvar_OverrideCheatProtection
 iw6mp64_MSStore_ship	1408EF0E4	data	?dvar_allowedModifiedFlags@@3HA	dvar_allowedModifiedFlags	universal/dvar.cpp	pdb-code	0.9	TLS offset 0x94 (the template starts at 1408EF050), after dvar_modifiedFlags; Dvar_Init stores -1, Dvar_SetVariant tests it
 iw6mp64_MSStore_ship	1401951B0	function	sscanf	sscanf	ucrt	behaviour	0.9	the UCRT inline sscanf compiled into the exe: __stdio_common_vsscanf with the arguments after the format
+iw6mp64_MSStore_ship	14046F3D0	function	?Sys_GetValue@@YAPEAXH@Z	Sys_GetValue	qcommon/threads.cpp	callee	0.9	a thread value by index: va asks for 1 (its two 0x800 buffers), Com_CheckError for 2 (the jmp_buf)

@@ -122,6 +122,7 @@ def _copy(m, mu):
     return (text,)
 
 
+from unicorn.x86_const import UC_X86_REG_R8  # noqa: E402
 from unicorn.x86_const import UC_X86_REG_RCX as _RCX  # noqa: E402
 from unicorn.x86_const import UC_X86_REG_RDX as _RDX  # noqa: E402
 
@@ -138,20 +139,45 @@ def _priority(m, mu):
     mu.mem_write(mu.reg_read(_RCX), struct.pack("<QQ", 0x1234, 7))
 
 
+WIDTH = {0: 1, 1: 4, 2: 8, 3: 12, 4: 16, 5: 4, 6: 4, 7: 8, 8: 4, 9: 12}  # of a type's value; the rest is stack rubbish
+
+
+def _tidy(m, mu):
+    """After a change: the bytes of the dvar's values and limits that its type doesn't use are cleared, in both runs."""
+    at = mu.reg_read(_RDX) + (mu.reg_read(UC_X86_REG_R8) & 0xFFFFFFFF)
+    kind = mu.mem_read(at + 0xC, 1)[0]
+    n = WIDTH.get(kind, 16)
+    for o in (0x10, 0x20, 0x30):
+        m._emulated_write(at + o + n, bytes(16 - n))
+    if kind == 6:
+        m._emulated_write(at + 0x44, bytes(4))
+    elif kind in (0, 7, 8):
+        m._emulated_write(at + 0x40, bytes(16))
+    else:
+        m._emulated_write(at + 0x48, bytes(8))
+
+
+def _used(m, mu):
+    kind = mu.mem_read(mu.reg_read(_RCX) + 0xC, 1)[0]
+    v = bytes(mu.mem_read(mu.reg_read(_RDX), WIDTH.get(kind, 16)))
+    return (text_at(mu, struct.unpack("<Q", v)[0]) if kind == 7 and v != bytes(8) else v,)
+
+
 FAKES = {
     "CopyStringInternal": log("CopyStringInternal", "", lambda mu: state["last"], _copy),
     "FreeStringInternal": log("FreeStringInternal", "", None, _free),
     "?sub_14017AB80@@YAXPEAUDataValidation@@PEBXHH_N@Z": log("validate", "ppii"),
-    "?sub_14017AAE0@@YAXPEAUDataValidation@@PEBXHH@Z": log("record", "ppii"),
+    "?sub_14017AAE0@@YAXPEAUDataValidation@@PEBXHH@Z": log("record", "ppii", None, _tidy),
     "?Com_LogFileOpen@@YA_NXZ": log("Com_LogFileOpen", "", 0),
     "?Com_Error@@YAXW4errorParm_t@@PEBDZZ": log("Com_Error", "is"),
     "?SV_WaitServer@@YAXXZ": log("SV_WaitServer", ""),
     "?Com_CheckError@@YAXXZ": log("Com_CheckError", ""),
     "?Sys_IsMainThread@@YA_NXZ": log("Sys_IsMainThread", "", lambda mu: state["main"]),
+    "?Sys_GetValue@@YAPEAXH@Z": lambda mu: 0x5D0000,  # va's two buffers
     "?Sys_Sleep@@YAXH@Z": log("Sys_Sleep", "i"),
     "?Sys_TempPriorityAtLeastNormalBegin@@YAXPEAUTempPriority@@@Z": log("PriorityBegin", "", None, _priority),
     "?Sys_TempPriorityEnd@@YAXPEAUTempPriority@@@Z": log("PriorityEnd", "p"),
-    FUNC: log("domainFunc", "p", lambda mu: state["domain"], lambda m, mu: (bytes(mu.mem_read(mu.reg_read(_RDX), 16)),)),
+    FUNC: log("domainFunc", "p", lambda mu: state["domain"], _used),
 }
 
 KINDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -217,7 +243,11 @@ def plain_value(kinds=KINDS):
             if kind == 6 and s.random() < 0.4:
                 v = struct.pack("<i", s.choice([-1, n, 99, 0])) + bytes(12)
             w.m.mu.mem_write(VAL, v)
-            w.m.mu.mem_write(VAL + 0x10, v if s.random() < 0.4 else value(s, w, kind, strings, n))
+            other = v if s.random() < 0.6 else value(s, w, kind, strings, n)
+            if kind != 7 and s.random() < 0.4:  # the same but for one component
+                at = 4 * s.randrange(4)
+                other = other[:at] + f32(3.25) + other[at + 4:]
+            w.m.mu.mem_write(VAL + 0x10, other)
             w.m.mu.mem_write(LIM, d)
         return kind, setup
     return make

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run the differential tests and check records/functions.tsv against the results.
 
-    python3 tests/differential/run.py [--build <id>] [--check-records] [-k substring]
+    python3 tests/differential/run.py [--build <id>] [--check-records] [-k substring] [--cases test_x]
+
+--cases reads the hand-written cases of one file only (the others are slow to make and take gigabytes); use it with -k.
 
 Without --build, tests run against the reference build (MAP + PDB) with build/recon.dll; with --build, against
 that build (the Store build) with build/<id>/recon.dll, addresses from tools/symbols.py. A hand-written case
@@ -104,6 +106,7 @@ def read_tsv(path):
 
 def main():
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
+    cases = sys.argv[sys.argv.index("--cases") + 1] if "--cases" in sys.argv else "test_*"
     mapsyms = {name: va for name, (va, kind) in symbols.table(BUILD).items()}
     linked = read_tsv(OUT / "recon.symbols.tsv")
     exported = [r["symbol"] for r in linked]
@@ -116,7 +119,7 @@ def main():
     recon_to_orig = {va: mapsyms[name] for name, va in recon.exports.items() if name in mapsyms}
 
     explicit = {}
-    for test in sorted(Path(__file__).parent.glob("test_*.py")):
+    for test in sorted(Path(__file__).parent.glob(cases + ".py")):
         spec = importlib.util.spec_from_file_location(test.stem, test)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
