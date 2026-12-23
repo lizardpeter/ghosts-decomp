@@ -3,7 +3,7 @@
 
     python3 tests/differential/run.py [--build <id>] [--check-records] [-k substring] [--cases test_x]
 
---cases reads the hand-written cases of one file only (the others are slow to make and take gigabytes); use it with -k.
+--cases reads the hand-written cases of one file only and runs just those functions (all files together take gigabytes).
 
 Without --build, tests run against the reference build (MAP + PDB) with build/recon.dll; with --build, against
 that build (the Store build) with build/<id>/recon.dll, addresses from tools/symbols.py. A hand-written case
@@ -130,7 +130,7 @@ def main():
     results, failed = [], 0
     skipped_fakes = set()
     for sym in sorted(exported, key=lambda s: mapsyms.get(s, 0)):
-        if only and only not in sym:
+        if only and only not in sym or cases != "test_*" and sym not in explicit:
             continue
         va = mapsyms[sym]
         case = explicit.get(sym)

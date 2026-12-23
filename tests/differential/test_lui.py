@@ -65,10 +65,10 @@ def world(seed):
         state.update(n=0, main=r.choice([0, 1]), server=r.choice([0, 1]), fails=r.choice([0, 0, 1, -100]))
         used = r.choice([0, 1, 3])
         w.write(STATE, bytes(0x100))
-        w.write(STATE + 0x48, struct.pack("<3Q", STACK + 16 * used, STACK + 16 * r.choice([0, used, used + 3]), STACK + 0x100))
+        w.write(STATE + 0x48, struct.pack("<3Q", STACK + 16 * used, STACK + 16 * r.choice([0, used, used + 1, used + 1, used + 3]), STACK + 0x100))
         w.write(STATE + 0x70, struct.pack("<IIQ", 5, 0, 0x61000))
         w.write(STACK, bytes(0x100))
-        w.write(va("unk_143AF5D08"), struct.pack("<i", r.choice([0, 0, 2])))
+        w.write(va("unk_143AF5D08"), struct.pack("<i", r.choice([0, 0, 1, 2])))
         w.write(va("unk_143BB99CA"), bytes([r.choice([0, 1]), r.choice([0, 1])]))
     return setup
 
