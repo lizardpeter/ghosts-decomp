@@ -69,7 +69,7 @@ def message(env, msg, focus=WINDOW, mode=1, show=1, hook=0, wparam=0, lparam=0):
         return call
     result = env.call(PROC, [WINDOW, msg, wparam, lparam], "int64", setup=setup, fakes={
         ORIGINAL: fake("MainWndProc", 55), "?IN_Activate@@YAXH@Z": fake("IN_Activate"),
-        "?Key_ClearStates@@YAXW4LocalClientNum_t@@@Z": fake("Key_ClearStates"),
+        0x140310760: fake("Key_ClearStates"),
         "?sub_140535730@@YAXXZ": fake("became active")})
     written = result[2]
 

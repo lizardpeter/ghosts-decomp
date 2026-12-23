@@ -47,6 +47,10 @@ extern const dvar_t *r_displayMode;  // 0 = fullscreen, 1 = windowed without bor
 LRESULT MainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 void sub_140535730();  // name unknown: runs 14054FE20 twice when the game becomes active
 
+// Key_ClearStates, the original's: src/client/cl_keys.cpp and CL_GamepadButtonEvent under it are the PS4 server's, which
+// numbers the bindings differently, so releasing a key through them would run the wrong "-" command here
+static void (*const OriginalKeyClearStates)(LocalClientNum_t) = (void (*)(LocalClientNum_t))0x140310760;
+
 LRESULT VkMainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	if (uMsg != WM_USER)
@@ -63,7 +67,7 @@ LRESULT VkMainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 	const bool hasFocus = GetFocus() == dx.windows[dx.targetWindowIndex].hwnd;
 	g_wv.isMinimized = (placement.showCmd & ~2u) == 0;
-	Key_ClearStates(LOCAL_CLIENT_0);
+	OriginalKeyClearStates(LOCAL_CLIENT_0);
 	g_wv.hasFocus = hasFocus;
 	// as in the original, which tests isMinimized the wrong way round; only WM_MOVE reads activeApp
 	if (hasFocus && g_wv.isMinimized)

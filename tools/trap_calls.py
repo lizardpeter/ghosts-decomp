@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fails when code a package installs into the game can reach a symbol the build doesn't have.
+"""Fails when code a package installs into the game can reach a symbol the build doesn't have, or a reconstructed
+function that isn't known to match the Store build.
 
     python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced [--vulkan]
     python3 tools/trap_calls.py <package>/manifest.json [--all]
@@ -10,6 +11,11 @@ fatal in the game. This walks what the linked objects refer to (their relocation
 initialised data count as well as calls), starting from what the package's manifest says the game enters: the entry
 jumps, the import redirects and the DLL's own start-up. A name several objects define is the first one linked, as the
 linker takes it (enhanced/ before src/, gfx_vk/ before both).
+
+The second check is for functions src/ has from the PS4 server: the linker takes them before the original's, although
+the Store build's may differ (its key bindings are numbered differently, for one). Such a function has an address in
+records/names.tsv and no line in records/functions.tsv; call the original by its address, or reconstruct the Store
+version. A src/ function without an address (inlined everywhere in the Store build) is tested through its callers.
 
 --all also lists the traps that only code outside the package reaches.
 """
@@ -139,8 +145,25 @@ def main():
             users = sorted({source for source, o in objects for i, refs in o.refs.items()
                             if any(o.names[s] == name for s in refs)})
             print(f"not reached: {name} ({traps[name]}), used by {', '.join(users) or 'nothing'}")
-    print(f"{len(entries)} entries, {len(came)} symbols reached, {len(found)} of {len(traps)} traps among them")
-    sys.exit(1 if found else 0)
+    addresses, matching = {}, set()
+    for line in (ROOT / "records" / "names.tsv").read_text().splitlines():
+        f = line.split("\t")
+        if f[0] == BUILD.name and f[2] == "function":
+            addresses[f[3]] = f[1]
+    for line in (ROOT / "records" / "functions.tsv").read_text().splitlines():
+        f = line.split("\t")
+        if f[0] == BUILD.name and f[2] == "matches":
+            matching.add(f[1])
+    unchecked = 0
+    for node in sorted(came):
+        source, o = objects[node[0]]
+        name = o.names[node[1]]
+        if not source.startswith("enhanced/") and name in addresses and addresses[name] not in matching:
+            unchecked += 1
+            print(f"{name} ({addresses[name]}, not known to match the Store build): {path(came, node)}")
+    print(f"{len(entries)} entries, {len(came)} symbols reached, {len(found)} of {len(traps)} traps and {unchecked} "
+          "functions not checked against the Store build among them")
+    sys.exit(1 if found or unchecked else 0)
 
 
 if __name__ == "__main__":
