@@ -327,7 +327,12 @@ frame's packet instead of the next one's.
 
 The enhanced build (docs/variants.md) aims with raw input only, in MW2019 units (records/patches.tsv P0001, P0002).
 
+- **Installed** by `ENHANCED` in tools/offline/package.py: jumps at IN_Init, IN_Frame, CL_MouseMove and
+  CL_GetMouseMovement. Without them the game aims with the original cursor code whatever the DLL holds, as every
+  package did at first. Not at 14030D4A0: the remote-control input (14030DF50) also calls it and needs the original's
+  scaling by `sensitivity`.
 - **Raw input:**
+  - If Windows refuses the registration the game stops with an error (`Sys_Error` in IN_Init); there is no fallback.
   - A thread of its own owns a message-only window registered for the mouse with RIDEV_INPUTSINK. It adds every
     relative report, in device counts, to 64-bit counters.
   - Each frame, IN_MouseMove gives CL_MouseEvent exactly the counts since the last frame.

@@ -43,6 +43,12 @@ The enhanced DLL compiles `src/` and `enhanced/` together. Enhanced objects link
   first definition, so a function in `enhanced/` replaces the faithful one everywhere, calls from `src/`
   included. A function the original inlines (no address of its own) can be replaced too, as long as `src/`
   reconstructs it as a function.
+- **Linking a function doesn't install it.** The game is still the original exe: it runs an enhanced function only when
+  the package puts a jump at the original's entry (`tools/offline/package.py`: the vendor and direct-play tables, and
+  `ENHANCED` for the rest), or when an installed function calls it. `ENHANCED` holds the raw mouse input (P0001,
+  P0002). The other enhancements that replace an original function outside `gfx_vk/` (frame pacing and presentation, the
+  5 ms ticks and the view, `Key_*`, `Sys_Milliseconds`, sound) are built and tested but **not installed yet**: each
+  group needs a run in the game first.
 - `enhanced/include/` holds headers only the enhanced build uses. Win32 functions the original exe doesn't import
   are real imports of the enhanced DLL (tools/recon/lib/*.def).
 - tests/enhanced/ runs in the same emulator as the differential tests, but checks each change's intended

@@ -59,7 +59,7 @@ def transform(original, dll_bytes, symbols, functions):
     pe, dll = pefile.PE(data=bytes(data)), pefile.PE(data=dll_bytes)
     exports = {e.name.decode(): dll.OPTIONAL_HEADER.ImageBase + e.address
                for e in dll.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
-    taken = {int(g["va"], 16) for g in manifest["guards"]}
+    taken = {int(g["va"], 16) for g in manifest["guards"] + manifest["enhanced"]}
     added = []
     for va, name, target in replacements(symbols, functions, exports):
         if va in taken:
@@ -95,7 +95,7 @@ def main():
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     shutil.copyfile(ROOT / "tools/direct/LaunchDirect.ps1", args.output / "LaunchDirect.ps1")
     print(f"{args.output / manifest['exe_name']}: {len(manifest['vulkan'])} Vulkan functions installed, with the "
-          f"enhanced game's {len(manifest['guards'])}")
+          f"enhanced game's {len(manifest['guards']) + len(manifest['enhanced'])}")
 
 
 if __name__ == "__main__":

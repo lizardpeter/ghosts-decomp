@@ -72,6 +72,18 @@ DIRECT = {
     0x1405A9E50: 'Iw6DirectIgnoreHandle',
     0x1405A87E0: 'Iw6DirectIgnoreHandle',
 }
+# The enhancements the game runs (records/patches.tsv). An enhanced function that isn't here is only linked: the
+# game goes on calling the original.
+ENHANCED = {
+    # P0001, P0002: aim with raw input only, in MW2019 units. All of them or none: with some missing, the view turns
+    # with the cursor or at the wrong rate.
+    0x14054ACD0: '?IN_Init@@YAXXZ',   # starts raw input, registers m_sens and m_invertPitch
+    0x14054A790: '?IN_Frame@@YAXXZ',  # the faithful function; the IN_MouseMove inlined in the original is the enhanced one
+    0x14030DC20: '?CL_MouseMove@@YAXW4LocalClientNum_t@@PEAUusercmd_s@@M@Z',
+    0x14030D3C0: '?CL_GetMouseMovement@@YAXPEAUclientActive_t@@PEAM1@Z',
+    # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
+    # original's other caller, the remote-control input 14030DF50, needs the scaled one.
+}
 
 
 
@@ -208,11 +220,12 @@ def transform(original, dll_bytes, mode='direct'):
     targets.extend(sorted(VENDOR_TASKS.items()))
     targets.extend(sorted(LOCAL_FILES.items()))
     if mode == 'direct': targets.extend(sorted(DIRECT.items()))
-    for va, symbol in targets:
+    enhanced, installed = [], sorted(ENHANCED.items()) if mode == 'direct' else []
+    for va, symbol in targets + installed:
         if symbol not in exports or functions[va] < 5: raise ValueError('invalid guard ' + symbol)
         offset = pe.get_offset_from_rva(va - pe.OPTIONAL_HEADER.ImageBase)
         patch = b'\xe9' + struct.pack('<i', exports[symbol] - va - 5)
-        changes.append({'va': f'{va:09X}', 'symbol': symbol, 'export_va': f'{exports[symbol]:09X}', 'before': data[offset:offset+5].hex(), 'after': patch.hex()})
+        (enhanced if (va, symbol) in installed else changes).append({'va': f'{va:09X}', 'symbol': symbol, 'export_va': f'{exports[symbol]:09X}', 'before': data[offset:offset+5].hex(), 'after': patch.hex()})
         data[offset:offset+5] = patch
     raw_size = align(len(payload), pe.OPTIONAL_HEADER.FileAlignment)
     data.extend(b'\0' * (raw - len(data)))
@@ -232,7 +245,7 @@ def transform(original, dll_bytes, mode='direct'):
     manifest = {'format': 1, 'mode': mode, 'build': BUILD, 'original_sha256': expected,
                 'exe_name': 'iw6mp64_enhanced.exe' if mode == 'direct' else 'iw6mp64_offline.exe',
                 'exe_sha256': sha(data), 'dll_sha256': sha(dll_bytes),
-                'guards': changes, 'imports': redirected,
+                'guards': changes, 'enhanced': enhanced, 'imports': redirected,
                 'native_launch_verified': False, 'whole_process_egress_verified': False,
                 'game_join_verified': False,
                 'wire_protocol': {'tag':'IW6D','version':1,'authenticated_version':3,'remote_requires_key':True} if mode == 'direct' else None}
@@ -275,4 +288,4 @@ if __name__ == '__main__':
     result = package(args.original, args.dll or ROOT / 'build' / BUILD /
                      ('enhanced' if args.mode == 'direct' else 'offline') / 'recon.dll',
                      args.output, args.mode)
-    print(f"Packaged {len(result['guards'])} guard jumps and {len(result['imports'])} import redirects; native verification pending")
+    print(f"Packaged {len(result['guards'])} guard jumps, {len(result['enhanced'])} enhancement jumps and {len(result['imports'])} import redirects; native verification pending")

@@ -100,7 +100,7 @@ def main():
         for name, i in o.external.items():
             defined.setdefault(name, (n, i))
 
-    entries = {g["symbol"] for g in manifest["guards"] + manifest.get("vulkan", [])}
+    entries = {g["symbol"] for g in manifest["guards"] + manifest.get("enhanced", []) + manifest.get("vulkan", [])}
     entries |= {i["export"] for i in manifest["imports"]} | {"Iw6OfflineBootstrap", "Iw6OfflineDllMain"}
     missing = sorted(entries - defined.keys())
     if missing:

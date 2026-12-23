@@ -30,7 +30,8 @@ BUILD = "iw6mp64_MSStore_ship"
 
 class Env:
     def __init__(self):
-        self.dll = Image(ROOT / "build" / BUILD / "enhanced" / "recon.dll")
+        self.dll_path = ROOT / "build" / BUILD / "enhanced" / "recon.dll"
+        self.dll = Image(self.dll_path)
         self.machine = Machine(Image(original_exe(BUILD)), self.dll)
         self.table = {name: va for name, (va, kind) in symbols.table(BUILD).items()}
         syms.BUILD = BUILD

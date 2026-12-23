@@ -5,7 +5,9 @@ What must hold:
 - IN_MouseMove hands the game exactly the raw counts, whatever the cursor does; movement made in the background
   is thrown away, and so is the first frame after focus comes back;
 - one count turns the view by m_sens * 0.0066 degrees, whatever the FOV scale, m_yaw, m_pitch, cl_mouseAccel
-  or m_filter say; the angle is kept in double precision.
+  or m_filter say; the angle is kept in double precision;
+- the package the game runs from jumps to these functions, and a system that refuses raw input is an error, not a
+  silent return to the cursor.
 """
 import struct
 
@@ -195,3 +197,40 @@ def test_game_speed_limits_still_apply(env):
     # a turret's maximum yaw speed: 16 ms * 10 deg/s = 0.16 degrees at most
     _, yaw, _ = _aim(env, 1000, 0, max_speed=(0.0, 10.0))
     assert abs((37.0 - yaw) - 0.16) < 1e-5, yaw
+
+
+def _init(env, started):
+    errors = []
+
+    def start(mu):
+        from unicorn.x86_const import UC_X86_REG_RAX
+        mu.reg_write(UC_X86_REG_RAX, started)
+
+    def error(mu):
+        from unicorn.x86_const import UC_X86_REG_RCX
+        errors.append(env.machine.read_cstr(mu.reg_read(UC_X86_REG_RCX)))
+    nothing = lambda mu: None  # noqa: E731
+    env.call("?IN_Init@@YAXXZ", [], fakes={
+        "?IN_StartRawInput@@YA_NXZ": start, "?Sys_Error@@YAXPEBDZZ": error, "?IN_Startup@@YAXXZ": nothing,
+        "?CL_RegisterMouseDvars@@YAXXZ": nothing,
+        "?Dvar_RegisterBool@@YAPEBUdvar_t@@PEBD_NI0@Z": nothing})
+    return errors
+
+
+def test_refused_raw_input_is_an_error(env):
+    assert _init(env, 1) == []
+    errors = _init(env, 0)
+    assert len(errors) == 1 and b"Raw mouse input" in errors[0], errors
+
+
+def test_package_installs_raw_input(env):
+    import pefile
+    from harness import original_exe
+    from offline import package
+    exe, manifest = package.transform(original_exe(package.BUILD).read_bytes(), env.dll_path.read_bytes())
+    pe = pefile.PE(data=exe, fast_load=True)
+    for original, symbol in ((0x14054ACD0, "?IN_Init@@YAXXZ"), (0x14054A790, "?IN_Frame@@YAXXZ"), (0x14030DC20, AIM),
+                             (0x14030D3C0, "?CL_GetMouseMovement@@YAXPEAUclientActive_t@@PEAM1@Z")):
+        at = pe.get_offset_from_rva(original - 0x140000000)
+        assert exe[at] == 0xE9, symbol
+        assert original + 5 + struct.unpack_from("<i", exe, at + 1)[0] == env.dll.exports[symbol], symbol
