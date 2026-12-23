@@ -2670,3 +2670,9 @@ iw6mp64_MSStore_ship	149997834	data	?svsHeader_nextCachedSnapshotClients@@3HA	sv
 iw6mp64_MSStore_ship	149997864	data	?svsHeader_archivedEntityCount@@3HA	svsHeader_archivedEntityCount	server_mp/sv_snapshot_mp.cpp	reference code	0.85	svsHeader's copy
 iw6mp64_MSStore_ship	1499980D8	data	?svsHeader_nextCachedSnapshotAgents@@3HA	svsHeader_nextCachedSnapshotAgents	server_mp/sv_snapshot_mp.cpp	reference code	0.85	svsHeader's copy
 iw6mp64_MSStore_ship	149997878	data	?svsHeader_scriptables_cachedSnapNextIndex@@3HA	svsHeader_scriptables_cachedSnapNextIndex	server_mp/sv_snapshot_mp.cpp	reference code	0.9	svsHeader's copy
+iw6mp64_MSStore_ship	14994B30C	data	?sv_levelTime@@3HA	sv_levelTime	server_mp/sv_main_mp.cpp	reference code	0.9	sv.levelTime: SV_FrameInternal (in 1404C4470) adds 50 to it a frame, SV_ServerThread runs frames until svs.time reaches it
+iw6mp64_MSStore_ship	14994B304	data	?sv_timeResidual@@3HA	sv_timeResidual	server_mp/sv_main_mp.cpp	reference code	0.9	sv.timeResidual: SV_FrameInternal adds the frame's milliseconds and takes off 50 for each game frame
+iw6mp64_MSStore_ship	148928A8C	data	?svs_clientCount@@3HA	svs_clientCount	server_mp/sv_main_mp.cpp	reference code	0.9	svs.clientCount: the bound of every loop over the clients
+iw6mp64_MSStore_ship	148928A90	data	?svs_clients@@3PAUclient_t@@A	svs_clients	server_mp/sv_main_mp.cpp	reference code	0.95	svs.clients: 0x83568 bytes each
+iw6mp64_MSStore_ship	1403EC910	function	?G_GetClientArchiveTime@@YAHH@Z	G_GetClientArchiveTime	game_mp/g_main_mp.cpp	reference code	0.85	SV_BuildClientSnapshot takes it off svs.time for a client watching a kill cam, as the PS4 server's G_GetClientArchiveTime
+iw6mp64_MSStore_ship	1404C6380	function	?SV_IsMigrating@@YA_NXZ	SV_IsMigrating	server_mp/sv_main_mp.cpp	reference code	0.85	SV_ServerThread runs G_RunFrame only when it is false

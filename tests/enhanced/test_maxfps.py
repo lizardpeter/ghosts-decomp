@@ -28,6 +28,8 @@ def test_only_the_maximum_changes(env):
     for cpus in (0, 1, 2, 16):
         want_w, want = _run(env, True, cpus)
         got_w, got = _run(env, False, cpus)
+        got = [o for o in got if o[2:3] != (b"sv_snapshotRate",)]  # P0092's own
+        got_w = {a: v for a, v in got_w.items() if not env.data("sv_snapshotRate") <= a < env.data("sv_snapshotRate") + 8}
         assert len(got) == len(want) > 20, (len(got), len(want))
         maxfps = [i for i, o in enumerate(want) if o[:3] == ("call", "Int", b"com_maxfps")]
         assert len(maxfps) == 1, want
