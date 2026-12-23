@@ -88,6 +88,22 @@ ENHANCED = {
     0x14054A790: '?IN_Frame@@YAXXZ',  # the faithful function; the IN_MouseMove inlined in the original is the enhanced one
     0x14030DC20: '?CL_MouseMove@@YAXW4LocalClientNum_t@@PEAUusercmd_s@@M@Z',
     0x14030D3C0: '?CL_GetMouseMovement@@YAXPEAUclientActive_t@@PEAM1@Z',
+    # P0013: com_maxfps up to 1000. P0026: the clock, from microseconds.
+    0x140460F80: '?Com_InitDvars@@YAXXZ',
+    0x14054FE20: '?Sys_Milliseconds@@YAHXZ',
+    # P0014 to P0017, P0026 to P0028: the client in 5 ms ticks at any frame rate, drawn at the render time. All of them
+    # or none: they hand each other the tick's state.
+    0x14030BB00: '?CL_CreateNewCommands@@YAXW4LocalClientNum_t@@@Z',
+    0x140316290: '?sub_140316290@@YAXHM@Z',  # the client's clock (cls.realtime)
+    0x1402E7860: '?CG_DrawActiveFrame@@YAHW4LocalClientNum_t@@HW4DemoType@@W4CubemapShot@@HHH@Z',
+    0x1402B5B70: '?CG_SetFrameInterpolation@@YAXW4LocalClientNum_t@@@Z',
+    0x1402D2480: '?CG_PredictPlayerState@@YAXW4LocalClientNum_t@@@Z',
+    0x1402D3170: '?CG_SavePlayerState@@YAXW4LocalClientNum_t@@@Z',
+    0x1402D2410: '?sub_1402D2410@@YAXXZ',
+    0x1402F38B0: '?CG_AddViewWeapon@@YAXW4LocalClientNum_t@@@Z',
+    0x1402FB790: '?sub_1402FB790@@YAXXZ',
+    0x1402AA2A0: '?sub_1402AA2A0@@YAXW4LocalClientNum_t@@@Z',
+    0x1406AD9E0: '?sub_1406AD9E0@@YAXH@Z',   # the doppler's smoothing
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }
