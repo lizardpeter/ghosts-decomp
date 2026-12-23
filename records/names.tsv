@@ -2676,3 +2676,56 @@ iw6mp64_MSStore_ship	148928A8C	data	?svs_clientCount@@3HA	svs_clientCount	server
 iw6mp64_MSStore_ship	148928A90	data	?svs_clients@@3PAUclient_t@@A	svs_clients	server_mp/sv_main_mp.cpp	reference code	0.95	svs.clients: 0x83568 bytes each
 iw6mp64_MSStore_ship	1403EC910	function	?G_GetClientArchiveTime@@YAHH@Z	G_GetClientArchiveTime	game_mp/g_main_mp.cpp	reference code	0.85	SV_BuildClientSnapshot takes it off svs.time for a client watching a kill cam, as the PS4 server's G_GetClientArchiveTime
 iw6mp64_MSStore_ship	1404C6380	function	?SV_IsMigrating@@YA_NXZ	SV_IsMigrating	server_mp/sv_main_mp.cpp	reference code	0.85	SV_ServerThread runs G_RunFrame only when it is false
+iw6mp64_MSStore_ship	14065C170	function	?sub_14065C170@@YA_NUGfxCmdBufContext@@PEBUMaterialShaderArgument@@PEA_K@Z	sub_14065C170	gfx_d3d/r_shade.cpp	unnamed	0	name unknown: whether a code constant has to be written again (constVersions, or matrixVersions as the PS4 server's R_IsShaderMatrixUpToDate, inlined), retagging its registers; the three R_SetPassShader*Arguments call it
+iw6mp64_MSStore_ship	14065CE30	function	?R_SetTextureFromMaterial@@YAPEBUMaterialTextureDef@@UGfxCmdBufContext@@PEBUMaterialShaderArgument@@PEBU1@@Z	R_SetTextureFromMaterial	gfx_d3d/r_shade.cpp	matcher+reference code	0.95	same code as the PS4 server's (1402FAA60), R_OverrideImage inlined
+iw6mp64_MSStore_ship	140661F80	function	?R_GetCodeMatrix@@YAPEBMPEAUGfxCmdBufSourceState@@II@Z	R_GetCodeMatrix	gfx_d3d/r_state.cpp	usage+reference code	0.9	R_SetPassShaderStableArguments calls it for constants from 291 on with (source, index, firstRow); derives a matrix' transposes and inverses on demand
+iw6mp64_MSStore_ship	1406629E0	function	?R_OverrideGrayscaleImage@@YAPEBUGfxImage@@HPEBUdvar_t@@@Z	R_OverrideGrayscaleImage	gfx_d3d/r_state.cpp	reference code	0.9	2, 0 or anything else gives the white, black or gray image; called where the PS4 server's R_OverrideImage calls it with r_colorMap and r_specularMap
+iw6mp64_MSStore_ship	14A2E1FC8	data	?r_drawWater@@3PEBUdvar_t@@EB	r_drawWater	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_drawWater"
+iw6mp64_MSStore_ship	14A2E28E0	data	?r_texShowMipMode@@3PEBUdvar_t@@EB	r_texShowMipMode	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_texShowMipMode"
+iw6mp64_MSStore_ship	14A2E1BC8	data	?r_colorMap@@3PEBUdvar_t@@EB	r_colorMap	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_colorMap"
+iw6mp64_MSStore_ship	14A2E1BD0	data	?r_detailMap@@3PEBUdvar_t@@EB	r_detailMap	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_detailMap"
+iw6mp64_MSStore_ship	14A2E1BE0	data	?r_normalMap@@3PEBUdvar_t@@EB	r_normalMap	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_normalMap"
+iw6mp64_MSStore_ship	14A2E1BE8	data	?r_specularMap@@3PEBUdvar_t@@EB	r_specularMap	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_specularMap"
+iw6mp64_MSStore_ship	14A2E1BD8	data	?r_displacementMap@@3PEBUdvar_t@@EB	r_displacementMap	gfx_d3d/r_dvars.cpp	string	0.95	registered as "r_displacementMap"
+iw6mp64_MSStore_ship	14A37D508	data	?rg_waterFloatTime@@3MA	rg_waterFloatTime	gfx_d3d/r_init.cpp	reference code	0.9	rg.waterFloatTime, by its use in R_SetTextureFromMaterial
+iw6mp64_MSStore_ship	14A37D274	data	?rg_hasAnyImageOverrides@@3_NA	rg_hasAnyImageOverrides	gfx_d3d/r_init.cpp	reference code	0.9	rg.hasAnyImageOverrides, by its use in R_SetTextureFromMaterial
+iw6mp64_MSStore_ship	14A37D2D0	data	?rg_colorMap@@3HA	rg_colorMap	gfx_d3d/r_init.cpp	reference code	0.9	rg.colorMap, by its use in R_OverrideImage
+iw6mp64_MSStore_ship	14A34B410	data	?rgp_whiteImage@@3PEBUGfxImage@@EB	rgp_whiteImage	gfx_d3d/r_init.cpp	reference code	0.9	rgp.whiteImage, by R_OverrideGrayscaleImage and R_OverrideImage
+iw6mp64_MSStore_ship	14A34B418	data	?rgp_blackImage@@3PEBUGfxImage@@EB	rgp_blackImage	gfx_d3d/r_init.cpp	reference code	0.9	rgp.blackImage
+iw6mp64_MSStore_ship	14A34B448	data	?rgp_grayImage@@3PEBUGfxImage@@EB	rgp_grayImage	gfx_d3d/r_init.cpp	reference code	0.9	rgp.grayImage
+iw6mp64_MSStore_ship	14A34B450	data	?rgp_identityNormalMapImage@@3PEBUGfxImage@@EB	rgp_identityNormalMapImage	gfx_d3d/r_init.cpp	reference code	0.9	rgp.identityNormalMapImage
+iw6mp64_MSStore_ship	140436470	function	?Record_QueueAudioDataForEncoding@@YAHPEAUaudioSample_t@@@Z	Record_QueueAudioDataForEncoding	groupvoice/record.cpp	lineage	0.9	Black Ops 2's Record_QueueAudioDataForEncoding (server PDB, record.cpp:52): scales the block, averages its level, encodes it a frame at a time with a partial buffer; the capture poll 140436740 hands it each locked region through 140436410
+iw6mp64_MSStore_ship	140435D20	function	?Encode_Sample@@YAHPEAFPEADH@Z	Encode_Sample	groupvoice/encode.cpp	lineage	0.9	Black Ops 2's Encode_Sample (server PDB): the encoder quality, then speex_bits_reset, speex_encode_int, speex_bits_write
+iw6mp64_MSStore_ship	140435BE0	function	?Encode_GetFrameSize@@YAHXZ	Encode_GetFrameSize	groupvoice/encode.cpp	lineage	0.85	returns the frame size Encode_Init (140435BF0) reads from the encoder
+iw6mp64_MSStore_ship	14031E6C0	function	?Client_SendVoiceData@@YAHHPEBX@Z	Client_SendVoiceData	client_mp/cl_voice.cpp	lineage	0.85	Black Ops 2's Client_SendVoiceData: queues an encoded frame in cl_voiceCommunication and sends after 200 ms or 10 packets
+iw6mp64_MSStore_ship	14031DFC0	function	?CL_VoiceTransmit@@YAHW4LocalClientNum_t@@@Z	CL_VoiceTransmit	client_mp/cl_voice.cpp	lineage	0.9	the 360 client's CL_VoiceTransmit (PDB, client_mp/cl_voice.cpp): sends the queued packets after 200 ms or 10
+iw6mp64_MSStore_ship	14031E380	function	?CL_WriteVoicePacket@@YAXW4LocalClientNum_t@@@Z	CL_WriteVoicePacket	client_mp/cl_voice.cpp	lineage	0.85	CL_VoiceTransmit's and Client_SendVoiceData's sender, as the 360 client's CL_WriteVoicePacket (PDB)
+iw6mp64_MSStore_ship	14031E760	function	?CL_IsUsingVoice@@YA_NW4LocalClientNum_t@@@Z	CL_IsUsingVoice	client_mp/cl_voice.cpp	lineage	0.85	the 360 client's CL_IsUsingVoice (PDB): cl_voice, the rate dvar over 5000, talking or packets queued
+iw6mp64_MSStore_ship	140551DE0	function	?Voice_IsLocalClientTalking@@YA_NPEAUSessionData@@W4LocalClientNum_t@@@Z	Voice_IsLocalClientTalking	win32/win_voice.cpp	lineage	0.9	Black Ops 2's Voice_IsLocalClientTalking (server PDB): the talk key under cl_pushToTalk, else the level against winvoice_mic_threshold
+iw6mp64_MSStore_ship	140550C40	function	?Mixer_InitWaveInLineInfo@@YAXXZ	Mixer_InitWaveInLineInfo	win32/win_voice.cpp	lineage	0.95	Black Ops 2's Mixer_InitWaveInLineInfo (server PDB): saves each mixer's wave-in line, level and mute; first mixer call of Voice_Init (140551B60)
+iw6mp64_MSStore_ship	140550FC0	function	?Mixer_SetMuteState@@YAXIIH@Z	Mixer_SetMuteState	win32/win_voice.cpp	unnamed	0	name made up: sets a mixer line's mute control
+iw6mp64_MSStore_ship	140551100	function	?Mixer_SetRecordLevel@@YAXIIH@Z	Mixer_SetRecordLevel	win32/win_voice.cpp	unnamed	0	name made up: sets a mixer line's volume control
+iw6mp64_MSStore_ship	140551240	function	?Mixer_SetWaveInRecordLevels@@YAXH@Z	Mixer_SetWaveInRecordLevels	win32/win_voice.cpp	lineage	0.95	Black Ops 2's Mixer_SetWaveInRecordLevels (server PDB): the level of every saved line; Voice_Init calls it with winvoice_mic_reclevel
+iw6mp64_MSStore_ship	140797000	function	speex_encoder_ctl	speex_encoder_ctl	_external/speex	matcher+usage	0.95	Encode_Sample calls it with (encoder, 4 = SPEEX_SET_QUALITY, &quality)
+iw6mp64_MSStore_ship	140796C70	function	speex_bits_reset	speex_bits_reset	_external/speex	usage	0.9	Encode_Sample's call sequence
+iw6mp64_MSStore_ship	140796EA0	function	speex_encode_int	speex_encode_int	_external/speex	usage	0.9	Encode_Sample's call sequence
+iw6mp64_MSStore_ship	140796D20	function	speex_bits_write	speex_bits_write	_external/speex	usage	0.9	Encode_Sample's call sequence
+iw6mp64_MSStore_ship	149D62B38	data	?voice_current_voicelevel@@3MA	voice_current_voicelevel	win32/win_voice.cpp	lineage	0.9	Record_QueueAudioDataForEncoding's average level
+iw6mp64_MSStore_ship	140BC79BC	data	?voice_current_scaler@@3MA	voice_current_scaler	win32/win_voice.cpp	lineage	0.9	Record_QueueAudioDataForEncoding's gain, copied from winvoice_mic_scaler (0.5 to 1.5) by 1405514A0
+iw6mp64_MSStore_ship	1442BE170	data	?cl_voiceCommunication@@3PAUvoiceCommunication_t@@A	cl_voiceCommunication	client_mp/cl_main_mp.cpp	lineage	0.95	ten 0x104-byte packets, the count at +0xA28 and the last transmit time
+iw6mp64_MSStore_ship	1442B5720	data	?cl_voice@@3PEBUdvar_t@@EB	cl_voice	client_mp/cl_main_mp.cpp	string	0.95	registered as "cl_voice"
+iw6mp64_MSStore_ship	1442B5728	data	?cl_pushToTalk@@3PEBUdvar_t@@EB	cl_pushToTalk	client_mp/cl_main_mp.cpp	string	0.95	registered as "cl_pushToTalk"
+iw6mp64_MSStore_ship	149D62B00	data	?winvoice_mic_mute@@3PEBUdvar_t@@EB	winvoice_mic_mute	win32/win_voice.cpp	string	0.95	registered as "winvoice_mic_mute"
+iw6mp64_MSStore_ship	149D62B10	data	?winvoice_mic_threshold@@3PEBUdvar_t@@EB	winvoice_mic_threshold	win32/win_voice.cpp	string	0.95	registered as "winvoice_mic_threshold"
+iw6mp64_MSStore_ship	149D62C3C	data	?s_voiceLevel@@3MA	s_voiceLevel	win32/win_voice.cpp	unnamed	0	name made up: the level Voice_IsLocalClientTalking compares, 0 to 1
+iw6mp64_MSStore_ship	143E93740	data	?cl_talkKeyHeld@@3_NA	cl_talkKeyHeld	client/cl_input.cpp	unnamed	0	name made up: the talk key's state (14030EE10 returns it)
+iw6mp64_MSStore_ship	149D62C90	data	iw6s@win32/win_voice.cpp@@s_waveInLineInfo	s_waveInLineInfo	win32/win_voice.cpp	lineage	0.95	eight 0x14-byte lines Mixer_InitWaveInLineInfo clears
+iw6mp64_MSStore_ship	140997D68	data	?g_encoder_quality@@3HA	g_encoder_quality	groupvoice/encode.cpp	lineage	0.9	Encode_Sample's quality
+iw6mp64_MSStore_ship	1469C3BD4	data	?g_frame_size@@3HA	g_frame_size	groupvoice/encode.cpp	lineage	0.9	Encode_GetFrameSize's value
+iw6mp64_MSStore_ship	1469C3BE0	data	iw6s@groupvoice/encode.cpp@@g_encoder	g_encoder	groupvoice/encode.cpp	lineage	0.9	the Speex encoder state
+iw6mp64_MSStore_ship	1469C3BE8	data	iw6s@groupvoice/encode.cpp@@encodeBits	encodeBits	groupvoice/encode.cpp	lineage	0.9	the Speex bit buffer
+iw6mp64_MSStore_ship	1469C3C30	data	iw6s@groupvoice/record.cpp@@enc_buffer	enc_buffer	groupvoice/record.cpp	lineage	0.9	the encoded bytes, 0x1000
+iw6mp64_MSStore_ship	1469C4C30	data	iw6s@groupvoice/record.cpp@@enc_buffer_pos	enc_buffer_pos	groupvoice/record.cpp	lineage	0.9	its position, never moved here
+iw6mp64_MSStore_ship	1469C4C34	data	iw6s@groupvoice/record.cpp@@samples_in_partial_audio_buffer	samples_in_partial_audio_buffer	groupvoice/record.cpp	lineage	0.9	samples waiting for the next block
+iw6mp64_MSStore_ship	1469C4C40	data	iw6s@groupvoice/record.cpp@@partial_audio_buffer	partial_audio_buffer	groupvoice/record.cpp	lineage	0.9	those samples
+iw6mp64_MSStore_ship	149D62B08	data	?winvoice_mic_reclevel@@3PEBUdvar_t@@EB	winvoice_mic_reclevel	win32/win_voice.cpp	string	0.95	registered as "winvoice_mic_reclevel" (65535, 0..65535)
