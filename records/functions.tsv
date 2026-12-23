@@ -1310,3 +1310,6 @@ iw6mp64_MSStore_ship	14028EEA0	matches	src/bgame/bg_weapons_util.cpp	differentia
 iw6mp64_MSStore_ship	14028EF90	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
 iw6mp64_MSStore_ship	14028F400	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
 iw6mp64_MSStore_ship	14028FC20	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1404D0F30	matches	src/server_mp/sv_snapshot_mp.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1404D1970	matches	src/server_mp/sv_snapshot_mp.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140462020	matches	src/qcommon/common.cpp	differential test against the Store build (emulated)
