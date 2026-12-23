@@ -33,5 +33,13 @@ struct Font_s
 };
 static_assert(sizeof(Font_s) == 0x28, "Font_s");
 
+const Glyph *R_GetCharacterGlyph(Font_s *font, unsigned int letter);
+Font_s *R_RegisterFont(const char *fontName, int imageTrack);
+float R_NormalizedTextScale(Font_s *font, float scale);
+int R_TextWidth(const char *text, int maxChars, Font_s *font);
+int R_TextHeight(Font_s *font);
+const char *R_TextLineWrapPosition(const char *text, int bufferSize, int maxWidth, Font_s *font, float scale);
+const char *R_TextLineBreakPosition(const char *text, int maxWidth, Font_s *font, float scale, int *numChars);
+
 void Load_Font(bool atStreamStart);
 void Load_FontHandle(bool atStreamStart);

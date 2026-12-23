@@ -2729,3 +2729,48 @@ iw6mp64_MSStore_ship	140BC7200	data	iw6s@universal/dvar.cpp@@isCheatOverride	isC
 iw6mp64_MSStore_ship	1408EF0E4	data	?dvar_allowedModifiedFlags@@3HA	dvar_allowedModifiedFlags	universal/dvar.cpp	pdb-code	0.9	TLS offset 0x94 (the template starts at 1408EF050), after dvar_modifiedFlags; Dvar_Init stores -1, Dvar_SetVariant tests it
 iw6mp64_MSStore_ship	1401951B0	function	sscanf	sscanf	ucrt	behaviour	0.9	the UCRT inline sscanf compiled into the exe: __stdio_common_vsscanf with the arguments after the format
 iw6mp64_MSStore_ship	14046F3D0	function	?Sys_GetValue@@YAPEAXH@Z	Sys_GetValue	qcommon/threads.cpp	callee	0.9	a thread value by index: va asks for 1 (its two 0x800 buffers), Com_CheckError for 2 (the jmp_buf)
+iw6mp64_MSStore_ship	14031B6A0	function	?SCR_UpdateScreen@@YAXXZ	SCR_UpdateScreen	client_mp/cl_scrn_mp.cpp	360 code	0.9	the 360 client's SCR_UpdateScreen (the reentry flag, scr_initialized, Com_ErrorEntered) with its SCR_UpdateFrame inlined; docs/frame.md
+iw6mp64_MSStore_ship	14031B1F0	function	?CL_DrawSingleFrame@@YAHW4LocalClientNum_t@@I@Z	CL_DrawSingleFrame	client_mp/cl_scrn_mp.cpp	360 code	0.9	the 360 client's CL_DrawSingleFrame: called with (0, 3) by the frame, its result goes to SCR_DrawScreenField
+iw6mp64_MSStore_ship	14031B3D0	function	?SCR_DrawScreenField@@YAXW4LocalClientNum_t@@H@Z	SCR_DrawScreenField	client_mp/cl_scrn_mp.cpp	360 code	0.9	the switch on the connection state that clears the screen and draws the menus
+iw6mp64_MSStore_ship	1402ABA20	function	?CG_DrawFullScreenUI@@YAXW4LocalClientNum_t@@@Z	CG_DrawFullScreenUI	cgame_mp/cg_draw_mp.cpp	360 code	0.9	Menu_PaintFullscreen of the cgame's UI context: the first call of the 360 client's CL_DrawFullScreenMenus
+iw6mp64_MSStore_ship	14050B100	function	?UI_RefreshFullscreen@@YAXW4LocalClientNum_t@@@Z	UI_RefreshFullscreen	ui_mp/ui_main_mp.cpp	360 code	0.9	Menu_PaintFullscreen of the UI's context: the second call of CL_DrawFullScreenMenus
+iw6mp64_MSStore_ship	140182520	function	?CG_CharacterSceneActive@@YA_NXZ	CG_CharacterSceneActive	cgame/cg_characterscene.cpp	360 code	0.9	tested before the scene's debug picture in CL_DrawScreen
+iw6mp64_MSStore_ship	14067D180	function	?R_DrawCharacterSceneDebug@@YAXXZ	R_DrawCharacterSceneDebug	gfx_d3d/rb_drawprofile.cpp	360 code	0.85	drawn in CL_DrawScreen while a character scene is active
+iw6mp64_MSStore_ship	14067D130	function	?R_DrawBlurSceneDebug@@YAXXZ	R_DrawBlurSceneDebug	gfx_d3d/rb_drawprofile.cpp	360 code	0.85	the call after it in CL_DrawScreen
+iw6mp64_MSStore_ship	1403449C0	function	?ScrPlace_EndFrame@@YAXXZ	ScrPlace_EndFrame	client/screen_placement.cpp	360 code	0.9	the call before R_EndFrame in SCR_UpdateFrame; sets the active placement back to 3
+iw6mp64_MSStore_ship	14064D830	function	?R_SkinCacheReachedThreshold@@YAHXZ	R_SkinCacheReachedThreshold	gfx_d3d/r_rendercmds.cpp	360 code	0.9	its result decides CG_FreeClientCorpse at the end of SCR_UpdateFrame
+iw6mp64_MSStore_ship	1402CC920	function	?CG_FreeClientCorpse@@YAXW4LocalClientNum_t@@@Z	CG_FreeClientCorpse	cgame_mp/cg_ents_mp.cpp	360 code	0.9	called when the skinned cache is nearly full
+iw6mp64_MSStore_ship	1406A4E20	function	?SND_InitFXSounds@@YAXXZ	SND_InitFXSounds	sound/snd.cpp	360 code	0.8	the call after g_inFrontEnd is set in SCR_UpdateFrame; clears a counter
+iw6mp64_MSStore_ship	1442BE148	data	?scr_initialized@@3HA	scr_initialized	client_mp/cl_scrn_mp.cpp	360 code	0.95	tested by SCR_UpdateScreen with Com_ErrorEntered
+iw6mp64_MSStore_ship	1442BE14C	data	?updateScreenCalled@@3_NA	updateScreenCalled	client_mp/cl_scrn_mp.cpp	360 code	0.95	SCR_UpdateScreen's reentry flag
+iw6mp64_MSStore_ship	1442BE154	data	iw6s@client_mp/cl_scrn_mp.cpp@@s_lastUpdateScreenTime	s_lastUpdateScreenTime	client_mp/cl_scrn_mp.cpp	code	0.8	when the screen was last updated below CA_ACTIVE (name from Black Ops 2's Store build)
+iw6mp64_MSStore_ship	1444B9898	data	?g_inFrontEnd@@3_NA	g_inFrontEnd	database/db_registry.cpp	360 code	0.9	set to "disconnected" at the start of every frame
+iw6mp64_MSStore_ship	14030FB30	function	?Field_AdjustScroll@@YAXPEBUScreenPlacement@@PEAUfield_t@@@Z	Field_AdjustScroll	client/cl_keys.cpp	360 code	0.95	the 360 client's Field_AdjustScroll: the tests of R_TextWidth from the scroll position and the cursor
+iw6mp64_MSStore_ship	14030FF90	function	?Field_Draw@@YAXW4LocalClientNum_t@@PEAUfield_t@@HHHH@Z	Field_Draw	client/cl_keys.cpp	360 code	0.95	the 360 client's Field_Draw with Field_DrawTextOverride inlined
+iw6mp64_MSStore_ship	1403101A0	function	?Field_KeyDownEvent@@YA_NW4LocalClientNum_t@@PEBUScreenPlacement@@PEAUfield_t@@H@Z	Field_KeyDownEvent	client/cl_keys.cpp	360 code	0.95	the 360 client's: Insert, Delete, the arrows, Home, End, Ctrl+A, Ctrl+E
+iw6mp64_MSStore_ship	140310420	function	?Field_Paste@@YA_NW4LocalClientNum_t@@PEBUScreenPlacement@@PEAUfield_t@@@Z	Field_Paste	client/cl_keys.cpp	360 code	0.95	types the clipboard's text into a field; Field_CharEvent is inlined
+iw6mp64_MSStore_ship	14054DAD0	function	?Sys_GetClipboardData@@YAPEADXZ	Sys_GetClipboardData	win32/win_main.cpp	code	0.95	OpenClipboard, GetClipboardData(CF_TEXT), a copy cut at the first line end
+iw6mp64_MSStore_ship	140344AE0	function	?ScrPlace_HiResGetScaleX@@YAMXZ	ScrPlace_HiResGetScaleX	client/screen_placement.cpp	360 code	0.95	the first scale Field_AdjustScroll and Field_Draw ask for (applied to x)
+iw6mp64_MSStore_ship	140344B00	function	?ScrPlace_HiResGetScaleY@@YAMXZ	ScrPlace_HiResGetScaleY	client/screen_placement.cpp	360 code	0.95	the second scale (applied to y). The matcher's R_IsHiDef is wrong
+iw6mp64_MSStore_ship	1403449E0	function	?ScrPlace_GetActivePlacement@@YAPEBUScreenPlacement@@W4LocalClientNum_t@@@Z	ScrPlace_GetActivePlacement	client/screen_placement.cpp	360 code	0.95	the placement Field_Draw draws with
+iw6mp64_MSStore_ship	140508670	function	?UI_GetFontHandle@@YAPEAUFont_s@@PEBUScreenPlacement@@HM@Z	UI_GetFontHandle	ui_mp/ui_main_mp.cpp	pdb-code	0.95	a font by number, or by the size it will be drawn at
+iw6mp64_MSStore_ship	140313BA0	function	?CL_DrawTextWithCursor@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMMQEBMHHD@Z	CL_DrawTextWithCursor	client_mp/cl_main_mp.cpp	360 code	0.95	CL_DrawText with a cursor's position and letter
+iw6mp64_MSStore_ship	140313870	function	?CL_DrawText@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMMQEBMH@Z	CL_DrawText	client_mp/cl_main_mp.cpp	360 code	0.95	places a text, then R_AddCmdDrawText
+iw6mp64_MSStore_ship	140313930	function	?CL_DrawTextPhysical@@YAXPEBDHPEAUFont_s@@MMMMQEBMH@Z	CL_DrawTextPhysical	client_mp/cl_main_mp.cpp	360 code	0.95	R_AddCmdDrawText with no rotation
+iw6mp64_MSStore_ship	140344130	function	?ScrPlace_ApplyRect@@YAXPEBUScreenPlacement@@PEAM111HH@Z	ScrPlace_ApplyRect	client/screen_placement.cpp	360 code	0.95	moves and scales x, y, w and h by the two alignments
+iw6mp64_MSStore_ship	1404F1540	function	?SEH_DecodeLetter@@YAIPEBDPEAH@Z	SEH_DecodeLetter	stringed/stringed_hooks.cpp	pdb-code	0.95	GetGlyphFromUTF8, 0 and one byte for what isn't UTF-8
+iw6mp64_MSStore_ship	1404F1E70	function	?SEH_ReadCharFromString@@YAIPEAPEBD@Z	SEH_ReadCharFromString	stringed/stringed_hooks.cpp	pdb-code	0.95	the same, moving the text pointer
+iw6mp64_MSStore_ship	1404F1DD0	function	?SEH_PrintStrlen@@YAHPEBD@Z	SEH_PrintStrlen	stringed/stringed_hooks.cpp	pdb-code	0.95	counts letters without color codes and line ends
+iw6mp64_MSStore_ship	140629740	function	?GetGlyphFromUTF8@@YAHPEBEPEAH@Z	GetGlyphFromUTF8	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	140629B40	function	?R_FontGetRandomLetter@@YAIH@Z	R_FontGetRandomLetter	gfx_d3d/r_font.cpp	pdb-code	0.95	the string of 62 letters and digits
+iw6mp64_MSStore_ship	140629B80	function	?R_GetCharacterGlyph@@YAPEBUGlyph@@PEAUFont_s@@I@Z	R_GetCharacterGlyph	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	140629C20	function	?R_IsSpace@@YA_NI@Z	R_IsSpace	gfx_d3d/r_font.cpp	360 code	0.9	tab, line ends, space, 0xA0 and 0x2000 to 0x200B
+iw6mp64_MSStore_ship	140629C50	function	?R_NormalizedTextScale@@YAMPEAUFont_s@@M@Z	R_NormalizedTextScale	gfx_d3d/r_font.cpp	pdb-code	0.95	scale * 48 / pixelHeight
+iw6mp64_MSStore_ship	140629C70	function	?R_RegisterFont@@YAPEAUFont_s@@PEBDH@Z	R_RegisterFont	gfx_d3d/r_font.cpp	360 code	0.95	DB_FindXAssetHeader(ASSET_TYPE_FONT, name, imageTrack != 10)
+iw6mp64_MSStore_ship	140629C90	function	?R_TextHeight@@YAHPEAUFont_s@@@Z	R_TextHeight	gfx_d3d/r_font.cpp	pdb-code	0.95	pixelHeight
+iw6mp64_MSStore_ship	140629CA0	function	?R_TextLineBreakPosition@@YAPEBDPEBDHPEAUFont_s@@MPEAH@Z	R_TextLineBreakPosition	gfx_d3d/r_font.cpp	360 code	0.95	where a width runs out, and how many letters fit
+iw6mp64_MSStore_ship	140629DC0	function	?R_TextLineWrapPosition@@YAPEBDPEBDHHPEAUFont_s@@M@Z	R_TextLineWrapPosition	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	140629F50	function	?R_TextWidth@@YAHPEBDHPEAUFont_s@@@Z	R_TextWidth	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	14036C290	function	?DB_FindXAssetHeader@@YA?ATXAssetHeader@@W4XAssetType@@PEBDH@Z	DB_FindXAssetHeader	database/db_registry.cpp	callee	0.95	called by every R_Register* with a type and a name
+iw6mp64_MSStore_ship	1442B5678	data	?cl_textChatEnabled@@3PEBUdvar_t@@EB	cl_textChatEnabled	client_mp/cl_main_mp.cpp	registration	0.8	the bool Message_Key and the chat line's drawing test
+iw6mp64_MSStore_ship	1408728D0	data	?colorWhite@@3QBMB	colorWhite	universal/q_shared.cpp	structure	0.95	four 1.0: the color of the text fields' text
