@@ -114,6 +114,15 @@ ENHANCED = {
     0x14056B640: 'deflateInit2_',
     0x14056B220: 'deflate',
     0x14056B570: 'deflateEnd',
+    # P0064: FLAC 1.5.0 for streamed sounds. All of them or none: a decoder belongs to the library that made it.
+    0x1406CADC0: 'FLAC__stream_decoder_new',
+    0x1406CA750: 'FLAC__stream_decoder_delete',
+    0x1406CAA70: 'FLAC__stream_decoder_init_stream',
+    0x1406CB340: 'FLAC__stream_decoder_set_metadata_respond',
+    0x1406CB160: 'FLAC__stream_decoder_process_until_end_of_metadata',
+    0x1406CB090: 'FLAC__stream_decoder_process_single',
+    0x1406CA9F0: 'FLAC__stream_decoder_get_decode_position',
+    0x1406CB1F0: 'FLAC__stream_decoder_reset',
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

@@ -89,4 +89,14 @@ ENHANCED = [
          units=["adler32.c", "crc32.c", "deflate.c", "inffast.c", "inflate.c", "inftrees.c", "trees.c", "zutil.c"],
          includes=["zlib-1.4"], flags=["-DZ_PREFIX", "-DNO_GZIP", "-DZ_SOLO"],
          note="replaces both of the game's copies of zlib 1.1.4 (enhanced/zlib/)"),
+    dict(name="flac (enhanced)", version="1.5.0", dir="flac-1.5.0", license="BSD-3-Clause",
+         url="https://github.com/xiph/flac", commit="1507800de4b70e21be71f38caa0d9079d0bc6e45",
+         files=["AUTHORS", "CHANGELOG.md", "COPYING.Xiph", "README.md", "include/FLAC", "include/share/alloc.h",
+                "include/share/endswap.h", "src/libFLAC/*.c", "src/libFLAC/include", "src/libFLAC/deduplication",
+                ":!*_intrin_*", ":!src/libFLAC/metadata_*", ":!src/libFLAC/ogg_*", ":!src/libFLAC/stream_encoder*",
+                ":!include/FLAC/Makefile.am"],
+         units=["../config/flac-1.5.0/stream_decoder_iw6.c"] +
+               [f"src/libFLAC/{n}.c" for n in ("bitmath", "bitreader", "cpu", "crc", "fixed", "format", "lpc", "md5", "memory")],
+         includes=["config/flac-1.5.0", "flac-1.5.0/include", "flac-1.5.0/src/libFLAC/include"], flags=["-DHAVE_CONFIG_H"],
+         note="streamed sounds, decoding only (enhanced/sound/flac_decoder.cpp)"),
 ]

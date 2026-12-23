@@ -1636,6 +1636,7 @@
 {"path": "WebM_atvi_opt/vpx/vpx_scale/generic/yv12config.c", "subsystem": "WebM_atvi_opt"}
 {"path": "WebM_atvi_opt/vpx/vpx_scale/generic/yv12extend.c", "subsystem": "WebM_atvi_opt"}
 {"path": "_external/crt/tlsdyn.cpp", "subsystem": "_external"}
+{"path": "_external/flac-1.2.1/src/libFLAC/stream_decoder.c", "subsystem": "_external"}
 {"path": "_external/gdk/xgameruntime.lib", "subsystem": "_external"}
 {"path": "_external/trees/iw6/code_source/DemonWare/bdplatform/bdplatformsocket/bdplatformsocket-xboxone.cpp", "subsystem": "_external"}
 {"path": "_external/trees/iw6/code_source/DemonWare/bdplatform/bdplatformsocket/bdplatformstreamsocket-xboxone.cpp", "subsystem": "_external"}

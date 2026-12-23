@@ -90,6 +90,7 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 | Library | Original | Enhanced | Patch |
 |---|---|---|---|
 | [zlib](../external/zlib-1.4), both copies | 1.1.4 | 1.4 | P0063 |
+| [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0064 |
 
 **zlib (P0063).** The game only calls `inflateInit_`, `inflateInit2_`, `inflate`, `inflateEnd`, `deflateInit_`, `deflate`
 and `deflateEnd` and never looks into the state, so `enhanced/zlib/` and `enhanced/db_zlib/` replace the three functions
@@ -97,9 +98,13 @@ under each and nothing else. Two real signed zones (`mp_prisonbreak_load.ff`, `c
 game's own loader with either zlib to the same blocks, assets and strings, byte for byte. minizip's `unzip.c` is the
 game's own changed copy and stays; what it unpacks goes through zlib 1.4.
 
+**FLAC (P0064).** The game calls nine of the stream decoder's functions, from a header reader and the code that fills the
+64 sound streams, and `enhanced/sound/flac_decoder.cpp` replaces eight; the ninth, which reads the state, still fits.
+`external/config/flac-1.5.0/` holds the options, a stand-in for `share/compat.h` without the Windows file headers, and
+`stream_decoder_iw6.c`, which compiles upstream's decoder and turns off its filling in of missing frames.
+
 What the others need:
 
-- **FLAC** 1.2.1 -> 1.5.0 (decoder): the stream decoder's functions are called directly, as in Black Ops II (its P0104).
 - **LibTomCrypt / LibTomMath** 1.17 / 0.41 -> 1.18.2 / 1.3.0: RSA signature checks of fastfiles, and DemonWare's key
   exchange, which the enhanced build doesn't use online.
 - **stb_image** -> libjpeg-turbo or a current stb_image: one caller (140514F40), for downloaded pictures.
