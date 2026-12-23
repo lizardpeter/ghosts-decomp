@@ -397,7 +397,7 @@ own Direct3D 11 with Mesa's software OpenGL. It is a reference for testing only,
 the first time, while its shaders compile. (It can't run the subdivision compute shaders, "Indexable temporary
 registers not supported", and one tessellated program doesn't link, so subdivided surfaces have no reference.) Both
 builds were stopped at the same places with the camera and the scene time held (a test-only patch of the running
-process), and compared pixel by pixel: the load screen, the team and loadout menus over the blurred game, the spawn
+process), and compared pixel by pixel: the load screen, the team menu over the blurred game, the spawn
 view with the HUD, and four free views in Prison Break. What moves by itself (wind, clouds, flags, particles) was told
 apart by capturing 14 frames and asking whether the reference pixel lies outside their range.
 
@@ -415,7 +415,9 @@ The Khronos layer loads for the Wine process with `VK_INSTANCE_LAYERS=VK_LAYER_K
 Wine's Vulkan calls the Linux loader). It found what lavapipe forgives and a GPU may not: two device features the
 converted shaders need left off (demote to helper invocation, shader draw parameters), sRGB views of storage images,
 a depth copy made as a colour image, and an unbound cube, 3D or integer texture slot given a 2D float image (now a
-null descriptor). `tests/vulkan/run.py` runs with synchronization validation too, which found the swap chain image's
+null descriptor). With those fixed, start-up, the menu and the whole map load give no error. Drawing the map under
+the layer is **not checked**: the game with the layer needs more than the 8 GB test machine has and is killed as the
+map appears. `tests/vulkan/run.py` runs with synchronization validation too, which found the swap chain image's
 first and last layout transitions unordered against the acquire and the present.
 
 ### Outside the renderer
