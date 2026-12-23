@@ -67,9 +67,12 @@ VkImageView GfxVkImage_CreateView(GfxVkImage *image, VkImageViewType type, u32 f
 
 VkImageView GfxVkImage_CreateViewEx(GfxVkImage *image, VkImageViewType type, VkFormat format,
 	VkImageAspectFlags aspect, VkComponentMapping swizzle, u32 firstMip, u32 mipCount, u32 firstLayer,
-	u32 layerCount)
+	u32 layerCount, VkImageUsageFlags usage)
 {
+	VkImageViewUsageCreateInfo usageInfo = {VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO};
+	usageInfo.usage = usage;
 	VkImageViewCreateInfo info = {VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
+	info.pNext = usage ? &usageInfo : nullptr;
 	info.image = image->image;
 	info.viewType = type;
 	info.format = format;
@@ -203,8 +206,8 @@ VkImageLayout GfxVkImage_ReadLayout(const GfxVkImage *image)
 {
 	if (IsAttachment(image))
 		return VK_IMAGE_LAYOUT_GENERAL;
-	return image->aspect & VK_IMAGE_ASPECT_DEPTH_BIT ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL
-		: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	// a depth image too: the depth-stencil read-only layout is for images that can be depth targets
+	return VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
 }
 
 VkImageLayout GfxVkImage_AttachmentLayout(const GfxVkImage *image)

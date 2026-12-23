@@ -105,10 +105,12 @@ bool GfxVkImage_Create(GfxVkImage *image, const GfxVkImageParms *parms);
 void GfxVkImage_Destroy(GfxVkImage *image);          // deferred likewise
 VkImageView GfxVkImage_CreateView(GfxVkImage *image, VkImageViewType type, u32 firstMip, u32 mipCount,
 	u32 firstLayer, u32 layerCount);
-// A view in another format of a mutable-format image, of some aspects, with a component mapping.
+// A view in another format of a mutable-format image, of some aspects, with a component mapping, for some of the image's
+// usages (0: all of them, which the view's format must then support: an sRGB view of an image that is also a storage
+// image can't be one itself).
 VkImageView GfxVkImage_CreateViewEx(GfxVkImage *image, VkImageViewType type, VkFormat format,
 	VkImageAspectFlags aspect, VkComponentMapping swizzle, u32 firstMip, u32 mipCount, u32 firstLayer,
-	u32 layerCount);
+	u32 layerCount, VkImageUsageFlags usage = 0);
 // Moves the image to `layout` for the next commands, waiting for what was recorded before. The barrier is also
 // recorded without a layout change when the last use wrote it or this one writes after a read.
 void GfxVkImage_Access(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout layout, bool write);

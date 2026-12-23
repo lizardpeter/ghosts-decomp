@@ -557,7 +557,11 @@ GfxVkTextureObject *GfxVkTextureObject_Create(const GfxVkTextureDesc *desc, cons
 		texture->desc.arraySize = 1;
 	desc = &texture->desc;
 	const bool depthStencil = (desc->bind & GFXVK_BIND_DEPTH_STENCIL) != 0;
-	texture->format = GfxVkFormat_Image(desc->format, depthStencil);
+	// R32G8X24 and R24G8 only have depth and stencil views: a texture of theirs is a depth image even when it is never a
+	// depth target itself (a copy of the depth buffer that shaders read)
+	const bool depthFamily = info->typeless && info->depthFormat != VK_FORMAT_UNDEFINED
+		&& (info->depthFormat == VK_FORMAT_D32_SFLOAT_S8_UINT || info->depthFormat == VK_FORMAT_D24_UNORM_S8_UINT);
+	texture->format = GfxVkFormat_Image(desc->format, depthStencil || depthFamily);
 	bool ok = true;
 	if (desc->usage == GFXVK_USAGE_STAGING || desc->usage == GFXVK_USAGE_DYNAMIC)
 		ok = CreateCpuCopy(texture);
@@ -583,7 +587,7 @@ GfxVkTextureObject *GfxVkTextureObject_Create(const GfxVkTextureDesc *desc, cons
 		if (desc->bind & GFXVK_BIND_UNORDERED_ACCESS)
 			parms.usage |= VK_IMAGE_USAGE_STORAGE_BIT;
 		// a depth image's views are its own format with an aspect, not another format
-		if (depthStencil || GfxVkFormat_Info(desc->format)->kind == GFXVK_FORMAT_DEPTH)
+		if (depthStencil || depthFamily || GfxVkFormat_Info(desc->format)->kind == GFXVK_FORMAT_DEPTH)
 			parms.mutableFormat = false;
 		ok = GfxVkImage_Create(&texture->image, &parms);
 		if (ok && initialData)
@@ -754,8 +758,12 @@ GfxVkViewObject *GfxVkViewObject_CreateForTexture(GfxVkViewKind kind, GfxVkTextu
 		: VkComponentMapping{VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_IDENTITY,
 			VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_IDENTITY};
 	const u32 viewMips = kind == GFXVK_VIEW_SHADER_RESOURCE ? desc.mipCount : 1;
+	const VkImageUsageFlags usage = kind == GFXVK_VIEW_SHADER_RESOURCE ? VK_IMAGE_USAGE_SAMPLED_BIT
+		: kind == GFXVK_VIEW_UNORDERED_ACCESS ? VK_IMAGE_USAGE_STORAGE_BIT
+		: kind == GFXVK_VIEW_DEPTH_STENCIL ? VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
+		: VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
 	view->view = GfxVkImage_CreateViewEx(image, type, format, aspect, swizzle, desc.firstMip, viewMips,
-		desc.firstSlice, desc.sliceCount);
+		desc.firstSlice, desc.sliceCount, usage);
 	view->target.image = image;
 	view->target.view = view->view;
 	view->target.mip = desc.firstMip;

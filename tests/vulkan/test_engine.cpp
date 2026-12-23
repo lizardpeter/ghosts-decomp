@@ -1280,9 +1280,63 @@ static int Targets()
 	VkSetShaderResources(immediate, GFXVK_PS, 0, 1, &noTexture);
 	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
 	check(target, 255, 0, 0, 255, "an unbound cube texture");
+
+	// SV_InstanceID counts from 0 whatever the first instance, and a discarded pixel is not drawn
+	void *instanceShader = nullptr, *discardShader = nullptr;
+	CHECK(VkCreateShader(GFXVK_VS, instanceVertexShader, sizeof(instanceVertexShader), &instanceShader) >= 0
+		&& VkCreateShader(GFXVK_PS, discardPixelShader, sizeof(discardPixelShader), &discardShader) >= 0, "shaders");
+	Constants(immediate, &scene, 1, 0);
+	Bind(immediate, &scene, false);
+	GfxVkCmd_SetShader(VkImmediateList(), GFXVK_VS, VkShaderOf(instanceShader));
+	GfxVkCmd_SetShader(VkImmediateList(), GFXVK_PS, VkShaderOf(discardShader));
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 5);
+	check(target, 0, 255, 255, 255, "instance 0 of a draw from instance 5");
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), black);
+	Constants(immediate, &scene, 1, 1);
+	GfxVkCmd_Draw(VkList(immediate), 3, 2, 0, 0);
+	check(target, 0, 0, 0, 0, "a discarded draw");
+
+	// a typeless texture with an unordered access view and an sRGB view of it
+	enum { BIND_UNORDERED_ACCESS = 0x80, FORMAT_R32G8X24_TYPELESS = 19, FORMAT_D32_FLOAT_S8X24_UINT = 20,
+		FORMAT_R32_FLOAT_X8X24_TYPELESS = 21, SRV_DIMENSION_TEXTURE2D = 4 };
+	void *storage = nullptr;
+	t.BindFlags = BIND_RENDER_TARGET | BIND_SHADER_RESOURCE | BIND_UNORDERED_ACCESS;
+	CHECK(VkCreateTexture2D(&t, nullptr, &storage) >= 0, "a typeless storage texture");
+	D3D11_SHADER_RESOURCE_VIEW_DESC sv = {};
+	sv.Format = (DXGI_FORMAT)(FORMAT_R8G8B8A8_UNORM + 1);
+	sv.ViewDimension = SRV_DIMENSION_TEXTURE2D;
+	sv.raw[1] = 1;
+	ID3D11ShaderResourceView *srgbRead = nullptr;
+	CHECK(VkCreateShaderResourceView(storage, &sv, &srgbRead) >= 0, "its sRGB view");
+
+	// a depth buffer copied into a texture that is never a depth target, and read there
+	void *depthSource = nullptr, *depthCopy = nullptr;
+	t.Format = (DXGI_FORMAT)FORMAT_R32G8X24_TYPELESS;
+	t.BindFlags = BIND_DEPTH_STENCIL;
+	CHECK(VkCreateTexture2D(&t, nullptr, &depthSource) >= 0, "a depth buffer");
+	t.BindFlags = BIND_SHADER_RESOURCE;
+	CHECK(VkCreateTexture2D(&t, nullptr, &depthCopy) >= 0, "its copy");
+	D3D11_DEPTH_STENCIL_VIEW_DESC dv = {};
+	dv.Format = (DXGI_FORMAT)FORMAT_D32_FLOAT_S8X24_UINT;
+	dv.ViewDimension = DSV_DIMENSION_TEXTURE2D;
+	ID3D11DepthStencilView *depthView = nullptr;
+	CHECK(VkCreateDepthStencilView(depthSource, &dv, &depthView) >= 0, "its view");
+	sv.Format = (DXGI_FORMAT)FORMAT_R32_FLOAT_X8X24_TYPELESS;
+	ID3D11ShaderResourceView *depthRead = nullptr;
+	CHECK(VkCreateShaderResourceView(depthCopy, &sv, &depthRead) >= 0, "the copy's view");
+	GfxVkCmd_ClearDepthStencil(VkImmediateList(), VkViewOf(depthView), 3, 0.25f, 7);
+	GfxVkCmd_CopyResource(VkImmediateList(), VkResource(depthCopy), VkResource(depthSource));
+	Constants(immediate, &scene, 0, 0);
+	Bind(immediate, &scene, false);
+	VkSetShaderResources(immediate, GFXVK_PS, 0, 1, &depthRead);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	check(target, 64, 0, 0, 255, "a copied depth buffer read");
 	Bind(immediate, &scene, false);
 
 	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	void *made[] = {instanceShader, discardShader, srgbRead, storage, depthRead, depthView, depthCopy, depthSource};
+	for (void *object : made)
+		VkRelease(object);
 	VkRelease(cubeShader);
 	VkRelease(srgb);
 	VkRelease(typeless);
