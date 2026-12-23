@@ -100,3 +100,13 @@ extern "C" const char *Iw6DirectHomePath()
     }
     return result;
 }
+
+// P0062: FS_Startup (14052E070) adds "players2" to the search path under fs_basepath only, while the configs are written
+// to fs_homepath/players2 (Com_WriteConfiguration): with a folder of its own, a profile's settings and key bindings were
+// saved and never read back. This takes the place of its call FS_AddGameDirectory(fs_homepath, "main"), made only when
+// the two paths differ. The search path grows at its head, so the profile's folder is searched before the installation's.
+extern "C" void Iw6DirectAddHomeDirectory(const char *home, const char *dir)
+{
+    ((void (*)(const char *, const char *, int, int))0x14052BEB0)(home, "players2", 0, 0); // FS_AddSearchPath
+    ((void (*)(const char *, const char *))0x14052C1A0)(home, dir);                         // FS_AddGameDirectory
+}

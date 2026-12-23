@@ -824,9 +824,32 @@ bool R_CreateForInitOrReset(int reset)
 	return true;
 }
 
+// The monitor a fullscreen window covers: r_monitor's, as R_ChooseAdapter picks it, else the primary one
+static bool R_FullscreenRect(RECT *rc)
+{
+	GfxMonitorByIndex enumData;
+	MONITORINFO mi = {};
+
+	enumData.index = r_monitor->current.integer;
+	enumData.monitor = nullptr;
+	EnumDisplayMonitors(nullptr, nullptr, R_MonitorEnumCallback, (LPARAM)&enumData);
+	if (!enumData.monitor)
+	{
+		const POINT origin = {0, 0};
+		enumData.monitor = MonitorFromPoint(origin, MONITOR_DEFAULTTONEAREST);
+	}
+	mi.cbSize = sizeof(mi);
+	if (!enumData.monitor || !GetMonitorInfoA(enumData.monitor, &mi))
+		return false;
+	*rc = mi.rcMonitor;
+	return true;
+}
+
 // Store 14062F930 (lineage: Black Ops' R_CreateGameWindow, r_init.cpp:2272, with R_CreateWindow, R_InitHardware and
 // R_StoreWindowSettings inlined): the game window, the device, the renderer's resources, then shows the window.
-// The window is created windowed (a borderless popup, or a captioned window); fullscreen is the swap chain's state.
+// The window is created windowed (a borderless popup, or a captioned window). Vulkan: fullscreen, which the original
+// leaves to the Direct3D swap chain, is a borderless window over the whole monitor r_monitor names; the present scales
+// the picture from the chosen resolution to it.
 bool R_CreateGameWindow(GfxWindowParms *wndParms)
 {
 	unsigned int style;
@@ -834,11 +857,22 @@ bool R_CreateGameWindow(GfxWindowParms *wndParms)
 	HINSTANCE hinst;
 	unsigned int threadIndex;
 
-	style = wndParms->displayMode == GFX_DISPLAY_MODE_WINDOWED_NO_BORDER ? 0x96000000 : 0x00C80000;
+	style = wndParms->displayMode != GFX_DISPLAY_MODE_WINDOWED ? 0x96000000 : 0x00C80000;
 	rc.left = 0;
 	rc.top = 0;
 	rc.right = wndParms->displayWidth;
 	rc.bottom = wndParms->displayHeight;
+	if (wndParms->displayMode == GFX_DISPLAY_MODE_FULLSCREEN && R_FullscreenRect(&rc))
+	{
+		wndParms->x = rc.left;
+		wndParms->y = rc.top;
+		rc.right -= rc.left;
+		rc.bottom -= rc.top;
+		rc.left = 0;
+		rc.top = 0;
+	}
+	const int clientWidth = rc.right;
+	const int clientHeight = rc.bottom;
 	AdjustWindowRectEx(&rc, style, 0, 0);
 	hinst = GetModuleHandleA(nullptr);
 	wndParms->hwnd = CreateWindowExA(0, "IW6", "Call of Duty Ghosts Multiplayer", style, wndParms->x, wndParms->y,
@@ -854,8 +888,9 @@ bool R_CreateGameWindow(GfxWindowParms *wndParms)
 	vidConfig.displayHeight = wndParms->displayHeight;
 	vidConfig.omitRTFlags = wndParms->omitRTFlags;
 	vidConfig.letterbox4x3 = wndParms->letterbox4x3;
-	vidConfig.monitorWidth = wndParms->displayWidth;
-	vidConfig.monitorHeight = wndParms->displayHeight;
+	// the window's size: the mouse code scales the cursor from it to displayWidth x displayHeight
+	vidConfig.monitorWidth = clientWidth;
+	vidConfig.monitorHeight = clientHeight;
 	vidConfig.displayFrequency[0] = wndParms->hz.Numerator;
 	vidConfig.displayFrequency[1] = wndParms->hz.Denominator;
 	vidConfig.displayMode = wndParms->displayMode;

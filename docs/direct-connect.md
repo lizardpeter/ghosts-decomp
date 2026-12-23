@@ -75,11 +75,16 @@ starts the game, loads the map and reaches the team menu, then the class menu wi
 match with the class's weapon in hand. Seen in the real game under Wine with the Vulkan build; not yet on Windows.
 So were stats saved by one run (`statsReset` in the menu) and read back by the next. Not seen yet: stats changed by
 playing a match to its end, or a class edited in the menu, being saved.
-Three things stopped it:
+Four things stopped it, or spoiled it:
 
 - **The map's zones weren't loaded** (P0060). SV_StartMap's third argument is `mapIsPreloaded`, and `direct_host`
   passed true. SV_SpawnServer (1404C2640) then skips every load. True is for a party's start, whose clients have
   loaded the map already.
+- **A profile's settings were never read back** (P0062). The engine writes `config_mp.cfg` and `keys_mp.cfg` to
+  `fs_homepath/players2`, but FS_Startup (14052E070) searches `players2` under `fs_basepath` only, so once the profile
+  had a folder of its own every launch started from the defaults. The package sends FS_Startup's one call for
+  `fs_homepath` (14052E6AE) through `Iw6DirectAddHomeDirectory`, which adds its `players2` as well. In the game: a
+  changed sensitivity, display mode and key binding survive a start.
 - **The engine waited for ever for the player's stats** (P0061, B0120). They are two Demonware user files, `mpdata`
   (mp/playerdata.def, 0x93FC bytes at 146A55AB4) and `mpdataex` (mp/playerdata_ex.def, 0x2414 bytes at 146A682C0),
   each a CRC-32 followed by the data compressed. CL_MapLoading calls 14044EF90, which doesn't return until the flags

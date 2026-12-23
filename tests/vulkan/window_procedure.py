@@ -6,8 +6,7 @@ modelled).
     python3 tests/vulkan/window_procedure.py
 
 What must hold: WM_USER (which RB_SwapBuffers posts after an activation) tells the input code whether the window has
-the focus, releases the held keys, and in fullscreen restores or minimizes the window; it reaches no Direct3D swap
-chain; every other message goes to the original window procedure unchanged.
+the focus, releases the held keys and leaves the window where it is; it reaches no Direct3D swap chain; every other message goes to the original window procedure unchanged.
 """
 import importlib.util
 import struct
@@ -103,10 +102,11 @@ def test_lost_focus_deactivates_it(env):
     assert "Key_ClearStates" in names(calls)
 
 
-def test_fullscreen_restores_and_minimizes(env):
-    for focus, command in ((WINDOW, 9), (OTHER, 6)):
-        _, calls, _ = message(env, WM_USER, focus=focus, mode=0)
-        assert [c[1] for c in calls if c[0] == "ShowWindow"] == [(WINDOW, command)], calls
+def test_the_window_stays_where_it_is(env):
+    for focus in (WINDOW, OTHER):
+        for mode in (0, 1, 2):
+            _, calls, _ = message(env, WM_USER, focus=focus, mode=mode)
+            assert "ShowWindow" not in names(calls), calls
 
 
 def test_minimized_window(env):

@@ -291,6 +291,30 @@ def check_home_path(g):
     assert home(b'set fs_homepath ' + b'x' * 300) is None
 
 
+def check_home_search_path(g):
+    """The engine's FS_Startup, with the package's one changed call: a profile folder's players2 is searched, before the
+    installation's, and nothing else changes."""
+    def startup(home):
+        added = []
+        def setup(w):
+            for slot, value in ((0x149B041F0, home), (0x149B041F8, b'C:\\game'), (0x149B04200, b''), (0x149B04208, b''), (0x149B04218, b'')):
+                w.u64(slot, w.alloc(b'\0' * 16 + struct.pack('<Q', w.cstr(value))))
+            w.u32(0x1499D25E8, 0)
+        def directory(mu):
+            added.append((g.text(mu, UC_X86_REG_RCX), g.text(mu, UC_X86_REG_RDX)))
+        g.call(0x14052E070, [b'main\0'], setup=setup,
+               fakes={0x14052D850: lambda mu: 0, 0x1404649C0: lambda mu: 0, 0x14053C370: lambda mu: 0,
+                      0x140546CC0: lambda mu: g.ret(mu, mu.reg_read(UC_X86_REG_RDX)),  # va("%s_shared")
+                      0x14052BEB0: directory, 0x14052C1A0: directory})
+        return added
+    added = startup(b'D:\\one')
+    folder, game = (b'D:\\one', b'players2'), (b'C:\\game', b'players2')
+    assert added.count(folder) == 1 and (b'D:\\one', b'main') in added and game in added, added
+    assert added.index(folder) > max(i for i, a in enumerate(added) if a == game)  # added later: searched first
+    same = startup(b'C:\\game')
+    assert set(same) <= {a for a in added if a[0] == b'C:\\game'}, same
+
+
 def check_host_waits(g):
     commands = {}
     def register(mu):
@@ -326,7 +350,7 @@ def check_host_waits(g):
 def main():
     with tempfile.TemporaryDirectory() as directory:
         game = Game(directory)
-        for check in (check_stats, check_front_end, check_commands, check_home_path, check_host_waits):
+        for check in (check_stats, check_front_end, check_commands, check_home_path, check_home_search_path, check_host_waits):
             check(game)
             print('ok  ', check.__name__)
     print('PASS: local stats through the engine\'s completion functions; start-up commands; direct_host waits for both')

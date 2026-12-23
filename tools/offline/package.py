@@ -96,6 +96,10 @@ ENHANCED = {
 # empty string (140807245), which every command starts with. (va, original pointer, replacement pointer)
 # fs_homepath's default (3 bytes, then padding) is the command line's.
 STARTUP_COMMANDS = (0x1409991B0, 0x14085D550, 0x140807245)
+# P0062: single calls sent to a function of ours, which calls the original itself. {call: (original target, export)}
+CALLS = {
+    0x14052E6AE: (0x14052C1A0, 'Iw6DirectAddHomeDirectory'),  # FS_Startup: fs_homepath's players2 is searched too
+}
 
 
 
@@ -249,6 +253,14 @@ def transform(original, dll_bytes, mode='direct'):
             raise ValueError('unexpected start-up command table')
         struct.pack_into('<Q', data, offset, after)
         data_changes.append({'va': f'{va:09X}', 'before': f'{before:09X}', 'after': f'{after:09X}'})
+    calls = []
+    for va, (target, symbol) in sorted(CALLS.items()) if mode == 'direct' else ():
+        offset = pe.get_offset_from_rva(va - pe.OPTIONAL_HEADER.ImageBase)
+        if data[offset:offset+5] != b'\xe8' + struct.pack('<i', target - va - 5) or symbol not in exports:
+            raise ValueError('unexpected call for ' + symbol)
+        patch = b'\xe8' + struct.pack('<i', exports[symbol] - va - 5)
+        calls.append({'va': f'{va:09X}', 'symbol': symbol, 'export_va': f'{exports[symbol]:09X}', 'before': data[offset:offset+5].hex(), 'after': patch.hex()})
+        data[offset:offset+5] = patch
     raw_size = align(len(payload), pe.OPTIONAL_HEADER.FileAlignment)
     data.extend(b'\0' * (raw - len(data)))
     data.extend(payload + b'\0' * (raw_size - len(payload)))
@@ -267,7 +279,7 @@ def transform(original, dll_bytes, mode='direct'):
     manifest = {'format': 1, 'mode': mode, 'build': BUILD, 'original_sha256': expected,
                 'exe_name': 'iw6mp64_enhanced.exe' if mode == 'direct' else 'iw6mp64_offline.exe',
                 'exe_sha256': sha(data), 'dll_sha256': sha(dll_bytes),
-                'guards': changes, 'enhanced': enhanced, 'data': data_changes, 'imports': redirected,
+                'guards': changes, 'enhanced': enhanced, 'calls': calls, 'data': data_changes, 'imports': redirected,
                 'native_launch_verified': False, 'whole_process_egress_verified': False,
                 'game_join_verified': False,
                 'wire_protocol': {'tag':'IW6D','version':1,'authenticated_version':3,'remote_requires_key':True} if mode == 'direct' else None}
