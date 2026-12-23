@@ -39,6 +39,8 @@ jobs:
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced --vulkan
           python3 tools/renderer/stray_calls.py
+          python3 tools/renderer/package_vulkan.py --output .work/vulkan-check-package
+          python3 tools/trap_calls.py .work/vulkan-check-package/manifest.json
       - name: Differential tests
         if: steps.recon.outputs.any == '1'
         run: |
@@ -75,6 +77,7 @@ jobs:
           IW6_ORIGINALS=.work/originals python3 tests/direct/host.py
           IW6_ORIGINALS=.work/originals python3 tests/offline/vendor_tasks.py
           python3 tools/build_enhanced.py --skip-compile --original .work/originals/iw6mp64_MSStore_ship.exe --output .work/enhanced-check-package
+          python3 tools/trap_calls.py .work/enhanced-check-package/manifest.json
           python3 tools/offline/detachment_audit.py --exe .work/enhanced-check-package/iw6mp64_enhanced.exe --manifest .work/enhanced-check-package/manifest.json
       - name: Generated files are current
         run: |

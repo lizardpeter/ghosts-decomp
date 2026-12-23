@@ -33,6 +33,7 @@ Arxan and DRM are in neither build: they aren't game source.
 
     python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced   # -> build/iw6mp64_MSStore_ship/enhanced/
     python3 tests/enhanced/run.py
+    python3 tools/trap_calls.py <package>/manifest.json   # nothing the package installs may reach an unidentified symbol
 
 - The canonical Store enhanced DLL compiles `src/` and **all** `enhanced/` components together, including
 `enhanced/offline/` vendor-detachment boundaries and `enhanced/direct/` local identity, custom UDP,
