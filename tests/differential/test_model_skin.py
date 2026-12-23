@@ -3,7 +3,9 @@
 R_MultiplySkelMat: random matrices of any scale, bone-like ones, signed zeros and extremes; the fourth column of the
 result is the caller's. R_SkinXModelCmd: lists of hidden, rigid and skinned surfaces with shared and separate bones and
 random part bits. The vertex loop it ends in is a fake that logs its arguments and, of the bones in the part bits, the
-matrix and the dual quaternion (the others are whatever was on the stack)."""
+matrix and the dual quaternion (the others are whatever was on the stack). sub_14063FB50, the same for the GPU: its
+memory is handed out by the Store build's own functions and sometimes runs out; what is added to the list and what the
+hair library gets is logged with its contents."""
 import math
 import random
 import struct
@@ -12,13 +14,15 @@ from unicorn.x86_const import UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RCX, UC_X
 
 from harness import SCRATCH
 from syms import va
-from win32_display import CURRENT
+from win32_display import CURRENT, logged_fake
 
 STORE = "iw6mp64_MSStore_ship"
 SYMBOL = "?R_MultiplySkelMat@@YAXPEBUDObjSkelMat@@0PEAU1@@Z"
 SKIN_CMD = "?R_SkinXModelCmd@@YAXPEAX@Z"
 SKIN_SURFACE = "?R_SkinXSurfaceWeightDQB@@YAXPEBUGfxPackedVertex@@PEBUXSurface@@PEBUDObjSkelMat@@PEBUDObjSkelDQ@@PEAU1@@Z"
 COMMAND, SURFS, POSES, BASES, XSURFS = SCRATCH + 0x10000, SCRATCH + 0x11000, SCRATCH + 0x20000, SCRATCH + 0x30000, SCRATCH + 0x40000
+GPU_SKIN = "?sub_14063FB50@@YA_NPEAUGfxSkinBuffer@@PEAXHPEBUDObjAnimMat@@PEBHGG@Z"
+GPU_BUFFER, GPU_MEMORY, HAIR = SCRATCH + 0x50000, SCRATCH + 0x60000, SCRATCH + 0x80000
 DEVICE_LOST, CACHE = 0x7CC8, 0xB8  # in dx and gfxBuf
 
 
@@ -43,7 +47,7 @@ def bone(r):
     return struct.pack("<8f", *q, *(r.uniform(-4000, 4000) for _ in range(3)), weight)
 
 
-def skin_command(r, kinds=(-3, -4, -9, 0, 0x20, 0x4000, 0x123400)):
+def surface_list(r, kinds=(-3, -4, -9, 0, 0x20, 0x4000, 0x123400)):
     surfaces, count = bytearray(), r.randrange(7)
     first, counts = r.randrange(200), {}  # a model's surfaces share their first bone and how many there are
     for i in range(count):
@@ -59,8 +63,26 @@ def skin_command(r, kinds=(-3, -4, -9, 0, 0x20, 0x4000, 0x123400)):
         struct.pack_into("<i4xQBB", entry, 0, offset, BASES + 0x20 * r.randrange(64), first, bones)
         struct.pack_into("<Q", entry, 0x28, XSURFS + 0x100 * i)
         surfaces += entry
+    return bytes(surfaces), count
+
+
+def _bones(r):
     bits = struct.pack("<8I", *(r.getrandbits(32) | (r.getrandbits(32) if r.random() < 0.5 else 0) for _ in range(8)))
-    poses, bases = (b"".join(bone(r) for _ in range(n)) for n in (254, 320))
+    return bits, *(b"".join(bone(r) for _ in range(n)) for n in (254, 320))
+
+
+def _write(w, surfaces, count, poses, bases):
+    mu = w.m.mu
+    mu.mem_write(SURFS, surfaces or b"\0")
+    mu.mem_write(POSES, poses)
+    mu.mem_write(BASES, bases)
+    for i in range(count):
+        mu.mem_write(XSURFS + 0x100 * i + 0x18, struct.pack("<Q", 0x9000000 + i))
+
+
+def skin_command(r):
+    surfaces, count = surface_list(r)
+    bits, poses, bases = _bones(r)
     lost = r.random() < 0.03
 
     def used(bone_index):
@@ -84,16 +106,41 @@ def skin_command(r, kinds=(-3, -4, -9, 0, 0x20, 0x4000, 0x123400)):
 
     def setup(w):
         CURRENT["m"], CURRENT["surfaces"] = w.m, ranges
-        mu = w.m.mu
-        mu.mem_write(COMMAND, struct.pack("<QQ", SURFS, POSES) + bits + struct.pack("<H", count))
-        mu.mem_write(SURFS, bytes(surfaces) or b"\0")
-        mu.mem_write(POSES, poses)
-        mu.mem_write(BASES, bases)
-        for i in range(count):
-            w.m.mu.mem_write(XSURFS + 0x100 * i + 0x18, struct.pack("<Q", 0x9000000 + i))
+        _write(w, surfaces, count, poses, bases)
+        w.m.mu.mem_write(COMMAND, struct.pack("<QQ", SURFS, POSES) + bits + struct.pack("<H", count))
         w.write(va("dx") + DEVICE_LOST, bytes([lost]))
         w.u64(va("gfxBuf") + CACHE, 0x7000000000)
     return {"args": [COMMAND], "setup": setup, "fakes": {SKIN_SURFACE: skin_surface}}
+
+
+def skin_for_gpu(r):
+    surfaces, count = surface_list(r)
+    bits, poses, bases = _bones(r)
+    size, used, hair, full = r.choice([0x10000, 0x10000, 0x10000, 0x1000, 0x40]), r.randrange(0, 64, 4), r.choice([0, 1, 1]), r.random() < 0.05
+    wanted = r.choice([0, HAIR])
+
+    def add(mu):
+        buffer, which, surface = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF, mu.reg_read(UC_X86_REG_R8)
+        entry = bytes(mu.mem_read(surface, 0x18))
+        _, bones, n = struct.unpack("<QQi4x", entry)
+        CURRENT["m"].observed.append(("add", buffer, which, surface, entry, bytes(mu.mem_read(bones, 0x20 * n)) if n else b""))
+        return 0 if full else 1
+
+    def hair_bones(mu):
+        n = mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF
+        CURRENT["m"].observed.append(("hair", mu.reg_read(UC_X86_REG_RCX) & 0xFFFF, n, bytes(mu.mem_read(HAIR, 0x40 * 254))))
+
+    def setup(w):
+        CURRENT["m"] = w.m
+        _write(w, surfaces, count, poses, bases)
+        w.m.mu.mem_write(COMMAND, bits)
+        w.m.mu.mem_write(GPU_BUFFER, struct.pack("<QiiQ", GPU_MEMORY, size, used, GPU_BUFFER))
+        w.u64(va("frontEndDataOut"), GPU_BUFFER + 0x10 - 0x150C48)
+    entity = r.randrange(0x1000)
+    return {"args": [GPU_BUFFER, SURFS, len(surfaces), POSES, COMMAND, count, entity], "setup": setup, "fakes": {
+        "?sub_1401AAE60@@YAHXZ": lambda mu: hair, "?sub_1401AFA60@@YAPEAUDObjSkelMat@@G@Z": lambda mu: wanted,
+        "?sub_1401AF310@@YAXGH@Z": hair_bones, "?sub_1401ABF80@@YA_NPEAUGfxSkinBuffer@@HPEAUGfxSkinSurface@@@Z": add,
+        "?R_WarnOncePerFrame@@YAXW4GfxWarningType@@ZZ": logged_fake("used up", "i")}}
 
 
 def _inputs(make, n, seed):
@@ -104,4 +151,5 @@ def _inputs(make, n, seed):
 CASES = [
     {"symbol": SYMBOL, "build": STORE, "ret": "void", "inputs": _inputs(lambda r: {"args": [matrix(r) for _ in range(3)]}, 500, 1)},
     {"symbol": SKIN_CMD, "build": STORE, "ret": "void", "inputs": _inputs(skin_command, 150, 2)},
+    {"symbol": GPU_SKIN, "build": STORE, "ret": "char", "inputs": _inputs(skin_for_gpu, 200, 3)},
 ]

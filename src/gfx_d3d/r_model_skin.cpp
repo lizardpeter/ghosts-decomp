@@ -3,6 +3,7 @@
 
 #include "gfx_d3d/r_buffers.h"
 #include "gfx_d3d/r_dx.h"
+#include "gfx_d3d/r_rendercmds.h"
 
 // mat0 followed by mat1, three columns of it: out's fourth column is the caller's.
 // Its callers (R_SkinXModelCmd 1406408A0 and 14063FB50) were compiled knowing which registers this function leaves
@@ -146,4 +147,70 @@ void R_SkinXModelCmd(void *data)
 			                        (GfxPackedVertex *)&gfxBuf.skinnedCacheLockAddr[skinnedCachedOffset]);
 		}
 	}
+}
+
+// Store 14063FB50 (name unknown; the servers skin on the CPU only). The same list for the GPU: the dual quaternions go
+// into the frame's skinning memory and each surface into its list. Bones that aren't in the part bits are left as they
+// are. The hair library gets the matrices as well. Returns false when the memory is used up. The list's size is unused.
+bool sub_14063FB50(GfxSkinBuffer *buffer, void *modelSurfs, int, const DObjAnimMat *mat, const int *surfacePartBits,
+                   unsigned short surfCount, unsigned short gfxEntIndex)
+{
+	const unsigned char *surfPos = (const unsigned char *)modelSurfs;
+	unsigned int boneOffset = 0xFFFFFFFF, boneCount = 0;
+	DObjSkelDQ *skelDQ = nullptr;
+	DObjSkelMat inverseBase, pose, skelMat;
+
+	for (unsigned int surf = 0; surf < surfCount; ++surf)
+	{
+		const GfxModelSkinnedSurface *modelSurf = (const GfxModelSkinnedSurface *)surfPos;
+		if (modelSurf->base.skinnedCachedOffset == -3)
+		{
+			surfPos += 4;
+			continue;
+		}
+		if (boneOffset != modelSurf->base.modelBoneIndex || boneCount != modelSurf->base.modelBoneCount)
+		{
+			boneCount = modelSurf->base.modelBoneCount;
+			boneOffset = modelSurf->base.modelBoneIndex;
+			skelDQ = (DObjSkelDQ *)sub_1401AC080(buffer, boneCount * sizeof(DObjSkelDQ), 0x10);
+			if (!skelDQ)
+				return false;
+			DObjSkelMat *hairMats = sub_1401AAE60() ? sub_1401AFA60(gfxEntIndex) : nullptr;
+			for (unsigned int i = 0; i < boneCount; ++i)
+			{
+				const int bone = boneOffset + i;
+				if (!(surfacePartBits[bone >> 5] & (0x80000000 >> (bone & 0x1F))))
+					continue;
+				R_InverseSkelMat(&modelSurf->base.modelBasePoseMat[i], &inverseBase);
+				R_SkelMatFromAnimMat(&mat[bone], &pose);
+				R_MultiplySkelMat(&inverseBase, &pose, &skelMat);
+				skelMat.axis[0][3] = 0.0f;
+				skelMat.axis[1][3] = 0.0f;
+				skelMat.axis[2][3] = 0.0f;
+				skelMat.origin[3] = 1.0f;
+				R_SkelDQFromSkelMat(&skelMat, &skelDQ[i]);
+				if (hairMats)
+					hairMats[i] = skelMat;
+			}
+			if (sub_1401AAE60())
+				sub_1401AF310(gfxEntIndex, boneCount);
+		}
+		const int skinnedCachedOffset = modelSurf->base.skinnedCachedOffset;
+		if (skinnedCachedOffset <= -4)
+		{
+			surfPos += 0x38 + 0x20 * (unsigned long long)(unsigned int)(-3 - skinnedCachedOffset);
+			continue;
+		}
+		surfPos += 0x38;
+		GfxSkinSurface *surface = (GfxSkinSurface *)sub_1401AC040(FRONTEND_SKIN_BUFFER(frontEndDataOut), sizeof(GfxSkinSurface));
+		if (!surface)
+			return false;
+		surface->xsurf = modelSurf->xsurf;
+		surface->bones = skelDQ;
+		surface->boneCount = boneCount;
+		surface->skinnedCachedOffset = skinnedCachedOffset;
+		if (!sub_1401ABF80(buffer, 0, surface))
+			return false;
+	}
+	return true;
 }

@@ -1,4 +1,4 @@
-// gfx_d3d/r_model_skin.cpp (Store build), enhanced (P0096, P0097; B0180): CPU skinning's bone matrices with SSE.
+// gfx_d3d/r_model_skin.cpp (Store build), enhanced (P0096, P0097, P0098; B0180): CPU skinning's bone matrices with SSE.
 //
 // Once per bone per skinned model the original turns two quaternions into matrices, multiplies them and makes a dual
 // quaternion of the result, one component at a time. The components go through the same operations in the same order,
@@ -8,6 +8,7 @@
 #include "gfx_d3d/r_buffers.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_model_skin.h"
+#include "gfx_d3d/r_rendercmds.h"
 
 static __forceinline __m128 R_SkelMatRow(const float *row, __m128 axis0, __m128 axis1, __m128 axis2)
 {
@@ -24,7 +25,7 @@ static __forceinline void R_StoreSkelMatRow(float *out, __m128 row)
 }
 
 // Store 140640610 (P0096): 12 multiplications instead of 36. The fourth column stays the caller's, and so do all
-// general registers (see src/gfx_d3d/r_model_skin.cpp). The game's other skinning function, 14063FB50, calls this too.
+// general registers (see src/gfx_d3d/r_model_skin.cpp).
 void R_MultiplySkelMat(const DObjSkelMat *mat0, const DObjSkelMat *mat1, DObjSkelMat *out)
 {
 	__m128 axis0, axis1, axis2;
@@ -86,13 +87,15 @@ static __forceinline __m128 R_TransformRow(__m128 row, const __m128 *axis)
 	                  _mm_mul_ps(SHUFFLE(row, 2, 2, 2, 2), axis[2]));
 }
 
-// One bone: the inverse of the base pose, then the pose, as a matrix and as a dual quaternion
+// One bone: the inverse of the base pose, then the pose, as a matrix and as a dual quaternion. outDQ is only written:
+// for the GPU it may be memory that is slow to read.
 static __forceinline void R_SkinBone(const DObjAnimMat *base, const DObjAnimMat *pose, DObjSkelMat *outMat, DObjSkelDQ *outDQ)
 {
 	const __m128 xyz = _mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0));
 	const __m128 one = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
 	const __m128 signBits = _mm_set1_ps(-0.0f);
 	__m128 inverse[3], axis[3], origin, q, t, real;
+	float quat[4];
 	QuatTerms terms;
 
 	terms = R_QuatTerms(base);
@@ -110,9 +113,10 @@ static __forceinline void R_SkinBone(const DObjAnimMat *base, const DObjAnimMat 
 	t = _mm_or_ps(_mm_and_ps(t, xyz), one);
 	_mm_storeu_ps(outMat->origin, t);
 
-	Axis4ToQuat(outMat->axis, outDQ->dq[0]);
+	Axis4ToQuat(outMat->axis, quat);
 	// half of: t.x * (w, -z, y, x) + t.y * (z, w, -x, y) + t.z * (-y, x, w, z), the last one negative
-	real = _mm_loadu_ps(outDQ->dq[0]);
+	real = _mm_loadu_ps(quat);
+	_mm_storeu_ps(outDQ->dq[0], real);
 	q = _mm_mul_ps(SHUFFLE(t, 0, 0, 0, 0), _mm_xor_ps(SHUFFLE(real, 3, 2, 1, 0), _mm_setr_ps(0.0f, -0.0f, 0.0f, 0.0f)));
 	q = _mm_add_ps(q, _mm_mul_ps(SHUFFLE(t, 1, 1, 1, 1), _mm_xor_ps(SHUFFLE(real, 2, 3, 0, 1), _mm_setr_ps(0.0f, 0.0f, -0.0f, 0.0f))));
 	q = _mm_add_ps(q, _mm_mul_ps(SHUFFLE(t, 2, 2, 2, 2), _mm_xor_ps(SHUFFLE(real, 1, 0, 3, 2), _mm_setr_ps(-0.0f, 0.0f, 0.0f, 0.0f))));
@@ -156,4 +160,61 @@ void R_SkinXModelCmd(void *data)
 			R_SkinXSurfaceWeightDQB(modelSurf->xsurf->verts0.packedVerts0, modelSurf->xsurf, &skelMat[firstBone], &skelDQ[firstBone],
 			                        (GfxPackedVertex *)&gfxBuf.skinnedCacheLockAddr[skinnedCachedOffset]);
 	}
+}
+
+// Store 14063FB50 (P0098): the same for the GPU's skinning (src/gfx_d3d/r_model_skin.cpp)
+bool sub_14063FB50(GfxSkinBuffer *buffer, void *modelSurfs, int, const DObjAnimMat *mat, const int *surfacePartBits,
+                   unsigned short surfCount, unsigned short gfxEntIndex)
+{
+	const unsigned char *surfPos = (const unsigned char *)modelSurfs;
+	int firstBone = -1, boneCount = 0;
+	DObjSkelDQ *skelDQ = nullptr;
+	DObjSkelMat skelMat;
+
+	for (unsigned int surf = 0; surf < surfCount; ++surf)
+	{
+		const GfxModelSkinnedSurface *modelSurf = (const GfxModelSkinnedSurface *)surfPos;
+		const int skinnedCachedOffset = modelSurf->base.skinnedCachedOffset;
+		if (skinnedCachedOffset == -3)
+		{
+			surfPos += 4;
+			continue;
+		}
+		if (firstBone != modelSurf->base.modelBoneIndex || boneCount != modelSurf->base.modelBoneCount)
+		{
+			firstBone = modelSurf->base.modelBoneIndex;
+			boneCount = modelSurf->base.modelBoneCount;
+			skelDQ = (DObjSkelDQ *)sub_1401AC080(buffer, boneCount * (int)sizeof(DObjSkelDQ), 0x10);
+			if (!skelDQ)
+				return false;
+			DObjSkelMat *const hairMats = sub_1401AAE60() ? sub_1401AFA60(gfxEntIndex) : nullptr;
+			for (int i = 0; i < boneCount; ++i)
+			{
+				const int bone = firstBone + i;
+				if (!(surfacePartBits[bone >> 5] & (0x80000000 >> (bone & 0x1F))))
+					continue;
+				R_SkinBone(&modelSurf->base.modelBasePoseMat[i], &mat[bone], &skelMat, &skelDQ[i]);
+				if (hairMats)
+					hairMats[i] = skelMat;
+			}
+			if (sub_1401AAE60())
+				sub_1401AF310(gfxEntIndex, boneCount);
+		}
+		surfPos += 0x38;
+		if (skinnedCachedOffset <= -4)
+		{
+			surfPos += 0x20 * (unsigned long long)(unsigned int)(-3 - skinnedCachedOffset);
+			continue;
+		}
+		GfxSkinSurface *const surface = (GfxSkinSurface *)sub_1401AC040(FRONTEND_SKIN_BUFFER(frontEndDataOut), sizeof(GfxSkinSurface));
+		if (!surface)
+			return false;
+		surface->xsurf = modelSurf->xsurf;
+		surface->bones = skelDQ;
+		surface->boneCount = boneCount;
+		surface->skinnedCachedOffset = skinnedCachedOffset;
+		if (!sub_1401ABF80(buffer, 0, surface))
+			return false;
+	}
+	return true;
 }

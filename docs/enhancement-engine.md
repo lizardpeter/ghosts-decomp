@@ -53,15 +53,15 @@ P0163); that is the next step here.
 | BO2 | What it sped up | Ghosts' functions | State |
 |---|---|---|---|
 | P0054 | main thread polling while jobs run | R_ToggleSmpFrame | not needed: it runs queued jobs itself while it waits |
-| P0072, P0073 | skinning matrices from quaternions, and their product | R_SkinXModelCmd 1406408A0, R_MultiplySkelMat 140640610 | **P0096**, **P0097**: SSE, the same bits. 14063FB50, the other user of the product, still builds its matrices the old way |
+| P0072, P0073 | skinning matrices from quaternions, and their product | R_MultiplySkelMat 140640610, R_SkinXModelCmd 1406408A0 (skinning on the processor), 14063FB50 (the bones of models the GPU skins) | **P0096**, **P0097**, **P0098**: SSE, the same bits |
 | P0069 | model lighting samples | 140680790 | still to do; the function is rebuilt (src/gfx_d3d/r_model_lighting.cpp) |
 | P0070 | culling boxes against planes | not found yet | still to rebuild |
 | P0071 | static models drawn one by one | | not needed: Ghosts draws them in instanced arrays |
 | P0074 | traces through brushes | not found yet | still to rebuild |
 
 R_MultiplySkelMat's callers were compiled knowing which registers it uses: R_SkinXModelCmd goes on using r8 and r10
-after the call. Whatever replaces it must leave them alone, and `tests/enhanced/test_skin_matrix.py` checks that. In a
-native benchmark with freshly written matrices, as the caller has them, the gain was 3 to 4 ns of about 24 a bone.
+after the call. Whatever replaces it must leave them alone, and `tests/enhanced/test_skin_matrix.py` checks that. The
+product alone gained 3 to 4 ns of about 24 a bone in a native benchmark. The two whole functions were not timed.
 
 ## Voice
 
