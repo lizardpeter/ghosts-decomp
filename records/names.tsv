@@ -2820,3 +2820,33 @@ iw6mp64_MSStore_ship	1403094E0	function	?Con_CheckResize@@YAXXZ	Con_CheckResize	
 iw6mp64_MSStore_ship	143E909A0	data	iw6s@client/cl_console.cpp@@con	con	client/cl_console.cpp	360 code	0.9	the console's structure: Con_CheckResize writes +0x208 to +0x223
 iw6mp64_MSStore_ship	14064C1E0	function	?R_AddCmdProjectionSet2D@@YAXXZ	R_AddCmdProjectionSet2D	gfx_d3d/r_rendercmds.cpp	360 code	0.9	command 0x19, 8 bytes, the projection 0; SCR_DrawScreenField calls it where the 360's does
 iw6mp64_MSStore_ship	140437BB0	function	getBuildNumber	getBuildNumber	qcommon/buildnumber_mp.c	360 code	0.9	"%d %s" of the build number and its date
+iw6mp64_MSStore_ship	14050B110	function	?UI_RefreshViewport@@YAXW4LocalClientNum_t@@@Z	UI_RefreshViewport	ui_mp/ui_main_mp.cpp	360 code	0.9	the menus' part of the frame: Menu_Count, Menu_PaintViewport, the build number while disconnected (UI_DrawBuildNumber inlined), Menu_GetFocused and the UI catcher; the Store build adds the removed controller's popup and the cursor
+iw6mp64_MSStore_ship	149A9A380	data	?unk_149A9A380@@3UUiContext@@A	unk_149A9A380	ui_mp/ui_main_mp.cpp	unnamed	0	the client's UiContext (cursor +0x10, menuCount +0x1438), in its uiInfo_s
+iw6mp64_MSStore_ship	149A9E878	data	?unk_149A9E878@@3HA	unk_149A9E878	ui_mp/ui_main_mp.cpp	unnamed	0	name unknown: compared with UIMENU_SCOREBOARD by UI_RefreshViewport before it draws the cursor
+iw6mp64_MSStore_ship	149A9A375	data	?unk_149A9A375@@3PA_NA	unk_149A9A375	ui_mp/ui_main_mp.cpp	unnamed	0	name unknown: a flag per local client, set while the controllerremoved_popmenu is due
+iw6mp64_MSStore_ship	143AF5CF0	data	?unk_143AF5CF0@@3PEAUlua_State@@EA	unk_143AF5CF0	LUI/LUI_CoD.cpp	unnamed	0	LUI's lua_State pointer (LUI_CoD_CreateVM stores it)
+iw6mp64_MSStore_ship	1408728E0	data	?unk_1408728E0@@3QBMB	unk_1408728E0	ui_mp/ui_main_mp.cpp	unnamed	0	a color, 0.75 0.75 0.75 1
+iw6mp64_MSStore_ship	149A9A2D8	data	?ui_buildLocation@@3PEBUdvar_t@@EB	ui_buildLocation	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterVec2("ui_buildLocation") stored here
+iw6mp64_MSStore_ship	149A9A2E0	data	?ui_buildSize@@3PEBUdvar_t@@EB	ui_buildSize	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_buildSize") stored here
+iw6mp64_MSStore_ship	1499EF638	data	?ui_smallFont@@3PEBUdvar_t@@EB	ui_smallFont	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_smallFont") stored here
+iw6mp64_MSStore_ship	1499EF640	data	?ui_bigFont@@3PEBUdvar_t@@EB	ui_bigFont	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_bigFont") stored here
+iw6mp64_MSStore_ship	1499EF648	data	?ui_extraBigFont@@3PEBUdvar_t@@EB	ui_extraBigFont	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_extraBigFont") stored here
+iw6mp64_MSStore_ship	1499EF790	data	?unk_1499EF790@@3PEAUFont_s@@EA	unk_1499EF790	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/bigfont")
+iw6mp64_MSStore_ship	1499EF798	data	?unk_1499EF798@@3PEAUFont_s@@EA	unk_1499EF798	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/smallfont")
+iw6mp64_MSStore_ship	1499EF7B0	data	?unk_1499EF7B0@@3PEAUFont_s@@EA	unk_1499EF7B0	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/normalfont")
+iw6mp64_MSStore_ship	1499EF7B8	data	?unk_1499EF7B8@@3PEAUFont_s@@EA	unk_1499EF7B8	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/extrabigfont")
+iw6mp64_MSStore_ship	1499EF758	data	?unk_1499EF758@@3PEAUMaterial@@EA	unk_1499EF758	ui_mp/ui_main_mp.cpp	unnamed	0	Material_RegisterHandle("ui_cursor")
+iw6mp64_MSStore_ship	140226B20	function	?LUI_IsMenuOpenAndVisible@@YAHW4LocalClientNum_t@@PEBD@Z	LUI_IsMenuOpenAndVisible	LUI/LUI_CoD.cpp	360 code	0.9	calls the Lua function IsMenuOpenAndVisible
+iw6mp64_MSStore_ship	140222EA0	function	?LUI_CoD_IsLUIKeyCatcherActive@@YA_NW4LocalClientNum_t@@@Z	LUI_CoD_IsLUIKeyCatcherActive	LUI/LUI_CoD.cpp	360 code	0.95	Key_IsCatcherActive(0x40)
+iw6mp64_MSStore_ship	14021AA40	function	?LUI_OpenModalPopup@@YAXHPEBDPEAUlua_State@@@Z	LUI_OpenModalPopup	LUI/LUI_CoD.cpp	360 code	0.8	the "popupmenu" event with "immediate" and "isModal", as LUI_OpenMenu calls it on the 360
+iw6mp64_MSStore_ship	140523C70	function	?Menus_FindByName@@YAPEAUmenuDef_t@@PEBUUiContext@@PEBD@Z	Menus_FindByName	ui/ui_shared.cpp	360 code	0.9	the menu of a name in the context's
+iw6mp64_MSStore_ship	1405242B0	function	?Menus_MenuIsInStack@@YAHPEAUUiContext@@PEAUmenuDef_t@@@Z	Menus_MenuIsInStack	ui/ui_shared.cpp	360 code	0.85	tested with the menu Menus_FindByName found before Menu_IsVisible
+iw6mp64_MSStore_ship	1405246D0	function	?Menus_OpenByName@@YAHPEAUUiContext@@PEBD@Z	Menus_OpenByName	ui/ui_shared.cpp	360 code	0.85	opens the popup when LUI doesn't have the keys
+iw6mp64_MSStore_ship	1405227E0	function	?Menu_IsVisible@@YA_NPEAUUiContext@@PEAUmenuDef_t@@@Z	Menu_IsVisible	ui/ui_shared.cpp	360 code	0.9	the PS4 server's, matched
+iw6mp64_MSStore_ship	1405215C0	function	?Menu_Count@@YAHPEAUUiContext@@@Z	Menu_Count	ui/ui_shared.cpp	360 code	0.95	returns the context's +0x1438
+iw6mp64_MSStore_ship	140521860	function	?Menu_GetFocused@@YAPEAUmenuDef_t@@PEAUUiContext@@@Z	Menu_GetFocused	ui/ui_shared.cpp	360 code	0.9	UI_RefreshViewport drops the UI catcher when it is null
+iw6mp64_MSStore_ship	140523130	function	?Menu_PaintViewport@@YAXPEAUUiContext@@@Z	Menu_PaintViewport	ui/ui_shared.cpp	360 code	0.9	paints the menus that aren't fullscreen; UI_RefreshViewport's call after Menu_Count
+iw6mp64_MSStore_ship	140345100	function	?CL_AllLocalClientsDisconnected@@YA_NXZ	CL_AllLocalClientsDisconnected	client/splitscreen.cpp	360 code	0.9	tested before the build number, as on the 360
+iw6mp64_MSStore_ship	140527440	function	?UI_FormattedBuildNumber@@YAPEBDXZ	UI_FormattedBuildNumber	ui/ui_shared.cpp	360 code	0.95	"%s.%i.%i" with the FFOTD version, else "%s.%i"
+iw6mp64_MSStore_ship	140505860	function	?UI_DrawText@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMQEBMH@Z	UI_DrawText	ui_mp/ui_main_mp.cpp	360 code	0.9	the 360's, called with the same arguments
+iw6mp64_MSStore_ship	1404F3890	function	?UI_DrawHandlePic@@YAXPEBUScreenPlacement@@MMMMHHQEBMPEAUMaterial@@@Z	UI_DrawHandlePic	ui/ui_main.cpp	360 code	0.9	draws ui_cursor
