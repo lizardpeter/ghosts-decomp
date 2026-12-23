@@ -7,7 +7,7 @@
 #define TD(vkf, depth, bytes) {VK_FORMAT_##vkf, VK_FORMAT_##depth, bytes, 1, GFXVK_FORMAT_COLOR, true, GFXVK_SWIZZLE_NONE}
 #define D(vkf, bytes) {VK_FORMAT_##vkf, VK_FORMAT_##vkf, bytes, 1, GFXVK_FORMAT_DEPTH, false, GFXVK_SWIZZLE_NONE}
 #define DV(vkf, bytes) {VK_FORMAT_##vkf, VK_FORMAT_##vkf, bytes, 1, GFXVK_FORMAT_DEPTH, true, GFXVK_SWIZZLE_NONE}
-#define SV(vkf, bytes) {VK_FORMAT_##vkf, VK_FORMAT_##vkf, bytes, 1, GFXVK_FORMAT_STENCIL, true, GFXVK_SWIZZLE_NONE}
+#define SV(vkf, bytes) {VK_FORMAT_##vkf, VK_FORMAT_##vkf, bytes, 1, GFXVK_FORMAT_STENCIL, true, GFXVK_SWIZZLE_STENCIL}
 #define BC(vkf, bytes) {VK_FORMAT_##vkf, VK_FORMAT_UNDEFINED, bytes, 4, GFXVK_FORMAT_COLOR, false, GFXVK_SWIZZLE_NONE}
 #define BT(vkf, bytes) {VK_FORMAT_##vkf, VK_FORMAT_UNDEFINED, bytes, 4, GFXVK_FORMAT_COLOR, true, GFXVK_SWIZZLE_NONE}
 #define SW(vkf, bytes, swizzle) {VK_FORMAT_##vkf, VK_FORMAT_UNDEFINED, bytes, 1, GFXVK_FORMAT_COLOR, false, swizzle}
@@ -166,6 +166,11 @@ VkComponentMapping GfxVkFormat_Swizzle(u32 dxgiFormat)
 		mapping.a = VK_COMPONENT_SWIZZLE_R;
 		break;
 	case GFXVK_SWIZZLE_ALPHA_ONE:
+		mapping.a = VK_COMPONENT_SWIZZLE_ONE;
+		break;
+	case GFXVK_SWIZZLE_STENCIL:
+		mapping.r = mapping.b = VK_COMPONENT_SWIZZLE_ZERO;
+		mapping.g = VK_COMPONENT_SWIZZLE_R;
 		mapping.a = VK_COMPONENT_SWIZZLE_ONE;
 		break;
 	default:

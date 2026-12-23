@@ -25,8 +25,9 @@ from pathlib import Path
 
 # opcodes
 ADD, AND, FTOU, ITOF, LT, MAD, MOV, MOVC, MUL, RET = 0, 1, 28, 43, 49, 50, 54, 55, 56, 62
+UTOF = 86
 DCL_RESOURCE, DCL_SAMPLER, DCL_INPUT_PS, DCL_OUTPUT, DCL_TEMPS, DCL_INDEXABLE_TEMP = 88, 90, 98, 101, 104, 105
-LOD = 108
+LOD, GATHER4, RESINFO = 108, 109, 61
 DERIV_RTX_COARSE, DERIV_RTX_FINE, DERIV_RTY_COARSE, DERIV_RTY_FINE = 122, 123, 124, 125
 RCP, F32TOF16, F16TOF32, UBFE, BFI = 129, 130, 131, 138, 140
 # operand types
@@ -106,6 +107,16 @@ SHADERS = {
     # lod: x the clamped level (0 on a one-mip texture), z and w 0; y is the implementation's, so not written
     "lod": shader(op(LOD, o(0, 0b1101), v(1), [2 | 1 << 2 | 0xE4 << 4 | RESOURCE << 12 | 1 << 20, 0], [0 | SAMPLER << 12 | 1 << 20, 0]),
                   texture=True),
+    # gather4 of components 2 and 1 (every texel is one colour, so this checks the selection), and resinfo as uints,
+    # floats and reciprocals, with a mip past the last (sizes 0)
+    "gather_size": shader(
+        op(GATHER4, o(0), v(1), [2 | 1 << 2 | 0xE4 << 4 | RESOURCE << 12 | 1 << 20, 0], [2 | 2 << 2 | 2 << 4 | SAMPLER << 12 | 1 << 20, 0])
+        + op(GATHER4, o(1), v(1), [2 | 1 << 2 | 0xE4 << 4 | RESOURCE << 12 | 1 << 20, 0], [2 | 2 << 2 | 1 << 4 | SAMPLER << 12 | 1 << 20, 0])
+        + op(RESINFO, r(0), [1 | IMM32 << 12, 0], [2 | 1 << 2 | 0xE4 << 4 | RESOURCE << 12 | 1 << 20, 0], extra=2 << 11)
+        + op(UTOF, o(2), rs(0))
+        + op(RESINFO, o(3), [1 | IMM32 << 12, 0], [2 | 1 << 2 | 0xE4 << 4 | RESOURCE << 12 | 1 << 20, 0], extra=1 << 11)
+        + op(RESINFO, o(4), [1 | IMM32 << 12, 7], [2 | 1 << 2 | 0xE4 << 4 | RESOURCE << 12 | 1 << 20, 0]),
+        outputs=(0, 1, 2, 3, 4), texture=True),
     # bfi and ubfe with widths and offsets that spill past bit 31, a width of 0, and inserts wider than the field
     # (the inputs are multiples of 1 / 1024, so their low mantissa bits are 0: immediates give the rest)
     "bitfields": shader(

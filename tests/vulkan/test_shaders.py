@@ -146,6 +146,9 @@ def expected(shader, constants, inputs, textures, function_error=0.0, arithmetic
     mask = np.zeros((32, 4), dtype=bool)
     consts = {r: constants[r] for r in shader.constant_buffers}  # out-of-range rows read 0
     tex = {r: textures[r] for r in shader.textures}
+    # raw buffers: the textures' words, half each by turns (shader_runner.cpp fills them the same)
+    plain_raw = np.ascontiguousarray(textures).view(np.uint32).reshape(2, 64)
+    state = {"raw": {r: plain_raw[r % 2] for r in shader.raw_buffers}}
     if shader.stage == "ps":
         ins = {}
         for reg, decl in shader.input_decls.items():
@@ -156,7 +159,7 @@ def expected(shader, constants, inputs, textures, function_error=0.0, arithmetic
             else:  # at the pixel centres; exact (with_gradients)
                 ins[reg] = np.array([inputs[0][reg] + inputs[1][reg] * (x + 0.5) + inputs[2][reg] * (y + 0.5)
                                      for y in (0, 1) for x in (0, 1)], dtype=np.float32)
-        run = sm4.Interpreter(shader, 4, function_error, arithmetic_error, variant).run(ins, consts, tex)
+        run = sm4.Interpreter(shader, 4, function_error, arithmetic_error, variant).run(ins, consts, tex, state)
         for reg, out in run.outputs.items():
             for pixel in range(4):
                 row = reg * 4 + pixel
@@ -172,7 +175,7 @@ def expected(shader, constants, inputs, textures, function_error=0.0, arithmetic
         for reg in shader.input_decls:
             raw = inputs[0][reg].reshape(1, 4)
             ins[reg] = raw if types.get(reg, 3) == 3 else raw.view(np.uint32)  # integer attributes: the same bits
-        run = sm4.Interpreter(shader, 1, function_error, arithmetic_error, variant).run(ins, consts, tex)
+        run = sm4.Interpreter(shader, 1, function_error, arithmetic_error, variant).run(ins, consts, tex, state)
         for reg, out in run.outputs.items():
             row = 0 if shader.output_decls[reg]["position"] else 1 + reg
             values[row] = out[0].view(np.float32)
@@ -256,8 +259,13 @@ def main():
     # 2. run on the device and in the interpreter
     shaders, undecided = {}, []
     for f in files:
+        if f.name.startswith("compute_"):
+            continue  # run by test_compute_shaders.py
         try:
-            shaders[f] = sm4.Shader(f.read_bytes())
+            sh = sm4.Shader(f.read_bytes())
+            if any(reg >= 16 for reg in sh.input_decls):  # the runner gives 16; NVIDIA's particle shaders use more
+                raise sm4.Unsupported("an input register past v15")
+            shaders[f] = sh
         except sm4.Unsupported as e:
             undecided.append((f.name, f"decode: {e}"))
     # The reference runs first: a run it cannot decide (a loop that does not end on these inputs: a float counter

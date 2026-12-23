@@ -35,6 +35,8 @@ enum
 	GFXVK_SWIZZLE_NONE,
 	GFXVK_SWIZZLE_ALPHA,      // A8_UNORM is stored as R8: views read (0, 0, 0, r)
 	GFXVK_SWIZZLE_ALPHA_ONE,  // the X8 formats: views read alpha as 1
+	GFXVK_SWIZZLE_STENCIL,    // X24_TYPELESS_G8_UINT, X32_TYPELESS_G8X24_UINT: views read the stencil in green, where
+	                          // Vulkan's stencil aspect has it in red
 };
 
 // The component mapping a view of a format needs.

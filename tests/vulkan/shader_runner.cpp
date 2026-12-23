@@ -389,7 +389,7 @@ const uint32_t HULL_ROWS = 3 + 32 + 32 * 32, DOMAIN_ROWS = 18, MAX_POINTS = 512;
 
 Image targets[8];
 Buffer constantBuffers[14], inputBuffer, readback, vertexBuffer;
-Buffer tessBuffer, hullResults, rawBuffers[4], coordFeedback, domainFeedback;
+Buffer tessBuffer, hullResults, rawBuffers[8], coordFeedback, domainFeedback;
 VkShaderModule passthrough;
 std::vector<uint8_t> arenaMemory(16u << 20);
 
@@ -610,9 +610,9 @@ bool Run(const Case &c, Result &result)
 		if (info.rawBuffers & (1u << i))
 			set1.push_back({64 + i, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr});
 	}
-	if (info.rawBuffers >> 4)
+	if (info.rawBuffers >> (c.tessellation ? 4 : 8))
 	{
-		fprintf(stderr, "%s: a raw buffer past t3\n", c.path.c_str());
+		fprintf(stderr, "%s: a raw buffer past t3 (t7 without tessellation)\n", c.path.c_str());
 		result.status = 2;
 		return false;
 	}
@@ -655,11 +655,12 @@ bool Run(const Case &c, Result &result)
 			memcpy(constantBuffers[i].mapped, c.constants[i].data(), c.constants[i].size() * sizeof(float));
 	memcpy(inputBuffer.mapped, c.inputs, sizeof(c.inputs));
 	if (tess)
-	{
 		memcpy(tessBuffer.mapped, &c.tessData, sizeof(c.tessData));
-		for (uint32_t i = 0; i < 4; ++i)
-			memcpy(rawBuffers[i].mapped, c.raw[i], sizeof(c.raw[i]));
-	}
+	// a vertex or pixel shader's raw buffers hold the textures' words (test_shaders.py's plain_raw)
+	static_assert(sizeof(c.raw) == 2 * sizeof(c.textures), "raw buffer size");
+	for (uint32_t i = 0; i < 8; ++i)
+		memcpy(rawBuffers[i].mapped, tess ? reinterpret_cast<const char *>(c.raw[i & 3])
+			: reinterpret_cast<const char *>(c.textures) + (i & 1) * sizeof(c.raw[0]), sizeof(c.raw[0]));
 	memcpy(vertexBuffer.mapped, c.inputs[0], sizeof(c.inputs[0]));
 
 	CHECK(vkResetDescriptorPool(device, descriptorPool, 0));
@@ -678,7 +679,7 @@ bool Run(const Case &c, Result &result)
 	Image textures[32] = {};
 	std::vector<VkWriteDescriptorSet> writes;
 	std::vector<VkDescriptorImageInfo> imageInfos(64);
-	std::vector<VkDescriptorBufferInfo> bufferInfos(24);
+	std::vector<VkDescriptorBufferInfo> bufferInfos(28);
 	writes.reserve(80);
 	for (uint32_t i = 0; i < 32; ++i)
 	{
@@ -689,7 +690,8 @@ bool Run(const Case &c, Result &result)
 			const bool cube = dim == gfxvk::SHADER_TEX_CUBE, volume = dim == gfxvk::SHADER_TEX_3D;
 			const bool array = dim == gfxvk::SHADER_TEX_2DARRAY;
 			const bool multisampled = dim == gfxvk::SHADER_TEX_2DMS;
-			const VkFormat format = depth ? VK_FORMAT_D32_SFLOAT : VK_FORMAT_R32G32B32A32_SFLOAT;
+			const VkFormat format = depth ? VK_FORMAT_D32_SFLOAT
+				: info.uintTextures & (1u << i) ? VK_FORMAT_R32G32B32A32_UINT : VK_FORMAT_R32G32B32A32_SFLOAT;
 			const VkImageAspectFlags aspect = depth ? VK_IMAGE_ASPECT_DEPTH_BIT : VK_IMAGE_ASPECT_COLOR_BIT;
 			const uint32_t layers = cube ? 6 : array ? 4 : 1;
 			textures[i] = MakeImage(volume ? VK_IMAGE_TYPE_3D : VK_IMAGE_TYPE_2D,
@@ -764,10 +766,10 @@ bool Run(const Case &c, Result &result)
 		w.pBufferInfo = &bufferInfos[15 + i];
 		writes.push_back(w);
 	}
-	for (uint32_t i = 0; i < 4; ++i)
+	for (uint32_t i = 0; i < 8; ++i)
 		if (info.rawBuffers & (1u << i))
 		{
-			bufferInfos[17 + i] = {rawBuffers[i].buffer, 0, sizeof(c.raw[i])};
+			bufferInfos[17 + i] = {rawBuffers[i].buffer, 0, sizeof(c.raw[0])};
 			VkWriteDescriptorSet w = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
 			w.dstSet = sets[1];
 			w.dstBinding = 64 + i;
@@ -808,7 +810,7 @@ bool Run(const Case &c, Result &result)
 	stages[1].stage = VK_SHADER_STAGE_FRAGMENT_BIT;
 	stages[1].module = module;
 	stages[1].pName = "main";
-	VkVertexInputBindingDescription vertexBinding = {0, 256, VK_VERTEX_INPUT_RATE_VERTEX};
+	VkVertexInputBindingDescription vertexBinding = {0, 0, VK_VERTEX_INPUT_RATE_VERTEX};  // every vertex the same
 	std::vector<VkVertexInputAttributeDescription> attributes;
 	if (vertex)
 		for (uint32_t i = 0; i < 16; ++i)
@@ -905,8 +907,9 @@ bool Run(const Case &c, Result &result)
 			vkCmdBindVertexBuffers(cmd, 0, 1, &vertexBuffer.buffer, &zero);
 			BindTransformFeedbackBuffers(cmd, 0, 1, &readback.buffer, &zero, &size);
 			BeginTransformFeedback(cmd, 0, 0, nullptr, nullptr);
-			// first instance 5: Direct3D's SV_InstanceID is still 0 (the compiled shader subtracts BaseInstance)
-			vkCmdDraw(cmd, 1, 1, 0, 5);
+			// first vertex 3, instance 5: Direct3D's SV_VertexID and SV_InstanceID are still 0 (the compiled shader
+			// subtracts BaseVertex and BaseInstance)
+			vkCmdDraw(cmd, 1, 1, 3, 5);
 			EndTransformFeedback(cmd, 0, 0, nullptr, nullptr);
 		}
 		else

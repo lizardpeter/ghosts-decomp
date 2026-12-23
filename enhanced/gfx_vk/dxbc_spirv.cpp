@@ -44,7 +44,7 @@ enum : u32
 	OpFunctionEnd = 56, OpVariable = 59, OpLoad = 61, OpStore = 62, OpAccessChain = 65, OpDecorate = 71,
 	OpMemberDecorate = 72, OpVectorShuffle = 79, OpCompositeConstruct = 80, OpCompositeExtract = 81,
 	OpCompositeInsert = 82, OpSampledImage = 86, OpImageSampleImplicitLod = 87, OpImageSampleExplicitLod = 88,
-	OpImageSampleDrefImplicitLod = 89, OpImageSampleDrefExplicitLod = 90, OpImageFetch = 95, OpConvertFToS = 110,
+	OpImageSampleDrefImplicitLod = 89, OpImageSampleDrefExplicitLod = 90, OpImageFetch = 95, OpImageGather = 96, OpConvertFToS = 110,
 	OpConvertSToF = 111, OpConvertUToF = 112, OpBitcast = 124, OpSNegate = 126, OpFNegate = 127, OpIAdd = 128,
 	OpFAdd = 129, OpIMul = 132, OpFMul = 133, OpFDiv = 136, OpDot = 148, OpIsNan = 156, OpSelect = 169,
 	OpIEqual = 170, OpINotEqual = 171, OpUGreaterThanEqual = 174, OpSGreaterThanEqual = 175, OpULessThan = 176,
@@ -53,7 +53,7 @@ enum : u32
 	OpShiftLeftLogical = 196, OpBitwiseOr = 197, OpBitwiseXor = 198, OpBitwiseAnd = 199, OpNot = 200, OpDPdx = 207,
 	OpDPdy = 208, OpLoopMerge = 246, OpSelectionMerge = 247, OpLabel = 248, OpBranch = 249,
 	OpBranchConditional = 250, OpReturn = 253, OpDemoteToHelperInvocation = 5380,
-	OpImageQueryLod = 105, OpConvertFToU = 109, OpISub = 130, OpDPdxFine = 210, OpDPdyFine = 211,
+	OpImageQuerySizeLod = 103, OpImageQueryLod = 105, OpImageQueryLevels = 106, OpConvertFToU = 109, OpISub = 130, OpDPdxFine = 210, OpDPdyFine = 211,
 	OpDPdxCoarse = 213, OpDPdyCoarse = 214,
 	OpFunctionCall = 57, OpFOrdGreaterThan = 186, OpControlBarrier = 224, OpArrayLength = 68,
 	OpTypeRuntimeArray = 29, OpFunctionParameter = 55,
@@ -84,7 +84,7 @@ enum : u32
 enum : u32
 {
 	BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInSampleMask = 20, BuiltInFragDepth = 22, BuiltInInstanceIndex = 43,
-	BuiltInBaseInstance = 4425, BuiltInPrimitiveId = 7, BuiltInInvocationId = 8, BuiltInTessLevelOuter = 11,
+	BuiltInVertexIndex = 42, BuiltInBaseVertex = 4424, BuiltInBaseInstance = 4425, BuiltInPrimitiveId = 7, BuiltInInvocationId = 8, BuiltInTessLevelOuter = 11,
 	BuiltInTessLevelInner = 12, BuiltInTessCoord = 13, BuiltInWorkgroupId = 26, BuiltInLocalInvocationId = 27,
 	BuiltInGlobalInvocationId = 28, BuiltInLocalInvocationIndex = 29,
 };
@@ -110,7 +110,7 @@ enum : u32
 	OP_IF = 31, OP_IEQ = 32, OP_IGE = 33, OP_ILT = 34, OP_IMAD = 35, OP_IMAX = 36, OP_IMIN = 37, OP_IMUL = 38,
 	OP_INE = 39, OP_INEG = 40, OP_ISHL = 41, OP_ISHR = 42, OP_ITOF = 43, OP_LD = 45, OP_LD_MS = 46, OP_LOG = 47,
 	OP_LOOP = 48, OP_LT = 49, OP_MAD = 50, OP_MIN = 51, OP_MAX = 52, OP_CUSTOMDATA = 53, OP_MOV = 54,
-	OP_MOVC = 55, OP_MUL = 56, OP_NE = 57, OP_NOP = 58, OP_NOT = 59, OP_OR = 60, OP_RET = 62, OP_RETC = 63,
+	OP_MOVC = 55, OP_MUL = 56, OP_NE = 57, OP_NOP = 58, OP_NOT = 59, OP_OR = 60, OP_RESINFO = 61, OP_RET = 62, OP_RETC = 63,
 	OP_ROUND_NE = 64, OP_ROUND_NI = 65, OP_ROUND_PI = 66, OP_ROUND_Z = 67, OP_RSQ = 68, OP_SAMPLE = 69,
 	OP_SAMPLE_C = 70, OP_SAMPLE_C_LZ = 71, OP_SAMPLE_L = 72, OP_SAMPLE_D = 73, OP_SAMPLE_B = 74, OP_SQRT = 75,
 	OP_SINCOS = 77, OP_ULT = 79, OP_UGE = 80, OP_UMAX = 83, OP_UMIN = 84, OP_USHR = 85, OP_UTOF = 86,
@@ -119,7 +119,7 @@ enum : u32
 	OP_DCL_INPUT_PS_SIV = 100, OP_DCL_OUTPUT = 101, OP_DCL_OUTPUT_SGV = 102, OP_DCL_OUTPUT_SIV = 103,
 	OP_DCL_TEMPS = 104, OP_DCL_INDEXABLE_TEMP = 105, OP_DCL_GLOBAL_FLAGS = 106,
 	// shader model 4.1 and 5 (Ghosts)
-	OP_FTOU = 28, OP_LOD = 108, OP_DERIV_RTX_COARSE = 122, OP_DERIV_RTX_FINE = 123, OP_DERIV_RTY_COARSE = 124,
+	OP_FTOU = 28, OP_LOD = 108, OP_GATHER4 = 109, OP_DERIV_RTX_COARSE = 122, OP_DERIV_RTX_FINE = 123, OP_DERIV_RTY_COARSE = 124,
 	OP_DERIV_RTY_FINE = 125, OP_RCP = 129, OP_F32TOF16 = 130, OP_F16TOF32 = 131, OP_UBFE = 138, OP_BFI = 140,
 	// hull and domain shaders
 	OP_HS_DECLS = 113, OP_HS_CONTROL_POINT_PHASE = 114, OP_HS_FORK_PHASE = 115, OP_HS_JOIN_PHASE = 116,
@@ -152,7 +152,7 @@ enum : u32 { SEL_MASK = 0, SEL_SWIZZLE = 1, SEL_SELECT1 = 2 };
 enum : u32 { MOD_NONE = 0, MOD_NEG = 1, MOD_ABS = 2, MOD_ABSNEG = 3 };
 enum : u32
 {
-	NAME_POSITION = 1, NAME_INSTANCE_ID = 8,
+	NAME_POSITION = 1, NAME_VERTEX_ID = 6, NAME_INSTANCE_ID = 8,
 	// tessellation factors (D3D11_SB_NAME): quad edges u=0, v=0, u=1, v=1, inside u, v; triangle edges u=0, v=0,
 	// w=0, inside; line detail, density
 	NAME_FINAL_QUAD_U_EQ_0_EDGE = 11, NAME_FINAL_LINE_DENSITY = 22,
@@ -321,7 +321,7 @@ struct Compiler
 	u32 icbVar, icbCount;
 	const u32 *icbData;
 	u32 sampledImageTypes[32];  // per texture register
-	u32 imageTypes[5][2][2], sampledTypes[5][2][2];  // by dimension (4: 2D array), compared, multisampled
+	u32 imageTypes[2][5][2][2], sampledTypes[2][5][2][2];  // by uint, dimension (4: 2D array), compared, multisampled
 
 	Scope scopes[MAX_NEST];
 	u32 scopeCount;
@@ -1208,15 +1208,17 @@ struct Compiler
 
 	// SV_InstanceID: Direct3D counts from 0 in every draw; Vulkan's InstanceIndex includes the draw's first instance,
 	// so the value is InstanceIndex - BaseInstance, held in a local as the register's x.
-	bool DeclareInstanceId(u32 reg)
+	// SV_VertexID is the same kind of value: Direct3D's doesn't include the draw's base vertex (or first vertex) and
+	// Vulkan's VertexIndex does; BaseVertex is either one.
+	bool DeclareVertexOrInstanceId(u32 reg, bool vertexId)
 	{
 		if (reg >= 32)
 			return Fail("input register out of range", 0);
 		if (inputVar[reg])
 			return true;
 		const u32 index = Global(ScInput, Scalar(T_INT)), base = Global(ScInput, Scalar(T_INT));
-		Emit(decorations, OpDecorate, index, DecBuiltIn, BuiltInInstanceIndex);
-		Emit(decorations, OpDecorate, base, DecBuiltIn, BuiltInBaseInstance);
+		Emit(decorations, OpDecorate, index, DecBuiltIn, vertexId ? BuiltInVertexIndex : BuiltInInstanceIndex);
+		Emit(decorations, OpDecorate, base, DecBuiltIn, vertexId ? BuiltInBaseVertex : BuiltInBaseInstance);
 		drawParameters = true;
 		const u32 local = NewId();
 		Emit(locals, OpVariable, Pointer(ScFunction, Type(T_UINT, 4)), local, ScFunction);
@@ -1305,8 +1307,12 @@ struct Compiler
 	{
 		if (reg >= 32)
 			return Fail("texture register out of range", 0);
-		if (returnTypes != 0x5555)
-			return Fail("texture with a non-float return type", 0);
+		// float4, or uint4 (a stencil view, an integer format): those are only fetched, never filtered
+		const u32 isUint = returnTypes == 0x4444;
+		if (returnTypes != 0x5555 && !isUint)
+			return Fail("texture with a return type other than float4 or uint4", 0);
+		if (isUint && compared)
+			return Fail("comparison with a uint texture", 0);
 		u32 dim, multisampled = 0, arrayed = 0, kind;
 		switch (dimension)
 		{
@@ -1318,17 +1324,17 @@ struct Compiler
 		default: return Fail("texture dimension", 0);
 		}
 		kind = arrayed ? 4 : dim;
-		// one type per (dimension, compared, multisampled): SPIR-V allows no duplicates
-		u32 &imageType = imageTypes[kind][compared ? 1 : 0][multisampled];
+		// one type per (uint, dimension, compared, multisampled): SPIR-V allows no duplicates
+		u32 &imageType = imageTypes[isUint][kind][compared ? 1 : 0][multisampled];
 		if (!imageType)
 		{
 			imageType = NewId();
-			Emit(globals, OpTypeImage, imageType, Scalar(T_FLOAT), dim, compared ? 1 : 0, arrayed, multisampled, 1, 0);
-			sampledTypes[kind][compared ? 1 : 0][multisampled] = NewId();
-			Emit(globals, OpTypeSampledImage, sampledTypes[kind][compared ? 1 : 0][multisampled], imageType);
+			Emit(globals, OpTypeImage, imageType, Scalar(isUint ? T_UINT : T_FLOAT), dim, compared ? 1 : 0, arrayed, multisampled, 1, 0);
+			sampledTypes[isUint][kind][compared ? 1 : 0][multisampled] = NewId();
+			Emit(globals, OpTypeSampledImage, sampledTypes[isUint][kind][compared ? 1 : 0][multisampled], imageType);
 		}
 		texType[reg] = imageType;
-		sampledImageTypes[reg] = sampledTypes[kind][compared ? 1 : 0][multisampled];
+		sampledImageTypes[reg] = sampledTypes[isUint][kind][compared ? 1 : 0][multisampled];
 		texVar[reg] = Global(ScUniformConstant, texType[reg]);
 		Emit(decorations, OpDecorate, texVar[reg], DecDescriptorSet, bindings.textureSet);
 		Emit(decorations, OpDecorate, texVar[reg], DecBinding, bindings.textureBinding + reg);
@@ -1336,6 +1342,7 @@ struct Compiler
 		iface.textureDim[reg] = u8(dimension);
 		if (compared)
 			iface.compareTextures |= 1u << reg;
+		iface.uintTextures |= isUint << reg;
 		return true;
 	}
 
@@ -2269,6 +2276,8 @@ struct Compiler
 		if (failed)
 			return false;
 		const bool compare = opcode == OP_SAMPLE_C || opcode == OP_SAMPLE_C_LZ;
+		if (iface.uintTextures >> texture & 1)
+			return Fail("sample from a uint texture", in.offset);
 		const bool implicit = opcode == OP_SAMPLE || opcode == OP_SAMPLE_B || opcode == OP_SAMPLE_C;
 		if (implicit && !pixel)
 			return Fail("implicit-derivative sample outside a pixel shader", in.offset);
@@ -2335,6 +2344,39 @@ struct Compiler
 		return Write(in, dest, Shuffle({id, T_FLOAT, 4}, components, n));
 	}
 
+	bool Gather(const Instruction &in)
+	{
+		// gather4 dest, coordinate, texture, sampler.c: component c of the four texels bilinear filtering would use,
+		// in the same order in Direct3D and Vulkan: (0, 1), (1, 1), (1, 0), (0, 0)
+		if (!Needs(in, 4))
+			return false;
+		const Operand &dest = in.operands[0];
+		const u32 texture = in.operands[2].index[0].immediate, sampler = in.operands[3].index[0].immediate;
+		const u32 combined = SampledImage(in, texture, sampler);
+		if (failed)
+			return false;
+		const u8 dim = iface.textureDim[texture];
+		if (dim != SHADER_TEX_2D && dim != SHADER_TEX_2DARRAY && dim != SHADER_TEX_CUBE)
+			return Fail("gather4 from this texture dimension", in.offset);
+		if (in.hasOffsets && dim == SHADER_TEX_CUBE)
+			return Fail("texel offset on a cube texture", in.offset);
+		const BaseType type = iface.uintTextures >> texture & 1 ? T_UINT : T_FLOAT;
+		u8 select[4];
+		LeadingComponents(in.operands[3], 1, select);
+		const Value coordinate = Leading(in, 1, CoordinateCount(texture), T_FLOAT);
+		const u32 component = Constant(T_UINT, select[0]), id = NewId();
+		if (in.hasOffsets)
+			Emit(body, OpImageGather, Type(type, 4), id, combined, coordinate.id, component, ImgConstOffset,
+			     OffsetConstant(in, texture));
+		else
+			Emit(body, OpImageGather, Type(type, 4), id, combined, coordinate.id, component);
+		u8 components[4];
+		const u32 n = ComponentsForMask(in.operands[2], DestMask(dest), components);
+		if (!n)
+			return true;
+		return Write(in, dest, Shuffle({id, type, 4}, components, n));
+	}
+
 	bool Fetch(const Instruction &in)
 	{
 		// ld dest, address, texture; ld2dms dest, address, texture, sample
@@ -2349,6 +2391,7 @@ struct Compiler
 			return Fail("fetch from this texture dimension", in.offset);
 		if (in.hasOffsets && multisampled)
 			return Fail("texel offset on a multisampled fetch", in.offset);
+		const BaseType type = iface.uintTextures >> texture & 1 ? T_UINT : T_FLOAT;
 		const Value address = Leading(in, 1, CoordinateCount(texture), T_INT);
 		u32 detail;
 		if (multisampled)
@@ -2363,15 +2406,15 @@ struct Compiler
 		const u32 image = NewId(), id = NewId();
 		Emit(body, OpLoad, texType[texture], image, texVar[texture]);
 		if (in.hasOffsets)
-			Emit(body, OpImageFetch, Type(T_FLOAT, 4), id, image, address.id, ImgLod | ImgConstOffset, detail,
+			Emit(body, OpImageFetch, Type(type, 4), id, image, address.id, ImgLod | ImgConstOffset, detail,
 			     OffsetConstant(in, texture));
 		else
-			Emit(body, OpImageFetch, Type(T_FLOAT, 4), id, image, address.id, multisampled ? ImgSample : ImgLod, detail);
+			Emit(body, OpImageFetch, Type(type, 4), id, image, address.id, multisampled ? ImgSample : ImgLod, detail);
 		u8 components[4];
 		const u32 n = ComponentsForMask(in.operands[2], DestMask(dest), components);
 		if (!n)
 			return true;
-		return Write(in, dest, Shuffle({id, T_FLOAT, 4}, components, n));
+		return Write(in, dest, Shuffle({id, type, 4}, components, n));
 	}
 
 	Value FloatToInt(Value f)
@@ -2421,6 +2464,53 @@ struct Compiler
 		if (!n)
 			return true;
 		return Write(in, dest, Shuffle({full, T_FLOAT, 4}, components, n));
+	}
+
+	bool QuerySize(const Instruction &in)
+	{
+		// resinfo[_uint | _rcpFloat] dest, mip, texture: width, height, depth or layers (else 0), mip count, as floats
+		// or uints; _rcpFloat gives 1 / size for the sizes and not for the layers or the mip count. A mip past the
+		// last gives 0 sizes.
+		if (!Needs(in, 3))
+			return false;
+		const u32 returned = (in.token >> 11) & 3, texture = in.operands[2].index[0].immediate;
+		if (texture >= 32 || !texVar[texture])
+			return Fail("undeclared texture", in.offset);
+		const u8 dim = iface.textureDim[texture];
+		if (dim == SHADER_TEX_2DMS || returned == 3)
+			return Fail("resinfo of this texture dimension", in.offset);
+		const u32 sizes = dim == SHADER_TEX_3D || dim == SHADER_TEX_2DARRAY ? 3 : 2;
+		const u32 image = NewId(), size = NewId(), levels = NewId(), zero = Constant(T_UINT, 0);
+		const Value mip = Scalar(in, 1, T_UINT);
+		Emit(body, OpLoad, texType[texture], image, texVar[texture]);
+		Emit(body, OpImageQueryLevels, Scalar(T_UINT), levels, image);
+		imageQuery = true;
+		const Value inside = Binary(OpULessThan, T_BOOL, mip, {levels, T_UINT, 1});
+		const Value valid = Select(inside, mip, {zero, T_UINT, 1});  // asking for another is undefined in Vulkan
+		Emit(body, OpImageQuerySizeLod, Type(T_UINT, u8(sizes)), size, image, valid.id);
+		u32 parts[4] = {0, 0, zero, levels};
+		for (u32 i = 0; i < sizes; ++i)
+		{
+			const Value one = {NewId(), T_UINT, 1};
+			Emit(body, OpCompositeExtract, Scalar(T_UINT), one.id, size, i);
+			parts[i] = Select(inside, one, {zero, T_UINT, 1}).id;
+		}
+		if (returned != 2)
+			for (u32 i = 0; i < 4; ++i)
+			{
+				Value f = Unary(OpConvertUToF, T_FLOAT, {parts[i], T_UINT, 1});
+				if (returned == 1 && i < (dim == SHADER_TEX_3D ? 3u : 2u))
+					f = Binary(OpFDiv, T_FLOAT, {Constant(T_FLOAT, 0x3F800000u), T_FLOAT, 1}, f);
+				parts[i] = f.id;
+			}
+		const BaseType type = returned == 2 ? T_UINT : T_FLOAT;
+		const u32 full = NewId();
+		Emit(body, OpCompositeConstruct, Type(type, 4), full, parts[0], parts[1], parts[2], parts[3]);
+		u8 components[4];
+		const u32 n = ComponentsForMask(in.operands[2], DestMask(in.operands[0]), components);
+		if (!n)
+			return true;
+		return Write(in, in.operands[0], Shuffle({full, type, 4}, components, n));
 	}
 
 	bool Compile(const Instruction &in)
@@ -2670,6 +2760,10 @@ struct Compiler
 			return Fetch(in);
 		case OP_LOD:
 			return QueryLod(in);
+		case OP_GATHER4:
+			return Gather(in);
+		case OP_RESINFO:
+			return QuerySize(in);
 		case OP_BFI:
 		{
 			// bfi dest, width, offset, insert, base (Direct3D's definition, which SPIR-V's OpBitFieldInsert leaves
@@ -3299,15 +3393,15 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 				c->DeclareTessellationIO(opcode != OP_DCL_OUTPUT && opcode != OP_DCL_OUTPUT_SIV, o, named, name, offset);
 				break;
 			}
-			if (opcode == OP_DCL_INPUT_SGV && name == NAME_INSTANCE_ID && c->vertex && o.type == OT_INPUT &&
-				o.dimension == 1)
+			if (opcode == OP_DCL_INPUT_SGV && (name == NAME_INSTANCE_ID || name == NAME_VERTEX_ID) && c->vertex &&
+				o.type == OT_INPUT && o.dimension == 1)
 			{
-				c->DeclareInstanceId(o.index[0].immediate);
+				c->DeclareVertexOrInstanceId(o.index[0].immediate, name == NAME_VERTEX_ID);
 				break;
 			}
 			if (named && name != NAME_POSITION)
 			{
-				c->Fail("system value other than the position and instance id", offset);
+				c->Fail("system value other than the position, vertex id and instance id", offset);
 				break;
 			}
 			const bool input = opcode != OP_DCL_OUTPUT && opcode != OP_DCL_OUTPUT_SIV;

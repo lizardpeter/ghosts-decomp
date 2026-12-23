@@ -630,6 +630,7 @@ static bool CreateDevice(bool withSwapChain)
 	want13.pNext = gfxVk.depthClipControl ? (void *)&wantClip : gfxVk.robustBuffers ? (void *)&wantRobust : nullptr;
 	want13.dynamicRendering = VK_TRUE;
 	want13.synchronization2 = VK_TRUE;
+	want13.robustImageAccess = has13.robustImageAccess;  // a texel fetch outside a texture gives 0, as in Direct3D
 	VkPhysicalDeviceFeatures2 want = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
 	want.pNext = &want13;
 	want.features = gfxVk.enabled;

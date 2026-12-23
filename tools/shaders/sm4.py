@@ -193,6 +193,8 @@ class Shader(Phase):
         self.cp_output_regs = {}     # hull: output control point register -> mask written by the control point phase
         self.patch_regs = {}         # hull: patch constant register -> mask (factors not counted); domain: read
         self.raw_buffers = set()
+        self.uint_textures = set()  # t registers that return uint4
+        self.vertex_id = None    # vs: the register of SV_VertexID
         self.structured = {}     # t register -> stride (StructuredBuffer)
         self.uavs = {}           # compute: u register -> stride (0: RWByteAddressBuffer)
         self.thread_group = None  # compute: (x, y, z)
@@ -335,10 +337,14 @@ class Shader(Phase):
             self.constant_buffers[ins.operands[0].indices[0][0]] = ins.operands[0].indices[1][0]
         elif name == "DCL_RESOURCE":
             self.textures[ins.operands[0].indices[0][0]] = token >> 11 & 0x1F
+            if t[i + (token >> 24 & 0x7F) - 1] == 0x4444:
+                self.uint_textures.add(ins.operands[0].indices[0][0])
         elif name == "DCL_SAMPLER":
             self.samplers[ins.operands[0].indices[0][0]] = (token >> 11 & 0xF) == 1
         elif name == "DCL_INPUT_SGV" and ins.extra == 8 and self.stage == "vs":  # SV_InstanceID
             self.instance_id = ins.operands[0].indices[0][0]
+        elif name == "DCL_INPUT_SGV" and ins.extra == 6 and self.stage == "vs":  # SV_VertexID
+            self.vertex_id = ins.operands[0].indices[0][0]
         elif name == "DCL_OUTPUT" and ins.operands[0].type == "OUTPUT_COVERAGE_MASK":
             self.coverage_mask = True
         elif name == "DCL_OUTPUT" and ins.operands[0].type in DEPTH_OUTPUTS:
@@ -417,6 +423,8 @@ class Interpreter:
         self.depth = np.zeros(P, dtype=np.uint32)  # oDepth as last written (before any clamp)
         if s.instance_id is not None:  # SV_InstanceID counts from 0 in every draw
             self.inputs[s.instance_id] = np.zeros((P, 4), dtype=np.uint32)
+        if s.vertex_id is not None:  # SV_VertexID: likewise (the runs draw one vertex)
+            self.inputs[s.vertex_id] = np.zeros((P, 4), dtype=np.uint32)
         self.returned = np.zeros(P, dtype=bool)
         self.scopes = []
         pc, steps = 0, 0
@@ -891,6 +899,26 @@ class Interpreter:
             self._write(ins, d, r.astype(np.int32).view(np.uint32))
         elif n in ("SAMPLE", "SAMPLE_B", "SAMPLE_L", "SAMPLE_D"):
             self._write(ins, d, self._texture(ins, 2, d))
+        elif n == "RESINFO":
+            # width, height, depth or layers, mips of the runs' textures (4 texels a side, 4 layers, one mip); a mip
+            # past the last has no size
+            dim, how = self.s.textures[ops[2].indices[0][0]], ins.token >> 11 & 3
+            mip = self._read(ops[1], ops[1].leading(1))[:, 0]
+            size = np.array([TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE if dim in (5, 8) else 0, 1], dtype=np.uint32)
+            value = np.tile(size, (P, 1))
+            value[mip != 0, :3] = 0
+            if how != 2:
+                value = value.astype(f32)
+                if how == 1:
+                    sizes = 3 if dim == 5 else 2
+                    value[:, :sizes] = f32(1) / value[:, :sizes]
+                value = value.view(np.uint32)
+            self._write(ins, d, value[:, ops[2].comps_for_mask(d.dest_mask())])
+        elif n == "GATHER4":
+            # the sampler operand's component of four texels; every texel is the texture's one colour
+            colour = _u(self.textures[ops[2].indices[0][0]])
+            c = ops[3].leading(1)[0]
+            self._write(ins, d, np.full((P, len(ops[2].comps_for_mask(d.dest_mask()))), colour[c], dtype=np.uint32))
         elif n in ("LD", "LD_MS"):
             dims = 3 if self.s.textures[ops[2].indices[0][0]] in (5, 8) else 2  # 3D; 2D array (4 layers)
             address = self._read(ops[1], ops[1].leading(4)).view(np.int32)

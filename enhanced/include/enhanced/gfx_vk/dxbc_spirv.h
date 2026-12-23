@@ -71,6 +71,7 @@ struct ShaderInterface
 	uint8_t textureDim[32];          // per t register: ShaderTextureDim
 	uint32_t textures;              // bit n: t<n> is declared
 	uint32_t compareTextures;       // bit n: t<n> is sampled with a comparison (its image view must be a depth view)
+	uint32_t uintTextures;          // bit n: t<n> returns unsigned integers (a stencil or _UINT view)
 	uint32_t samplers;              // bit n: s<n> is declared
 	uint32_t compareSamplers;       // bit n: s<n> is a comparison sampler
 	uint32_t rawBuffers;            // bit n: t<n> is a raw or structured buffer (bound at bufferBinding + n, not as a
