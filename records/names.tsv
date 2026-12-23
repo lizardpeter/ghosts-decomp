@@ -2774,3 +2774,26 @@ iw6mp64_MSStore_ship	140629F50	function	?R_TextWidth@@YAHPEBDHPEAUFont_s@@@Z	R_T
 iw6mp64_MSStore_ship	14036C290	function	?DB_FindXAssetHeader@@YA?ATXAssetHeader@@W4XAssetType@@PEBDH@Z	DB_FindXAssetHeader	database/db_registry.cpp	callee	0.95	called by every R_Register* with a type and a name
 iw6mp64_MSStore_ship	1442B5678	data	?cl_textChatEnabled@@3PEBUdvar_t@@EB	cl_textChatEnabled	client_mp/cl_main_mp.cpp	registration	0.8	the bool Message_Key and the chat line's drawing test
 iw6mp64_MSStore_ship	1408728D0	data	?colorWhite@@3QBMB	colorWhite	universal/q_shared.cpp	structure	0.95	four 1.0: the color of the text fields' text
+iw6mp64_MSStore_ship	140463C30	function	?Dvar_AddCommands@@YAXXZ	Dvar_AddCommands	qcommon/dvar_cmds.cpp	pdb-code	0.95	registers toggle, togglep, set, seta, reset and setfromdvar
+iw6mp64_MSStore_ship	140463DB0	function	?Dvar_GetCombinedString@@YAXQEADH@Z	Dvar_GetCombinedString	qcommon/dvar_cmds.cpp	pdb-code	0.95	joins the arguments from an index on, up to 4094 characters
+iw6mp64_MSStore_ship	1404642E0	function	?Dvar_Reset_f@@YAXXZ	Dvar_Reset_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "reset"
+iw6mp64_MSStore_ship	140464330	function	?Dvar_SetA_f@@YAXXZ	Dvar_SetA_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "seta"; the list from cl_freelook to ui_mousePitch
+iw6mp64_MSStore_ship	1404644A0	function	?Dvar_SetFromDvar_f@@YAXXZ	Dvar_SetFromDvar_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "setfromdvar"
+iw6mp64_MSStore_ship	140464520	function	?Dvar_Set_f@@YAXXZ	Dvar_Set_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "set"
+iw6mp64_MSStore_ship	1404645B0	function	?Dvar_ToggleInternal@@YA_NXZ	Dvar_ToggleInternal	qcommon/dvar_cmds.cpp	pdb-code	0.95	called by both toggle commands
+iw6mp64_MSStore_ship	1404648D0	function	?Dvar_TogglePrint_f@@YAXXZ	Dvar_TogglePrint_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "togglep"
+iw6mp64_MSStore_ship	1404648E0	function	?Dvar_Toggle_f@@YAXXZ	Dvar_Toggle_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "toggle"
+iw6mp64_MSStore_ship	1404648F0	function	?Dvar_WriteSingleVariable@@YAXPEBUdvar_t@@PEAX@Z	Dvar_WriteSingleVariable	qcommon/dvar_cmds.cpp	360 code	0.95	writes seta lines for archived dvars
+iw6mp64_MSStore_ship	140464930	function	?Dvar_WriteVariables@@YAX_J@Z	Dvar_WriteVariables	qcommon/dvar_cmds.cpp	360 code	0.95	Dvar_ForEach with it, called when config_mp.cfg is written
+iw6mp64_MSStore_ship	14053C660	function	?Dvar_ForEach@@YAXP6AXPEBUdvar_t@@PEAX@Z1@Z	Dvar_ForEach	universal/dvar.cpp	pdb-code	0.95	calls a function for every dvar in sorted order
+iw6mp64_MSStore_ship	14053FB50	function	?Dvar_Sort@@YAXXZ	Dvar_Sort	universal/dvar.cpp	pdb-code	0.95	sorts sortedDvars by name once, other threads waiting
+iw6mp64_MSStore_ship	140545A90	function	?I_strncat@@YAXPEADHPEBD@Z	I_strncat	universal/q_shared.cpp	callee	0.9	Dvar_GetCombinedString appends each argument with it
+iw6mp64_MSStore_ship	14052D6E0	function	?FS_Printf@@YAH_JPEBDZZ	FS_Printf	universal/com_files.cpp	360 code	0.95	formats a line and writes it to a file
+iw6mp64_MSStore_ship	146B41168	data	iw6s@qcommon/dvar_cmds.cpp@@g_setaEnabled	g_setaEnabled	qcommon/dvar_cmds.cpp	pdb-code	0.95	the byte Dvar_SetA_f tests first
+iw6mp64_MSStore_ship	1409991B8	data	iw6s@qcommon/dvar_cmds.cpp@@exemptionList	exemptionList	qcommon/dvar_cmds.cpp	pdb-code	0.95	the six names Dvar_SetA_f compares with
+iw6mp64_MSStore_ship	146B43570	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Toggle_f_VAR	Dvar_Toggle_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "toggle"
+iw6mp64_MSStore_ship	146B43588	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_TogglePrint_f_VAR	Dvar_TogglePrint_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "togglep"
+iw6mp64_MSStore_ship	146B435A0	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Set_f_VAR	Dvar_Set_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "set"
+iw6mp64_MSStore_ship	146B435B8	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_SetA_f_VAR	Dvar_SetA_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "seta"
+iw6mp64_MSStore_ship	146B435D0	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Reset_f_VAR	Dvar_Reset_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "reset"
+iw6mp64_MSStore_ship	146B435E8	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_SetFromDvar_f_VAR	Dvar_SetFromDvar_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "setfromdvar"

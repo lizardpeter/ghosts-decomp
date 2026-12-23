@@ -12,6 +12,7 @@ int toupper(int);
 int tolower(int);
 int isalnum(int);
 int isdigit(int);
+int isspace(int);
 
 #ifdef __cplusplus
 }

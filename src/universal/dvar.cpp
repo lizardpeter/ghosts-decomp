@@ -48,6 +48,7 @@ IW6_STATIC dvar_t dvarPool[MAX_DVARS] IW6_AT("", "dvarPool");
 IW6_STATIC dvar_t *dvarHashTable[DVAR_HASH_SIZE] IW6_AT("", "dvarHashTable");
 IW6_STATIC FastCriticalSection g_dvarCritSect IW6_AT("", "g_dvarCritSect");
 
+void Dvar_Sort();  // Store 14053FB50
 extern "C" char *va(const char *format, ...);
 void Com_sprintf(char *dest, int size, const char *fmt, ...);
 extern "C" const char *CopyStringInternal(const char *in);
@@ -139,6 +140,17 @@ void Dvar_ErrorCleanup()
 		__atomic_sub_fetch(&g_dvarCritSect.readCount, 1, __ATOMIC_SEQ_CST);
 	while (g_dvarCritSect.writeCount > 0)
 		__atomic_sub_fetch(&g_dvarCritSect.writeCount, 1, __ATOMIC_SEQ_CST);
+}
+
+// Store 14053C660, universal/dvar.cpp:646. In order of their names.
+void Dvar_ForEach(void (*callback)(const dvar_t *, void *), void *userData)
+{
+	Sys_LockRead(&g_dvarCritSect);
+	if (!areDvarsSorted)
+		Dvar_Sort();
+	for (int dvarIter = 0; dvarIter < dvarCount; dvarIter++)
+		callback(sortedDvars[dvarIter], userData);
+	Sys_UnlockRead(&g_dvarCritSect);
 }
 
 // Store 14053F060, universal/dvar.cpp:722
@@ -875,8 +887,8 @@ const dvar_t *Dvar_RegisterNew(const char *dvarName, unsigned char type, unsigne
 	return dvar;
 }
 
-// universal/dvar.cpp (Dvar_RegisterVariant, inlined into every Dvar_Register* in both builds)
-static const dvar_t *Dvar_RegisterVariant(const char *dvarName, unsigned char type, unsigned int flags, DvarValue value,
+// universal/dvar.cpp:2883 on the 360 (inlined into every Dvar_Register* in the Store build)
+const dvar_t *Dvar_RegisterVariant(const char *dvarName, unsigned char type, unsigned int flags, DvarValue value,
                                           DvarLimits domain, const char *description)
 {
 	dvar_modifiedFlags |= flags;

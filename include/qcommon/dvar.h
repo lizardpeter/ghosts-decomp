@@ -94,6 +94,7 @@ extern __declspec(thread) int dvar_allowedModifiedFlags;
 
 dvar_t *Dvar_FindMalleableVar(const char *dvarName);
 const dvar_t *Dvar_FindVar(const char *dvarName);
+void Dvar_ForEach(void (*callback)(const dvar_t *, void *), void *userData);
 bool Dvar_IsValidName(const char *dvarName);
 const char *Dvar_EnumToString(const dvar_t *dvar);
 const char *Dvar_ValueToString(const dvar_t *dvar, DvarValue value);
@@ -109,6 +110,10 @@ const char *Dvar_GetVariantString(const char *dvarName);
 void Dvar_ClearModified(const dvar_t *dvar);
 void Dvar_SetModified(const dvar_t *dvar);
 void Dvar_AddFlags(const dvar_t *dvar, int flags);
+const char *Dvar_IndexStringToEnumString(const dvar_t *dvar, const char *indexString);
+void Dvar_SetBoolFromSource(const dvar_t *dvar, bool value, DvarSetSource source);
+void Dvar_SetIntFromSource(const dvar_t *dvar, int value, DvarSetSource source);
+void Dvar_SetFloatFromSource(const dvar_t *dvar, float value, DvarSetSource source);
 void Dvar_SetVariant(dvar_t *dvar, DvarValue value, DvarSetSource source);
 void Dvar_SetLatchedValue(dvar_t *dvar, DvarValue value);
 void Dvar_SetBool(const dvar_t *dvar, bool value);
