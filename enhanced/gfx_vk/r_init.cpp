@@ -843,7 +843,10 @@ bool R_CreateGameWindow(GfxWindowParms *wndParms)
 	hinst = GetModuleHandleA(nullptr);
 	wndParms->hwnd = CreateWindowExA(0, "IW6", "Call of Duty Ghosts Multiplayer", style, wndParms->x, wndParms->y,
 	                                 rc.right - rc.left, rc.bottom - rc.top, nullptr, nullptr, hinst, nullptr);
-	if (!wndParms->hwnd || !R_CreateDevice(wndParms))
+	if (!wndParms->hwnd)
+		return false;
+	VkInstallWndProc(wndParms->hwnd);
+	if (!R_CreateDevice(wndParms))
 		return false;
 	vidConfig.sceneWidth = wndParms->sceneWidth;
 	vidConfig.sceneHeight = wndParms->sceneHeight;
@@ -1318,11 +1321,15 @@ void RB_SwapBuffers()
 	{
 		// Vulkan: always presented here. The faithful one hands the present to the window procedure (WM_USER) to
 		// switch exclusive fullscreen first when it doesn't match r_displayMode or the window was (de)activated; the
-		// Vulkan swap chain has no exclusive fullscreen, so there is nothing to switch (and MainWndProc's WM_USER
-		// branch, which calls the swap chain, is never posted)
+		// Vulkan swap chain has no exclusive fullscreen. The message is still how the game learns that its window
+		// gained or lost the focus, so an activation posts it (gfx_vk/win_wndproc.cpp), after the present.
 		(void)fullscreen;
 		hr = VkSwapChainPresent(dx.windows[dx.targetWindowIndex].swapChain, (unsigned int)syncInterval);
-		unk_149D62D6C = 0;
+		if (unk_149D62D6C)
+		{
+			unk_149D62D6C = 0;  // before the post: an activation meanwhile gets a message of its own
+			PostMessageA(dx.windows[dx.targetWindowIndex].hwnd, WM_USER, dx.targetWindowIndex, syncInterval);
+		}
 		if (hr < 0)
 		{
 			// a Vulkan device error is not recoverable here: the renderer's description of it

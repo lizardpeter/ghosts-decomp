@@ -198,3 +198,5 @@ HRESULT VkSwapChainRecreate(unsigned int width, unsigned int height, unsigned in
 // What the engine releases (window->swapChain) when it shuts the swap chain down: the renderer's own back buffer
 // reference goes; the swap chain itself stays with the device.
 void VkSwapChainRelease(IDXGISwapChain *swapChain);
+// Gives the game window the Vulkan build's window procedure (win_wndproc.cpp)
+void VkInstallWndProc(struct HWND__ *hWnd);

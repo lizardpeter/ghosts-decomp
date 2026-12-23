@@ -334,10 +334,10 @@ The enhanced build (docs/variants.md) aims with raw input only, in MW2019 units 
 - **Run in the game** (Vulkan package, Wine 9, Xvfb, Prison Break; xdotool's relative motion arrives as raw input): 300
   counts turned the view 2.970 degrees, 200 pitched it 1.980, 3,600 turned it 35.64, all `m_sens` 1.5 x 0.0066 a
   count. With the original code put back in the same run, 300 counts turned it 33 degrees.
-- **Open, in the Vulkan build:** the game never learns that its window is active, so IN_Frame returns before the mouse
-  is read, with either mouse code. Only MainWndProc's WM_USER branch sets `g_wv.activeApp` and calls IN_Activate;
-  RB_SwapBuffers posts that message, and the Vulkan one (`enhanced/gfx_vk/r_init.cpp`) clears the flag instead. The run
-  above set `hasFocus`, `activeApp` and `in_appactive` by hand.
+- **The Vulkan build's activation:** the mouse is read only while `in_appactive` is set, and only the window
+  procedure's WM_USER branch sets it. The Vulkan `RB_SwapBuffers` at first never posted that message, so the mouse was
+  dead with either code (the run above set `in_appactive` by hand). It posts it now, and `enhanced/gfx_vk/win_wndproc.cpp`
+  handles it.
 - **Raw input:**
   - If Windows refuses the registration the game stops with an error (`Sys_Error` in IN_Init); there is no fallback.
   - A thread of its own owns a message-only window registered for the mouse with RIDEV_INPUTSINK. It adds every

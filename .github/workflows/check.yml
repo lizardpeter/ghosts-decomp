@@ -39,6 +39,7 @@ jobs:
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced --vulkan
           python3 tools/renderer/stray_calls.py
+          IW6_ORIGINALS=.work/originals python3 tests/vulkan/window_procedure.py
           python3 tools/renderer/package_vulkan.py --output .work/vulkan-check-package
           python3 tools/trap_calls.py .work/vulkan-check-package/manifest.json
       - name: Differential tests

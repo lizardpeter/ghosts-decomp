@@ -234,8 +234,10 @@ repo, then checked and finished by hand where the call has no one-to-one counter
   swap chain's size whose views may also be sRGB (`R_InitFrameBufferRenderTarget` makes both views); `Present`
   copies it onto the swap chain image with a blit, which also converts to the swap chain's format. There is no
   exclusive fullscreen: fullscreen is the borderless window the engine sizes to the display, so `RB_SwapBuffers`
-  always presents itself and never hands the present to `MainWndProc` (whose `WM_USER` branch calls the swap chain
-  and so is never posted), and `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
+  always presents itself and never hands the present to `MainWndProc`. The game still learns that its window gained
+  or lost the focus from `WM_USER`, which `RB_SwapBuffers` posts after an activation: the window has a procedure of
+  its own (`enhanced/gfx_vk/win_wndproc.cpp`) that handles that message without a swap chain and gives every other
+  one to `MainWndProc`. And `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
   leave. A device reset asks for the swap chain again at the window's size, and a sync interval that differs from
   the swap chain's v-sync (`r_vsync`) for one with the other present mode; either is made at the start of the next
   frame. A window that is resized, minimized or otherwise out of date is not an error: the swap chain is made again

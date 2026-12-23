@@ -29,8 +29,8 @@ BUILD = "iw6mp64_MSStore_ship"
 
 
 class Env:
-    def __init__(self):
-        self.dll_path = ROOT / "build" / BUILD / "enhanced" / "recon.dll"
+    def __init__(self, folder="enhanced"):
+        self.dll_path = ROOT / "build" / BUILD / folder / "recon.dll"
         self.dll = Image(self.dll_path)
         self.machine = Machine(Image(original_exe(BUILD)), self.dll)
         self.table = {name: va for name, (va, kind) in symbols.table(BUILD).items()}
@@ -40,7 +40,7 @@ class Env:
         """A global or static of the enhanced DLL, by its plain name in the link map."""
         if not hasattr(self, "_map"):
             self._map = {}
-            for line in (ROOT / "build" / BUILD / "enhanced" / "recon.map").read_text().splitlines():
+            for line in self.dll_path.with_name("recon.map").read_text().splitlines():
                 parts = line.split()
                 if len(parts) >= 4 and ":" in parts[0] and len(parts[2]) == 16:
                     self._map.setdefault(parts[1], int(parts[2], 16))
