@@ -10,6 +10,8 @@ extern "C" {
 
 int toupper(int);
 int tolower(int);
+int isalnum(int);
+int isdigit(int);
 
 #ifdef __cplusplus
 }

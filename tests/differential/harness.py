@@ -199,6 +199,94 @@ def _atoi(mu):
     mu.reg_write(UC_X86_REG_RAX, v & 0xFFFFFFFF)
 
 
+def _atof(mu):
+    m = re.match(rb"[ \t\n\v\f\r]*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)",
+                 _text(mu, mu.reg_read(UC_X86_REG_RCX)))
+    _ret_double(mu, float(m.group(1)) if m else 0.0)
+
+
+def _stack_arg(mu, i):
+    return struct.unpack("<Q", bytes(mu.mem_read(mu.reg_read(UC_X86_REG_RSP) + 0x28 + 8 * (i - 4), 8)))[0]
+
+
+def _format(mu, fmt, args):
+    """printf's text for a format and an argument list in memory."""
+    def one(m):
+        nonlocal args
+        flags, conv = m.group(1), chr(m.group(2)[0])
+        if conv == "%":
+            return b"%"
+        if b"*" in flags:
+            flags = flags.replace(b"*", b"%d" % struct.unpack("<i", bytes(mu.mem_read(args, 4)))[0])
+            args += 8
+        raw = bytes(mu.mem_read(args, 8))
+        args += 8
+        flags = re.sub(rb"hh|h|ll|l|I64|z", b"", flags)
+        wide = m.group(1).endswith((b"ll", b"I64", b"z"))
+        if conv == "s":
+            va = struct.unpack("<Q", raw)[0]
+            return (b"%" + flags + b"s") % (_text(mu, va) if va else b"(null)")
+        if conv in "eEfgG":
+            return (b"%" + flags + conv.encode()) % struct.unpack("<d", raw)[0]
+        if conv in "di":
+            return (b"%" + flags + b"d") % struct.unpack("<q" if wide else "<i", raw[:8 if wide else 4])[0]
+        if conv == "c":
+            return raw[:1]
+        return (b"%" + flags + (b"d" if conv == "u" else conv.encode())) % struct.unpack(
+            "<Q" if wide or conv == "p" else "<I", raw[:8 if wide or conv == "p" else 4])[0]
+    return re.sub(rb"%([-+ #0-9.*]*(?:hh|h|ll|l|I64|z)?)([a-zA-Z%])", one, fmt)
+
+
+def _text(mu, va, most=1 << 16):
+    out = b""
+    while len(out) < most:
+        chunk = bytes(mu.mem_read(va, 256 - va % 256))
+        end = chunk.find(b"\0")
+        if end >= 0:
+            return out + chunk[:end]
+        out, va = out + chunk, va + len(chunk)
+    return out[:most]
+
+
+def _compare(limited, fold):
+    """strcmp, strncmp, _stricmp: -1, 0 or 1, as the CRT answers."""
+    def run(mu):
+        a, b = _text(mu, mu.reg_read(UC_X86_REG_RCX)), _text(mu, mu.reg_read(UC_X86_REG_RDX))
+        if limited:
+            n = mu.reg_read(UC_X86_REG_R8)
+            a, b = a[:n], b[:n]
+        if fold:
+            a, b = a.lower(), b.lower()
+        mu.reg_write(UC_X86_REG_RAX, ((a > b) - (a < b)) & 0xFFFFFFFF)
+    return run
+
+
+def _find(last):
+    """strchr, strrchr"""
+    def run(mu):
+        s, c = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFF
+        t = _text(mu, s) + b"\0"
+        at = t.rfind(bytes([c])) if last else t.find(bytes([c]))
+        mu.reg_write(UC_X86_REG_RAX, s + at if at >= 0 else 0)
+    return run
+
+
+def _strstr(mu):
+    s = mu.reg_read(UC_X86_REG_RCX)
+    at = _text(mu, s).find(_text(mu, mu.reg_read(UC_X86_REG_RDX)))
+    mu.reg_write(UC_X86_REG_RAX, s + at if at >= 0 else 0)
+
+
+def _is(chars):
+    """A character class in the C locale."""
+    def run(mu):
+        c = mu.reg_read(UC_X86_REG_RCX) & 0xFFFFFFFF
+        mu.reg_write(UC_X86_REG_RAX, int(c < 256 and c in chars))
+    return run
+
+
+_DIGITS, _ALPHA = b"0123456789", bytes(range(65, 91)) + bytes(range(97, 123))
+
 # CRT routines a build imports (the Store build links the CRT dynamically): exact Python versions, so code that
 # rounds or takes square roots through an import gets real results. Both runs reach the same stub.
 CRT_IMPORTS = {
@@ -208,7 +296,10 @@ CRT_IMPORTS = {
     "atan2": _atan2(False), "atan2f": _atan2(True),
     **{name + suffix: _unary(getattr(math, name), suffix == "f")
        for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log", "log10") for suffix in ("", "f")},
-    "atoi": _atoi, "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
+    "atoi": _atoi, "atof": _atof, "strcmp": _compare(False, False), "strncmp": _compare(True, False), "_stricmp": _compare(False, True),
+    "strchr": _find(False), "strrchr": _find(True), "strstr": _strstr, "isdigit": _is(_DIGITS), "isalpha": _is(_ALPHA),
+    "isalnum": _is(_DIGITS + _ALPHA), "isspace": _is(b" \t\n\v\f\r"),
+    "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
 }
 
 
@@ -302,7 +393,7 @@ class Machine:
                 self.mu.mem_write(slot, struct.pack("<Q", stub))
         self.mu.hook_add(UC_HOOK_CODE, self._on_stub, begin=STUBS, end=STUBS + STUBS_SIZE - 1)
         for name in self._stub_names.values():
-            if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith(("api-ms-win-crt-math", "api-ms-win-crt-string")):
+            if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith(("api-ms-win-crt-", "vcruntime")):
                 self._import_fns[name.lower()] = CRT_IMPORTS[name.split("!", 1)[1]]
             # memory routines (VCRUNTIME140.dll in the Store build) really copy and fill, with their writes journaled
             # like an instruction's, so they are compared and rolled back
@@ -310,6 +401,12 @@ class Machine:
                 self._import_fns[name.lower()] = self._memmove
             elif name.split("!", 1)[1] == "memset":
                 self._import_fns[name.lower()] = self._memset
+            elif name.split("!", 1)[1] == "strncpy":
+                self._import_fns[name.lower()] = self._strncpy
+            elif name.split("!", 1)[1] == "__stdio_common_vsprintf":
+                self._import_fns[name.lower()] = self._vsprintf
+            elif name.split("!", 1)[1] == "__stdio_common_vsscanf":
+                self._import_fns[name.lower()] = self._vsscanf
         self.imports_called = []
         # Writes into any mapped image (the original's globals) are journaled so each call can be
         # rolled back and its side effects compared: see call().
@@ -361,6 +458,58 @@ class Machine:
         dst, c, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFF, mu.reg_read(UC_X86_REG_R8)
         if n:
             self._emulated_write(dst, bytes([c]) * n)
+        mu.reg_write(UC_X86_REG_RAX, dst)
+
+    def _vsprintf(self, mu):
+        """__stdio_common_vsprintf(options, buffer, count, format, locale, arglist)"""
+        options, buf, count = (mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
+        out = _format(mu, _text(mu, mu.reg_read(UC_X86_REG_R9)), _stack_arg(mu, 5))
+        n = len(out)
+        if buf and count:
+            if n < count:
+                self._emulated_write(buf, out + b"\0")
+            elif options & 1:  # _vsnprintf: a full buffer has no end
+                self._emulated_write(buf, out[:count])
+            else:
+                self._emulated_write(buf, out[:count - 1] + b"\0")
+        if buf and n > count or buf and n == count and not options & 1:
+            n = n if options & 2 else -1
+        mu.reg_write(UC_X86_REG_RAX, n & 0xFFFFFFFF)
+
+    def _vsscanf(self, mu):
+        """__stdio_common_vsscanf(options, buffer, count, format, locale, arglist): %g, %f, %i, %d."""
+        text, fmt, args = _text(mu, mu.reg_read(UC_X86_REG_RDX)), _text(mu, mu.reg_read(UC_X86_REG_R9)), _stack_arg(mu, 5)
+        pos = n = i = 0
+        while i < len(fmt):
+            c = fmt[i:i + 1]
+            i += 1
+            if c.isspace():
+                while text[pos:pos + 1].isspace():
+                    pos += 1
+                continue
+            if c != b"%":
+                if text[pos:pos + 1] != c:
+                    break
+                pos += 1
+                continue
+            kind = fmt[i:i + 1]
+            i += 1
+            pattern = (rb"\s*([+-]?[0-9]+)" if kind in b"id" else
+                       rb"\s*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)")
+            m = re.compile(pattern).match(text, pos)
+            if not m:
+                break
+            pos = m.end()
+            to = struct.unpack("<Q", bytes(mu.mem_read(args + 8 * n, 8)))[0]
+            self._emulated_write(to, struct.pack("<i", int(m.group(1)) & 0x7FFFFFFF) if kind in b"id" else
+                                 struct.pack("<f", min(max(float(m.group(1)), -3.4e38), 3.4e38)))
+            n += 1
+        mu.reg_write(UC_X86_REG_RAX, (n if n or pos < len(text) else -1) & 0xFFFFFFFF)
+
+    def _strncpy(self, mu):
+        dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
+        if n:
+            self._emulated_write(dst, _text(mu, src)[:n].ljust(n, b"\0"))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
     def _setup_write(self, va, data):
@@ -479,7 +628,9 @@ class Machine:
         self._journal = {}
         try:
             mu.emu_start(va, SENTINEL, count=limit)
-            fault = None
+            # stopped by the instruction limit: not a result (an endless loop in both runs would pass as equal)
+            rip = mu.reg_read(UC_X86_REG_RIP)
+            fault = None if rip == SENTINEL else f"fault: instruction limit reached at {rip:#x}"
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as

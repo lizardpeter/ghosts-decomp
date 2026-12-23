@@ -2661,3 +2661,70 @@ iw6mp64_MSStore_ship	140545510	function	?Com_GetFilenameSubString@@YAPEBDPEBD@Z	
 iw6mp64_MSStore_ship	140545B90	function	?I_strnicmp@@YAHPEBD0H@Z	I_strnicmp	universal/q_shared.cpp	callee	0.95	compares a line's start with DISKCMD_WL
 iw6mp64_MSStore_ship	14052E9D0	function	FS_FreeFile	FS_FreeFile	universal/com_files.cpp	callee	0.9	frees FS_ReadFile's buffer in Cmd_ExecFromDisk (jumps to Hunk_FreeTempMemory, as the PS4 server's)
 iw6mp64_MSStore_ship	1404449B0	function	?Cmd_ArgsBuffer@@YAXHPEADH@Z	Cmd_ArgsBuffer	qcommon/cmd.cpp	lineage	0.85	joins the arguments from an index on with spaces into a buffer; the 360 client's Cmd_ArgsBuffer
+iw6mp64_MSStore_ship	14053C420	function	?Dvar_DisableRegistration@@YAXXZ	Dvar_DisableRegistration	universal/dvar.cpp	match+code	0.6	empty; the PS4 server's is a store that only asserts read. Which of 14053C420 and 14053C470 is which is a guess
+iw6mp64_MSStore_ship	14053C470	function	?Dvar_EnableRegistration@@YAXXZ	Dvar_EnableRegistration	universal/dvar.cpp	match+code	0.6	empty; see 14053C420
+iw6mp64_MSStore_ship	14053C400	function	?Dvar_CompareNames@@YA_NPEBUdvar_t@@0@Z	Dvar_CompareNames	universal/dvar.cpp	pdb-code	0.95	I_stricmp of two dvars' names below 0, given to the sort in 14053FB50 (Dvar_Sort)
+iw6mp64_MSStore_ship	14053C510	function	?Dvar_ErrorCleanup@@YAXXZ	Dvar_ErrorCleanup	universal/dvar.cpp	pdb-code	0.95	counts g_dvarCritSect's two counts down to 0
+iw6mp64_MSStore_ship	14053F060	function	?Dvar_SetInAutoExec@@YAX_N@Z	Dvar_SetInAutoExec	universal/dvar.cpp	pdb-code	0.95	stores the byte Dvar_SetCommand tests
+iw6mp64_MSStore_ship	14053CD50	function	?Dvar_IsValidName@@YA_NPEBD@Z	Dvar_IsValidName	universal/dvar.cpp	pdb-code	0.95	letters, digits and _ only
+iw6mp64_MSStore_ship	14053BF30	function	?Dvar_AssignCurrentStringValue@@YAXPEAUdvar_t@@PEATDvarValue@@PEBD@Z	Dvar_AssignCurrentStringValue	universal/dvar.cpp	pdb-code	0.95	shares the latched or reset string when equal, else copies
+iw6mp64_MSStore_ship	14053BFE0	function	?Dvar_AssignResetStringValue@@YAXPEAUdvar_t@@PEATDvarValue@@PEBD@Z	Dvar_AssignResetStringValue	universal/dvar.cpp	pdb-code	0.95	shares the current or latched string when equal, else copies
+iw6mp64_MSStore_ship	14053C4F0	function	?Dvar_EnumToString@@YAPEBDPEBUdvar_t@@@Z	Dvar_EnumToString	universal/dvar.cpp	pdb-code	0.95	strings[current.integer], "" without strings
+iw6mp64_MSStore_ship	14053CC40	function	?Dvar_IndexStringToEnumString@@YAPEBDPEBUdvar_t@@PEBD@Z	Dvar_IndexStringToEnumString	universal/dvar.cpp	pdb-code	0.95	a number's string in the enum's list, as the PS4 server's
+iw6mp64_MSStore_ship	1405401C0	function	?Dvar_ValueToString@@YAPEBDPEBUdvar_t@@TDvarValue@@@Z	Dvar_ValueToString	universal/dvar.cpp	pdb-code	0.95	a switch on the type with "%g" formats, as the PS4 server's
+iw6mp64_MSStore_ship	14053FCF0	function	?Dvar_StringToEnum@@YAHPEBTDvarLimits@@PEBD@Z	Dvar_StringToEnum	universal/dvar.cpp	pdb-code	0.95	-1337 for no such string
+iw6mp64_MSStore_ship	14053FBC0	function	?Dvar_StringToColor@@YAXPEBDQEAE@Z	Dvar_StringToColor	universal/dvar.cpp	pdb-code	0.95	sscanf "%g %g %g %g" to four bytes
+iw6mp64_MSStore_ship	14053FDF0	function	?Dvar_StringToValue@@YA?ATDvarValue@@ETDvarLimits@@PEBD@Z	Dvar_StringToValue	universal/dvar.cpp	pdb-code	0.95	a switch on the type, as the PS4 server's
+iw6mp64_MSStore_ship	14053C450	function	?Dvar_DisplayableValue@@YAPEBDPEBUdvar_t@@@Z	Dvar_DisplayableValue	universal/dvar.cpp	pdb-code	0.95	Dvar_ValueToString of the value at 0x10 (current)
+iw6mp64_MSStore_ship	14053C430	function	?Dvar_DisplayableLatchedValue@@YAPEBDPEBUdvar_t@@@Z	Dvar_DisplayableLatchedValue	universal/dvar.cpp	pdb-code	0.95	Dvar_ValueToString of the value at 0x20 (latched)
+iw6mp64_MSStore_ship	14053C090	function	?Dvar_ClampValueToDomain@@YA?ATDvarValue@@ET1@T1@TDvarLimits@@@Z	Dvar_ClampValueToDomain	universal/dvar.cpp	pdb-code	0.95	called by Dvar_MakeExplicitType between Dvar_StringToValue and the update
+iw6mp64_MSStore_ship	140540080	function	?Dvar_ValueInDomain@@YA_NETDvarValue@@TDvarLimits@@@Z	Dvar_ValueInDomain	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant's first test
+iw6mp64_MSStore_ship	140540390	function	?Dvar_ValuesEqual@@YAHETDvarValue@@0@Z	Dvar_ValuesEqual	universal/dvar.cpp	pdb-code	0.95	compares two values by type, as the PS4 server's
+iw6mp64_MSStore_ship	14053F2A0	function	?Dvar_SetLatchedValue@@YAXPEAUdvar_t@@TDvarValue@@@Z	Dvar_SetLatchedValue	universal/dvar.cpp	pdb-code	0.95	changes the value at 0x20
+iw6mp64_MSStore_ship	14053F5F0	function	?Dvar_SetVariant@@YAXPEAUdvar_t@@TDvarValue@@W4DvarSetSource@@@Z	Dvar_SetVariant	universal/dvar.cpp	pdb-code	0.95	the tests of flags by source, as the PS4 server's
+iw6mp64_MSStore_ship	14053C560	function	?Dvar_FindMalleableVar@@YAPEAUdvar_t@@PEBD@Z	Dvar_FindMalleableVar	universal/dvar.cpp	pdb-code	0.95	the hash table's lookup under the read lock
+iw6mp64_MSStore_ship	14053C650	function	?Dvar_FindVar@@YAPEBUdvar_t@@PEBD@Z	Dvar_FindVar	universal/dvar.cpp	match+code	0.8	jumps to Dvar_FindMalleableVar
+iw6mp64_MSStore_ship	14053F460	function	?Dvar_SetModified@@YAXPEBUdvar_t@@@Z	Dvar_SetModified	universal/dvar.cpp	pdb-code	0.95	sets the byte Dvar_ClearModified clears
+iw6mp64_MSStore_ship	14053C740	function	?Dvar_GetFloat@@YAMPEBD@Z	Dvar_GetFloat	universal/dvar.cpp	pdb-code	0.95	the current float, or atof of the string
+iw6mp64_MSStore_ship	14053C820	function	?Dvar_GetString@@YAPEBDPEBD@Z	Dvar_GetString	universal/dvar.cpp	pdb-code	0.95	the current string or the enum's
+iw6mp64_MSStore_ship	14053C940	function	?Dvar_GetVariantString@@YAPEBDPEBD@Z	Dvar_GetVariantString	universal/dvar.cpp	pdb-code	0.95	Dvar_ValueToString of the dvar with a name
+iw6mp64_MSStore_ship	14053CC00	function	?Dvar_GetVariantStringWithDefault@@YAPEBDPEBD0@Z	Dvar_GetVariantStringWithDefault	universal/dvar.cpp	pdb-code	0.95	the same with an answer for no dvar
+iw6mp64_MSStore_ship	14053FF80	function	?Dvar_UpdateResetValue@@YAXPEAUdvar_t@@TDvarValue@@@Z	Dvar_UpdateResetValue	universal/dvar.cpp	pdb-code	0.95	changes the value at 0x30
+iw6mp64_MSStore_ship	14053D130	function	?Dvar_MakeExplicitType@@YAXPEAUdvar_t@@PEBDEITDvarValue@@TDvarLimits@@@Z	Dvar_MakeExplicitType	universal/dvar.cpp	pdb-code	0.95	converts a string dvar to the type it is registered with
+iw6mp64_MSStore_ship	14053E320	function	?Dvar_Reregister@@YAXPEAUdvar_t@@PEBDEITDvarValue@@TDvarLimits@@1@Z	Dvar_Reregister	universal/dvar.cpp	pdb-code	0.95	the string about script dvars and permission sets
+iw6mp64_MSStore_ship	14053DA90	function	?Dvar_RegisterNew@@YAPEBUdvar_t@@PEBDEITDvarValue@@TDvarLimits@@0@Z	Dvar_RegisterNew	universal/dvar.cpp	pdb-code	0.95	the string "Can't create dvar"
+iw6mp64_MSStore_ship	14053DE70	function	?Dvar_RegisterVec2@@YAPEBUdvar_t@@PEBDMMMMI0@Z	Dvar_RegisterVec2	universal/dvar.cpp	pdb-code	0.95	registers type 2
+iw6mp64_MSStore_ship	14053DF90	function	?Dvar_RegisterVec3@@YAPEBUdvar_t@@PEBDMMMMMI0@Z	Dvar_RegisterVec3	universal/dvar.cpp	pdb-code	0.95	registers type 3
+iw6mp64_MSStore_ship	14053E0C0	function	?Dvar_RegisterVec3Color@@YAPEBUdvar_t@@PEBDMMMMI0@Z	Dvar_RegisterVec3Color	universal/dvar.cpp	pdb-code	0.95	registers type 9 with minimum 0
+iw6mp64_MSStore_ship	14053E1E0	function	?Dvar_RegisterVec4@@YAPEBUdvar_t@@PEBDMMMMMMI0@Z	Dvar_RegisterVec4	universal/dvar.cpp	pdb-code	0.95	registers type 4
+iw6mp64_MSStore_ship	14053D570	function	?Dvar_RegisterColor@@YAPEBUdvar_t@@PEBDMMMMI0@Z	Dvar_RegisterColor	universal/dvar.cpp	pdb-code	0.95	registers type 8 with four bytes
+iw6mp64_MSStore_ship	14053E8D0	function	?Dvar_SetBoolFromSource@@YAXPEBUdvar_t@@_NW4DvarSetSource@@@Z	Dvar_SetBoolFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetBool with a source
+iw6mp64_MSStore_ship	14053F230	function	?Dvar_SetIntFromSource@@YAXPEBUdvar_t@@HW4DvarSetSource@@@Z	Dvar_SetIntFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetInt with a source
+iw6mp64_MSStore_ship	14053EED0	function	?Dvar_SetFloatFromSource@@YAXPEBUdvar_t@@MW4DvarSetSource@@@Z	Dvar_SetFloatFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetFloat with a source
+iw6mp64_MSStore_ship	14053ED90	function	?Dvar_SetFloat@@YAXPEBUdvar_t@@M@Z	Dvar_SetFloat	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant with a float or its "%g" text
+iw6mp64_MSStore_ship	14053F4F0	function	?Dvar_SetString@@YAXPEBUdvar_t@@PEBD@Z	Dvar_SetString	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant with a copy of the string or the enum's index
+iw6mp64_MSStore_ship	14053EFD0	function	?Dvar_SetFromStringFromSource@@YAXPEBUdvar_t@@PEBDW4DvarSetSource@@@Z	Dvar_SetFromStringFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_StringToValue, then Dvar_SetVariant
+iw6mp64_MSStore_ship	14053EF50	function	?Dvar_SetFromString@@YAXPEBUdvar_t@@PEBD@Z	Dvar_SetFromString	universal/dvar.cpp	pdb-code	0.95	the same from the engine
+iw6mp64_MSStore_ship	14053E830	function	?Dvar_SetBoolByName@@YAXPEBD_N@Z	Dvar_SetBoolByName	universal/dvar.cpp	pdb-code	0.95	Dvar_SetBool or an "External Dvar"
+iw6mp64_MSStore_ship	14053F0D0	function	?Dvar_SetIntByName@@YAXPEBDH@Z	Dvar_SetIntByName	universal/dvar.cpp	pdb-code	0.95	Dvar_SetInt or an "External Dvar"
+iw6mp64_MSStore_ship	14053F550	function	?Dvar_SetStringByName@@YAXPEBD0@Z	Dvar_SetStringByName	universal/dvar.cpp	pdb-code	0.95	Dvar_SetString or an "External Dvar"
+iw6mp64_MSStore_ship	14053EF60	function	?Dvar_SetFromStringByNameFromSource@@YAPEBUdvar_t@@PEBD0W4DvarSetSource@@@Z	Dvar_SetFromStringByNameFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetFromStringFromSource or an "External Dvar"
+iw6mp64_MSStore_ship	14053EAD0	function	?Dvar_SetCommand@@YAXPEBD0@Z	Dvar_SetCommand	universal/dvar.cpp	pdb-code	0.95	what "set" does; marks dvars 0x8000 while a startup config runs
+iw6mp64_MSStore_ship	14053EC20	function	?Dvar_SetDomainFunc@@YAXPEBUdvar_t@@P6A_NPEAU1@TDvarValue@@@Z@Z	Dvar_SetDomainFunc	universal/dvar.cpp	pdb-code	0.95	stores the function at 0x50 and tests the value with it
+iw6mp64_MSStore_ship	14053BDE0	function	?Dvar_AddFlags@@YAXPEBUdvar_t@@H@Z	Dvar_AddFlags	universal/dvar.cpp	pdb-code	0.95	ors flags into the dvar and dvar_modifiedFlags
+iw6mp64_MSStore_ship	14053E650	function	?Dvar_Reset@@YAXPEBUdvar_t@@W4DvarSetSource@@@Z	Dvar_Reset	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant with the value at 0x30
+iw6mp64_MSStore_ship	140535750	function	CopyStringInternal	CopyStringInternal	universal/com_memory.cpp	callee	0.9	called for every string a dvar keeps
+iw6mp64_MSStore_ship	140535770	function	FreeStringInternal	FreeStringInternal	universal/com_memory.cpp	callee	0.9	called for every string a dvar drops
+iw6mp64_MSStore_ship	140546CC0	function	va	va	universal/q_shared.cpp	callee	0.9	Dvar_ValueToString returns its result for "%g"
+iw6mp64_MSStore_ship	140461CF0	function	?Com_LogFileOpen@@YA_NXZ	Com_LogFileOpen	qcommon/common.cpp	callee	0.9	the first call of Dvar_SetVariant, result unused, as in the PS4 server
+iw6mp64_MSStore_ship	149B7C93C	data	?dvarCount@@3HA	dvarCount	universal/dvar.cpp	pdb-code	0.95	compared with 4352 in Dvar_RegisterNew
+iw6mp64_MSStore_ship	149B7C930	data	?sv_dvar_modifiedFlags@@3PEAHEA	sv_dvar_modifiedFlags	universal/dvar.cpp	pdb-code	0.9	the flags Dvar_SetVariant marks after SV_WaitServer
+iw6mp64_MSStore_ship	149B7C944	data	iw6s@universal/dvar.cpp@@areDvarsSorted	areDvarsSorted	universal/dvar.cpp	pdb-code	0.95	cleared by Dvar_RegisterNew, set by the sort
+iw6mp64_MSStore_ship	149B7C946	data	iw6s@universal/dvar.cpp@@isLoadingAutoExecGlobalFlag	isLoadingAutoExecGlobalFlag	universal/dvar.cpp	pdb-code	0.95	stored by Dvar_SetInAutoExec
+iw6mp64_MSStore_ship	149B7C950	data	iw6s@universal/dvar.cpp@@sortedDvars	sortedDvars	universal/dvar.cpp	pdb-code	0.95	the pointer array Dvar_RegisterNew adds to
+iw6mp64_MSStore_ship	149B85150	data	iw6s@universal/dvar.cpp@@dvarPool	dvarPool	universal/dvar.cpp	pdb-code	0.95	4352 dvars of 0x60 bytes
+iw6mp64_MSStore_ship	149BEB150	data	iw6s@universal/dvar.cpp@@dvarHashTable	dvarHashTable	universal/dvar.cpp	pdb-code	0.95	1024 chains
+iw6mp64_MSStore_ship	149BED150	data	iw6s@universal/dvar.cpp@@g_dvarCritSect	g_dvarCritSect	universal/dvar.cpp	pdb-code	0.95	readCount, writeCount, tempPriority
+iw6mp64_MSStore_ship	140BC7200	data	iw6s@universal/dvar.cpp@@isCheatOverride	isCheatOverride	universal/dvar.cpp	pdb-code	0.95	stored by Dvar_OverrideCheatProtection
+iw6mp64_MSStore_ship	1408EF0E4	data	?dvar_allowedModifiedFlags@@3HA	dvar_allowedModifiedFlags	universal/dvar.cpp	pdb-code	0.9	TLS offset 0x94 (the template starts at 1408EF050), after dvar_modifiedFlags; Dvar_Init stores -1, Dvar_SetVariant tests it
+iw6mp64_MSStore_ship	1401951B0	function	sscanf	sscanf	ucrt	behaviour	0.9	the UCRT inline sscanf compiled into the exe: __stdio_common_vsscanf with the arguments after the format
