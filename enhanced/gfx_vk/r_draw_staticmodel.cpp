@@ -2,6 +2,7 @@
 // "The Vulkan build"). Each is the faithful function (src/gfx_d3d/r_draw_staticmodel.cpp, with its notes) with what it asked of
 // Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
 #if defined(IW6_VULKAN)
+#include "vk_engine.h"
 #include <xmmintrin.h>
 
 #include "gfx_d3d/com_call.h"
@@ -82,7 +83,7 @@ static inline void R_SetStaticModelSubdivTextures(ID3D11DeviceContext *device,
 		if (*reflectionProbeTexture != texture)
 		{
 			*reflectionProbeTexture = texture;
-			ComCall<void>(device, CTX_PSSetShaderResources, 1u, 1u, &texture->shaderView);
+			VkSetShaderResources(device, GFXVK_PS, 1u, 1u, &texture->shaderView);
 		}
 	}
 	if (binds == SUBDIV_BIND_LIT)
@@ -96,7 +97,7 @@ static inline void R_SetStaticModelSubdivTextures(ID3D11DeviceContext *device,
 			texture = &g_worldDraw->lightmapSecondaryTextures[SMODEL_LIGHTMAP_INDEX(smodelDrawInst)];
 			if (*lightmapSecondaryTexture != texture)
 			{
-				ComCall<void>(device, CTX_PSSetShaderResources, 3u, 1u, &texture->shaderView);
+				VkSetShaderResources(device, GFXVK_PS, 3u, 1u, &texture->shaderView);
 				*lightmapSecondaryTexture = texture;
 			}
 		}
@@ -109,7 +110,7 @@ static inline void R_SetStaticModelSubdivTextures(ID3D11DeviceContext *device,
 			texture = &g_worldDraw->lightmapPrimaryTextures[SMODEL_LIGHTMAP_INDEX(smodelDrawInst)];
 			if (*lightmapPrimaryTexture != texture)
 			{
-				ComCall<void>(device, CTX_PSSetShaderResources, 2u, 1u, &texture->shaderView);
+				VkSetShaderResources(device, GFXVK_PS, 2u, 1u, &texture->shaderView);
 				*lightmapPrimaryTexture = texture;
 			}
 		}
@@ -156,9 +157,9 @@ static inline void R_DrawStaticModelSubdivArray(GfxStaticModelSubdivDrawStream *
 		R_SetStaticModelSubdivTextures(device, smodelDrawInst, customSamplerFlags, binds, &reflectionProbeTexture,
 		                               &lightmapPrimaryTexture, &lightmapSecondaryTexture);
 		constantBuffer = SMODEL_CONSTANT_BUFFERS(constantBufferTable)[smodelIndex];
-		ComCall<void>(primState->device, CTX_VSSetConstantBuffers, 0u, 1u, &constantBuffer);
-		ComCall<void>(primState->device, CTX_HSSetConstantBuffers, 0u, 1u, &constantBuffer);
-		ComCall<void>(primState->device, CTX_DSSetConstantBuffers, 0u, 1u, &constantBuffer);
+		VkSetConstantBuffers(primState->device, GFXVK_VS, 0u, 1u, &constantBuffer);
+		VkSetConstantBuffers(primState->device, GFXVK_HS, 0u, 1u, &constantBuffer);
+		VkSetConstantBuffers(primState->device, GFXVK_DS, 0u, 1u, &constantBuffer);
 		primState->perPrimVSPSConstantBuffer = nullptr;
 		primState->perPrimHSDSConstantBuffer = nullptr;
 		maxLod = (unsigned char)sub_1401B60D0(drawStream->localSurf, *subdivLevels + 1);
@@ -190,7 +191,6 @@ static inline void R_DrawStaticModelSubdivArray(GfxStaticModelSubdivDrawStream *
 	R_SetPrimType(primState, 4);
 }
 
-#include "vk_engine.h"
 
 // Store 1406185F0 (name unknown): kind 1, the reflection probe and the constant buffers at +0x100
 void sub_1406185F0(GfxStaticModelSubdivDrawStream *drawStream, GfxCmdBufContext context)

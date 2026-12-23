@@ -159,12 +159,15 @@ def main():
     BUILD = (out_dir(build) / ("offline" if offline_only else "enhanced-vulkan" if vulkan else "enhanced")
              if enhanced else out_dir(build))
     BUILD.mkdir(parents=True, exist_ok=True)
+    # The Vulkan build runs in the game: Windows unwinds through its functions when the engine leaves an error
+    # (Com_Error's longjmp) or handles an exception, which needs their unwind tables. -fno-exceptions drops them.
+    unwind = ["-fasynchronous-unwind-tables"] if vulkan else []
     objs, sources = [], []
     for src in sorted((ROOT / "src").rglob("*.cpp")):
         rel = src.relative_to(ROOT / "src")
         obj = BUILD / "obj" / rel.with_suffix(".obj")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        run("clang++", "-std=c++17", *CFLAGS, "-c", src, "-o", obj)
+        run("clang++", "-std=c++17", *CFLAGS, *unwind, "-c", src, "-o", obj)
         objs.append(obj)
         sources.append(obj)
     if not objs:
@@ -185,7 +188,7 @@ def main():
             obj = BUILD / "obj" / "enhanced" / rel.with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
             run("clang++", "-std=c++17", f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS,
-                *(["-DIW6_VULKAN"] if vulkan else []), "-c", src, "-o", obj)
+                *(["-DIW6_VULKAN"] if vulkan else []), *unwind, "-c", src, "-o", obj)
             enhanced_objs.append(obj)
             enhanced_defs |= {p[2] for p in nm(obj, "--defined-only", "--extern-only") if len(p) == 3 and p[1] in ("T", "t")}
         # first definition wins: enhanced/ replaces src/, and in the Vulkan build gfx_vk/ also replaces the Direct3D

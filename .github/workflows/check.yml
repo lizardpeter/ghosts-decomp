@@ -38,6 +38,7 @@ jobs:
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced
           IW6_ORIGINALS=.work/originals python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced --vulkan
+          python3 tools/renderer/stray_calls.py
       - name: Differential tests
         if: steps.recon.outputs.any == '1'
         run: |
