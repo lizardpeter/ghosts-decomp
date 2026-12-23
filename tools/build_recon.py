@@ -141,6 +141,37 @@ def import_slots(build, required=True):
             for imp in d.imports if imp.name}
 
 
+# The optimised build. Strict aliasing off: the reconstruction reads the engine's structures through casts, as MSVC
+# allows; signed overflow wraps, as MSVC compiles it.
+OPTIMIZE = ["-O2", "-fno-strict-aliasing", "-fwrapv"]
+
+
+def compile_replaceable(src, obj, flags):
+    """Compiles <src> optimised, with every function another object can see left replaceable.
+
+    enhanced/ replaces a src/ function by linking first. An optimiser that sees both the function and its caller in one
+    file would inline it, or rely on what it saw it do, and the caller would go on using the src/ version. The
+    intermediate code says instead that a definition may be another one at run time (LLVM's semantic interposition,
+    which clang only offers for ELF): the functions lose dso_local and the module gets the flag. File statics are
+    still inlined."""
+    ir = obj.with_suffix(".ll")
+    run("clang++", "-std=c++17", *flags, *OPTIMIZE, "-Xclang", "-disable-llvm-passes", "-S", "-emit-llvm", src, "-o", ir)
+    lines, ident = [], 0
+    text = ir.read_text()
+    for line in text.splitlines():
+        if line.startswith("define dso_local "):
+            line = line.replace("define dso_local ", "define ", 1)
+        lines.append(line)
+        if line.startswith("!") and line[1:].split(" ", 1)[0].isdigit():
+            ident = max(ident, int(line[1:].split(" ", 1)[0]) + 1)
+    k = next(i for i, line in enumerate(lines) if line.startswith("!llvm.module.flags = !{"))
+    lines[k] = lines[k][:-1] + f", !{ident}}}"
+    lines.append(f'!{ident} = !{{i32 1, !"SemanticInterposition", i32 1}}')
+    ir.write_text("\n".join(lines) + "\n")
+    run("clang++", TRIPLE, *OPTIMIZE, "-ffp-contract=off", "-Wno-override-module", "-c", "-x", "ir", ir, "-o", obj)
+    ir.unlink()
+
+
 def main():
     build = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else symbols.reference_build()
     # One production enhanced Store build: local profile, independent UDP,
@@ -164,6 +195,9 @@ def main():
     BUILD = (out_dir(build) / ("offline" if offline_only else "enhanced-vulkan" if vulkan else "enhanced")
              if enhanced else out_dir(build))
     BUILD.mkdir(parents=True, exist_ok=True)
+    # The Vulkan build is the one people play, and its renderer is the game's hottest code: always optimised.
+    # --optimize does the same for the other enhanced builds (to run their tests on optimised code).
+    optimize = vulkan or (enhanced and "--optimize" in sys.argv)
     # The Vulkan build runs in the game: Windows unwinds through its functions when the engine leaves an error
     # (Com_Error's longjmp) or handles an exception, which needs their unwind tables. -fno-exceptions drops them.
     unwind = ["-fasynchronous-unwind-tables"] if vulkan else []
@@ -172,7 +206,10 @@ def main():
         rel = src.relative_to(ROOT / "src")
         obj = BUILD / "obj" / rel.with_suffix(".obj")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        run("clang++", "-std=c++17", *CFLAGS, *unwind, "-c", src, "-o", obj)
+        if optimize:
+            compile_replaceable(src, obj, [*CFLAGS, *unwind])
+        else:
+            run("clang++", "-std=c++17", *CFLAGS, *unwind, "-c", src, "-o", obj)
         objs.append(obj)
         sources.append(obj)
     if not objs:
@@ -192,8 +229,11 @@ def main():
                 continue
             obj = BUILD / "obj" / "enhanced" / rel.with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
-            run("clang++", "-std=c++17", f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS,
-                *(["-DIW6_VULKAN"] if vulkan else []), *unwind, "-c", src, "-o", obj)
+            flags = [f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS, *(["-DIW6_VULKAN"] if vulkan else []), *unwind]
+            if optimize and rel.parts[0] != "gfx_vk":  # gfx_vk/ replaces functions of the rest of enhanced/ too
+                compile_replaceable(src, obj, flags)
+            else:
+                run("clang++", "-std=c++17", *flags, *(OPTIMIZE if optimize else []), "-c", src, "-o", obj)
             enhanced_objs.append(obj)
             enhanced_defs |= {p[2] for p in nm(obj, "--defined-only", "--extern-only") if len(p) == 3 and p[1] in ("T", "t")}
         # first definition wins: enhanced/ replaces src/, and in the Vulkan build gfx_vk/ also replaces the Direct3D

@@ -371,7 +371,7 @@ no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own re
 
 `tools/renderer/package_vulkan.py` makes a package that runs the Vulkan renderer: the enhanced game's package
 (`tools/offline/package.py`: 87 entry jumps) plus a jump at the entry of every function `enhanced/gfx_vk/` replaces
-(235). Without them the exe goes on drawing with Direct3D 11, whatever the DLL holds.
+(234). Without them the exe goes on drawing with Direct3D 11, whatever the DLL holds.
 
 It has run under Wine 9 on lavapipe (Mesa's software Vulkan driver, no GPU), 1280x720: start-up, the main menu, the
 Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, a weapon
@@ -436,6 +436,20 @@ first and last layout transitions unordered against the acquire and the present.
 The first runs had help from a test kit: it set the two flags that say the stats arrived, and changed `direct_host`'s
 `mapIsPreloaded` argument. P0060-P0062 replaced both with fixes, and `+direct_host` on the command line now starts
 the match by itself, weapons included ([direct-connect.md](direct-connect.md), "A local match from the command line").
+
+## Optimisation
+
+The Vulkan build is compiled with `-O2 -fno-strict-aliasing -fwrapv` (`--optimize` does the same for the other enhanced
+builds); everything else stays at `-O0`. In black-ops-2-decomp the unoptimised renderer ran at about 70 FPS on a laptop
+where the original ran at 180. Two things to know:
+
+- **Replaced functions stay replaceable.** A function in `enhanced/` replaces the one in `src/` at link time. A plain
+  `-O2` inlines the `src/` one into callers in its own file, which then never reach the replacement (24 calls: raw
+  mouse look, key bindings, the GDK entry point). `compile_replaceable` in `tools/build_recon.py` prevents it, and
+  `tools/check_replaceable.py` (CI) compares the calls written in the source with those left in the objects.
+- **Tests that write private variables need the `-O0` build.** Of the 152 enhanced tests, 19 fail on an `--optimize`
+  build, all for that reason: the compiler stores a flag that starts true and is only ever cleared inverted, and splits
+  or drops others from the link map. The other 133 pass, as do the Vulkan build's own emulated tests.
 
 ## The work, in order
 
