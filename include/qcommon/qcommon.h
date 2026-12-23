@@ -7,6 +7,7 @@ enum CriticalSection
 	CRITSECT_CONSOLE = 0x0,
 	CRITSECT_KEY_BINDINGS = 0xC,
 	CRITSECT_CBUF = 0x22,
+	CRITSECT_LUI = 0x2C,      // the menus' Lua (LUI/LUI.cpp)
 	// the remaining values are in the PDB (analysis/iw6_ds_ps4/pdb/types.h)
 };
 

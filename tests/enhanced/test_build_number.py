@@ -49,5 +49,5 @@ def test_hidden_unless_asked_for(env):
         start = at[0] - 4  # the placement, the scale, the text, the placement, then the text drawn
         assert [c[1] for c in want[start:at[0]]] == ["ScrPlace_GetActivePlacement", "ScrPlace_HiResGetScaleY",
                                                     "UI_FormattedBuildNumber", "ScrPlace_GetActivePlacement"]
-        assert without == want[:start] + want[at[0] + 1:], (seed, without, want)
+        assert without == want[:start] + want[at[-1] + 1:], (seed, without, want)
     assert drawn > 30

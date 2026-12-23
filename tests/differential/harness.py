@@ -51,7 +51,11 @@ TEB = 0x00400000
 TLS_BLOCK = 0x00410000
 STUBS, STUBS_SIZE = 0x00420000, 0x00010000
 SCRATCH, SCRATCH_SIZE = 0x00500000, 0x00100000
+LOCALE = SCRATCH + SCRATCH_SIZE - 0x200  # localeconv's result
 INT_REGS = (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9)
+KEPT_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
+    "RBX", "RBP", "RSI", "RDI", "R12", "R13", "R14", "R15", "XMM6", "XMM7", "XMM8", "XMM9", "XMM10", "XMM11", "XMM12", "XMM13",
+    "XMM14", "XMM15")]
 RESET_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
     "RAX", "RBX", "RCX", "RDX", "RSI", "RDI", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15",
     *(f"XMM{i}" for i in range(16)))]
@@ -205,6 +209,11 @@ def _atof(mu):
     _ret_double(mu, float(m.group(1)) if m else 0.0)
 
 
+def _strcspn(mu):
+    text, stop = _text(mu, mu.reg_read(UC_X86_REG_RCX)), _text(mu, mu.reg_read(UC_X86_REG_RDX))
+    mu.reg_write(UC_X86_REG_RAX, next((i for i, c in enumerate(text) if c in stop), len(text)))
+
+
 def _stack_arg(mu, i):
     return struct.unpack("<Q", bytes(mu.mem_read(mu.reg_read(UC_X86_REG_RSP) + 0x28 + 8 * (i - 4), 8)))[0]
 
@@ -221,6 +230,8 @@ def _format(mu, fmt, args):
             args += 8
         raw = bytes(mu.mem_read(args, 8))
         args += 8
+        if conv == "p":
+            return b"%016X" % struct.unpack("<Q", raw)
         flags = re.sub(rb"hh|h|ll|l|I64|z", b"", flags)
         wide = m.group(1).endswith((b"ll", b"I64", b"z"))
         if conv == "s":
@@ -297,7 +308,7 @@ CRT_IMPORTS = {
     **{name + suffix: _unary(getattr(math, name), suffix == "f")
        for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log", "log10") for suffix in ("", "f")},
     "atoi": _atoi, "atof": _atof, "strcmp": _compare(False, False), "strncmp": _compare(True, False), "_stricmp": _compare(False, True),
-    "strchr": _find(False), "strrchr": _find(True), "strstr": _strstr, "isdigit": _is(_DIGITS), "isalpha": _is(_ALPHA),
+    "strchr": _find(False), "strrchr": _find(True), "strstr": _strstr, "strcspn": _strcspn, "isdigit": _is(_DIGITS), "isalpha": _is(_ALPHA),
     "isalnum": _is(_DIGITS + _ALPHA), "isspace": _is(b" \t\n\v\f\r"),
     "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
 }
@@ -401,10 +412,22 @@ class Machine:
                 self._import_fns[name.lower()] = self._memmove
             elif name.split("!", 1)[1] == "memset":
                 self._import_fns[name.lower()] = self._memset
+            elif name.split("!", 1)[1] == "__intrinsic_setjmp":
+                self._import_fns[name.lower()] = self._setjmp
+            elif name.split("!", 1)[1] == "longjmp":
+                self._import_fns[name.lower()] = self._longjmp
             elif name.split("!", 1)[1] == "strncpy":
                 self._import_fns[name.lower()] = self._strncpy
             elif name.split("!", 1)[1] == "__stdio_common_vsprintf":
                 self._import_fns[name.lower()] = self._vsprintf
+            elif name.split("!", 1)[1] == "__stdio_common_vsnprintf_s":
+                self._import_fns[name.lower()] = self._vsnprintf_s
+            elif name.split("!", 1)[1] == "strncpy_s":
+                self._import_fns[name.lower()] = self._strncpy_s
+            elif name.split("!", 1)[1] == "strtod":
+                self._import_fns[name.lower()] = self._strtod
+            elif name.split("!", 1)[1] == "localeconv":
+                self._import_fns[name.lower()] = self._localeconv
             elif name.split("!", 1)[1] == "__stdio_common_vsscanf":
                 self._import_fns[name.lower()] = self._vsscanf
         self.imports_called = []
@@ -454,6 +477,22 @@ class Machine:
             self._emulated_write(dst, mu.mem_read(src, n))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
+    def _setjmp(self, mu):
+        """The registers a callee keeps, by the buffer's address (the buffer itself isn't written)."""
+        sp = mu.reg_read(UC_X86_REG_RSP)
+        self._jumps = getattr(self, "_jumps", {})
+        self._jumps[mu.reg_read(UC_X86_REG_RCX)] = (
+            sp, bytes(mu.mem_read(sp, 8)), [(r, mu.reg_read(r)) for r in KEPT_REGS])
+
+    def _longjmp(self, mu):
+        sp, back, regs = self._jumps[mu.reg_read(UC_X86_REG_RCX)]
+        value = mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF
+        for r, v in regs:
+            mu.reg_write(r, v)
+        mu.reg_write(UC_X86_REG_RSP, sp)  # the stub's own ret goes back to where setjmp was called
+        mu.mem_write(sp, back)
+        mu.reg_write(UC_X86_REG_RAX, value or 1)
+
     def _memset(self, mu):
         dst, c, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFF, mu.reg_read(UC_X86_REG_R8)
         if n:
@@ -475,6 +514,34 @@ class Machine:
         if buf and n > count or buf and n == count and not options & 1:
             n = n if options & 2 else -1
         mu.reg_write(UC_X86_REG_RAX, n & 0xFFFFFFFF)
+
+    def _vsnprintf_s(self, mu):
+        """__stdio_common_vsnprintf_s(options, buffer, size, most, format, locale, arglist)"""
+        buf, size, most = (mu.reg_read(r) for r in (UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
+        out = _format(mu, _text(mu, _stack_arg(mu, 4)), _stack_arg(mu, 6))
+        room = min(size - 1, most)
+        self._emulated_write(buf, out[:room] + b"\0")
+        mu.reg_write(UC_X86_REG_RAX, (len(out) if len(out) <= room else -1) & 0xFFFFFFFF)
+
+    def _strncpy_s(self, mu):
+        """strncpy_s(dest, size, source, count), for what fits or is cut off (_TRUNCATE)."""
+        dst, size, src, n = (mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
+        self._emulated_write(dst, _text(mu, src)[:min(n, size - 1)] + b"\0")
+        mu.reg_write(UC_X86_REG_RAX, 0)
+
+    def _strtod(self, mu):
+        """strtod(text, &end), decimal numbers only."""
+        text, end = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX)
+        m = re.match(rb"[ \t\n\v\f\r]*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)", _text(mu, text))
+        if end:
+            self._emulated_write(end, struct.pack("<Q", text + (m.end() if m else 0)))
+        _ret_double(mu, float(m.group(1)) if m else 0.0)
+
+    def _localeconv(self, mu):
+        """The C locale's lconv, whose first member is the decimal point."""
+        mu.mem_write(LOCALE + 0x100, b".\0")
+        mu.mem_write(LOCALE, struct.pack("<Q", LOCALE + 0x100))
+        mu.reg_write(UC_X86_REG_RAX, LOCALE)
 
     def _vsscanf(self, mu):
         """__stdio_common_vsscanf(options, buffer, count, format, locale, arglist): %g, %f, %i, %d."""

@@ -2850,3 +2850,16 @@ iw6mp64_MSStore_ship	140345100	function	?CL_AllLocalClientsDisconnected@@YA_NXZ	
 iw6mp64_MSStore_ship	140527440	function	?UI_FormattedBuildNumber@@YAPEBDXZ	UI_FormattedBuildNumber	ui/ui_shared.cpp	360 code	0.95	"%s.%i.%i" with the FFOTD version, else "%s.%i"
 iw6mp64_MSStore_ship	140505860	function	?UI_DrawText@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMQEBMH@Z	UI_DrawText	ui_mp/ui_main_mp.cpp	360 code	0.9	the 360's, called with the same arguments
 iw6mp64_MSStore_ship	1404F3890	function	?UI_DrawHandlePic@@YAXPEBUScreenPlacement@@MMMMHHQEBMPEAUMaterial@@@Z	UI_DrawHandlePic	ui/ui_main.cpp	360 code	0.9	draws ui_cursor
+iw6mp64_MSStore_ship	140222960	function	?LUI_CoD_Init@@YAX_N@Z	LUI_CoD_Init	LUI/LUI_CoD.cpp	360 code	0.95	"Main lua file %s not found!", "LUI: Unable to start the LUI system due to errors in main.lua"; calls LUI_LoadLuaFile("LUI.mp_menus.main")
+iw6mp64_MSStore_ship	1401E0800	function	?hks_load@@YAHPEAUlua_State@@AEBUHksCompilerSettings@@P6APEBD0PEAXPEA_K@Z2PEBD@Z	hks_load	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's: the default chunk name, then hks::Compiler
+iw6mp64_MSStore_ship	1401ED340	function	?lua_pcall@@YAHPEAUlua_State@@HHH@Z	lua_pcall	lua_integration/lua_build.cpp	360 code	0.95	a jump to hksi_lua_pcall
+iw6mp64_MSStore_ship	1401E61A0	function	?hksi_lua_pushlstring@@YAXPEAUlua_State@@PEBD_K@Z	hksi_lua_pushlstring	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's
+iw6mp64_MSStore_ship	1401E1060	function	?hks_obj_getfield@@YA?AUHksObject@@PEAUlua_State@@U1@1@Z	hks_obj_getfield	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's
+iw6mp64_MSStore_ship	1401E2180	function	?hks_obj_tolstring@@YAPEBDPEAUlua_State@@PEAUHksObject@@PEA_K@Z	hks_obj_tolstring	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's
+iw6mp64_MSStore_ship	140218A20	function	?LUI_LoadLuaFile@@YA_NPEBDPEAUlua_State@@@Z	LUI_LoadLuaFile	LUI/LUI.cpp	360 code	0.95	require(filename) under lua_pcall, "Failed to fully load and execute file %s\n"
+iw6mp64_MSStore_ship	143AF5D08	data	?unk_143AF5D08@@3HA	unk_143AF5D08	LUI/LUI.cpp	unnamed	0	name unknown: the depth of the thread that has LUI's critical section (0x2C)
+iw6mp64_MSStore_ship	143BB99CA	data	?unk_143BB99CA@@3_NA	unk_143BB99CA	LUI/LUI.cpp	unnamed	0	name unknown: Sys_IsMainThread() of the thread that has LUI's critical section
+iw6mp64_MSStore_ship	143BB99CB	data	?unk_143BB99CB@@3_NA	unk_143BB99CB	LUI/LUI.cpp	unnamed	0	name unknown: Sys_IsServerThread() of the thread that has LUI's critical section
+iw6mp64_MSStore_ship	14021AF60	function	?LUI_ReportMemoryUsage@@YAXXZ	LUI_ReportMemoryUsage	LUI/LUI.cpp	360 code	0.85	'Lua memory used: %d / %d KB'
+iw6mp64_MSStore_ship	140226040	function	?sub_140226040@@YAXPEBD@Z	sub_140226040	LUI/LUI_CoD.cpp	unnamed	0	name unknown: empty; LUI_Error passes it the message's parts
+iw6mp64_MSStore_ship	140226050	function	?sub_140226050@@YAXPEBD@Z	sub_140226050	LUI/LUI_CoD.cpp	unnamed	0	name unknown: empty; LUI_Error's last call
