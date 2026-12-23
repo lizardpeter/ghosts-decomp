@@ -23,6 +23,14 @@ struct DObjAnimMat
 };
 static_assert(sizeof(DObjAnimMat) == 0x20, "DObjAnimMat");
 
+// A bone as a matrix: three axes and the origin as rows. The skinning command writes the fourth column itself.
+struct DObjSkelMat
+{
+	float axis[3][4];
+	float origin[4];
+};
+static_assert(sizeof(DObjSkelMat) == 0x40, "DObjSkelMat");
+
 struct ReactiveMotionModelPart
 {
 	float center[3];

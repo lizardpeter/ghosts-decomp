@@ -114,6 +114,30 @@ def encode_sample(r):
     return {"args": [BUFFER, va_of(RECORD, "enc_buffer"), r.choice([0x1000, 7])], "setup": setup, "fakes": {**fakes, **speex}}
 
 
+def encode_state(args):
+    """Encode_Init and Encode_Shutdown: Speex is faked; its "get" writes, and a "set" may change the value it's given."""
+    def make(r):
+        encoder, answers = r.choice([0, 0x7000, 0x7000]), [r.randrange(1, 9000) for _ in range(6)]
+
+        def ctl(mu):
+            request, value = arg(mu, 1) & 0xFFFFFFFF, arg(mu, 2)
+            log = CURRENT["m"].observed
+            log.append(("call", SPEEX_CTL, arg(mu, 0), request, bytes(mu.mem_read(value, 1 if request in (30, 34) else 4))))
+            if request in (3, 4, 24):
+                mu.mem_write(value, struct.pack("<i", answers[len(log) % 6]))
+
+        def setup(w):
+            CURRENT["m"] = w.m
+            w.u64(static("groupvoice/encode.cpp", "g_encoder"), encoder)
+            for at in (static("groupvoice/encode.cpp", "s_encodeBitsInitialized"), va("g_encoder_quality"), va("g_encoder_samplerate"),
+                       va("g_frame_size"), va("g_current_bandwidth_setting")):
+                w.u32(at, r.randrange(4))
+        return {"args": args(r), "setup": setup, "fakes": {
+            SPEEX_CTL: ctl, "speex_encoder_init": logged_fake("speex_encoder_init", "q", encoder),
+            **{name: logged_fake(name, "q") for name in ("speex_encoder_destroy", "speex_bits_init", "speex_bits_destroy")}}}
+    return make
+
+
 def va_of(source, name):
     import syms
     saved, syms.BUILD = syms.BUILD, STORE
@@ -243,6 +267,8 @@ def _case(symbol, ret, make, n, seed):
 CASES = [
     _case("?Record_QueueAudioDataForEncoding@@YAHPEAUaudioSample_t@@@Z", "int", record, 1500, 52),
     _case("?Encode_Sample@@YAHPEAFPEADH@Z", "int", encode_sample, 80, 1),
+    _case("?Encode_Init@@YA_NH@Z", "char", encode_state(lambda r: [r.choice([0, 0, 1, 2, 3, -1])]), 60, 10),
+    _case("?Encode_Shutdown@@YA_NXZ", "char", encode_state(lambda r: []), 30, 11),
     _case("?Encode_GetFrameSize@@YAHXZ", "int", lambda r: (lambda n: {"args": [], "setup": lambda w: w.u32(va("g_frame_size"), n)})(
         r.getrandbits(16)), 20, 2),
     _case("?CL_IsUsingVoice@@YA_NW4LocalClientNum_t@@@Z", "char", simple(lambda r: [0]), 300, 3),

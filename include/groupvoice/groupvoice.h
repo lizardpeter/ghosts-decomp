@@ -38,6 +38,14 @@ struct SpeexBits
 	unsigned char opaque[0x28];
 };
 
+struct SpeexMode;
+extern "C" const SpeexMode speex_nb_mode;
+extern "C" const SpeexMode speex_wb_mode;
+extern "C" const SpeexMode speex_uwb_mode;
+extern "C" void *speex_encoder_init(const SpeexMode *mode);
+extern "C" void speex_encoder_destroy(void *state);
+extern "C" void speex_bits_init(SpeexBits *bits);
+extern "C" void speex_bits_destroy(SpeexBits *bits);
 extern "C" int speex_encoder_ctl(void *state, int request, void *ptr);
 extern "C" void speex_bits_reset(SpeexBits *bits);
 extern "C" int speex_encode_int(void *state, short *in, SpeexBits *bits);
@@ -47,8 +55,12 @@ extern voiceCommunication_t cl_voiceCommunication[1];  // client_mp/cl_main_mp.c
 extern float voice_current_voicelevel;                 // the last block's average level
 extern float voice_current_scaler;                     // winvoice_mic_scaler, 0.5 to 1.5
 extern int g_encoder_quality;                          // groupvoice/encode.cpp
+extern int g_encoder_samplerate;
+extern int g_current_bandwidth_setting;
 extern int g_frame_size;
 
+bool Encode_Init(int bandwidth);
+bool Encode_Shutdown();
 int Encode_GetFrameSize();
 int Encode_Sample(short *in, char *out, int maxLength);
 int Record_QueueAudioDataForEncoding(audioSample_t *sample);

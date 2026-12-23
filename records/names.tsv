@@ -2729,3 +2729,15 @@ iw6mp64_MSStore_ship	1469C4C30	data	iw6s@groupvoice/record.cpp@@enc_buffer_pos	e
 iw6mp64_MSStore_ship	1469C4C34	data	iw6s@groupvoice/record.cpp@@samples_in_partial_audio_buffer	samples_in_partial_audio_buffer	groupvoice/record.cpp	lineage	0.9	samples waiting for the next block
 iw6mp64_MSStore_ship	1469C4C40	data	iw6s@groupvoice/record.cpp@@partial_audio_buffer	partial_audio_buffer	groupvoice/record.cpp	lineage	0.9	those samples
 iw6mp64_MSStore_ship	149D62B08	data	?winvoice_mic_reclevel@@3PEBUdvar_t@@EB	winvoice_mic_reclevel	win32/win_voice.cpp	string	0.95	registered as "winvoice_mic_reclevel" (65535, 0..65535)
+iw6mp64_MSStore_ship	140435BF0	function	?Encode_Init@@YA_NH@Z	Encode_Init	groupvoice/encode.cpp	lineage	0.9	picks a Speex mode by its argument, creates the encoder, sets sampling rate, quality, VAD and DTX and reads the frame size; Voice_Init 140551B60 calls it, as Black Ops 2's Encode_Init
+iw6mp64_MSStore_ship	140435DB0	function	?Encode_Shutdown@@YA_NXZ	Encode_Shutdown	groupvoice/encode.cpp	lineage	0.8	destroys what Encode_Init made; called when the voice system restarts (1405514A0)
+iw6mp64_MSStore_ship	140797020	function	speex_encoder_init	speex_encoder_init	<external>/speex/speex.c	usage	0.9	Encode_Init calls it with the mode and keeps the result as the encoder
+iw6mp64_MSStore_ship	140797010	function	speex_encoder_destroy	speex_encoder_destroy	<external>/speex/speex.c	usage	0.9	Encode_Shutdown calls it on the encoder
+iw6mp64_MSStore_ship	140796A00	function	speex_bits_init	speex_bits_init	<external>/speex/bits.c	usage	0.9	allocates the 2000 byte buffer (MAX_BYTES_PER_FRAME) and sets nbBits, charPtr, bitPtr, owner, overflow, buf_size
+iw6mp64_MSStore_ship	1407969F0	function	speex_bits_destroy	speex_bits_destroy	<external>/speex/bits.c	usage	0.9	Encode_Shutdown calls it on the bits that speex_bits_init made
+iw6mp64_MSStore_ship	1408CEC40	data	speex_nb_mode	speex_nb_mode	<external>/speex/modes.c	structure	0.95	SpeexMode whose name member points at "narrowband", modeID 0
+iw6mp64_MSStore_ship	1408CECA0	data	speex_wb_mode	speex_wb_mode	<external>/speex/modes.c	structure	0.95	SpeexMode whose name member points at "wideband (sub-band CELP)", modeID 1
+iw6mp64_MSStore_ship	1408CED00	data	speex_uwb_mode	speex_uwb_mode	<external>/speex/modes.c	structure	0.95	SpeexMode whose name member points at "ultra-wideband (sub-band CELP)", modeID 2
+iw6mp64_MSStore_ship	140997D6C	data	?g_encoder_samplerate@@3HA	g_encoder_samplerate	groupvoice/encode.cpp	lineage	0.8	8000: SPEEX_SET_SAMPLING_RATE's value in Encode_Init and Decode_Init
+iw6mp64_MSStore_ship	1469C3BD0	data	?g_current_bandwidth_setting@@3HA	g_current_bandwidth_setting	groupvoice/encode.cpp	lineage	0.9	Voice_Init clears it and passes it to Encode_Init, as in Black Ops 2
+iw6mp64_MSStore_ship	1469C3BD8	data	iw6s@groupvoice/encode.cpp@@s_encodeBitsInitialized	s_encodeBitsInitialized	groupvoice/encode.cpp	unnamed	0	this project's name: 1 between Encode_Init's speex_bits_init and Encode_Shutdown's speex_bits_destroy
