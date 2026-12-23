@@ -14,6 +14,7 @@
 #include <windows.h>
 
 #include "client/client.h"
+#include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
 #include "win32/win_local.h"
 
@@ -30,6 +31,21 @@ extern int eventHead;  // the next slot to fill
 extern int eventTail;  // the next slot to take; eventHead - eventTail events are queued
 
 bool R_CheckLostDevice();  // gfx_d3d/r_init.cpp
+bool Sys_IsMainThread();   // qcommon/threads.cpp
+
+// The quit request (PS4 PDB: win_main.obj)
+extern bool g_quitRequested;
+extern int g_quitRequestTime;
+extern bool g_quitMigrationStarted;
+extern const dvar_t *sys_quitMigrateTime;
+extern const dvar_t *onlinegame;            // client_mp/cl_main_mp.cpp
+extern const dvar_t *xblive_privatematch;   // win32/win_gdk.cpp
+bool IsServerRunning();
+LocalClientNum_t sub_140345200();  // returns 0 (the PS4 PDB's name there is a folded function's)
+void Cbuf_AddText(LocalClientNum_t localClientNum, const char *text);
+void Cbuf_AddCall(LocalClientNum_t localClientNum, void (*func)());
+void Com_Quit();                   // 14054D550
+bool sub_140323150();
 
 // Store 14054E400 (PS4 PDB Sys_QueEvent, win32/win_main.cpp:973). A full queue drops its oldest event. A time of 0
 // means now.
@@ -139,4 +155,42 @@ sysEvent_t Sys_GetEvent()
 	ev.evTime = Sys_Milliseconds();
 	Sys_LeaveCriticalSection(CRITSECT_SYS_EVENT_QUEUE);
 	return ev;
+}
+
+// Store 14054D890 (PS4 PDB Sys_CheckQuitRequest, win32/win_main.cpp:1544): WinMain calls it before every Com_Frame. A
+// player hosting a public match gets sys_quitMigrateTime to hand the match over first.
+void Sys_CheckQuitRequest()
+{
+	if (!g_quitRequested || !Sys_IsMainThread())
+		return;
+	if (onlinegame->current.enabled && !xblive_privatematch->current.enabled && IsServerRunning()
+	    && Sys_Milliseconds() - g_quitRequestTime < sys_quitMigrateTime->current.integer)
+	{
+		if (!g_quitMigrationStarted)
+		{
+			g_quitMigrationStarted = true;
+			Cbuf_AddText(sub_140345200(), "hostmigration_start\n");
+		}
+	}
+	else if (!cls.quit)
+	{
+		cls.quit = 1;
+		Cbuf_AddCall(LOCAL_CLIENT_0, Com_Quit);
+	}
+}
+
+// Store 14054E790 (name unknown): asks the game to quit (WM_CLOSE). The time kept is the first request's.
+void sub_14054E790()
+{
+	if (!g_quitRequested)
+		g_quitRequestTime = Sys_Milliseconds();
+	g_quitRequested = true;
+	Sys_CheckQuitRequest();
+}
+
+// Store 14054D000 (name unknown): in a game and no key taker (sub_140323150) or connection. MainWndProc drops the
+// result
+bool Sys_AllowVidRestart()
+{
+	return !sub_140323150() && clientUIActives[0].connectionState == CA_DISCONNECTED;
 }

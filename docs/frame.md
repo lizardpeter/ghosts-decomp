@@ -18,13 +18,16 @@ Sources:
 
 | Thread | Runs | Identified by |
 |---|---|---|
-| Main | `Com_Frame` (140460380) in a loop: input, client, server, cgame, the renderer's front end | `threadId[0]` (146B623B0), `Sys_IsMainThread` (R) |
-| Render | `RB_RenderThread` (140674A80): the back end, `Present` | `threadId[1]`, `Sys_IsRenderThread` (R) |
+| Main | `Com_Frame` (R, 140460380) in a loop: input, client, server, cgame, the renderer's front end | `threadId[0]` (146B623B0), `Sys_IsMainThread` (R) |
+| Render | `RB_RenderThread` (R, 140674A80): the back end, `Present` | `threadId[1]`, `Sys_IsRenderThread` (R) |
 | Workers | `r_smp_worker_thread0..7`: worker commands (draw-surface generation, skinning, ...) | |
 
 The main thread can also run worker commands itself. That happens whenever it waits in `R_ProcessWorkerCmdsWithTimeout` (14066C730). On the main thread that function also pumps window messages (`Sys_LoadingKeepAlive`, 14054E280) between waits.
 
 ## 1. The main thread's frame
+
+The enhanced build's waits (one frame on the CPU at a time, the display, `com_maxfps` to the microsecond) are in
+docs/enhancement-display-timing.md; this page is the original.
 
 ### Com_Frame and its body
 
