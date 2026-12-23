@@ -14,6 +14,7 @@ Every file is exactly one of these. They never share a folder.
 |---|---|---|
 | **Generated** | `analysis/<build>/` | Only the scripts in `tools/`. Never hand-edit. Re-running the pipeline on the same input reproduces it. |
 | **Authored** | `src/`, `include/`, `tests/`, `docs/`, `records/` | People and agents. |
+| **Upstream** | `external/` (except `external/config/`) | Copied by `tools/external/vendor.py`. Never edit; CI compares every file with upstream's. |
 
 If a generated file is wrong, fix the script that wrote it and re-run. Don't patch the output.
 
@@ -38,6 +39,10 @@ records/             AUTHORED small facts; the only input to the graph besides a
   functions.tsv        status of each reconstructed function, per build
   names.tsv            identifications in builds without symbols (the Store build): name, method, evidence, confidence
   bugs.tsv             everything worth fixing, for the enhanced build
+  library.tsv          the Store exes' functions that come from external/'s libraries (written by tools/external/extent.py)
+  external.tsv         what each library's constants prove about its version (written by tools/external/check.py)
+external/            the open-source libraries linked into the Store exes, at the versions they contain
+                     (docs/external-libraries.md). Don't reconstruct a library function in src/: link the library's
 src/ include/        AUTHORED faithful reconstruction, mirroring the original source tree
 enhanced/            AUTHORED (once needed) overrides for the enhanced build, same layout as src/
   gfx_vk/              the enhanced build's native Vulkan device and DXBC -> SPIR-V converter (docs/vulkan.md);
@@ -45,7 +50,7 @@ enhanced/            AUTHORED (once needed) overrides for the enhanced build, sa
 tests/               differential tests (x64 Unicorn harness)
   vulkan/              the Vulkan device and converted shaders run on a real Vulkan driver (lavapipe in CI)
 docs/<topic>.md      method notes and per-build findings. Topic names, never dates.
-tools/               pipeline scripts (unpack/, ghidra/, pdb/, match/, graph/, recon/, renderer/, shaders/)
+tools/               pipeline scripts (unpack/, ghidra/, pdb/, match/, graph/, recon/, renderer/, shaders/, external/)
 ```
 
 Folder and file names describe *what*, never *when*. Dates belong in commit messages.
