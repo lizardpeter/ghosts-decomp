@@ -331,6 +331,13 @@ The enhanced build (docs/variants.md) aims with raw input only, in MW2019 units 
   CL_GetMouseMovement. Without them the game aims with the original cursor code whatever the DLL holds, as every
   package did at first. Not at 14030D4A0: the remote-control input (14030DF50) also calls it and needs the original's
   scaling by `sensitivity`.
+- **Run in the game** (Vulkan package, Wine 9, Xvfb, Prison Break; xdotool's relative motion arrives as raw input): 300
+  counts turned the view 2.970 degrees, 200 pitched it 1.980, 3,600 turned it 35.64, all `m_sens` 1.5 x 0.0066 a
+  count. With the original code put back in the same run, 300 counts turned it 33 degrees.
+- **Open, in the Vulkan build:** the game never learns that its window is active, so IN_Frame returns before the mouse
+  is read, with either mouse code. Only MainWndProc's WM_USER branch sets `g_wv.activeApp` and calls IN_Activate;
+  RB_SwapBuffers posts that message, and the Vulkan one (`enhanced/gfx_vk/r_init.cpp`) clears the flag instead. The run
+  above set `hasFocus`, `activeApp` and `in_appactive` by hand.
 - **Raw input:**
   - If Windows refuses the registration the game stops with an error (`Sys_Error` in IN_Init); there is no fallback.
   - A thread of its own owns a message-only window registered for the mouse with RIDEV_INPUTSINK. It adds every
