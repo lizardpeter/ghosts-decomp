@@ -1,0 +1,94 @@
+# Black Ops 2's engine enhancements in Ghosts
+
+Which of the Black Ops 2 project's fixes for timing, networking pace, the renderer's front end, limits, speed and voice
+apply to Ghosts' Store build, and what became of each. "BO2" ids are rows of that project's `records/patches.tsv`; the
+ids in bold are rows of ours. Addresses are the Store build's.
+
+Nothing here is in a package table yet. Functions that have to be installed together are named in their row of
+`records/patches.tsv`.
+
+## Timing
+
+| BO2 | What it fixed | Ghosts' functions | State |
+|---|---|---|---|
+| P0096 | weapon delays rounded up to a whole frame | PM_Weapon_WeaponTimeAdjust 140284D50, PmoveSingle 140273A90 | **P0090**. With 5 ms commands (P0016) a delay still ended up to 4 ms late, and perks that shorten a time lost the fraction of every step |
+| P0097 | recoil by frame rate | | already P0014, P0015, P0027 |
+| P0088 | melee charge lost between frames | AimAssist_UpdateMouseInput 140178B60 | not needed: it copies the charge to its output before anything can be skipped |
+
+## Network pace
+
+| BO2 | What it fixed | Ghosts' functions | State |
+|---|---|---|---|
+| P0036 | "connection interrupted" at high frame rates | | not needed: the Store build has no such display (the Xbox 360 client had) |
+| P0058 | packets by the frame, not the clock | CL_SendCmd 14030E370 | **P0091**: every 8 ms at any frame rate |
+| P0059 | one command a millisecond | | covered by P0016 (fixed 5 ms commands) |
+| P0060 | snapshots between game frames | SV_SendMessageToClient 1404D0F30, SV_UpdateArchiveSnapshot 1404D1970, Com_ServerPacketEvent 140462020 | **P0092**: 20 snapshots a second instead of 10 for remote clients, up to 100 with `sv_snapshotRate` |
+
+Ghosts sent a remote client every second game frame only, so its players saw the world at 10 Hz. Above 20 a second only
+players move: bots and vehicles are simulated once per 50 ms game frame. BO2 moves those between frames as well (its
+P0163); that is the next step here.
+
+## Renderer's front end
+
+| BO2 | What it fixed | Ghosts' functions | State |
+|---|---|---|---|
+| P0043 | dynamic vertex buffer written past its end | R_SetVertexData 14065D0B0 | **P0093** |
+| P0044 | shader constants left standing | 14065C170 (the up-to-date check that R_SetPassShaderPrimArguments 14065C6C0, R_SetPassShaderObjectArguments 14065C460 and R_SetPassShaderStableArguments 14065C920 use) | **P0094**, with a search for a missing texture that ran past the material's table |
+| P0045 | texture upload pitch | | not needed: the pitch comes from Image_GetCardMemoryAmountForMipLevel for every format |
+| P0049 | draw batches merged across objects | | not needed: the comparison covers the object, all render flags, the material time and the material's data |
+| P0050, P0051 | batches and effects of Treyarch's renderer | | not needed: those functions aren't in Ghosts |
+| P0125 | material time left standing | R_UpdateMaterialTime | not needed: every draw group sets it again |
+| P0124, P0116 | bloom above 720 lines, wasted passes | | Treyarch's bloom isn't in Ghosts. Ghosts' own bloom, drawn through materials, has not been examined |
+
+## Limits and setup
+
+| BO2 | What it fixed | Ghosts' functions | State |
+|---|---|---|---|
+| P0030 | memory size capped at 4 GB | Sys_SystemMemoryMB 140549F40 | not needed: the cap is 64 GB |
+| P0048 | script child variables run out | | not needed as far as read: two pools of 51200 with 16-bit links, by design. Their start-up loop was not read |
+| P0041 | WM_MOVE guards | MainWndProc | not examined here: it belongs to the window work |
+
+## Speed
+
+| BO2 | What it sped up | Ghosts' functions | State |
+|---|---|---|---|
+| P0054 | main thread polling while jobs run | R_ToggleSmpFrame | not needed: it runs queued jobs itself while it waits |
+| P0072 | skinning matrix product | R_MultiplySkelMat 140640610 | **P0096**: 12 multiplications instead of 36, same bits |
+| P0069 | model lighting samples | 140680790 | still to do; the function is rebuilt (src/gfx_d3d/r_model_lighting.cpp) |
+| P0070 | culling boxes against planes | not found yet | still to rebuild |
+| P0071 | static models drawn one by one | | not needed: Ghosts draws them in instanced arrays |
+| P0073 | quaternions to skinning matrices | written inline in R_SkinXModelCmd 1406408A0 and 14063FB50 | still to rebuild |
+| P0074 | traces through brushes | not found yet | still to rebuild |
+
+R_MultiplySkelMat's callers were compiled knowing which registers it uses: R_SkinXModelCmd goes on using r8 and r10
+after the call. Whatever replaces it must leave them alone, and `tests/enhanced/test_skin_matrix.py` checks that. In a
+native benchmark with freshly written matrices, as the caller has them, the gain was 3 to 4 ns of about 24 a bone.
+
+## Voice
+
+| BO2 | What it fixed | Ghosts' functions | State |
+|---|---|---|---|
+| P0001 | the game changed Windows' recording levels | Mixer_InitWaveInLineInfo 140550C40, Mixer_SetWaveInRecordLevels 140551240, Mixer_SetRecordLevel 140551100, Mixer_SetMuteState 140550FC0 | **P0095** |
+| P0055, P0056 | gain wrapping, mute | Record_QueueAudioDataForEncoding 140436470 | **P0095** |
+| P0102, P0103 | Opus at 48 kHz instead of Speex | see below | capture and encode side rebuilt |
+
+### What Opus needs
+
+Ghosts' voice is worse than BO2's was: Voice_Init 140551B60 asks for bandwidth 0, Speex **narrowband**, 160 samples a
+frame. The encoder is told 8000 Hz while the microphone is recorded at 8192 Hz.
+
+| Step | Function | Rebuilt |
+|---|---|---|
+| start, per frame | Voice_Init 140551B60, 1405514A0 | no |
+| record (DirectSoundCapture) | 140436740, 140436A30, sample description 140436970 | no |
+| queue and encode | Record_QueueAudioDataForEncoding 140436470, Encode_Sample 140435D20, Encode_Init 140435BF0, Encode_Shutdown 140435DB0 | yes |
+| send | CL_VoiceTransmit 14031DFC0, Client_SendVoiceData 14031E6C0 | yes |
+| decode and play | Decode_Init 140435A20, 140435AD0, Voice_IncomingVoiceData 140551A10, playback 140435EF0, 1404362A0 | no |
+
+- **Rate:** recording and playback both take it from 140997D8C (8192), the encoder from g_encoder_samplerate
+  140997D6C (8000). All of them have to become 48000, and the capture buffer (51200 bytes) grows with them.
+- **Packets:** one holds at most 256 bytes and goes out when 10 are waiting or after 200 ms. A 20 ms Opus frame at
+  64 kbit/s is 160 bytes, so the size fits; the wait has to go.
+- **Decoder:** there is one for all players, so two people talking at once disturb each other. Opus needs one each.
+- **Compatibility:** nobody with the original's Speex can hear it. Every player needs the new build.
+- **Library:** BO2 uses Opus 1.6.1, unmodified. It isn't added here: that is a decision for the project first.

@@ -5,7 +5,7 @@
 // caller's, and so do all general registers (see src/gfx_d3d/r_model_skin.cpp).
 #include <emmintrin.h>
 
-#include "xanim/xmodel.h"
+#include "xanim/bone_matrices.h"
 
 static __forceinline __m128 R_SkelMatRow(const float *row, __m128 axis0, __m128 axis1, __m128 axis2)
 {
