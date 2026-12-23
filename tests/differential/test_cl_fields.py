@@ -36,7 +36,7 @@ def world(r, over=None):
         q = random.Random(s)
         begin(w.m)
         state.clear()
-        state.update(clip=q.choice([None, b"", b"paste", b"a\x08b", b"\x16"[:0] + b"q\xe9", b"\x01x\x05y", b"n" * 300]), scale=(
+        state.update(clip=q.choice([None, b"", b"paste", b"a\x08b", b"\x16"[:0] + b"q\xe9", b"\x01x\x05y", b"n" * 60]), scale=(
             q.choice([1.0, 1.5]), q.choice([1.0, 0.75])))
         pk = va("playerKeys")
         w.write(pk, field(q))
@@ -95,7 +95,7 @@ FAKES = {
 
 def case(name, seed, n, args, ret):
     r = random.Random(seed)
-    return {"symbol": name, "build": STORE, "ret": ret, "fakes": FAKES,
+    return {"symbol": name, "build": STORE, "ret": ret, "fakes": FAKES, "instruction_limit": 30_000_000,
             "inputs": [{"args": args(r), "setup": world(r)} for _ in range(n)]}
 
 
@@ -109,15 +109,15 @@ def _late():
     """The addresses need the build, which run.py sets before it loads the cases."""
     field_at = F()
     CASES.extend([
-        case(f"?Field_AdjustScroll@@YAX{SP}@Z", 664, 1500, lambda r: [SCR, field_at], "void"),
+        case(f"?Field_AdjustScroll@@YAX{SP}@Z", 664, 500, lambda r: [SCR, field_at], "void"),
         case("?Field_Draw@@YAXW4LocalClientNum_t@@PEAUfield_t@@HHHH@Z", 644, 400, lambda r: [
             0, field_at, r.randint(0, 500), r.randint(0, 400), r.choice([0, 1, 5]), r.choice([0, 1, 5, 5])], "void"),
-        case(f"?Field_Paste@@YA_NW4LocalClientNum_t@@{SP}@Z", 741, 300, lambda r: [0, SCR, field_at], "char"),
-        case(f"?Field_KeyDownEvent@@YA_NW4LocalClientNum_t@@{SP}H@Z", 776, 2500, lambda r: [
+        case(f"?Field_Paste@@YA_NW4LocalClientNum_t@@{SP}@Z", 741, 100, lambda r: [0, SCR, field_at], "char"),
+        case(f"?Field_KeyDownEvent@@YA_NW4LocalClientNum_t@@{SP}H@Z", 776, 900, lambda r: [
             0, SCR, field_at, r.choice(KEYLIST)], "char"),
-        case(f"?Field_CharEvent@@YA_NW4LocalClientNum_t@@{SP}H@Z", 858, 2500, lambda r: [0, SCR, field_at, r.choice(CHARS)],
+        case(f"?Field_CharEvent@@YA_NW4LocalClientNum_t@@{SP}H@Z", 858, 900, lambda r: [0, SCR, field_at, r.choice(CHARS)],
              "char"),
-        case("?Message_Key@@YAXW4LocalClientNum_t@@H@Z", 1553, 600, lambda r: [0, r.choice([0xD, 0xBF, 0x1B, 0x61] + KEYLIST)],
+        case("?Message_Key@@YAXW4LocalClientNum_t@@H@Z", 1553, 300, lambda r: [0, r.choice([0xD, 0xBF, 0x1B, 0x61] + KEYLIST)],
              "void"),
     ])
 

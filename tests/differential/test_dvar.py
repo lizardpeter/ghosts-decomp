@@ -96,6 +96,7 @@ def build(r, w, kinds=None, flags=None, func=True, count=None):
                                             heads.get(h, 0)))
         heads[h] = out[name] = pool + SIZE * i
         w.u64(table + 8 * h, heads[h])
+    w.write(va(P + "sortedDvars"), b"".join(struct.pack("<Q", pool + SIZE * i) for i in range(len(names))))
     w.write(va("dvarCount"), struct.pack("<i", count if count is not None else len(names)))
     w.write(va(P + "g_dvarCritSect"), bytes(24))
     w.write(va(P + "isCheatOverride"), bytes([r.choice([0, 1])]))
