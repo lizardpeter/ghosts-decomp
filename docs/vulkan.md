@@ -301,8 +301,8 @@ Known gaps, each to close before switch-over:
   stray-call error naming it.
 - No MSAA; no
   geometry shaders (the game has none); instance step rates above 1 are ignored (the game's input layouts use
-  none); the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
-renderer, but loading into the game can only be tried on a Windows PC.
+  none); the GameWorks effects are off. It has run in the game on a software driver ("Running it in the game",
+  below), not yet on Windows or a real GPU.
 
 `tests/vulkan/test_engine.cpp` (run by `tests/vulkan/run.py` on lavapipe under the validation layer) drives the
 renderer the way the engine's functions do, through `vk_engine.h` only: Direct3D 11 descriptions, shader model 5
@@ -363,11 +363,43 @@ dynamic vertex buffer, and with a worker's map of the same buffer open while the
 binds it; six deliberate mistakes (no rebinding at Unmap, none at present, no shadow copy at bind,
 no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own renamed memory ignored) all fail it.
 
+## Running it in the game
+
+`tools/renderer/package_vulkan.py` makes a package that runs the Vulkan renderer: the enhanced game's package
+(`tools/offline/package.py`: 64 entry jumps) plus a jump at the entry of every function `enhanced/gfx_vk/` replaces
+(235). Without them the exe goes on drawing with Direct3D 11, whatever the DLL holds.
+
+It has run under Wine 9 on lavapipe (Mesa's software Vulkan driver, no GPU), 1280x720: start-up, the main menu, the
+Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, and the HUD
+and minimap, about 3 frames a second. Not yet: a real GPU or Windows, another map, weapons in hand (the loadout is
+empty without stats), other players, a match's end, a window resize, or a comparison with Direct3D's picture. What
+running it found, none of which the tests had:
+- **A Win32 import the exe doesn't have** (`GetModuleHandleA`) linked to a trap and crashed at the surface. A
+  `--vulkan` build now fails when the renderer uses a symbol that would.
+- **The frame's retired list and upload ring changed hands without their locks.** The render thread walked the list
+  while the loading thread appended to it; loading a map crashed. (`test_engine.cpp loading`.)
+- **Upload staging buffers waited for a frame to be freed,** and a level loads for minutes without one.
+- **Six Direct3D calls left in the subdivided static models' Vulkan versions,** which `d3d11_calls.py` can't see (it
+  reads the original). `tools/renderer/stray_calls.py` reads the linked DLL and fails on any function the game can
+  reach that calls an interface; CI runs it.
+- **No unwind tables** in the DLL, so Windows couldn't unwind through it when the engine leaves an error.
+- **Shaders the first extraction missed.** Of 9,247 distinct programs in the start-up, common and Prison Break
+  technique set zones, 60 were refused. `gather4` (FXAA, the depth of field mask), `resinfo` and uint textures (HUD
+  outlines, thermal vision: the stencil, which Direct3D's view returns in green) and `SV_VertexID` (skinned motion
+  vectors) were added. The 46 still refused are MSAA versions (the renderer leaves MSAA off), and the three
+  console-only `cs_bsp_tessfactors` programs. A random 900 of the rest and all 245
+  hull shaders agree with the reference (the whole set takes hours).
+
+What stops a local match without help, outside the renderer: `direct_host` passes `mapIsPreloaded` as true to
+SV_StartMap (1404BADC0), which skips loading the map's zones ("Couldn't find the bsp"); start-up `+commands` are
+never run; and CL_MapLoading (140315D70) waits in 14044EF90 for ever for the player's stats from Demonware. The
+runs above set the two flags that say the stats arrived (146A5EEB0, 146A6A6D4) and the argument in a test copy.
+
 ## The work, in order
 
 1. **Rebuild the rest of the boundary in `src/`,** verified function by function: done (all 206, `--progress`).
 2. **The enhanced versions of the device-layer functions,** each calling the renderer, in `enhanced/gfx_vk/` in files
    named after the original source files, under the original names (black-ops-2-decomp's layout): done for the
-   whole boundary (above for how), and the Vulkan build links. Next: running it on Windows, start-up to the main
-   menu and then a map, fixing what that turns up, and engine tests for the hand-written parts.
+   whole boundary (above for how), the Vulkan build links, and it runs from start-up into a map. Next: comparing its
+   picture with Direct3D's, more maps, and a real GPU.
 3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.

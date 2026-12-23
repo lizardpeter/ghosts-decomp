@@ -88,7 +88,10 @@ class Operand:
     __slots__ = ("type", "components", "selection", "mask", "swizzle", "modifier", "indices", "immediate")
 
     def comps_for_mask(self, mask):
-        """The components read for the destination components in `mask`."""
+        """The components read for the destination components in `mask`. A one-component operand (vPrim, an instance
+        id) gives its value to every one of them."""
+        if self.components == 1:
+            return [0] * bin(mask).count("1")
         out = []
         for i in range(4):
             if mask >> i & 1:
@@ -96,6 +99,8 @@ class Operand:
         return out
 
     def leading(self, n):
+        if self.components == 1:
+            return [0] * n
         return [self.swizzle[i] if self.selection == 1 else self.swizzle[0] if self.selection == 2 else i
                 for i in range(n)]
 
