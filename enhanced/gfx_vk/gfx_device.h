@@ -60,6 +60,7 @@ struct GfxVkShader
 	u32 bindingCount;
 	GfxVkShaderBinding bindings[GFXVK_BINDINGS];
 	u32 patchControlPoints;        // hull shaders
+	u32 targetMask;                // pixel shaders: the components written, 4 bits a render target
 	VkPipelineLayout computeLayout;  // compute shaders: made with the shader
 	VkPipeline computePipeline;
 };

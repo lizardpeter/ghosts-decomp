@@ -889,6 +889,40 @@ enum
 	SHADER_ARENA = 16 << 20,
 };
 
+static char Lower(char c)
+{
+	return c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
+}
+
+static bool SameName(const char *a, const char *b)
+{
+	for (; *a && *b; a++, b++)
+		if (Lower(*a) != Lower(*b))
+			return false;
+	return *a == *b;
+}
+
+// The components a pixel shader's SV_Target outputs have, 4 bits a target, from its output signature (24-byte entries
+// after the element count: name offset, semantic index, system value, component type, register, mask)
+static u32 TargetMask(const void *bytecode, u32 size)
+{
+	u32 osgnSize = 0;
+	const u8 *osgn = FindChunk(bytecode, size, "OSGN", &osgnSize);
+	if (!osgn || osgnSize < 8)
+		return 0xFFFFFFFF;
+	u32 mask = 0;
+	const u32 entries = Read32(osgn);
+	for (u32 i = 0; i < entries && 8 + i * 24 + 24 <= osgnSize; i++)
+	{
+		const u8 *entry = osgn + 8 + i * 24;
+		const u32 nameOffset = Read32(entry);
+		const u32 reg = Read32(entry + 16);
+		if (nameOffset < osgnSize && reg < GFXVK_MAX_COLOR_TARGETS && SameName((const char *)osgn + nameOffset, "SV_Target"))
+			mask |= (u32)(entry[20] & 0xF) << (reg * 4);
+	}
+	return mask;
+}
+
 GfxVkShaderObject *GfxVkShaderObject_Create(GfxVkStage stage, const void *bytecode, u32 size)
 {
 	GfxVkShaderObject *object = (GfxVkShaderObject *)NewObject(GFXVK_OBJECT_SHADER);
@@ -954,6 +988,8 @@ GfxVkShaderObject *GfxVkShaderObject_Create(GfxVkStage stage, const void *byteco
 	object->inputRegisters = result.info.inputRegisters;
 	const u32 controlPoints = stage == GFXVK_HS ? result.info.inputControlPoints : 0;
 	object->shader = GfxVkShader_Create(stage, result.words, result.wordCount, list, count, controlPoints);
+	if (object->shader && stage == GFXVK_PS)
+		object->shader->targetMask = TargetMask(bytecode, size);
 	GfxVkPlatform_Free(arena.base);
 	return object;
 }
@@ -966,19 +1002,6 @@ static void DestroyShader(GfxVkShaderObject *object)
 }
 
 // ---- input layouts ----------------------------------------------------------------------------------------------
-static char Lower(char c)
-{
-	return c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
-}
-
-static bool SameName(const char *a, const char *b)
-{
-	for (; *a && *b; a++, b++)
-		if (Lower(*a) != Lower(*b))
-			return false;
-	return *a == *b;
-}
-
 GfxVkInputLayoutObject *GfxVkInputLayoutObject_Create(const GfxVkInputElement *elements, u32 count,
 	const void *bytecode, u32 bytecodeSize)
 {

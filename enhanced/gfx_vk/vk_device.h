@@ -202,6 +202,8 @@ struct GfxVkContext
 	bool memoryBudget;            // VK_EXT_memory_budget likewise
 	bool flushDenorms;            // shaderDenormFlushToZeroFloat32: shaders flush float32 denormals as Direct3D does
 	bool robustBuffers;           // VK_EXT_robustness2's robustBufferAccess2: reads past a bound range give 0
+	bool nullDescriptors;         // VK_EXT_robustness2's nullDescriptor: an unbound slot is a null descriptor, which reads
+	                              // 0 whatever dimension and type the shader declares, as in Direct3D
 	bool depthClipControl;        // VK_EXT_depth_clip_enable with depth clamp: Direct3D's depth handling exactly
 	                              // (clamped to the viewport's range always, clipped as the rasterizer state says)
 	GfxVkFrame frames[GFXVK_FRAMES];
@@ -211,7 +213,7 @@ struct GfxVkContext
 	u64 completedFrame;           // every frame up to this one has finished on the GPU
 	GfxVkSwapChain swap;
 	bool hasSwapChain;
-	GfxVkImage nullImage;         // what an unbound texture slot reads: one transparent black texel
+	GfxVkImage nullImage;         // what an unbound texture slot reads without nullDescriptors: one transparent black texel
 	GfxVkBuffer nullBuffer;
 	VkSampler nullSampler;
 	VkDescriptorSetLayout emptySetLayout;

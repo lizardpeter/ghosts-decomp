@@ -628,6 +628,7 @@ static bool CreateDevice(bool withSwapChain)
 	// holds, a raw or structured read past the end) and drops writes there; robustBufferAccess2 gives exactly that
 	// (robustBufferAccess alone may return any value from the buffer)
 	gfxVk.robustBuffers = hasRobustness2 && hasRobust.robustBufferAccess2 && h->robustBufferAccess;
+	gfxVk.nullDescriptors = gfxVk.robustBuffers && hasRobust.nullDescriptor;
 	if (gfxVk.robustBuffers)
 	{
 		extensions[extensionCount++] = "VK_EXT_robustness2";
@@ -635,6 +636,7 @@ static bool CreateDevice(bool withSwapChain)
 	}
 	VkPhysicalDeviceRobustness2FeaturesEXT wantRobust = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT};
 	wantRobust.robustBufferAccess2 = VK_TRUE;
+	wantRobust.nullDescriptor = gfxVk.nullDescriptors;
 	VkPhysicalDeviceDepthClipEnableFeaturesEXT wantClip = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT};
 	wantClip.depthClipEnable = VK_TRUE;
 	wantClip.pNext = gfxVk.robustBuffers ? &wantRobust : nullptr;
@@ -875,7 +877,8 @@ GfxVkImage *GfxVk_BackBuffer()
 
 // ---- the null resources ------------------------------------------------------------------------------------
 // Direct3D lets a shader read a slot nothing is bound to (it reads zero), and the game relies on it. Vulkan needs
-// every descriptor a shader can reach to hold something, so unbound slots get these.
+// every descriptor a shader can reach to hold something: a null descriptor (gfxVk.nullDescriptors), or these on a GPU
+// without them (a 2D float texture, which is only defined for shaders that declare one).
 static bool CreateNullResources()
 {
 	GfxVkImageParms parms = {};

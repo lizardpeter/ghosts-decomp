@@ -120,10 +120,12 @@ bool GfxDevice::BeginRendering()
 	for (u32 i = 0; i < colorCount; i++)
 	{
 		GfxVkImage *image = color[i].image;
-		const VkImageLayout layout = GfxVkImage_AttachmentLayout(image);
-		GfxVkImage_Access(cmd, image, layout, true);
 		memset(&colorInfo[i], 0, sizeof(colorInfo[i]));
 		colorInfo[i].sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
+		if (!image)
+			continue;  // an unbound slot below the last bound one: what the shader writes there is dropped
+		const VkImageLayout layout = GfxVkImage_AttachmentLayout(image);
+		GfxVkImage_Access(cmd, image, layout, true);
 		colorInfo[i].imageView = color[i].view;
 		colorInfo[i].imageLayout = layout;
 		colorInfo[i].loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
@@ -172,18 +174,27 @@ bool GfxDevice::BeginRendering()
 
 // Direct3D clears a view whether or not it is bound, so these stand apart from the render pass: any pass in
 // progress is ended (the next draw resumes it, keeping what was drawn). A view clears its own mip and layers.
+// The colour is cleared through the view (a render pass that only loads), not with vkCmdClearColorImage: the image may
+// have another format than the view, and Direct3D converts the colour to the view's (linear to sRGB for an sRGB view).
 void GfxDevice::ClearColor(const GfxVkTarget *target, const float *rgba)
 {
 	EndRendering();
 	GfxVkImage *image = target->image;
-	const VkImageLayout layout = image->layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL
-		: VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	const VkImageLayout layout = GfxVkImage_AttachmentLayout(image);
 	GfxVkImage_Access(cmd, image, layout, true);
-	VkClearColorValue value;
-	memcpy(value.float32, rgba, sizeof(value.float32));
-	VkImageSubresourceRange range = {VK_IMAGE_ASPECT_COLOR_BIT, target->mip, 1, target->firstLayer,
-		target->layerCount};
-	vk.CmdClearColorImage(cmd, image->image, layout, &value, 1, &range);
+	VkRenderingAttachmentInfo attachment = {VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO};
+	attachment.imageView = target->view;
+	attachment.imageLayout = layout;
+	attachment.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+	attachment.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+	memcpy(attachment.clearValue.color.float32, rgba, sizeof(attachment.clearValue.color.float32));
+	VkRenderingInfo info = {VK_STRUCTURE_TYPE_RENDERING_INFO};
+	info.renderArea.extent = {MipExtent(image->extent.width, target->mip), MipExtent(image->extent.height, target->mip)};
+	info.layerCount = target->layerCount;
+	info.colorAttachmentCount = 1;
+	info.pColorAttachments = &attachment;
+	vk.CmdBeginRendering(cmd, &info);
+	vk.CmdEndRendering(cmd);
 	imagesDirty = true;
 }
 
@@ -533,6 +544,12 @@ bool GfxDevice::PrepareImages(u32 firstStage, u32 stageCount)
 	return true;
 }
 
+// What an unbound buffer slot holds
+static VkDescriptorBufferInfo NullBuffer()
+{
+	return {gfxVk.nullDescriptors ? VK_NULL_HANDLE : gfxVk.nullBuffer.buffer, 0, VK_WHOLE_SIZE};
+}
+
 bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPoint bindPoint,
 	VkPipelineLayout layout)
 {
@@ -580,11 +597,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 				buffers[i].offset = b->constantOffset[binding];
 				buffers[i].range = b->constantRange[binding];
 				if (!buffers[i].buffer)
-				{
-					buffers[i].buffer = gfxVk.nullBuffer.buffer;
-					buffers[i].offset = 0;
-					buffers[i].range = gfxVk.nullBuffer.size;
-				}
+					buffers[i] = NullBuffer();
 			}
 			else if (type == VK_DESCRIPTOR_TYPE_SAMPLER)
 			{
@@ -607,7 +620,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 				}
 				else
 				{
-					images[i].imageView = gfxVk.nullImage.view;
+					images[i].imageView = gfxVk.nullDescriptors ? VK_NULL_HANDLE : gfxVk.nullImage.view;
 					images[i].imageLayout = VK_IMAGE_LAYOUT_GENERAL;
 				}
 			}
@@ -623,11 +636,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 					buffers[i].range = view->range ? view->range : VK_WHOLE_SIZE;
 				}
 				else
-				{
-					buffers[i].buffer = gfxVk.nullBuffer.buffer;
-					buffers[i].offset = 0;
-					buffers[i].range = VK_WHOLE_SIZE;
-				}
+					buffers[i] = NullBuffer();
 			}
 		}
 		vk.UpdateDescriptorSets(gfxVk.device, shader->bindingCount, writes, 0, nullptr);
@@ -666,10 +675,12 @@ bool GfxDevice::FlushDraw()
 		key.patchControlPoints = shaders[GFXVK_HS] ? shaders[GFXVK_HS]->patchControlPoints : 0;
 		key.colorCount = colorCount;
 		for (u32 i = 0; i < colorCount; i++)
-			key.colorFormats[i] = TargetFormat(&color[i]);
+			key.colorFormats[i] = color[i].image ? TargetFormat(&color[i]) : VK_FORMAT_UNDEFINED;
 		key.depthFormat = depth.image ? depth.image->format : VK_FORMAT_UNDEFINED;
-		key.samples = colorCount ? color[0].image->samples : depth.image ? depth.image->samples
-			: VK_SAMPLE_COUNT_1_BIT;
+		key.samples = depth.image ? depth.image->samples : VK_SAMPLE_COUNT_1_BIT;
+		for (u32 i = 0; i < colorCount; i++)
+			if (color[i].image)
+				key.samples = color[i].image->samples;
 		pipeline = GfxVkPipeline_Get(&key, shaders, vertexLayout, blend, depthStencil, rasterizer);
 		if (!pipeline)
 			return false;
