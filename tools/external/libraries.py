@@ -80,5 +80,13 @@ LIBRARIES = [
          note="header only; xbox-live-api's submodule at that revision"),
 ]
 
-# Current releases, compiled into the enhanced Store DLL by tools/build_recon.py --enhanced.
-ENHANCED = []
+# Current releases, linked into the enhanced Store DLL by tools/build_recon.py --enhanced (docs/external-libraries.md).
+# units are compiled as C with flags. Their globals are private to the DLL (never matched to the exe's by name).
+ENHANCED = [
+    dict(name="zlib (enhanced)", version="1.4", dir="zlib-1.4", license="Zlib",
+         url="https://github.com/madler/zlib", commit="99623ef7097352da7993ba614161fd6a311e046e",
+         files=["LICENSE", "README", "ChangeLog", "*.c", "*.h"],
+         units=["adler32.c", "crc32.c", "deflate.c", "inffast.c", "inflate.c", "inftrees.c", "trees.c", "zutil.c"],
+         includes=["zlib-1.4"], flags=["-DZ_PREFIX", "-DNO_GZIP", "-DZ_SOLO"],
+         note="replaces both of the game's copies of zlib 1.1.4 (enhanced/zlib/)"),
+]

@@ -104,6 +104,16 @@ ENHANCED = {
     0x1402FB790: '?sub_1402FB790@@YAXXZ',
     0x1402AA2A0: '?sub_1402AA2A0@@YAXW4LocalClientNum_t@@@Z',
     0x1406AD9E0: '?sub_1406AD9E0@@YAXH@Z',   # the doppler's smoothing
+    # P0063: zlib 1.4 for both copies of zlib 1.1.4. All three of a copy or none: they share the stream's state.
+    0x140695CC0: 'db_inflateInit2_',  # fastfiles
+    0x140695810: 'db_inflate',
+    0x140695C60: 'db_inflateEnd',
+    0x14056D7D0: 'inflateInit2_',     # .iwd files, saves, network messages
+    0x14056D320: 'inflate',
+    0x14056D770: 'inflateEnd',
+    0x14056B640: 'deflateInit2_',
+    0x14056B220: 'deflate',
+    0x14056B570: 'deflateEnd',
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

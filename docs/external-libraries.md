@@ -82,6 +82,32 @@ is named by its neighbours, and then only between two named functions with nothi
 
 No public source: DemonWare, Havok Script, Umbra, NVAPI, Bink (`bink2w64.dll`), and NVIDIA's APEX, TXAA and GFSDK DLLs.
 
+## Current releases in the enhanced build
+
+The faithful build keeps the versions above. The enhanced build replaces them, one library at a time, with the current
+release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhanced DLL by `tools/build_recon.py`:
+
+| Library | Original | Enhanced | Patch |
+|---|---|---|---|
+| [zlib](../external/zlib-1.4), both copies | 1.1.4 | 1.4 | P0063 |
+
+**zlib (P0063).** The game only calls `inflateInit_`, `inflateInit2_`, `inflate`, `inflateEnd`, `deflateInit_`, `deflate`
+and `deflateEnd` and never looks into the state, so `enhanced/zlib/` and `enhanced/db_zlib/` replace the three functions
+under each and nothing else. Two real signed zones (`mp_prisonbreak_load.ff`, `code_post_gfx_mp.ff`) load through the
+game's own loader with either zlib to the same blocks, assets and strings, byte for byte. minizip's `unzip.c` is the
+game's own changed copy and stays; what it unpacks goes through zlib 1.4.
+
+What the others need:
+
+- **FLAC** 1.2.1 -> 1.5.0 (decoder): the stream decoder's functions are called directly, as in Black Ops II (its P0104).
+- **LibTomCrypt / LibTomMath** 1.17 / 0.41 -> 1.18.2 / 1.3.0: RSA signature checks of fastfiles, and DemonWare's key
+  exchange, which the enhanced build doesn't use online.
+- **stb_image** -> libjpeg-turbo or a current stb_image: one caller (140514F40), for downloaded pictures.
+- **Speex** -> Opus: Speex has no newer line worth moving to; its authors replaced it with Opus. The packets differ, so
+  voice would work only between players on the enhanced build.
+- **ODE: no.** The game's copy is a fork of 0.5.0 with its own solver loop, memory and shapes. A current ODE (0.16.6) would
+  change how every ragdoll, vehicle and dropped object moves and break the structures the engine reads directly.
+
 ## Dating ODE
 
 ODE left no version string. `tools/external/date_ode.py` compares the 369 functions the PDBs place in `physics/ode/src`
@@ -91,7 +117,8 @@ functions, 161 spacings). Earlier revisions lack functions; later ones drift apa
 
 ## Tools
 
-- `tools/external/libraries.py`: each library's upstream commit, the files copied and the compile flags.
+- `tools/external/libraries.py`: each library's upstream commit, the files copied and the compile flags; the original
+  versions (`LIBRARIES`) and the enhanced build's (`ENHANCED`).
 - `tools/external/vendor.py`: copies them. `--check` compares every file with upstream's git blob id
   (`external/manifest.tsv`). Never edit these files; build configuration goes in `external/config/`.
 - `tools/external/check.py`: builds the libraries with mingw-w64 and looks for their constant tables and strings in the

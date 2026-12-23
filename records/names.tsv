@@ -2610,3 +2610,13 @@ iw6mp64_MSStore_ship	140692CA0	function	?sub_140692CA0@@YAXPEIBUGfxDrawListArgs@
 iw6mp64_MSStore_ship	1401B6080	function	?sub_1401B6080@@YAIPEBUXSurface@@PEBUGfxStaticModelDrawInst@@@Z	sub_1401B6080	gfx_d3d/r_subdiv.cpp	unnamed	0	name unknown: the stride of a surface's attributes after the 16-byte positions in a subdivision cache (0x1C/0x20 for a static model instance with flag 0x80, else by the surface flags), as 1401B7020 computes inline
 iw6mp64_MSStore_ship	14068FDF0	function	?sub_14068FDF0@@YAXPEAUGfxCmdBufState@@@Z	sub_14068FDF0	gfx_d3d/rb_tess.cpp	unnamed	0	name unknown: sets the prim state's vertex declaration from the material's byte +0x1C9 (a switch over 0x13-0x19) and tail-calls R_UpdateVertexDecl; called first by 140692CA0
 iw6mp64_MSStore_ship	140535730	function	?sub_140535730@@YAXXZ	sub_140535730	win32	unnamed	0	name unknown: MainWndProc (140552660) calls it when the window becomes active; runs 14054FE20 twice
+iw6mp64_MSStore_ship	14056D7D0	function	inflateInit2_	inflateInit2_	zlib/inflate.c	structure	0.95	the only function inflateInit_ (14056D990) calls, with 15 for the window; checks the version "1" and size 0x50, allocates the 0x20-byte 1.1.4 state
+iw6mp64_MSStore_ship	14056D320	function	inflate	inflate	zlib/inflate.c	structure	0.95	library-alignment (records/library.tsv); 1.1.4's state machine with "need dictionary"
+iw6mp64_MSStore_ship	14056D770	function	inflateEnd	inflateEnd	zlib/inflate.c	structure	0.95	library-alignment (records/library.tsv); frees blocks and state through zfree
+iw6mp64_MSStore_ship	14056B640	function	deflateInit2_	deflateInit2_	zlib/deflate.c	structure	0.95	library-alignment (records/library.tsv); allocates the 0x1710-byte deflate_state, then window, prev, head and the pending buffer
+iw6mp64_MSStore_ship	14056B220	function	deflate	deflate	zlib/deflate.c	structure	0.95	library-alignment (records/library.tsv)
+iw6mp64_MSStore_ship	14056B570	function	deflateEnd	deflateEnd	zlib/deflate.c	structure	0.95	library-alignment (records/library.tsv)
+iw6mp64_MSStore_ship	140570FC0	function	zcalloc	zcalloc	zlib/zutil.c	structure	0.95	the default inflateInit2_ and deflateInit2_ store in zalloc
+iw6mp64_MSStore_ship	140571000	function	zcfree	zcfree	zlib/zutil.c	structure	0.95	the default inflateInit2_ and deflateInit2_ store in zfree
+iw6mp64_MSStore_ship	140695CC0	function	db_inflateInit2_	db_inflateInit2_	db_zlib/db_inflate.c	structure	0.95	the only function db_inflateInit_ (140695E80) calls, with 15 for the window; checks size 0x58
+iw6mp64_MSStore_ship	140695810	function	db_inflate	db_inflate	db_zlib/db_inflate.c	structure	0.95	library-alignment (records/library.tsv); called by DB_AuthLoad_Inflate

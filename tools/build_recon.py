@@ -90,6 +90,24 @@ def run(*cmd, quiet_duplicates=False):
         raise subprocess.CalledProcessError(r.returncode, cmd)
 
 
+def external_objects(build_dir, unwind):
+    """The current library releases the enhanced build links (tools/external/libraries.py, ENHANCED), as C: [object].
+    Always -O2: upstream's code, not a reconstruction. Their globals are not exported or matched by name."""
+    sys.path.insert(0, str(ROOT / "tools" / "external"))
+    from libraries import ENHANCED
+    objs = []
+    for lib in ENHANCED:
+        src = ROOT / "external" / lib["dir"]
+        for unit in lib["units"]:
+            obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            flags = [f for f in CFLAGS if f not in ("-O0", "-Wall", "-Werror")]
+            run("clang", "-std=c11", *flags, "-O2", "-w", "-ffunction-sections", *unwind, *lib["flags"],
+                *[f"-I{ROOT / 'external' / i}" for i in lib["includes"]], "-c", src / unit, "-o", obj)
+            objs.append(obj)
+    return objs
+
+
 def nm(obj, *flags):
     out = subprocess.run(["llvm-nm", *flags, str(obj)], check=True, capture_output=True, text=True).stdout
     return [line.split() for line in out.splitlines() if line.strip()]
@@ -246,6 +264,8 @@ def main():
     (BUILD / "fltused.c").write_text("int _fltused = 0;\n")
     run("clang", *CFLAGS, "-c", BUILD / "fltused.c", "-o", BUILD / "fltused.obj")
     env_objs = [BUILD / "fltused.obj"]
+    if enhanced:
+        env_objs += external_objects(BUILD, unwind)
 
     defined, exports, rows = set(), [], []
     for obj in sources:
