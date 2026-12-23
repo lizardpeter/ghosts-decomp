@@ -133,7 +133,7 @@ void Key_ClearStates(LocalClientNum_t localClientNum);  // client/cl_keys.cpp
 int sub_140632B70(POINT pt);                 // gfx_d3d/r_init.cpp
 void sub_140535730();                        // below
 void sub_14054E790();                        // win32/win_main.cpp
-bool sub_14054D000();                        // win32/win_main.cpp
+bool Sys_AllowVidRestart();                        // win32/win_main.cpp
 
 // Store 140535730 (name unknown; the Store build keeps two timer reads whose results nothing uses): the window has
 // become active
@@ -392,7 +392,7 @@ LRESULT MainWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			g_wv.activeApp = 0;
 		}
 		IN_Activate(g_wv.hasFocus);
-		sub_14054D000();  // the result is dropped: a keyboard hook was set here
+		Sys_AllowVidRestart();  // the result is dropped: a keyboard hook was set here
 		if (g_wv.lowLevelKeyboardHook)
 		{
 			UnhookWindowsHookEx(g_wv.lowLevelKeyboardHook);

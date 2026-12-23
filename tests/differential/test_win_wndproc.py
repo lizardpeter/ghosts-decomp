@@ -213,7 +213,7 @@ FAKES = {
     "?sub_140632B70@@YAHUtagPOINT@@@Z": logged_fake("sub_140632B70", "q", 0),
     "?sub_140535730@@YAXXZ": logged_fake("sub_140535730", ""),
     "?sub_14054E790@@YAXXZ": logged_fake("sub_14054E790", ""),
-    "?sub_14054D000@@YA_NXZ": logged_fake("sub_14054D000", "", 1),
+    "?Sys_AllowVidRestart@@YA_NXZ": logged_fake("Sys_AllowVidRestart", "", 1),
 }
 
 
@@ -311,5 +311,5 @@ CASES = [
      "inputs": [{"args": [], "setup": _timer}]},
     {"symbol": "?Sys_CheckQuitRequest@@YAXXZ", "build": STORE, "ret": "void", "inputs": _quit_inputs(0x890)},
     {"symbol": "?sub_14054E790@@YAXXZ", "build": STORE, "ret": "void", "inputs": _quit_inputs(0x790)},
-    {"symbol": "?sub_14054D000@@YA_NXZ", "build": STORE, "ret": "char", "inputs": _connection_inputs(0xD000)},
+    {"symbol": "?Sys_AllowVidRestart@@YA_NXZ", "build": STORE, "ret": "char", "inputs": _connection_inputs(0xD000)},
 ]

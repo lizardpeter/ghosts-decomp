@@ -190,7 +190,7 @@ void sub_14054E790()
 
 // Store 14054D000 (name unknown): in a game and no key taker (sub_140323150) or connection. MainWndProc drops the
 // result
-bool sub_14054D000()
+bool Sys_AllowVidRestart()
 {
 	return !sub_140323150() && clientUIActives[0].connectionState == CA_DISCONNECTED;
 }

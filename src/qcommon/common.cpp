@@ -172,3 +172,435 @@ void Com_InitDvars()
 		"Modify the location of debug output (outside of safe area)");
 }
 // ==== END dvars ====
+
+// ==== The frame ====
+// Com_Frame and its body. The Store build inlines Com_AdjustMaxFPS, Com_UpdateSlowMotion, Com_TimeScaleMsec,
+// Com_UpdateAllGamePadCheats, Com_UpdateMenu and the configuration's writing into the body; their names and split come
+// from the Xbox 360 beta's PDB (x360_mp_0909, qcommon/common.cpp:6929..7394) and the PS4 server's. docs/frame.md
+// describes what runs when.
+
+typedef long long fileHandle_t;
+struct PartyData_s;
+
+struct SlowMotionCommon  // PS4 PDB
+{
+	bool enable;
+	int type;
+	float startTimescale;
+	float endTimescale;
+	int startMsec;
+	int endMsec;
+	float viewTimescale;
+	bool viewEnable;
+	int viewType;
+	float viewStartTimescale;
+	float viewEndTimescale;
+	int viewStartMsec;
+	int viewEndMsec;
+};
+static_assert(sizeof(SlowMotionCommon) == 0x34, "SlowMotionCommon layout");
+
+struct GamePadCheat  // XB360 PDB name; the members' names are ours
+{
+	int buttons[10];          // pressed in this order, up to a 0
+	int heldButtons[2];       // while these are held
+	void (*function)();
+	const char *command;
+	const char *menu;         // only while this menu is open, if any
+	const char *soundAlias;
+	int time;                 // since the last right press
+	int index;                // the next button
+};
+static_assert(sizeof(GamePadCheat) == 0x58, "GamePadCheat layout");
+
+extern int com_errorEntered;
+extern int com_errorEnteringCount;
+extern int com_frameNumber;
+extern int com_fullyInitialized;
+extern float com_timescaleValue;
+extern SlowMotionCommon g_slowmoCommon;
+extern unsigned int com_frameIndex;
+extern int com_lastFrameTime[3];
+extern float com_lastFrameTimeFloat[3];
+extern int com_frameTime;
+extern int g_maxFpsWaitTime;                // gfx_d3d/r_init.cpp: R_SyncGpu sleeps it
+extern char com_errorMessage[4096];
+extern int unk_1442D406C;
+extern char unk_1442D03F0[];
+extern int unk_1442B53B8;
+IW6_STATIC int g_comErrorRemoteScreenUpdateNesting IW6_AT("", "g_comErrorRemoteScreenUpdateNesting");
+IW6_STATIC float g_acculMsec IW6_AT("", "g_acculMsec");
+IW6_STATIC bool g_configCorrupted IW6_AT("", "g_configCorrupted");
+IW6_STATIC float com_codeTimeScale IW6_AT("", "com_codeTimeScale");
+IW6_STATIC GamePadCheat s_gamePadCheat IW6_AT("", "s_gamePadCheat");
+
+extern "C" {
+__attribute__((returns_twice)) int __intrinsic_setjmp(void *buf, void *frame);
+const char *va(const char *format, ...);
+}
+void *Sys_GetValue(int valueIndex);         // 2: the thread's jmp_buf for Com_Error
+bool Sys_IsMainThread();
+void Sys_Error(const char *error, ...);
+void DB_Update();
+void Com_EnterError();
+void Com_ErrorCleanup();
+void R_ComErrorCleanup(int leaveBlackScreen);
+void R_PushRemoteScreenUpdate(int remoteScreenUpdateNesting);
+void CL_InitRenderer();
+void sub_14045F6C0(int);
+void IN_Frame();
+int UI_SetActiveMenu(LocalClientNum_t localClientNum, int menu);
+
+int FS_DeleteInDir(const char *filename, const char *dir);
+fileHandle_t FS_FOpenFileWriteToDir(const char *filename, const char *dir);
+int FS_Printf(fileHandle_t h, const char *fmt, ...);
+void FS_FCloseFile(fileHandle_t h);
+void Dvar_WriteVariables(fileHandle_t f);
+void Key_WriteBindings(LocalClientNum_t localClientNum, fileHandle_t f);
+
+void Sys_UpdateHotkeyBlock();
+void SetAnimCheck(int animCheck);
+void Win_UpdateThreadLock();
+int SV_ClientFrameRateFix(int msec);
+void Cbuf_Execute(LocalClientNum_t localClientNum, int controllerIndex);
+void Cbuf_InsertText(LocalClientNum_t localClientNum, const char *text);
+void GamerProfile_UpdateSystemDvars();
+void SV_Frame(int msec);
+void sub_140193A70();
+void sub_140194450();
+void R_SetEndTime(int endTime);
+void sub_140316290(int msec, float frametime);  // client_mp/cl_main_mp.cpp (CL_RunOncePerClientFrame)
+void DB_StreamTabulationSetMsec(int msec);
+unsigned char sub_140222950();                  // LUI_CoD_InFrontend
+int LUI_IsMenuOpenAndVisible(LocalClientNum_t localClientNum, const char *menuName);
+enum GamePadButton : int;
+float GPad_GetButton(int portIndex, GamePadButton button);
+bool GPad_IsButtonPressed(int portIndex, GamePadButton button);
+void SND_PlayLocalSoundAliasByName(LocalClientNum_t localClientNum, const char *aliasName, int timeshift);
+void RMsg_SendMessages();
+void CL_Frame(LocalClientNum_t localClientNum);
+PartyData_s *Lobby_GetPartyData();
+int PartyHost_IsServerRunning(PartyData_s *party);
+int PartyAtomic_IsJoiningActive(void *party);
+bool Live_AcceptingInvite();
+int UI_IsFullscreen(LocalClientNum_t localClientNum);
+int LUI_COD_AnyActiveMenus(LocalClientNum_t localClientNum);
+int sub_140527D90(LocalClientNum_t localClientNum);  // UI_GetMenuScreen
+bool SND_ExistsPendingRestore();
+void sub_140316AD0(int unused);
+void SCR_UpdateScreen();
+void SCR_UpdateRumble();
+void Live_ConfirmAcceptInvitation_ReinitNeeded();
+void Live_ConfirmAcceptInvitation();
+
+// Writes config_mp.cfg and keys_mp.cfg when an archived dvar or a binding has changed (inlined; Black Ops'
+// Com_WriteConfiguration)
+static void Com_WriteConfiguration()
+{
+	if (!com_fullyInitialized)
+		return;
+	if (g_configCorrupted)
+	{
+		FS_DeleteInDir("config_mp.cfg", "players2");
+		Com_Error(ERR_FATAL,
+		          "\x1f" "Problem loading your configuration files; please launch Call of Duty Ghosts again.");
+	}
+	if (!com_fullyInitialized || g_configCorrupted || !(dvar_modifiedFlags & DVAR_ARCHIVE))
+		return;
+	dvar_modifiedFlags &= ~DVAR_ARCHIVE;
+	fileHandle_t f = FS_FOpenFileWriteToDir("config_mp.cfg", "players2");
+	if (f)
+	{
+		FS_Printf(f, "// generated by Infinity Ward, do not modify\n");
+		Dvar_WriteVariables(f);
+		FS_FCloseFile(f);
+	}
+	f = FS_FOpenFileWriteToDir("keys_mp.cfg", "players2");
+	if (f)
+	{
+		FS_Printf(f, "// generated by Infinity Ward, do not modify\n");
+		FS_Printf(f, "unbindall\n");
+		Key_WriteBindings(LOCAL_CLIENT_0, f);
+		FS_FCloseFile(f);
+	}
+}
+
+// Inlined (XB360 PDB, common.cpp:7296): a time scale below 0.1 lowers the cap, so slow motion doesn't draw many frames
+// of the same millisecond
+static void Com_AdjustMaxFPS(int *maxFPS)
+{
+	if (com_timescaleValue < 0.1f)
+	{
+		int slowMaxFPS = (int)(com_timescaleValue * 320.0f);
+		if (slowMaxFPS < 1)
+			slowMaxFPS = 1;
+		if (*maxFPS == 0 || slowMaxFPS < *maxFPS)
+			*maxFPS = slowMaxFPS;
+	}
+}
+
+// Inlined (name ours): the least time a frame takes, in whole milliseconds: com_maxfps 85 is 11 ms (90.9 fps), 100 is
+// 10, 0 is 1
+int Com_FrameMinMsec()
+{
+	int minMsec = 1;
+	int maxFPS = com_maxfps->current.integer;
+
+	Com_AdjustMaxFPS(&maxFPS);
+	if (maxFPS > 0)
+	{
+		minMsec = 1000 / maxFPS;
+		if (minMsec == 0)
+			minMsec = 1;
+	}
+	return minMsec;
+}
+
+// Inlined (name ours): the frame's time since the last one, at least minMsec. What is missing isn't slept here: the
+// frame counts as starting when the wait will end (com_frameTime), and R_SyncGpu sleeps g_maxFpsWaitTime.
+int Com_FrameLimit(int minMsec)
+{
+	int now = Sys_Milliseconds();
+	int msec = (int)((unsigned int)now - (unsigned int)com_frameTime);
+	if (msec < 0)
+		msec = 0;
+	g_maxFpsWaitTime = minMsec - msec;
+	if (g_maxFpsWaitTime > 0)
+	{
+		now = (int)((unsigned int)now + (unsigned int)g_maxFpsWaitTime);
+		msec = minMsec;
+	}
+	else
+	{
+		g_maxFpsWaitTime = 0;
+	}
+	com_frameTime = now;
+	return msec;
+}
+
+// Inlined (PS4 PDB, common.cpp:7493)
+static void Com_UpdateSlowMotion(int msec)
+{
+	if (!g_slowmoCommon.enable)
+		return;
+	const float start = g_slowmoCommon.startTimescale;
+	const float end = g_slowmoCommon.endTimescale;
+	if (g_slowmoCommon.endMsec != g_slowmoCommon.startMsec)
+	{
+		const int duration = (int)((unsigned int)g_slowmoCommon.endMsec - (unsigned int)g_slowmoCommon.startMsec);
+		com_codeTimeScale = (end - start) * (float)msec / (float)duration + com_codeTimeScale;
+		if (!(end > start && com_codeTimeScale >= end) && !(start > end && end >= com_codeTimeScale) && start != end)
+			return;
+	}
+	g_slowmoCommon.enable = false;
+	com_codeTimeScale = end;
+}
+
+// Inlined (XB360 PDB, common.cpp:7006)
+static int Com_TimeScaleMsec(int msec)
+{
+	Com_UpdateSlowMotion(msec);
+	com_timescaleValue = com_codeTimeScale;
+	if (com_fixedtime->current.integer)
+	{
+		com_timescaleValue = (float)com_fixedtime->current.integer / (float)msec;
+		msec = com_fixedtime->current.integer;
+		g_acculMsec = 0.0f;
+	}
+	else if (com_timescaleValue == 1.0f)
+	{
+		g_acculMsec = 0.0f;
+	}
+	else
+	{
+		const float scaled = (float)msec * com_timescaleValue + g_acculMsec;
+		msec = (int)scaled;
+		g_acculMsec = scaled - (float)msec;
+	}
+	if (msec < 1)
+		msec = 1;
+	return msec;
+}
+
+// Inlined (XB360 PDB, common.cpp:3270)
+static void Com_UpdateAllGamePadCheats(LocalClientNum_t localClientNum)
+{
+	GamePadCheat *cheat = &s_gamePadCheat;
+
+	if (unk_1442D406C || !cheat->buttons[0] || (!cheat->function && !cheat->command))
+		return;
+	if (cheat->menu && cheat->menu[0])
+	{
+		if (!sub_140222950() || !LUI_IsMenuOpenAndVisible(LOCAL_CLIENT_0, cheat->menu))
+		{
+			cheat->time = 0;
+			cheat->index = 0;
+			return;
+		}
+	}
+	const int controllerIndex = CL_ControllerIndexFromClientNum(localClientNum);
+	for (int i = 0; i < 2; i++)
+	{
+		if (cheat->heldButtons[i] && GPad_GetButton(controllerIndex, (GamePadButton)cheat->heldButtons[i]) == 0.0f)
+		{
+			cheat->time = 0;
+			cheat->index = 0;
+			return;
+		}
+	}
+	if (GPad_IsButtonPressed(controllerIndex, (GamePadButton)cheat->buttons[cheat->index]))
+	{
+		cheat->time = 0;
+		cheat->index++;
+		if (cheat->index >= 10 || !cheat->buttons[cheat->index])
+		{
+			cheat->index = 0;
+			if (cheat->function)
+				cheat->function();
+			if (cheat->command)
+				Cbuf_InsertText(LOCAL_CLIENT_0, cheat->command);
+			if (cheat->soundAlias)
+				SND_PlayLocalSoundAliasByName(LOCAL_CLIENT_0, cheat->soundAlias, 0);
+			return;
+		}
+	}
+	cheat->time = (int)((unsigned int)cheat->time + (unsigned int)cls.frametime);
+	if (cheat->time > 400)
+	{
+		cheat->time = 0;
+		cheat->index = 0;
+	}
+}
+
+// Inlined (XB360 PDB, common.cpp:7315): disconnected with no menu up opens the main menu
+static void Com_UpdateMenu()
+{
+	if (clientUIActives[0].connectionState != CA_DISCONNECTED)
+		return;
+	if (PartyHost_IsServerRunning(Lobby_GetPartyData()) || PartyAtomic_IsJoiningActive(unk_1442D03F0)
+	    || Live_AcceptingInvite() || UI_IsFullscreen(LOCAL_CLIENT_0) || LUI_COD_AnyActiveMenus(LOCAL_CLIENT_0))
+		return;
+	UI_SetActiveMenu(LOCAL_CLIENT_0, sub_140527D90(LOCAL_CLIENT_0));
+}
+
+// Store 140460400 (XB360 PDB, common.cpp:7394)
+void Com_Frame_Try_Block_Function()
+{
+	Com_WriteConfiguration();
+	Sys_UpdateHotkeyBlock();
+	SetAnimCheck(com_animCheck->current.enabled);
+
+	const int minMsec = Com_FrameMinMsec();
+	Win_UpdateThreadLock();
+	const int slot = (int)com_frameIndex % 3;
+	com_frameIndex++;
+	Com_EventLoop();
+	int msec = Com_FrameLimit(minMsec);
+	const int maxMsec = com_sv_running->current.enabled ? com_maxFrameTime->current.integer : 5000;
+	if (msec > maxMsec)
+		msec = maxMsec;
+	float frametime = (float)msec * 0.001f;
+
+	// smoothing: the frame's time is shared with the two slots of the frames around it
+	msec = SV_ClientFrameRateFix(msec);
+	if (msec <= 40)
+	{
+		com_lastFrameTime[0] += msec;
+		com_lastFrameTime[1] += msec;
+		com_lastFrameTime[2] += msec;
+		com_lastFrameTimeFloat[0] += frametime;
+		com_lastFrameTimeFloat[1] += frametime;
+		com_lastFrameTimeFloat[2] += frametime;
+		const int total = com_lastFrameTime[slot] >= minMsec ? com_lastFrameTime[slot] : minMsec;
+		com_lastFrameTime[slot] =
+		    (com_lastFrameTime[0] + com_lastFrameTime[1] + com_lastFrameTime[2] - 2 * total) * 2 / 6;
+		const float minTime = (float)minMsec * 0.001f;
+		const float totalTime = com_lastFrameTimeFloat[slot] > minTime ? com_lastFrameTimeFloat[slot] : minTime;
+		const float sum =
+		    0.0f + com_lastFrameTimeFloat[0] + com_lastFrameTimeFloat[1] + com_lastFrameTimeFloat[2];
+		com_lastFrameTimeFloat[slot] = (sum + sum - totalTime * 4.0f) / 6.0f;
+		frametime = totalTime / 3.0f;
+		msec = (total + slot) / 3;
+		if (msec == 0)
+			msec = 1;
+	}
+	else
+	{
+		com_lastFrameTime[0] += 40;
+		com_lastFrameTime[1] += 40;
+		com_lastFrameTime[2] += 40;
+		com_lastFrameTimeFloat[0] += 40 * 0.001f;
+		com_lastFrameTimeFloat[1] += 40 * 0.001f;
+		com_lastFrameTimeFloat[2] += 40 * 0.001f;
+		com_lastFrameTime[slot] = 0;
+		com_lastFrameTimeFloat[slot] = 0.0f;
+	}
+	msec = Com_TimeScaleMsec(msec);
+
+	Cbuf_Execute(LOCAL_CLIENT_0, CL_ControllerIndexFromClientNum(LOCAL_CLIENT_0));
+	GamerProfile_UpdateSystemDvars();
+	SV_Frame(msec);
+	sub_140193A70();
+	sub_140194450();
+	R_SetEndTime(com_frameTime);
+	sub_140316290(msec, frametime);
+	DB_StreamTabulationSetMsec(msec);
+	Com_EventLoop();
+	Cbuf_Execute(LOCAL_CLIENT_0, CL_ControllerIndexFromClientNum(LOCAL_CLIENT_0));
+	Com_UpdateAllGamePadCheats(LOCAL_CLIENT_0);
+	RMsg_SendMessages();
+	CL_Frame(LOCAL_CLIENT_0);
+	dvar_modifiedFlags &= ~0x200;
+	Com_UpdateMenu();
+	if (SND_ExistsPendingRestore())
+		sub_140316AD0(0);
+	SCR_UpdateScreen();
+	SCR_UpdateRumble();
+	if (unk_1442B53B8)
+	{
+		unk_1442B53B8 = 0;
+		Live_ConfirmAcceptInvitation_ReinitNeeded();
+		Live_ConfirmAcceptInvitation();
+	}
+}
+
+// Store 140463320 (XB360 PDB Com_StartHunkUsers, common.cpp:6516): the renderer, the menus' fastfiles and the main menu,
+// after Com_Init and after an error
+void Com_StartHunkUsers()
+{
+	if (com_sv_running->current.enabled)
+		return;
+	if (__intrinsic_setjmp(Sys_GetValue(2), __builtin_frame_address(0)))
+		Sys_Error(va("Failed init after: %s", com_errorMessage));
+	if (!cls.rendererStarted)
+		CL_InitRenderer();
+	sub_14045F6C0(0);
+	UI_SetActiveMenu(LOCAL_CLIENT_0, 0);
+	IN_Frame();
+	if (!__intrinsic_setjmp(Sys_GetValue(2), __builtin_frame_address(0)))
+		Com_EventLoop();
+}
+
+// Store 140460380 (PS4 PDB Com_Frame, common.cpp:8559): one frame. Com_Error jumps back here.
+void Com_Frame()
+{
+	if (!__intrinsic_setjmp(Sys_GetValue(2), __builtin_frame_address(0)))
+	{
+		DB_Update();
+		Com_Frame_Try_Block_Function();
+		com_frameNumber++;
+	}
+	if (com_errorEntered)
+	{
+		Com_EnterError();
+		Sys_LeaveCriticalSection((CriticalSection)2);  // CRITSECT_COM_ERROR
+		if (Sys_IsMainThread())
+		{
+			R_ComErrorCleanup(0);
+			R_PushRemoteScreenUpdate(g_comErrorRemoteScreenUpdateNesting);
+		}
+		com_errorEnteringCount--;
+		Com_ErrorCleanup();
+		Com_StartHunkUsers();
+	}
+}
