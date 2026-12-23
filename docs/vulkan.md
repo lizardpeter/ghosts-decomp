@@ -375,9 +375,10 @@ no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own re
 
 It has run under Wine 9 on lavapipe (Mesa's software Vulkan driver, no GPU), 1280x720: start-up, the main menu, the
 Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, a weapon
-in hand, and the HUD and minimap, about 3 frames a second. Chasm too, started by the command line alone: firing,
-reloading, walking and mouse look (600 counts turned the view 5.94 degrees, as they should). Not yet: a real GPU or
-Windows, the other maps, other players, a match's end or a window resize. What running it found, none of which the tests had:
+in hand, and the HUD and minimap, about 3 frames a second. Chasm and Whiteout too, started by the command line alone:
+firing, reloading, walking and mouse look (600 counts turned the view 5.94 degrees, as they should). Not yet: a real
+GPU or Windows, the other maps, other players, a match's end or a window resize. What running it found, none of which
+the tests had:
 - **A Win32 import the exe doesn't have** (`GetModuleHandleA`) linked to a trap and crashed at the surface. A
   `--vulkan` build now fails when the renderer uses a symbol that would.
 - **The frame's retired list and upload ring changed hands without their locks.** The render thread walked the list
@@ -400,7 +401,37 @@ Windows, the other maps, other players, a match's end or a window resize. What r
   domain, 250 vertex, 750 pixel, two runs each) none disagrees with the reference; four are undecided, using input
   registers past v15, which the test doesn't provide.
 
-Those runs had help from a test kit: it set the two flags that say the stats arrived, and changed `direct_host`'s
+### Compared with Direct3D
+
+The same package without the Vulkan functions (`tools/build_enhanced.py`) runs under Wine too: wined3d draws the game's
+own Direct3D 11 with Mesa's software OpenGL. It is a reference for testing only, and slower: a new view takes minutes
+the first time, while its shaders compile. (It can't run the subdivision compute shaders, "Indexable temporary
+registers not supported", and one tessellated program doesn't link, so subdivided surfaces have no reference.) Both
+builds were stopped at the same places with the camera and the scene time held (a test-only patch of the running
+process), and compared pixel by pixel: the load screen, the team and loadout menus over the blurred game, the spawn
+view with the HUD, and four free views in Prison Break. What moves by itself (wind, clouds, flags, particles) was told
+apart by capturing 14 frames and asking whether the reference pixel lies outside their range.
+
+Everything that stands still agrees, mostly to the last bit: brightness, colour, shadows, fog, blur, foliage edges,
+text and minimap. The one real difference was texture resolution. A view's reference to its buffer showed in the
+buffer's `Release`, on whose 0 the engine counts the memory as freed (`R_ReleaseBuffer`), so 600 MB of freed model
+buffers stayed counted, the video memory looked full, and the streaming never raised a texture (4,535 of 4,795
+below their largest level, against Direct3D's 4,289; now the same 4,289). Reading the renderer beside it found
+clears that ignored an sRGB view's conversion, render targets shifted down over an unbound slot, and targets the
+pixel shader doesn't write left undefined. `test_engine.cpp targets` covers these.
+
+### Under the validation layer
+
+The Khronos layer loads for the Wine process with `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation` (the Linux layer:
+Wine's Vulkan calls the Linux loader). It found what lavapipe forgives and a GPU may not: two device features the
+converted shaders need left off (demote to helper invocation, shader draw parameters), sRGB views of storage images,
+a depth copy made as a colour image, and an unbound cube, 3D or integer texture slot given a 2D float image (now a
+null descriptor). `tests/vulkan/run.py` runs with synchronization validation too, which found the swap chain image's
+first and last layout transitions unordered against the acquire and the present.
+
+### Outside the renderer
+
+The first runs had help from a test kit: it set the two flags that say the stats arrived, and changed `direct_host`'s
 `mapIsPreloaded` argument. P0060-P0062 replaced both with fixes, and `+direct_host` on the command line now starts
 the match by itself, weapons included ([direct-connect.md](direct-connect.md), "A local match from the command line").
 
@@ -409,6 +440,6 @@ the match by itself, weapons included ([direct-connect.md](direct-connect.md), "
 1. **Rebuild the rest of the boundary in `src/`,** verified function by function: done (all 206, `--progress`).
 2. **The enhanced versions of the device-layer functions,** each calling the renderer, in `enhanced/gfx_vk/` in files
    named after the original source files, under the original names (black-ops-2-decomp's layout): done for the
-   whole boundary (above for how), the Vulkan build links, and it runs from start-up into a map. Next: comparing its
-   picture with Direct3D's, more maps, and a real GPU.
+   whole boundary (above for how), the Vulkan build links, it runs from start-up into a map, and its picture there is
+   Direct3D's. Next: more maps, and a real GPU.
 3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.

@@ -123,11 +123,13 @@ def exe_tls_section(build):
     return t.StartAddressOfRawData, t.EndAddressOfRawData + t.SizeOfZeroFill
 
 
-def import_slots(build):
+def import_slots(build, required=True):
     """{import name: IAT slot va} of the build's exe (for CRT calls a build without a MAP makes through its
     import table: the Store build links the CRT dynamically)."""
     import pefile
     path = Path(os.environ.get("IW6_ORIGINALS", ROOT / ".work" / "originals")) / f"{build}.exe"
+    if not path.exists() and not required:  # a build with a MAP finds everything but its imports there
+        return {}
     if not path.exists():
         # Without them the build would still link, wrongly: Win32 calls to traps, tolower to whatever function the
         # matcher took for the reference's own copy of it.
@@ -274,7 +276,7 @@ def main():
     # server) links to a trap: a function to ud2, data to address 0. A test that reaches it fails instead of
     # running the wrong code. Imports (Win32, and the CRT for a build that links it dynamically) go through the
     # exe's import address table.
-    slots = {} if reference else import_slots(build)
+    slots = import_slots(build, required=not reference)
     # The enhanced build may call Win32 functions the original exe doesn't import: real DLL imports, from
     # tools/recon/lib/*.def (the harness stubs recon.dll's imports like the original's)
     import_libs, dll_imports = [], set()
