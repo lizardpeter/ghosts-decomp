@@ -1293,3 +1293,10 @@ iw6_ds_ps4	140311090	compiles	src/gfx_d3d/rb_tess.cpp	src follows the Store buil
 iw6_ds_ps4	140311430	compiles	src/gfx_d3d/rb_tess.cpp	src follows the Store build, which differs from the server here (the Store build adds the render flags, the velocity constant and the compute-skinning buffer choice, and draws the lit run through 14068FA60); its cases are built on the Store build (tests/differential/test_rb_tess_*.py), where src matches
 iw6mp64_MSStore_ship	1405316F0	matches	src/universal/com_math.cpp	differential test against the Store build (emulated)
 iw6mp64_MSStore_ship	140531BD0	matches	src/universal/com_math.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140552660	matches	src/win32/win_wndproc.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
+iw6mp64_MSStore_ship	140552F00	matches	src/win32/win_wndproc.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
+iw6mp64_MSStore_ship	140535730	matches	src/win32/win_wndproc.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
+iw6mp64_MSStore_ship	14054D890	matches	src/win32/win_main.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
+iw6mp64_MSStore_ship	14054E790	matches	src/win32/win_main.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
+iw6mp64_MSStore_ship	14054D000	matches	src/win32/win_main.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
+iw6mp64_MSStore_ship	140632B70	matches	src/gfx_d3d/r_init.cpp	differential test against the Store build (emulated; Windows and the swap chain modelled, the engine calls faked and logged)
