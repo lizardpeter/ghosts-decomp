@@ -139,6 +139,15 @@ u32 GfxVkObject_Release(void *pointer)
 	const u32 refs = __atomic_sub_fetch(&object->refs, 1, __ATOMIC_ACQ_REL);
 	if (refs)
 		return refs;
+	// A view's hold on its resource ends now, as in Direct3D, not when the view is destroyed frames later: the engine
+	// releases a buffer after its view and counts the memory as freed only when Release answers 0 (R_ReleaseBuffer).
+	// The view can still be read through until then: a resource's own destruction waits for the frame the same way,
+	// and its Vulkan image is retired for GFXVK_FRAMES more.
+	if (object->type == GFXVK_OBJECT_VIEW)
+	{
+		GfxVkObject_Release(((GfxVkViewObject *)object)->texture);
+		GfxVkObject_Release(((GfxVkViewObject *)object)->buffer);
+	}
 	GfxVkLock_Take(&s_deadLock);
 	object->refs = (u32)gfxVk.frameNumber;
 	object->nextDead = s_dead;
@@ -816,8 +825,6 @@ static void DestroyView(GfxVkViewObject *view)
 {
 	if (view->view && view->texture)
 		vk.DestroyImageView(gfxVk.device, view->view, nullptr);
-	GfxVkObject_Release(view->texture);
-	GfxVkObject_Release(view->buffer);
 }
 
 // ---- state objects ----------------------------------------------------------------------------------------------

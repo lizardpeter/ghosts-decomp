@@ -203,8 +203,8 @@ static bool Create(Scene *s)
 	return ok;
 }
 
-// Each the engine's last reference. A texture can still be held by its views until they are destroyed, a frame's
-// worth after their own release (the GPU may still read through them): main checks every object is gone after that.
+// Each the engine's last reference. Released objects are destroyed a frame's worth later (the GPU may still read
+// them): main checks every object is gone after that.
 static void Release(Scene *s)
 {
 	void *all[] = {s->targetView, s->depthView, s->textureView, s->target, s->depth, s->texture, s->staging,
@@ -1308,6 +1308,25 @@ static int Targets()
 	sv.raw[1] = 1;
 	ID3D11ShaderResourceView *srgbRead = nullptr;
 	CHECK(VkCreateShaderResourceView(storage, &sv, &srgbRead) >= 0, "its sRGB view");
+
+	// Release counts as Direct3D's does: a view's hold on its buffer ends with the view's release, so the buffer's
+	// answers 0 at once (R_ReleaseBuffer takes the buffer off the tracked memory only then)
+	enum { BIND_INDEX_BUFFER = 2, SRV_DIMENSION_BUFFEREX = 11 };
+	const u32 words[4] = {};
+	D3D11_BUFFER_DESC rawDesc = {sizeof(words), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_INDEX_BUFFER | BIND_SHADER_RESOURCE, 0,
+		0x20, 0};
+	D3D11_SUBRESOURCE_DATA rawData = {words, 0, 0};
+	ID3D11Buffer *raw = nullptr;
+	ID3D11ShaderResourceView *rawView = nullptr;
+	CHECK(VkCreateBuffer(&rawDesc, &rawData, &raw) >= 0, "a raw buffer");
+	D3D11_SHADER_RESOURCE_VIEW_DESC rawViewDesc = {};
+	rawViewDesc.Format = (DXGI_FORMAT)39;  // R32_TYPELESS
+	rawViewDesc.ViewDimension = SRV_DIMENSION_BUFFEREX;
+	rawViewDesc.raw[1] = 4;
+	rawViewDesc.raw[2] = 1;
+	CHECK(VkCreateShaderResourceView(raw, &rawViewDesc, &rawView) >= 0, "its view");
+	CHECK(VkRelease(rawView) == 0, "the view's release");
+	CHECK(VkRelease(raw) == 0, "a buffer released after its view is still referenced");
 
 	// a depth buffer copied into a texture that is never a depth target, and read there
 	void *depthSource = nullptr, *depthCopy = nullptr;
