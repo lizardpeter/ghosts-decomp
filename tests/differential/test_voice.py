@@ -54,6 +54,7 @@ def _voice(r):
 
 
 def _speex(r, frame):
+    """Speex's functions as fakes; the first `frame` samples of a frame are compared."""
     sizes = [r.choice([0, 1, 38, 38, 38, 255, 256, -1]) for _ in range(64)]
     state = {}
 
@@ -78,9 +79,10 @@ def _speex(r, frame):
 def record(r):
     voice, fakes = _voice(r)
     frame = r.choice([320, 320, 320, 160, 0])
-    speex, state = _speex(r, frame)
     length = r.choice([0, 1, 100, 319, 320, 321, 640, 800, 1600])
     size = r.choice([2, 2, 2, 2, 1])
+    # 8-bit samples fill half of each frame and leave the stack's contents in the rest
+    speex, state = _speex(r, frame if size == 2 else 0)
     partial = r.choice([0, 0, 1, 100, 315, 316, 317, 319]) if frame else 0
     if size == 1 and frame:
         partial = min(partial, 100)
@@ -118,6 +120,7 @@ def encode_state(args):
     """Encode_Init and Encode_Shutdown: Speex is faked; its "get" writes, and a "set" may change the value it's given."""
     def make(r):
         encoder, answers = r.choice([0, 0x7000, 0x7000]), [r.randrange(1, 9000) for _ in range(6)]
+        before = [r.randrange(4) for _ in range(5)]
 
         def ctl(mu):
             request, value = arg(mu, 1) & 0xFFFFFFFF, arg(mu, 2)
@@ -129,9 +132,9 @@ def encode_state(args):
         def setup(w):
             CURRENT["m"] = w.m
             w.u64(static("groupvoice/encode.cpp", "g_encoder"), encoder)
-            for at in (static("groupvoice/encode.cpp", "s_encodeBitsInitialized"), va("g_encoder_quality"), va("g_encoder_samplerate"),
-                       va("g_frame_size"), va("g_current_bandwidth_setting")):
-                w.u32(at, r.randrange(4))
+            for at, value in zip((static("groupvoice/encode.cpp", "s_encodeBitsInitialized"), va("g_encoder_quality"),
+                                  va("g_encoder_samplerate"), va("g_frame_size"), va("g_current_bandwidth_setting")), before):
+                w.u32(at, value)
         return {"args": args(r), "setup": setup, "fakes": {
             SPEEX_CTL: ctl, "speex_encoder_init": logged_fake("speex_encoder_init", "q", encoder),
             **{name: logged_fake(name, "q") for name in ("speex_encoder_destroy", "speex_bits_init", "speex_bits_destroy")}}}
