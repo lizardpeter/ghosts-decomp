@@ -64,7 +64,8 @@ struct GfxVkObject
 {
 	void *const *table;  // gfxVkObjectTable
 	GfxVkObjectType type;
-	volatile u32 refs;
+	volatile u32 refs;   // the engine's references and the views' holds: the object goes when none is left
+	volatile u32 holds;  // of those, the views of this resource: AddRef and Release don't count them in what they answer
 	GfxVkObject *nextDead;  // the list of objects waiting for their frame to be submitted
 };
 

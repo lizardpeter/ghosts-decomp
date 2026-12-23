@@ -1309,8 +1309,8 @@ static int Targets()
 	ID3D11ShaderResourceView *srgbRead = nullptr;
 	CHECK(VkCreateShaderResourceView(storage, &sv, &srgbRead) >= 0, "its sRGB view");
 
-	// Release counts as Direct3D's does: a view's hold on its buffer ends with the view's release, so the buffer's
-	// answers 0 at once (R_ReleaseBuffer takes the buffer off the tracked memory only then)
+	// Release answers what Direct3D's does: a view keeps its buffer alive without counting, so the buffer's last
+	// release answers 0 (R_ReleaseBuffer takes the buffer off the tracked memory only then) and the view still works
 	enum { BIND_INDEX_BUFFER = 2, SRV_DIMENSION_BUFFEREX = 11 };
 	const u32 words[4] = {};
 	D3D11_BUFFER_DESC rawDesc = {sizeof(words), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_INDEX_BUFFER | BIND_SHADER_RESOURCE, 0,
@@ -1325,8 +1325,15 @@ static int Targets()
 	rawViewDesc.raw[1] = 4;
 	rawViewDesc.raw[2] = 1;
 	CHECK(VkCreateShaderResourceView(raw, &rawViewDesc, &rawView) >= 0, "its view");
+	const u32 buffersLive = GfxVkObjects_Live(GFXVK_OBJECT_BUFFER);
+	CHECK(VkRelease(raw) == 0, "a buffer's last release with a view of it left");
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	CHECK(GfxVkObjects_Live(GFXVK_OBJECT_BUFFER) == buffersLive, "the buffer went before its view");
 	CHECK(VkRelease(rawView) == 0, "the view's release");
-	CHECK(VkRelease(raw) == 0, "a buffer released after its view is still referenced");
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	CHECK(GfxVkObjects_Live(GFXVK_OBJECT_BUFFER) == buffersLive - 1, "the buffer outlived its view");
 
 	// a depth buffer copied into a texture that is never a depth target, and read there
 	void *depthSource = nullptr, *depthCopy = nullptr;
