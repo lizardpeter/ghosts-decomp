@@ -75,6 +75,8 @@ class Player:
             w.write(self.env.table[SINGLE], _single())
             if self.enhanced:  # as the package leads the exe's own calls to the enhanced function
                 w.write(self.env.table[TIMER], b"\x48\xB8" + struct.pack("<Q", self.env.dll.exports[TIMER]) + b"\xFF\xE0")
+            for at in (self.env.table[SINGLE], self.env.table[TIMER]):  # what an earlier call translated from other bytes
+                mu.ctl_remove_cache(at, at + 0x40)
         return run
 
     def ammo(self):
