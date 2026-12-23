@@ -2610,3 +2610,54 @@ iw6mp64_MSStore_ship	140692CA0	function	?sub_140692CA0@@YAXPEIBUGfxDrawListArgs@
 iw6mp64_MSStore_ship	1401B6080	function	?sub_1401B6080@@YAIPEBUXSurface@@PEBUGfxStaticModelDrawInst@@@Z	sub_1401B6080	gfx_d3d/r_subdiv.cpp	unnamed	0	name unknown: the stride of a surface's attributes after the 16-byte positions in a subdivision cache (0x1C/0x20 for a static model instance with flag 0x80, else by the surface flags), as 1401B7020 computes inline
 iw6mp64_MSStore_ship	14068FDF0	function	?sub_14068FDF0@@YAXPEAUGfxCmdBufState@@@Z	sub_14068FDF0	gfx_d3d/rb_tess.cpp	unnamed	0	name unknown: sets the prim state's vertex declaration from the material's byte +0x1C9 (a switch over 0x13-0x19) and tail-calls R_UpdateVertexDecl; called first by 140692CA0
 iw6mp64_MSStore_ship	140535730	function	?sub_140535730@@YAXXZ	sub_140535730	win32	unnamed	0	name unknown: MainWndProc (140552660) calls it when the window becomes active; runs 14054FE20 twice
+iw6mp64_MSStore_ship	1404443D0	function	iw6s@qcommon/cmd.cpp@@Cbuf_AddServerText_f	Cbuf_AddServerText_f	qcommon/cmd.cpp	callee	0.9	the empty function Cmd_ExecuteSingleCommand compares a command's function with before giving the line to the server (the PS4 server compares with its folded empty function); 360 client name
+iw6mp64_MSStore_ship	140444360	function	?Cbuf_AddCall@@YAXW4LocalClientNum_t@@P6AX0@Z@Z	Cbuf_AddCall	qcommon/cmd.cpp	pdb-code	0.95	the PS4 server's code: under critical section 0x22, up to 32 function pointers a client, the count beside cmd_textArray
+iw6mp64_MSStore_ship	1404444C0	function	?Cbuf_Execute@@YAXW4LocalClientNum_t@@H@Z	Cbuf_Execute	qcommon/cmd.cpp	pdb-code	0.95	the PS4 server's Cbuf_Execute with Cbuf_FuncExecute and Cbuf_ExecuteInternal inlined
+iw6mp64_MSStore_ship	1404446C0	function	?Cbuf_ExecuteBuffer@@YAXW4LocalClientNum_t@@HPEBD@Z	Cbuf_ExecuteBuffer	qcommon/cmd.cpp	pdb-code	0.95	calls Cbuf_ExecuteBufferInternal with Cmd_ExecuteSingleCommand
+iw6mp64_MSStore_ship	1404446D0	function	?Cbuf_ExecuteBufferInternal@@YAXW4LocalClientNum_t@@HPEBDP6AX0H1@Z@Z	Cbuf_ExecuteBufferInternal	qcommon/cmd.cpp	pdb-code	0.95	splits a text into lines and calls the function given for each, as the PS4 server's
+iw6mp64_MSStore_ship	1404447D0	function	?Cbuf_Init@@YAXXZ	Cbuf_Init	qcommon/cmd.cpp	pdb-code	0.95	sets up cmd_textArray[0] (0x10000 bytes) under critical section 0x22
+iw6mp64_MSStore_ship	140444810	function	?Cbuf_InsertText@@YAXW4LocalClientNum_t@@PEBD@Z	Cbuf_InsertText	qcommon/cmd.cpp	pdb-code	0.95	moves the buffer's text up and puts the new text and a line end before it, as the PS4 server's
+iw6mp64_MSStore_ship	140444940	function	?Cmd_AddServerCommandInternal@@YAXPEBDP6AXXZPEAUcmd_function_s@@@Z	Cmd_AddServerCommandInternal	qcommon/cmd.cpp	pdb-code	0.95	Cmd_AddCommandInternal's twin over the second list (sv_cmd_functions)
+iw6mp64_MSStore_ship	140444BF0	function	?Cmd_EndTokenizedString@@YAXXZ	Cmd_EndTokenizedString	qcommon/cmd.cpp	pdb-code	0.95	takes the innermost line's arguments off the pools, as the PS4 server's
+iw6mp64_MSStore_ship	140444C30	function	?Cmd_ExecFromDisk@@YA_NW4LocalClientNum_t@@HPEBD@Z	Cmd_ExecFromDisk	qcommon/cmd.cpp	pdb-code	0.95	FS_ReadFile, then Cbuf_ExecuteBufferInternal with Cmd_ExecuteSingleCommandFromDisk and cheat protection on
+iw6mp64_MSStore_ship	140444CA0	function	?Cmd_Exec_f@@YAXXZ	Cmd_Exec_f	qcommon/cmd.cpp	pdb-code	0.95	registered as "exec"; the strings config_mp.cfg, keys_mp.cfg, keys.cfg
+iw6mp64_MSStore_ship	140444E50	function	?Cmd_ExecuteSingleCommand@@YAXW4LocalClientNum_t@@HPEBD@Z	Cmd_ExecuteSingleCommand	qcommon/cmd.cpp	pdb-code	0.95	tokenizes, looks the command up, then Dvar_Command and SV_GameCommand, as the PS4 server's
+iw6mp64_MSStore_ship	1404451F0	function	?Cmd_ExecuteSingleCommandFromDisk@@YAXW4LocalClientNum_t@@HPEBD@Z	Cmd_ExecuteSingleCommandFromDisk	qcommon/cmd.cpp	pdb-code	0.95	compares the line's start with "unbindall", "bind ", "seta " (DISKCMD_WL)
+iw6mp64_MSStore_ship	140445280	function	?Cmd_Init@@YAXXZ	Cmd_Init	qcommon/cmd.cpp	pdb-code	0.95	registers exec and wait
+iw6mp64_MSStore_ship	140445560	function	?Cmd_RemoveCommand@@YAXPEBD@Z	Cmd_RemoveCommand	qcommon/cmd.cpp	pdb-code	0.95	unlinks a name from cmd_functions
+iw6mp64_MSStore_ship	140445670	function	?Cmd_Shutdown@@YAXXZ	Cmd_Shutdown	qcommon/cmd.cpp	pdb-code	0.95	clears both command lists
+iw6mp64_MSStore_ship	140445690	function	?Cmd_TokenizeString@@YAXPEBD@Z	Cmd_TokenizeString	qcommon/cmd.cpp	pdb-code	0.95	Cmd_TokenizeStringWithLimit with 512 less the arguments in use
+iw6mp64_MSStore_ship	140445770	function	?Cmd_TokenizeStringInternal@@YAHPEBDHQEAPEBDPEAUCmdArgsPrivate@@@Z	Cmd_TokenizeStringInternal	qcommon/cmd.cpp	pdb-code	0.95	the tokenizer, as the PS4 server's
+iw6mp64_MSStore_ship	1404459D0	function	?Cmd_TokenizeStringWithLimit@@YAXPEBDH@Z	Cmd_TokenizeStringWithLimit	qcommon/cmd.cpp	pdb-code	0.95	as the PS4 server's
+iw6mp64_MSStore_ship	140445B10	function	?Cmd_Wait_f@@YAXXZ	Cmd_Wait_f	qcommon/cmd.cpp	pdb-code	0.95	registered as "wait"
+iw6mp64_MSStore_ship	140445B60	function	?SV_Cmd_ArgvBuffer@@YAXHPEADH@Z	SV_Cmd_ArgvBuffer	qcommon/cmd.cpp	pdb-code	0.95	copies an argument of sv_cmd_args, as the PS4 server's
+iw6mp64_MSStore_ship	140445BA0	function	?SV_Cmd_EndTokenizedString@@YAXXZ	SV_Cmd_EndTokenizedString	qcommon/cmd.cpp	pdb-code	0.95	Cmd_EndTokenizedString for sv_cmd_args
+iw6mp64_MSStore_ship	140445BE0	function	?SV_Cmd_TokenizeString@@YAXPEBD@Z	SV_Cmd_TokenizeString	qcommon/cmd.cpp	pdb-code	0.95	Cmd_TokenizeString for sv_cmd_args
+iw6mp64_MSStore_ship	140313C80	function	?CL_ForwardCommandToServer@@YAXW4LocalClientNum_t@@PEBD@Z	CL_ForwardCommandToServer	client_mp/cl_main_mp.cpp	callee	0.9	what Cmd_ExecuteSingleCommand does last: a line not starting with - or + becomes a reliable command (Quake 3's CL_ForwardCommandToServer; 360 client name)
+iw6mp64_MSStore_ship	140310950	function	?Key_IsValidGamePadChar@@YA_ND@Z	Key_IsValidGamePadChar	client/cl_keys.cpp	callee	0.9	the character test in Cmd_TokenizeStringInternal, as the PS4 server's
+iw6mp64_MSStore_ship	14045F7F0	function	?Com_CheckError@@YAXXZ	Com_CheckError	qcommon/common.cpp	callee	0.9	called after SV_WaitServer before a server command, as in the PS4 server; longjmps when an error is pending
+iw6mp64_MSStore_ship	14052E9E0	function	FS_ReadFile	FS_ReadFile	universal/com_files.cpp	callee	0.9	called by Cmd_ExecFromDisk and Cmd_Exec_f with a file name and a buffer pointer
+iw6mp64_MSStore_ship	1469CEDA0	data	?sv_cmd_args@@3UCmdArgs@@A	sv_cmd_args	qcommon/cmd.cpp	pdb-layout+callers	0.95	the arguments SV_Cmd_TokenizeString fills
+iw6mp64_MSStore_ship	1469CED98	data	?cmd_wait@@3HA	cmd_wait	qcommon/cmd.cpp	pdb-code	0.95	set by Cmd_Wait_f, counted down in Cbuf_Execute
+iw6mp64_MSStore_ship	1469CEE48	data	iw6s@qcommon/cmd.cpp@@cmd_functions	cmd_functions	qcommon/cmd.cpp	pdb-code	0.95	the list Cmd_AddCommandInternal adds to
+iw6mp64_MSStore_ship	1469D1E78	data	iw6s@qcommon/cmd.cpp@@sv_cmd_functions	sv_cmd_functions	qcommon/cmd.cpp	pdb-code	0.95	the list Cmd_AddServerCommandInternal adds to
+iw6mp64_MSStore_ship	1469CEE50	data	iw6s@qcommon/cmd.cpp@@cmd_argsPrivate	cmd_argsPrivate	qcommon/cmd.cpp	pdb-layout	0.95	CmdArgsPrivate used by Cmd_TokenizeString (totalUsedArgvPool at +0x3020)
+iw6mp64_MSStore_ship	1469D1E80	data	iw6s@qcommon/cmd.cpp@@sv_cmd_argsPrivate	sv_cmd_argsPrivate	qcommon/cmd.cpp	pdb-layout	0.95	CmdArgsPrivate used by SV_Cmd_TokenizeString
+iw6mp64_MSStore_ship	1469D4EA8	data	iw6s@qcommon/cmd.cpp@@cmd_textArray	cmd_textArray	qcommon/cmd.cpp	pdb-code	0.95	CmdText filled by Cbuf_Init
+iw6mp64_MSStore_ship	1469D4EB8	data	iw6s@qcommon/cmd.cpp@@cmd_funcCount	cmd_funcCount	qcommon/cmd.cpp	pdb-code	0.95	the count Cbuf_AddCall limits to 32
+iw6mp64_MSStore_ship	1469D4EC0	data	iw6s@qcommon/cmd.cpp@@cmd_text_buf	cmd_text_buf	qcommon/cmd.cpp	pdb-code	0.95	the 0x10000 bytes Cbuf_Init gives cmd_textArray[0]
+iw6mp64_MSStore_ship	1469E4EC0	data	iw6s@qcommon/cmd.cpp@@cmd_funcArray	cmd_funcArray	qcommon/cmd.cpp	pdb-code	0.95	the functions Cbuf_AddCall stores
+iw6mp64_MSStore_ship	140997D98	data	iw6s@qcommon/cmd.cpp@@DISKCMD_WL	DISKCMD_WL	qcommon/cmd.cpp	pdb-code	0.95	the three strings Cmd_ExecuteSingleCommandFromDisk compares with
+iw6mp64_MSStore_ship	1469E6DC0	data	iw6s@qcommon/cmd.cpp@Cmd_Init@Cmd_Exec_f_VAR	Cmd_Exec_f_VAR	qcommon/cmd.cpp	pdb-code	0.95	list node of "exec"
+iw6mp64_MSStore_ship	1469E6DD8	data	iw6s@qcommon/cmd.cpp@Cmd_Init@Cmd_Wait_f_VAR	Cmd_Wait_f_VAR	qcommon/cmd.cpp	pdb-code	0.95	list node of "wait"
+iw6mp64_MSStore_ship	1404C5BD0	function	?SV_WaitServer@@YAXXZ	SV_WaitServer	server_mp/sv_main_pc_mp.cpp	callee	0.9	called before Com_CheckError and a server command in Cmd_ExecuteSingleCommand, as in the PS4 server
+iw6mp64_MSStore_ship	140463CE0	function	?Dvar_Command@@YAHXZ	Dvar_Command	qcommon/dvar_cmds.cpp	pdb-code	0.95	what Cmd_ExecuteSingleCommand tries after the commands; finds the dvar named by argument 0 and sets it
+iw6mp64_MSStore_ship	1404C0110	function	?SV_GameCommand@@YAHXZ	SV_GameCommand	server_mp/sv_game_mp.cpp	callee	0.9	what Cmd_ExecuteSingleCommand tries with com_sv_running on, as the PS4 server's
+iw6mp64_MSStore_ship	14036F6D0	function	?DB_ReadRawFile@@YAPEADPEBDPEADH@Z	DB_ReadRawFile	database/db_file_load.cpp	callee	0.9	Cmd_Exec_f reads every other config through it
+iw6mp64_MSStore_ship	140501A10	function	?UI_IncExpressionExecuteTime@@YAXXZ	UI_IncExpressionExecuteTime	ui/ui_expressions.cpp	callee	0.9	the end of Cbuf_ExecuteBufferInternal, as in the PS4 server
+iw6mp64_MSStore_ship	14053D480	function	?Dvar_OverrideCheatProtection@@YAX_N@Z	Dvar_OverrideCheatProtection	universal/dvar.cpp	pdb-code	0.95	stores its argument in isCheatOverride; called round a config file's run
+iw6mp64_MSStore_ship	140545440	function	?Com_DefaultExtension@@YAXPEADHPEBD@Z	Com_DefaultExtension	universal/q_shared.cpp	callee	0.9	Cmd_Exec_f adds ".cfg" with it
+iw6mp64_MSStore_ship	140545510	function	?Com_GetFilenameSubString@@YAPEBDPEBD@Z	Com_GetFilenameSubString	universal/q_shared.cpp	callee	0.9	Cmd_Exec_f compares what it returns with config_mp.cfg
+iw6mp64_MSStore_ship	140545B90	function	?I_strnicmp@@YAHPEBD0H@Z	I_strnicmp	universal/q_shared.cpp	callee	0.95	compares a line's start with DISKCMD_WL
+iw6mp64_MSStore_ship	14052E9D0	function	FS_FreeFile	FS_FreeFile	universal/com_files.cpp	callee	0.9	frees FS_ReadFile's buffer in Cmd_ExecFromDisk (jumps to Hunk_FreeTempMemory, as the PS4 server's)
+iw6mp64_MSStore_ship	1404449B0	function	?Cmd_ArgsBuffer@@YAXHPEADH@Z	Cmd_ArgsBuffer	qcommon/cmd.cpp	lineage	0.85	joins the arguments from an index on with spaces into a buffer; the 360 client's Cmd_ArgsBuffer

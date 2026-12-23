@@ -1293,3 +1293,28 @@ iw6_ds_ps4	140311090	compiles	src/gfx_d3d/rb_tess.cpp	src follows the Store buil
 iw6_ds_ps4	140311430	compiles	src/gfx_d3d/rb_tess.cpp	src follows the Store build, which differs from the server here (the Store build adds the render flags, the velocity constant and the compute-skinning buffer choice, and draws the lit run through 14068FA60); its cases are built on the Store build (tests/differential/test_rb_tess_*.py), where src matches
 iw6mp64_MSStore_ship	1405316F0	matches	src/universal/com_math.cpp	differential test against the Store build (emulated)
 iw6mp64_MSStore_ship	140531BD0	matches	src/universal/com_math.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140444360	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404443E0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404444C0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404446C0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404446D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404447D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444810	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404448D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444940	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404449B0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444BF0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444C30	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444CA0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444E50	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404451F0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445280	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445560	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445670	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445690	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445770	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404459D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445B10	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445B60	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445BA0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445BE0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked

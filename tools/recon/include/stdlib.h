@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 int rand(void);
+int atoi(const char *str);
 
 #ifdef __cplusplus
 }

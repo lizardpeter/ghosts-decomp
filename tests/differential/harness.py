@@ -29,6 +29,7 @@ Ported from black-ops-1-decomp's x86-32 harness. What changed for x64 (docs/veri
 import hashlib
 import math
 import os
+import re
 import struct
 import tomllib
 from pathlib import Path
@@ -188,6 +189,16 @@ def _case(first, shift):
     return run
 
 
+def _atoi(mu):
+    """atoi in the C locale: spaces, a sign, digits; the value held to a long's range, as Windows' does."""
+    s, p = b"", mu.reg_read(UC_X86_REG_RCX)
+    while len(s) < 512 and (c := bytes(mu.mem_read(p, 1))) != b"\0":
+        s, p = s + c, p + 1
+    m = re.match(rb"[ \t\n\v\f\r]*([+-]?[0-9]+)", s)
+    v = max(-2**31, min(2**31 - 1, int(m.group(1)))) if m else 0
+    mu.reg_write(UC_X86_REG_RAX, v & 0xFFFFFFFF)
+
+
 # CRT routines a build imports (the Store build links the CRT dynamically): exact Python versions, so code that
 # rounds or takes square roots through an import gets real results. Both runs reach the same stub.
 CRT_IMPORTS = {
@@ -197,7 +208,7 @@ CRT_IMPORTS = {
     "atan2": _atan2(False), "atan2f": _atan2(True),
     **{name + suffix: _unary(getattr(math, name), suffix == "f")
        for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log", "log10") for suffix in ("", "f")},
-    "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
+    "atoi": _atoi, "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
 }
 
 

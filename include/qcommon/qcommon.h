@@ -6,6 +6,7 @@ enum CriticalSection
 {
 	CRITSECT_CONSOLE = 0x0,
 	CRITSECT_KEY_BINDINGS = 0xC,
+	CRITSECT_CBUF = 0x22,
 	// the remaining values are in the PDB (analysis/iw6_ds_ps4/pdb/types.h)
 };
 
@@ -116,5 +117,6 @@ int SEH_GetCurrentLanguage();
 #define LANGUAGE_FRENCH 1
 
 int I_stricmp(const char *s0, const char *s1);
+int I_strnicmp(const char *s0, const char *s1, int n);
 void I_strncpyz(char *dest, const char *src, int destsize);
 char *I_strupr(char *s);

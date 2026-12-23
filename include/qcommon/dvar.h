@@ -46,4 +46,5 @@ const dvar_t *Dvar_RegisterEnum(const char *dvarName, const char *const *const v
                                 unsigned int flags, const char *description);
 const dvar_t *Dvar_RegisterFloat(const char *dvarName, float value, float min, float max, unsigned int flags,
                                  const char *description);
+void Dvar_OverrideCheatProtection(bool override);
 void Dvar_SetInt(const dvar_t *dvar, int value);
