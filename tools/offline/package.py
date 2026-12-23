@@ -71,7 +71,19 @@ DIRECT = {
     0x1405A8980: 'Iw6DirectAddressState',
     0x1405A9E50: 'Iw6DirectIgnoreHandle',
     0x1405A87E0: 'Iw6DirectIgnoreHandle',
+    # P0061: the player's stats are local files; Demonware's user storage never answers here.
+    0x14045DC40: 'Iw6LocalDownloadStats',
+    0x1405D9200: 'Iw6LocalFetchFileComplete',
+    0x14044EF90: 'Iw6LocalGetStats',
+    0x14044B8A0: 'Iw6LocalCacheStats',
+    0x14045E9B0: 'Iw6LocalSaveStats',
+    0x140548F80: 'Iw6DirectHomePath',  # P0062
 }
+# P0062: Com_Init's command-line parser (inlined at 1404615DE) blanks every +command that doesn't start with one of
+# the four prefixes in this table, so neither +set nor any other command was ever run. The last prefix becomes the
+# empty string (140807245), which every command starts with. (va, original pointer, replacement pointer)
+# fs_homepath's default (3 bytes, then padding) is the command line's.
+STARTUP_COMMANDS = (0x1409991B0, 0x14085D550, 0x140807245)
 
 
 
@@ -209,11 +221,21 @@ def transform(original, dll_bytes, mode='direct'):
     targets.extend(sorted(LOCAL_FILES.items()))
     if mode == 'direct': targets.extend(sorted(DIRECT.items()))
     for va, symbol in targets:
-        if symbol not in exports or functions[va] < 5: raise ValueError('invalid guard ' + symbol)
         offset = pe.get_offset_from_rva(va - pe.OPTIONAL_HEADER.ImageBase)
+        # A function shorter than the jump will do when only padding follows it.
+        room = functions[va] >= 5 or not data[offset + functions[va]:offset + 5].strip(b'\xcc')
+        if symbol not in exports or not room: raise ValueError('invalid guard ' + symbol)
         patch = b'\xe9' + struct.pack('<i', exports[symbol] - va - 5)
         changes.append({'va': f'{va:09X}', 'symbol': symbol, 'export_va': f'{exports[symbol]:09X}', 'before': data[offset:offset+5].hex(), 'after': patch.hex()})
         data[offset:offset+5] = patch
+    data_changes = []
+    if mode == 'direct':
+        va, before, after = STARTUP_COMMANDS
+        offset = pe.get_offset_from_rva(va - pe.OPTIONAL_HEADER.ImageBase)
+        if struct.unpack_from('<Q', data, offset)[0] != before or pe.get_data(after - pe.OPTIONAL_HEADER.ImageBase, 1) != b'\0':
+            raise ValueError('unexpected start-up command table')
+        struct.pack_into('<Q', data, offset, after)
+        data_changes.append({'va': f'{va:09X}', 'before': f'{before:09X}', 'after': f'{after:09X}'})
     raw_size = align(len(payload), pe.OPTIONAL_HEADER.FileAlignment)
     data.extend(b'\0' * (raw - len(data)))
     data.extend(payload + b'\0' * (raw_size - len(payload)))
@@ -232,7 +254,7 @@ def transform(original, dll_bytes, mode='direct'):
     manifest = {'format': 1, 'mode': mode, 'build': BUILD, 'original_sha256': expected,
                 'exe_name': 'iw6mp64_enhanced.exe' if mode == 'direct' else 'iw6mp64_offline.exe',
                 'exe_sha256': sha(data), 'dll_sha256': sha(dll_bytes),
-                'guards': changes, 'imports': redirected,
+                'guards': changes, 'data': data_changes, 'imports': redirected,
                 'native_launch_verified': False, 'whole_process_egress_verified': False,
                 'game_join_verified': False,
                 'wire_protocol': {'tag':'IW6D','version':1,'authenticated_version':3,'remote_requires_key':True} if mode == 'direct' else None}

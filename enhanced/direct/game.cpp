@@ -2,6 +2,7 @@
 // input hash; see docs/direct-connect.md for the disassembly evidence and limits.
 #include "transport.h"
 #include "profile.h"
+#include "stats.h"
 #include "qcommon/cmd.h"
 #include "qcommon/dvar.h"
 void Dvar_SetBool(const dvar_t *, bool);
@@ -151,9 +152,34 @@ void ConfigurePlayer()
     OutputDebugStringA("IW6D:LOCAL_PROFILE_CONFIGURED");
     lastResult = 4;
 }
+// +direct_host runs at the end of Com_Init, before the front end's zones are loaded and before there are stats, both
+// of which the map's start needs. Until they are there the command puts itself back in the command buffer, a frame on.
+// Anything else wrong with it is reported at once.
+bool HostMustWait()
+{
+    if (!State<unsigned char>(0x143E96821) || State<int>(0x143E96890) >= 3 || ServerRunning()) return false;
+    if (Iw6LocalStatsReady() && Iw6LocalHaveStats()) return false;
+    netadr_s address;
+    const char *const words[] = { Cmd_Argv(1), Cmd_Argv(2), Cmd_Argv(3) };
+    if (!Iw6DirectParse(words[0], &address, 1) || !Identifier(words[1], 63, 3) || !Identifier(words[2], 31, 1))
+        return false;
+    // Parsed: an address, and names of letters, digits and underscores. None can hold a quote or a separator.
+    char text[160];
+    unsigned int length = 0;
+    const auto add = [&](const char *s) { while (*s && length < sizeof(text) - 1) text[length++] = *s++; };
+    add("wait 1\ndirect_host");
+    for (const char *word : words) { add(" "); add(word); }
+    add("\n");
+    text[length] = 0;
+    if (lastResult != 6) OutputDebugStringA("IW6D:DIRECT_HOST_WAITING");
+    lastResult = 6;
+    ((void (*)(int, const char *))0x1404443E0)(0, text);  // Cbuf_AddText
+    return true;
+}
 void Host()
 {
     if (Cmd_Argc() != 4) { lastResult = -6; return; }
+    if (HostMustWait()) return;
     Iw6DirectHost(Cmd_Argv(1), Cmd_Argv(2), Cmd_Argv(3));
 }
 void Connect()
