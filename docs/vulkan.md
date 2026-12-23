@@ -370,8 +370,8 @@ no shadow kept at Unmap, a vertex buffer's discard not noted, a context's own re
 ## Running it in the game
 
 `tools/renderer/package_vulkan.py` makes a package that runs the Vulkan renderer: the enhanced game's package
-(`tools/offline/package.py`: 87 entry jumps) plus a jump at the entry of every function `enhanced/gfx_vk/` replaces
-(234). Without them the exe goes on drawing with Direct3D 11, whatever the DLL holds.
+(`tools/offline/package.py`: 88 entry jumps) plus a jump at the entry of every function `enhanced/gfx_vk/` replaces
+(237). Without them the exe goes on drawing with Direct3D 11, whatever the DLL holds.
 
 It has run under Wine 9 on lavapipe (Mesa's software Vulkan driver, no GPU), 1280x720: start-up, the main menu, the
 Prison Break load screen, the map, the team and loadout menus over the blurred game, spawning, walking, a weapon

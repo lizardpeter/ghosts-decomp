@@ -46,12 +46,13 @@ The enhanced DLL compiles `src/` and `enhanced/` together. Enhanced objects link
 - **Linking a function doesn't install it.** The game is still the original exe: it runs an enhanced function only when
   the package puts a jump at the original's entry (`tools/offline/package.py`: the vendor and direct-play tables, and
   `ENHANCED` for the rest), or when an installed function calls it. `ENHANCED` holds the raw mouse input (P0001, P0002),
-  the clock and `com_maxfps` (P0013, P0026) and the 5 ms ticks (P0014 to P0017, P0026 to P0028), all of them run in a
+  the clock, `com_maxfps` and the exact frame cap (P0013, P0026, P0080) and the 5 ms ticks (P0014 to P0017, P0026 to P0028), all of them run in a
   Prison Break match (Vulkan build): moving, firing, reloading, aiming, jumping, crouching, changing weapon. That run
   drew about 3 frames a second, and a frame runs at most 20 ticks (100 ms), so below 10 frames a second the player is
-  slower than real time; how it plays at a normal frame rate hasn't been seen. **Not installed yet:** the
-  frame-latency wait and late key input (P0004, P0009, in R_SyncGpu: Direct3D's; the Vulkan build needs its own), and
-  the key-table checks in `enhanced/client/cl_keys.cpp`, whose table of key names isn't identified in the Store build.
+  slower than real time; how it plays at a normal frame rate hasn't been seen. The Vulkan package also
+  runs P0081 to P0084 (waits before the input is read, exclusive fullscreen, refresh rate, key times). **Not installed
+  yet:** the key-table checks in `enhanced/client/cl_keys.cpp`, whose table of key names isn't identified in the Store
+  build, and in the Direct3D package the frame-latency wait and late key input (P0004, P0009, in R_SyncGpu).
 - `enhanced/include/` holds headers only the enhanced build uses. Win32 functions the original exe doesn't import
   are real imports of the enhanced DLL (tools/recon/lib/*.def).
 - tests/enhanced/ runs in the same emulator as the differential tests, but checks each change's intended
