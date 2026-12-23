@@ -54,7 +54,7 @@ def domain(r, w, kind):
         a, b = r.choice([(0.0, 1.0), (-1.0, 1.0), (0.5, 100.0), (-3.4028234663852886e38, 3.4028234663852886e38), (0.0, 0.0)])
         return f32(a) + f32(b) + bytes(8), 0
     if kind == 5:
-        return struct.pack("<ii", *r.choice([(0, 1), (-2**31, 2**31 - 1), (30, 1000), (0, 0), (-5, 5)])) + bytes(8), 0
+        return struct.pack("<ii", *r.choice([(0, 1), (-2**31, 2**31 - 1), (30, 1000), (0, 0), (-5, 5), (-1, 1)])) + bytes(8), 0
     if kind == 6:
         n, p = enum_list(r, w)
         return struct.pack("<iiQ", n, 0, p), n

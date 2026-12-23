@@ -96,3 +96,14 @@ def _read_char(r):
 _r = random.Random(3)
 CASES.append({"symbol": "?SEH_ReadCharFromString@@YAIPEAPEBD@Z", "build": STORE, "ret": "int",
               "inputs": [_read_char(_r) for _ in range(200)]})
+
+
+def _add(name, args):
+    """More inputs, every boundary once."""
+    case_ = next(c for c in CASES if c["symbol"].startswith(name))
+    case_["inputs"] += [{**case_["inputs"][0], "args": a} for a in args]
+
+
+_add("?R_IsSpace@", [[c] for c in LETTERS + [0x1FFF, 0x2000, 0x200A, 0x200B, 0x200C, 0x9F, 0xA1, 8, 11, 12, 14]])
+_add("?GetGlyphFromUTF8@", [[cstr(chr(c).encode("utf-8", "surrogatepass")), bytes(4)] for c in (
+    0, 1, 0x7E, 0x7F, 0x80, 0x7FF, 0x800, 0xD7FF, 0xD800, 0xDFFF, 0xE000, 0xFFFF, 0x10000, 0x10FFFE, 0x10FFFF)])

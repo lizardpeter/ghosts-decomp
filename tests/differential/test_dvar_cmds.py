@@ -80,6 +80,8 @@ CASES = [
     case("?Dvar_GetCombinedString@@YAXQEADH@Z", 117, 200, None, lambda r: [bytes(4200), r.randint(0, 4)]),
     case("?Dvar_Command@@YAHXZ", 146, 500, None, ret="int", kinds=SMALL),
     case("?Dvar_ToggleInternal@@YA_NXZ", 245, 1200, "toggle", ret="char"),
+    case("?Dvar_ToggleInternal@@YA_NXZ", 246, 300, "toggle", ret="char", argc=(2,), kinds=[5], flags=[0, 1]),
+    case("?Dvar_ToggleInternal@@YA_NXZ", 247, 300, "toggle", ret="char", argc=(2,), kinds=[1], flags=[0, 1]),
     case("?Dvar_Toggle_f@@YAXXZ", 313, 100, "toggle"),
     case("?Dvar_TogglePrint_f@@YAXXZ", 327, 100, "togglep"),
     case("?Dvar_Set_f@@YAXXZ", 360, 300, "set", kinds=SMALL),
