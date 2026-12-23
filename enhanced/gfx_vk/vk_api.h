@@ -55,6 +55,30 @@
 #define GFXVK_SWAPCHAIN_FUNCTIONS(X) \
 	X(CreateSwapchainKHR) X(DestroySwapchainKHR) X(GetSwapchainImagesKHR) X(AcquireNextImageKHR) X(QueuePresentKHR)
 
+// VK_KHR_present_wait: only where the driver has it
+#define GFXVK_PRESENT_WAIT_FUNCTIONS(X) \
+	X(WaitForPresentKHR)
+
+// VK_EXT_full_screen_exclusive likewise. Its types are in vulkan_win32.h, which wants the Windows SDK: the few the
+// renderer uses are declared here (an HMONITOR is a void * here).
+struct GfxVkFullScreenExclusiveInfo       // VkSurfaceFullScreenExclusiveInfoEXT
+{
+	VkStructureType sType;
+	const void *pNext;
+	int fullScreenExclusive;              // VkFullScreenExclusiveEXT
+};
+struct GfxVkFullScreenExclusiveMonitor    // VkSurfaceFullScreenExclusiveWin32InfoEXT
+{
+	VkStructureType sType;
+	const void *pNext;
+	void *hmonitor;
+};
+#define GFXVK_FULL_SCREEN_EXCLUSIVE_APPLICATION_CONTROLLED 3
+typedef VkResult (VKAPI_PTR *PFN_vkAcquireFullScreenExclusiveModeEXT)(VkDevice device, VkSwapchainKHR swapchain);
+typedef VkResult (VKAPI_PTR *PFN_vkReleaseFullScreenExclusiveModeEXT)(VkDevice device, VkSwapchainKHR swapchain);
+#define GFXVK_FULL_SCREEN_EXCLUSIVE_FUNCTIONS(X) \
+	X(AcquireFullScreenExclusiveModeEXT) X(ReleaseFullScreenExclusiveModeEXT)
+
 struct VkApi
 {
 	PFN_vkGetInstanceProcAddr GetInstanceProcAddr;
@@ -64,6 +88,8 @@ struct VkApi
 	GFXVK_SURFACE_FUNCTIONS(X)
 	GFXVK_DEVICE_FUNCTIONS(X)
 	GFXVK_SWAPCHAIN_FUNCTIONS(X)
+	GFXVK_PRESENT_WAIT_FUNCTIONS(X)
+	GFXVK_FULL_SCREEN_EXCLUSIVE_FUNCTIONS(X)
 #undef X
 };
 
@@ -72,4 +98,5 @@ extern VkApi vk;
 // Each returns the name of the first function the loader, instance or device does not have, or null.
 const char *GfxVk_LoadGlobalFunctions();
 const char *GfxVk_LoadInstanceFunctions(VkInstance instance, bool withSurface);
-const char *GfxVk_LoadDeviceFunctions(VkDevice device, bool withSwapChain);
+const char *GfxVk_LoadDeviceFunctions(VkDevice device, bool withSwapChain, bool withPresentWait,
+	bool withFullScreenExclusive);

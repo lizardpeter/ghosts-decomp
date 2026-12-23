@@ -14,7 +14,7 @@ import struct
 
 from frame_model import log
 from syms import va
-from win32_display import logged_fake
+from win32_display import CURRENT, logged_fake
 
 DISPATCH = "?CL_DispatchLateInput@@YAXXZ"
 KEY_EVENT = "?CL_KeyEvent@@YAXW4LocalClientNum_t@@HHI@Z"
@@ -38,6 +38,7 @@ def _state(env, events, head=None, tail=7, catchers=0, conn=CA_ACTIVE, cgame=Tru
            repeats=None, guard=False):
     """events: (type, value, value2) from eventTail on; bindings/down/repeats: {key: value}."""
     def setup(w):
+        CURRENT["m"] = w.m
         q = va("eventQue")
         for i, (typ, value, value2) in enumerate(events):
             w.write(q + ((tail + i) & 0xFF) * 0x20, struct.pack("<iiiiiiQ", 0, 1000 + i, typ, value, value2, 0, 0))

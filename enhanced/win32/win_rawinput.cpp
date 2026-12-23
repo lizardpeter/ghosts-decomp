@@ -27,6 +27,9 @@ DWORD WaitForSingleObject(HANDLE hHandle, DWORD dwMilliseconds);
 BOOL CloseHandle(HANDLE hObject);
 }
 
+#define RIM_TYPEKEYBOARD 1
+#define HID_USAGE_GENERIC_KEYBOARD 0x06
+
 static long long s_rawDx;
 static long long s_rawDy;
 static bool s_rawInputActive;
@@ -56,9 +59,13 @@ LRESULT IN_RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 	{
 		RAWINPUT raw;
 		UINT size = sizeof(raw);
-		if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &raw, &size, sizeof(RAWINPUTHEADER)) != (UINT)-1
-		    && raw.header.dwType == RIM_TYPEMOUSE)
+		const UINT read = GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &raw, &size, sizeof(RAWINPUTHEADER));
+		if (read != (UINT)-1 && raw.header.dwType == RIM_TYPEMOUSE)
 			IN_RawInputAdd(&raw.data.mouse);
+#ifdef IW6_VULKAN
+		else if (read != (UINT)-1 && raw.header.dwType == RIM_TYPEKEYBOARD)
+			IN_RawKeyAdd((const RawKeyboard *)&raw.data);
+#endif
 	}
 	return DefWindowProcA(hWnd, msg, wParam, lParam);  // also frees the WM_INPUT data
 }
@@ -78,6 +85,14 @@ static DWORD IN_RawInputThread(void *)
 	device.dwFlags = RIDEV_INPUTSINK;
 	device.hwndTarget = hWnd;
 	s_rawInputActive = hWnd && RegisterRawInputDevices(&device, 1, sizeof(device));
+#ifdef IW6_VULKAN
+	// the keyboard too, for the times of key changes only (IN_RawKeyAdd); without it they come from the messages
+	if (s_rawInputActive)
+	{
+		device.usUsage = HID_USAGE_GENERIC_KEYBOARD;
+		RegisterRawInputDevices(&device, 1, sizeof(device));
+	}
+#endif
 	SetEvent(s_rawInputReady);
 	if (!s_rawInputActive)
 		return 1;

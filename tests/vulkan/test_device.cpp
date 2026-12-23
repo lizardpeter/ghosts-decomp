@@ -314,7 +314,13 @@ static int SwapChain()
 		device.ClearColor(GfxVk_BackBuffer(), colors[i & 1]);
 		device.End();
 		CHECK(GfxVk_EndFrame(), "frame %u: %s", i, gfxVk.error);
+		// the presents are numbered on each swap chain, and each gets on screen (where the driver can tell)
+		CHECK(gfxVk.swap.presentId == i % 6 + 1, "frame %u: present id %llu", i, gfxVk.swap.presentId);
+		CHECK(GfxVk_WaitForPresent(1, 1000000000ull), "frame %u: the present before isn't on screen", i);
+		CHECK(GfxVk_WaitForPresent(0, 1000000000ull), "frame %u: the present isn't on screen", i);
+		CHECK(GfxVk_WaitForPresent(100, 0), "frame %u: waited for a present that never was", i);
 	}
+	printf("present wait: %s\n", gfxVk.presentWait ? "yes" : "the driver has none");
 	GfxVk_Shutdown();
 	return s_failures;
 }

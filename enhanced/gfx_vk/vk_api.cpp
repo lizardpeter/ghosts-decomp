@@ -40,7 +40,8 @@ const char *GfxVk_LoadInstanceFunctions(VkInstance instance, bool withSurface)
 	return nullptr;
 }
 
-const char *GfxVk_LoadDeviceFunctions(VkDevice device, bool withSwapChain)
+const char *GfxVk_LoadDeviceFunctions(VkDevice device, bool withSwapChain, bool withPresentWait,
+	bool withFullScreenExclusive)
 {
 #define X(name) \
 	vk.name = (PFN_vk##name)vk.GetDeviceProcAddr(device, "vk" #name); \
@@ -50,6 +51,14 @@ const char *GfxVk_LoadDeviceFunctions(VkDevice device, bool withSwapChain)
 	if (withSwapChain)
 	{
 		GFXVK_SWAPCHAIN_FUNCTIONS(X)
+	}
+	if (withPresentWait)
+	{
+		GFXVK_PRESENT_WAIT_FUNCTIONS(X)
+	}
+	if (withFullScreenExclusive)
+	{
+		GFXVK_FULL_SCREEN_EXCLUSIVE_FUNCTIONS(X)
 	}
 #undef X
 	return nullptr;

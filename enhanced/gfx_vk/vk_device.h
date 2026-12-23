@@ -179,6 +179,17 @@ struct GfxVkSwapChain
 	bool vsync;
 	bool imageAcquired;
 	bool remake;
+	// Presents are numbered from 1 on each swap chain (VK_KHR_present_id) so that a thread can wait until one is on
+	// screen (GfxVk_WaitForPresent). The lock keeps the swap chain alive during such a wait.
+	volatile u64 presentId;
+	GfxVkLock waitLock;
+	// Exclusive fullscreen (GfxVk_RequestExclusive): the monitor asked for (null: none) and whether that changed, written
+	// by the thread that asks; the rest by the thread that presents.
+	void *volatile exclusiveMonitor;
+	volatile bool exclusiveChanged;
+	volatile bool exclusiveHeld;     // the display is the swap chain's
+	volatile bool exclusiveRefused;  // the driver won't give it: this request is over
+	u32 exclusiveTries;              // acquires that failed since the request
 };
 
 struct GfxVkInitParms
@@ -202,6 +213,9 @@ struct GfxVkContext
 	VkPhysicalDeviceFeatures enabled;
 	bool lowLatency2;             // VK_NV_low_latency2 (Reflex) is there to use
 	bool memoryBudget;            // VK_EXT_memory_budget likewise
+	bool presentWait;             // VK_KHR_present_id and VK_KHR_present_wait
+	bool surfaceCapabilities2;    // the instance has VK_KHR_get_surface_capabilities2, which the next one needs
+	bool fullScreenExclusive;     // VK_EXT_full_screen_exclusive
 	bool flushDenorms;            // shaderDenormFlushToZeroFloat32: shaders flush float32 denormals as Direct3D does
 	bool robustBuffers;           // VK_EXT_robustness2's robustBufferAccess2: reads past a bound range give 0
 	bool nullDescriptors;         // VK_EXT_robustness2's nullDescriptor: an unbound slot is a null descriptor, which reads
@@ -236,6 +250,17 @@ bool GfxVk_EndFrame();
 bool GfxVk_ResizeSwapChain(u32 width, u32 height, bool vsync);
 // Asks for the swap chain to be made again at the start of the next frame (any time, e.g. in mid-frame).
 void GfxVk_RequestSwapChain(u32 width, u32 height, bool vsync);
+// Waits up to timeoutNs until the present `behind` before the last one queued is on screen (0: the last one). Any
+// thread, beside the one that presents. True when it is, or when there is nothing to wait for: no such present on
+// this swap chain, a swap chain that is out of date, or a driver without VK_KHR_present_wait. Keep the timeout short: the
+// swap chain can't be made again during a wait.
+bool GfxVk_WaitForPresent(u32 behind, u64 timeoutNs);
+// Exclusive fullscreen on a monitor (an HMONITOR), or null to give the display back; any thread. The window must cover the
+// monitor. The thread that presents makes the swap chain again for it before its next frame and takes the display;
+// swap.exclusiveHeld and swap.exclusiveRefused say how that went. While the window isn't in front the display can't
+// be taken: it is tried again for GFXVK_EXCLUSIVE_TRIES frames. False without VK_EXT_full_screen_exclusive.
+#define GFXVK_EXCLUSIVE_TRIES 120
+bool GfxVk_RequestExclusive(void *monitor);
 // The swap chain image this frame presents, or null (no swap chain, or no image this frame).
 GfxVkImage *GfxVk_BackBuffer();
 void GfxVk_SetError(const char *what, int result);

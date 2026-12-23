@@ -432,6 +432,19 @@ BOOL sub_140631830(HMONITOR monitorHandle, HDC hdc, RECT *rect, LPARAM userData)
 	return 1;
 }
 
+// Store 140632B70 (name unknown): r_monitor follows the window (MainWndProc, WM_MOVE): the monitor at a point, the
+// primary one if there is none
+int sub_140632B70(POINT pt)
+{
+	GfxMonitorByIndex findData;
+
+	findData.monitor = MonitorFromPoint(pt, MONITOR_DEFAULTTOPRIMARY);
+	findData.index = 0;
+	EnumDisplayMonitors(nullptr, nullptr, sub_140631830, (LPARAM)&findData);
+	Dvar_SetInt(r_monitor, findData.index);
+	return findData.index;
+}
+
 // Store 14062EEF0 (lineage: Black Ops' R_ChooseAdapter with R_ChooseMonitor, r_init.cpp:1690-1713). Creates the
 // DXGI factory, then picks the monitor: in fullscreen the r_monitor'th one, else (or when there is no such monitor)
 // the one at vid_xpos/vid_ypos, after moving the window into the work area. The adapter is the first one with an

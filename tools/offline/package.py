@@ -91,6 +91,8 @@ ENHANCED = {
     # P0013: com_maxfps up to 1000. P0026: the clock, from microseconds.
     0x140460F80: '?Com_InitDvars@@YAXXZ',
     0x14054FE20: '?Sys_Milliseconds@@YAHXZ',
+    # P0080: the frame cap to the microsecond (on P0026's clock, with P0013's range)
+    0x140460400: '?Com_Frame_Try_Block_Function@@YAXXZ',
     # P0014 to P0017, P0026 to P0028: the client in 5 ms ticks at any frame rate, drawn at the render time. All of them
     # or none: they hand each other the tick's state.
     0x14030BB00: '?CL_CreateNewCommands@@YAXW4LocalClientNum_t@@@Z',

@@ -20,7 +20,7 @@ def main():
     # original entrypoint: an unreferenced enhancement is not a game fix.
     assert package.DIRECT[VA] == EXPORT
     assert VA in detachment_audit.DIRECT_ENTRIES
-    assert len(package.DIRECT) == len(detachment_audit.DIRECT_ENTRIES) == 22
+    assert len(package.DIRECT) == len(detachment_audit.DIRECT_ENTRIES) == 28
     # These are PS4 server PDB entrypoints, not Store addresses.
     assert {0x1403106D0, 0x140310D20, 0x140310EB0} <= package.DIRECT.keys()
     assert {0x1403106D0, 0x140310D20, 0x140310EB0} <= detachment_audit.DIRECT_ENTRIES
