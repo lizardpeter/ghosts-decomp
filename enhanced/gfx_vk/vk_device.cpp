@@ -328,6 +328,15 @@ void GfxVkBuffer_Destroy(GfxVkBuffer *buffer)
 	memset(buffer, 0, sizeof(*buffer));
 }
 
+void GfxVkBuffer_DestroyNow(GfxVkBuffer *buffer)
+{
+	if (!buffer->buffer)
+		return;
+	vk.DestroyBuffer(gfxVk.device, buffer->buffer, nullptr);
+	GfxVkMemory_Free(&buffer->allocation);
+	memset(buffer, 0, sizeof(*buffer));
+}
+
 void GfxVkImage_Destroy(GfxVkImage *image)
 {
 	if (!image->image)

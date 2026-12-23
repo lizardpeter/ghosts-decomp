@@ -1152,6 +1152,18 @@ static int Loading()
 	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
 	Scene scene = {};
 	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	// an upload keeps no memory but the buffer's own, without a frame to free its staging copy
+	{
+		static u8 contents[1 << 20];
+		D3D11_BUFFER_DESC b = {sizeof(contents), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_VERTEX_BUFFER, 0, 0, 0};
+		D3D11_SUBRESOURCE_DATA data = {contents, 0, 0};
+		const u64 before = GfxVkMemory_BytesInUse();
+		ID3D11Buffer *buffer = nullptr;
+		CHECK(VkCreateBuffer(&b, &data, &buffer) >= 0, "a buffer of 1 MB");
+		const u64 used = GfxVkMemory_BytesInUse() - before;
+		CHECK(used < sizeof(contents) * 3 / 2, "a buffer of 1 MB keeps %llu bytes", (unsigned long long)used);
+		VkRelease(buffer);
+	}
 	std::atomic<bool> stop{false};
 	std::atomic<int> made{0}, failed{0};
 	auto load = [&] {

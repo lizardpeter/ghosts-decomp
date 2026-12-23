@@ -240,7 +240,7 @@ static bool UploadBuffer(GfxVkBuffer *target, const void *data, VkDeviceSize siz
 	memcpy(staging.allocation.mapped, data, size);
 	BufferUpload upload = {&staging, target, size};
 	const bool ok = GfxVk_Submit(RecordBufferUpload, &upload);
-	GfxVkBuffer_Destroy(&staging);
+	GfxVkBuffer_DestroyNow(&staging);  // GfxVk_Submit waited: a level loads for minutes without a frame
 	return ok;
 }
 
@@ -471,7 +471,7 @@ static bool UploadImage(GfxVkTextureObject *texture, const GfxVkSubresourceData 
 	VkBufferImageCopy *regions = (VkBufferImageCopy *)GfxVkPlatform_Alloc(count * sizeof(VkBufferImageCopy));
 	if (!regions)
 	{
-		GfxVkBuffer_Destroy(&staging);
+		GfxVkBuffer_DestroyNow(&staging);
 		return false;
 	}
 	u8 *out = (u8 *)staging.allocation.mapped;
@@ -507,7 +507,7 @@ static bool UploadImage(GfxVkTextureObject *texture, const GfxVkSubresourceData 
 	ImageUpload upload = {&texture->image, &staging, regions, region};
 	const bool ok = GfxVk_Submit(RecordImageUpload, &upload);
 	GfxVkPlatform_Free(regions);
-	GfxVkBuffer_Destroy(&staging);
+	GfxVkBuffer_DestroyNow(&staging);  // GfxVk_Submit waited: a level loads for minutes without a frame
 	return ok;
 }
 

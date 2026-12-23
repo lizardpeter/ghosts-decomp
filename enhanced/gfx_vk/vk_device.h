@@ -100,6 +100,7 @@ struct GfxVkView
 
 bool GfxVkBuffer_Create(GfxVkBuffer *buffer, VkDeviceSize size, VkBufferUsageFlags usage, bool hostVisible);
 void GfxVkBuffer_Destroy(GfxVkBuffer *buffer);       // deferred until the GPU is done with it
+void GfxVkBuffer_DestroyNow(GfxVkBuffer *buffer);    // the GPU never used it, or its submission was waited for
 bool GfxVkImage_Create(GfxVkImage *image, const GfxVkImageParms *parms);
 void GfxVkImage_Destroy(GfxVkImage *image);          // deferred likewise
 VkImageView GfxVkImage_CreateView(GfxVkImage *image, VkImageViewType type, u32 firstMip, u32 mipCount,
