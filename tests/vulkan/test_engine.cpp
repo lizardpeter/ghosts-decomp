@@ -1209,8 +1209,82 @@ static int Loading()
 	return s_failures ? 1 : 0;
 }
 
+// Render targets as Direct3D treats them: a clear converts its colour to the view's format (an sRGB view of a
+// typeless texture: 0.5 is stored as 188), a slot left unbound below a bound one drops what the shader writes there
+// without moving the others, and a bound target the pixel shader has no output for keeps its contents.
+static int Targets()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	Scene scene = {};
+	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	D3D11_TEXTURE2D_DESC t = {};
+	t.Width = t.Height = SIZE;
+	t.MipLevels = t.ArraySize = 1;
+	t.Format = (DXGI_FORMAT)(FORMAT_R8G8B8A8_UNORM - 1);  // R8G8B8A8_TYPELESS
+	t.SampleDesc.Count = 1;
+	t.BindFlags = BIND_RENDER_TARGET | BIND_SHADER_RESOURCE;
+	void *typeless = nullptr;
+	CHECK(VkCreateTexture2D(&t, nullptr, &typeless) >= 0, "a typeless target");
+	ID3D11RenderTargetView *srgb = nullptr;
+	D3D11_RENDER_TARGET_VIEW_DESC rv = {};
+	rv.Format = (DXGI_FORMAT)(FORMAT_R8G8B8A8_UNORM + 1);  // R8G8B8A8_UNORM_SRGB
+	rv.ViewDimension = 4;  // D3D11_RTV_DIMENSION_TEXTURE2D
+	CHECK(VkCreateRenderTargetView(typeless, &rv, &srgb) >= 0, "its sRGB view");
+
+	const float half[4] = {0.5f, 0, 1, 0.5f}, black[4] = {0, 0, 0, 0};
+	void *target = scene.target;
+	auto check = [&](void *texture, u8 r, u8 g, u8 b, u8 a, const char *what) {
+		scene.target = texture;
+		struct { u8 rgba[4]; const char *what; } expected = {{r, g, b, a}, what};
+		ReadBack(immediate, &scene, [](const u8 *p, u32 pitch, void *user) {
+			const auto *e = (const decltype(expected) *)user;
+			CheckPixel(p, pitch, 5, 5, e->rgba[0], e->rgba[1], e->rgba[2], e->rgba[3], e->what);
+			CheckPixel(p, pitch, SIZE - 1, SIZE - 1, e->rgba[0], e->rgba[1], e->rgba[2], e->rgba[3], e->what);
+		}, &expected);
+		scene.target = target;
+	};
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(srgb), half);
+	check(typeless, 188, 0, 255, 128, "an sRGB view's clear");
+
+	// slot 0 unbound, slot 1 bound: the shader's one output goes nowhere
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(scene.targetView), black);
+	Constants(immediate, &scene, 1, 0);
+	Bind(immediate, &scene, false);
+	ID3D11RenderTargetView *hole[2] = {nullptr, scene.targetView};
+	VkSetRenderTargets(immediate, 2, hole, scene.depthView);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	check(target, 0, 0, 0, 0, "the target after an unbound slot");
+
+	// both bound: slot 0 drawn, slot 1 kept
+	Bind(immediate, &scene, false);
+	ID3D11RenderTargetView *both[2] = {scene.targetView, srgb};
+	VkSetRenderTargets(immediate, 2, both, scene.depthView);
+	GfxVkCmd_Draw(VkList(immediate), 3, 1, 0, 0);
+	check(target, 255, 0, 64, 255, "the target the shader writes");
+	check(typeless, 188, 0, 255, 128, "the target the shader has no output for");
+
+	VkSetRenderTargets(immediate, 0, nullptr, nullptr);
+	VkRelease(srgb);
+	VkRelease(typeless);
+	Release(&scene);
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(GfxVk_EngineSwapChain(), 0);
+	GfxVk_Shutdown();
+	printf(s_failures ? "%d failure(s)\n" : "engine targets: ok\n", s_failures);
+	return s_failures ? 1 : 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strcmp(argv[1], "targets"))
+		return Targets();
 	if (argc > 1 && !strcmp(argv[1], "loading"))
 		return Loading();
 	if (argc > 1 && !strcmp(argv[1], "depth"))

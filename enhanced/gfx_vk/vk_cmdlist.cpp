@@ -345,8 +345,7 @@ void GfxVkCmd_SetTargets(GfxVkCmdList *list, u32 count, GfxVkViewObject *const *
 	TargetsOp *op = PushOp<TargetsOp>(list, OP_TARGETS);
 	if (!op)
 		return;
-	// Direct3D packs nothing: a null view leaves its slot unbound. Vulkan's attachments are taken in order, so the
-	// bound views are kept in their slots up to the last one bound.
+	// Direct3D packs nothing: a null view leaves its slot unbound, and the others keep theirs
 	u32 last = 0;
 	for (u32 i = 0; i < count && i < GFXVK_MAX_COLOR_TARGETS; i++)
 		if (color && color[i])
@@ -1197,18 +1196,8 @@ static void Replay(const u8 *data, u32 used)
 			GfxVkTarget color[GFXVK_MAX_COLOR_TARGETS];
 			for (u32 i = 0; i < op->count; i++)
 				color[i] = Resolved(&op->color[i]);
-			// an unbound slot below the last bound one: Vulkan has no hole; it draws into nothing there
-			u32 count = op->count;
-			for (u32 i = 0; i < count; i++)
-				if (!color[i].image)
-				{
-					for (u32 j = i; j + 1 < count; j++)
-						color[j] = color[j + 1];
-					count--;
-					i--;
-				}
 			const GfxVkTarget depth = Resolved(&op->depth);
-			s_device.SetRenderTargets(count, color, depth.image ? &depth : nullptr);
+			s_device.SetRenderTargets(op->count, color, depth.image ? &depth : nullptr);
 			break;
 		}
 		case OP_CLEAR_COLOR:

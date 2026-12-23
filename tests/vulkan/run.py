@@ -64,12 +64,13 @@ def main():
             sys.exit("the Khronos validation layer is not installed (vulkan-validationlayers), or pass --no-validation")
     failed = False
     for mode in ("offscreen", "objects", "swapchain", "engine", "engine-swapchain", "engine-compute",
-                 "engine-tessellation", "engine-occlusion", "engine-rename", "engine-depth", "engine-loading"):
+                 "engine-tessellation", "engine-occlusion", "engine-rename", "engine-depth", "engine-loading",
+                 "engine-targets"):
         command = {"engine": [engine], "engine-swapchain": [engine, "swapchain"],
                    "engine-compute": [engine, "compute"], "engine-tessellation": [engine, "tessellation"],
                    "engine-occlusion": [engine, "occlusion"], "engine-rename": [engine, "rename"],
                    "engine-depth": [engine, "depth"],
-                   "engine-loading": [engine, "loading"]}.get(mode, [exe, mode])
+                   "engine-loading": [engine, "loading"], "engine-targets": [engine, "targets"]}.get(mode, [exe, mode])
         r = subprocess.run(command, capture_output=True, text=True)
         out = r.stdout + r.stderr
         print(out.rstrip())

@@ -58,6 +58,7 @@ GfxVkShader *GfxVkShader_Create(GfxVkStage stage, const u32 *spirv, u32 wordCoun
 	shader->id = NextId();
 	shader->stage = stage;
 	shader->patchControlPoints = patchControlPoints;
+	shader->targetMask = 0xFFFFFFFF;
 	shader->bindingCount = bindingCount;
 	VkDescriptorSetLayoutBinding layoutBindings[GFXVK_BINDINGS];
 	for (u32 i = 0; i < bindingCount; i++)
@@ -268,7 +269,12 @@ static GfxVkPipeline *BuildPipeline(const GfxVkPipelineKey *key, const GfxVkShad
 
 	VkPipelineColorBlendAttachmentState targets[GFXVK_MAX_COLOR_TARGETS];
 	for (u32 i = 0; i < key->colorCount; i++)
+	{
 		targets[i] = blend->targets[gfxVk.enabled.independentBlend ? i : 0];
+		// a target (or component) the pixel shader doesn't write keeps its contents in Direct3D; Vulkan would write
+		// undefined values there. With no pixel shader (depth only) nothing is written.
+		targets[i].colorWriteMask &= shaders[GFXVK_PS] ? shaders[GFXVK_PS]->targetMask >> (i * 4) & 0xF : 0;
+	}
 	VkPipelineColorBlendStateCreateInfo colorBlend = {VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO};
 	colorBlend.attachmentCount = key->colorCount;
 	colorBlend.pAttachments = targets;
