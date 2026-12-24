@@ -12,7 +12,7 @@ Each letter is drawn from the best outline there is, measured with the letter pu
 | smallFont, the letters of hudDigitalFont20 to 40 | Eurostile, regular (squeezed in smallFont) | `eurostile-regular.ttf` | 6%; 10 to 14% |
 | boldFont, objectiveFont, hudNormalFont, hudSmallFont | Eurostile Demi (the same drawings are also sold as Bold) | `eurostile-bold.ttf` | 5 to 6% |
 | extraBigFont (the menus' titles) | Eurostile Extended #2, regular | `eurostile-extended.ttf` | 11% |
-| bigFont, normalFont, hudBigFont (menus, most of the HUD) | a weight between the two, which we have no file of | traced from bigFont; `eurostile-medium.ttf` is used if it is there | |
+| bigFont, normalFont, hudBigFont (menus, most of the HUD) | Eurostile T Medium, between the two | `eurostile-medium.ttf` | 4 to 5% |
 | the digits of hudDigitalFont20 to 40 (ammunition, score, time) | seven-segment, not identified | `hud-digits.ttf` is used if it is there and matches; until then the game's own digits, enlarged | |
 | consoleFont | a typewriter face with strokes a texel wide | only enlarged | |
 
@@ -44,20 +44,15 @@ weight 15 to 20%, another face 25% and more.
 | Eurostile-Bold | **used**: the four bold fonts, 5 to 6%; the words and letters of the objective markers (docs/hud-art.md) |
 | Eurostile-Demi | the same letters and weight as Eurostile-Bold (stem to capital height 0.192 in both), not needed |
 | Eurostile Extended #2 | **used**: extraBigFont 11% |
-| Eurostile Medium (Adobe 1992, `Eurostile-Medium`, version 1.00) | not the menus' weight: "Medium" is Adobe's name for the ordinary one. Stem to capital height 0.113, as the regular; 24% from bigFont, 20% from normalFont, 18% from hudBigFont. Not needed |
+| Eurostile T Medium (URW 1993, `EurostileT-Medi`, version 001.005) | **used**: bigFont 3.9%, normalFont 4.3%, hudBigFont 5.2%, letters and digits. Stem to capital height 0.153, the game's 0.151. It has no Cyrillic: that is traced |
+| Eurostile Medium (Adobe 1992, `Eurostile-Medium`, version 1.00; the same as Linotype's Eurostile LT W01 Medium) | not the menus' weight: "Medium" is Adobe's name for the ordinary one. Stem to capital height 0.113, as the regular; 24% from bigFont, 20% from normalFont, 18% from hudBigFont. Not needed |
 | the regular thickened by a constant all round (0.0125 em) | 10% from bigFont, but w, k and a 17 to 20%: the menus' weight is a drawing of its own |
 | Eurostile Extended Black, the Obliques | no font of the game |
 
-**Still wanted:**
-
-1. **bigFont, normalFont, hudBigFont** (the menus, most of the HUD): Eurostile in a weight between regular (stem to capital height
-   0.113) and Demi (0.192); the game's is about 0.15. The likely one is URW's *Eurostile T Medium* (PostScript name `EurostileT-Medi`),
-   whose family has a Regular below it; not measured yet. Adobe's *Eurostile-Medium* is not it. It goes to
-   `assets/fonts/eurostile-medium.ttf`; the game takes it if it matches. Until then these letters are traced.
-2. **The digits of the digital fonts.** See above for what they are not. To recognise them: rectangular strokes, corners that are
-   pieces of their own with a gap beside them, an arrowhead between the two uprights at half height, a seven with a corner at its left.
-   Players' copies on FontStruct (Ghosts7seg, CoD: Ghosts Hud Display) are redrawings. It may have been made for the game.
-   It goes to `assets/fonts/hud-digits.ttf`.
+**Still wanted: the digits of the digital fonts.** See above for what they are not. To recognise them: rectangular strokes, corners that are
+pieces of their own with a gap beside them, an arrowhead between the two uprights at half height, a seven with a corner at its left.
+Players' copies on FontStruct (Ghosts7seg, CoD: Ghosts Hud Display) are redrawings. It may have been made for the game.
+It goes to `assets/fonts/hud-digits.ttf`.
 
 Rule: text comes from the typeface's own file, or stays the game's own. Letters and digits are not redrawn by hand.
 
