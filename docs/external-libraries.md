@@ -151,7 +151,7 @@ from the network.
 error. Compared with the exe's decoder on 21 pictures: within 3 of 255, but for the exe's own mistake at the right edge
 (B0137) and pictures at most 4 pixels wide, whose color libjpeg-turbo doesn't smooth. Its encoder is there for the test.
 
-What the others need:
+What is left as it is:
 
 - **ODE: no.** The game's copy is a fork of 0.5.0 with its own solver loop, memory and shapes. A current ODE (0.16.6) would
   change how every ragdoll, vehicle and dropped object moves and break the structures the engine reads directly.

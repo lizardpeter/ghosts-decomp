@@ -61,7 +61,7 @@ a test that demonstrates the original behaviour.
 
 ## Enhanced build implementation status (2026-11-12)
 
-This is **not** a claim that S1–S24 are all resolved. The list above is
+This is **not** a claim that S1–S25 are all resolved. The list above is
 the upstream risk inventory, not a completed implementation checklist.
 
 | Surface | Status | Evidence and limits |
