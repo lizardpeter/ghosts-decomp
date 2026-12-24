@@ -355,3 +355,206 @@ void R_UpdateVertexDecl(GfxCmdBufState *state)
 		state->vertexShader = vertexShader;
 	}
 }
+
+// ==== BEGIN stable arguments ====
+// R_SetPassShaderStableArguments and what it is made of. A pass's stable arguments come sorted by type: constants from
+// the code (the source state's table, or a matrix), textures and samplers from the code, literal constants, then the
+// material's textures and their samplers, looked up by name hash.
+
+#include "gfx_d3d/r_init.h"
+#include "qcommon/dvar.h"
+
+#include "gfx_d3d/r_shade_arguments.h"
+
+void R_UploadWaterTextureInternal(void *water);
+
+extern const dvar_t *r_drawWater;
+extern const dvar_t *r_texShowMipMode;
+extern const dvar_t *r_colorMap;
+extern const dvar_t *r_detailMap;
+extern const dvar_t *r_normalMap;
+extern const dvar_t *r_specularMap;
+extern const dvar_t *r_displacementMap;
+extern float rg_waterFloatTime;       // rg.waterFloatTime: the time water stands still at without r_drawWater
+extern bool rg_hasAnyImageOverrides;  // rg.hasAnyImageOverrides
+extern int rg_colorMap;               // rg.colorMap
+extern const GfxImage *rgp_whiteImage;
+extern const GfxImage *rgp_blackImage;
+extern const GfxImage *rgp_grayImage;
+extern const GfxImage *rgp_identityNormalMapImage;
+
+// Store 14065C170 (name unknown; the servers inline the first half and have R_IsShaderMatrixUpToDate for the second,
+// PS4 1402F9810, gfx_d3d/r_shade.cpp:153, returning the opposite). Whether a constant from the code has to be written
+// again, tagging its registers as if it had been. A constant of several rows that isn't a matrix tags only its first.
+bool sub_14065C170(GfxCmdBufContext context, const MaterialShaderArgument *arg, unsigned long long *constantState)
+{
+	const unsigned int index = arg->u.codeConst.index;
+	if (index < CONST_SRC_FIRST_CODE_MATRIX)
+	{
+		const unsigned long long tag = R_ConstantTag(arg, (unsigned int)context.source->constVersions[index] << 2);
+		if (*constantState == tag)
+			return false;
+		R_ForgetMatrixHead(constantState);
+		*constantState = tag;
+		return true;
+	}
+	const unsigned int version = (unsigned int)context.source->matrixVersions[(index - CONST_SRC_FIRST_CODE_MATRIX) >> 2] << 2;
+	if (*constantState == R_ConstantTag(arg, version))
+		return false;
+	R_ForgetMatrixHead(constantState);
+	for (int row = 0; row < arg->u.codeConst.rowCount; ++row)
+		constantState[row] = R_ConstantTag(arg, version | (row & 3));
+	return true;
+}
+
+// Store 1406629E0 (PS4 PDB R_OverrideGrayscaleImage(int, const dvar_t *), gfx_d3d/r_state.cpp), the dvar unused
+const GfxImage *R_OverrideGrayscaleImage(int value, const dvar_t *)
+{
+	if (value == 2)
+		return rgp_whiteImage;
+	return value == 0 ? rgp_blackImage : rgp_grayImage;
+}
+
+// PS4 1402F98C0 (gfx_d3d/r_shade.cpp:1966), inlined in the Store build: the r_colorMap, r_normalMap, ... and
+// r_texShowMipMode debug views
+static inline void R_OverrideImage(const GfxImage **image, const MaterialTextureDef *texdef)
+{
+	if ((*image)->mapType != MAPTYPE_2D)
+		return;
+	const int mipmap = texdef->samplerState & SAMPLER_MIPMAP_MASK;
+	switch (r_texShowMipMode->current.integer)
+	{
+	case 0:
+		switch (texdef->semantic)
+		{
+		case TS_COLOR_MAP:
+			if (rg_colorMap != 1)
+				*image = R_OverrideGrayscaleImage(rg_colorMap, r_colorMap);
+			break;
+		case TS_DETAIL_MAP:
+			if (r_detailMap->current.integer == 0)
+				*image = rgp_grayImage;
+			break;
+		case TS_NORMAL_MAP:
+			if (r_normalMap->current.integer == 0)
+				*image = rgp_identityNormalMapImage;
+			break;
+		case TS_SPECULAR_MAP:
+			if (r_specularMap->current.integer != 1)
+				*image = R_OverrideGrayscaleImage(r_specularMap->current.integer, r_specularMap);
+			break;
+		case TS_DISPLACEMENT_MAP:
+			if (r_displacementMap->current.integer == 0)
+				*image = rgp_blackImage;
+			else if (r_displacementMap->current.integer == 1)
+				*image = rgp_whiteImage;
+			break;
+		}
+		break;
+	case 1:
+		if (mipmap == 0x10)
+			*image = R_OverrideGrayscaleImage(0, r_colorMap);
+		break;
+	case 2:
+		if (mipmap == 0x08)
+			*image = R_OverrideGrayscaleImage(0, r_colorMap);
+		break;
+	case 3:
+		if (mipmap == 0)
+			*image = R_OverrideGrayscaleImage(0, r_colorMap);
+		break;
+	}
+}
+
+// Store 14065C6C0 (PS4 PDB R_SetPassShaderPrimArguments, gfx_d3d/r_shade.cpp). Returns whether a constant changed.
+bool R_SetPassShaderPrimArguments(GfxCmdBufContext context, const MaterialShaderArgument *__restrict arg,
+                                  unsigned int argCount)
+{
+	const MaterialShaderArgument *next = arg;
+	bool changed = false;
+	return R_SetCodeArguments(context, next, argCount, context.state->perPrimConstantState, context.state->prim.perPrimConstantShadow, &changed)
+		&& changed;
+}
+
+// Store 14065C460 (PS4 PDB R_SetPassShaderObjectArguments, gfx_d3d/r_shade.cpp)
+bool R_SetPassShaderObjectArguments(GfxCmdBufContext context, const MaterialShaderArgument *__restrict arg,
+                                    unsigned int argCount)
+{
+	const MaterialShaderArgument *next = arg;
+	bool changed = false;
+	return R_SetCodeArguments(context, next, argCount, context.state->perObjectConstantState, context.state->prim.perObjectConstantShadow, &changed)
+		&& changed;
+}
+
+// Store 14065CE30 (PS4 PDB R_SetTextureFromMaterial, gfx_d3d/r_shade.cpp:596). Sets the material's texture an argument
+// names, searching from texdef on (nothing ends the search if the material has none), and returns its entry.
+const MaterialTextureDef *R_SetTextureFromMaterial(GfxCmdBufContext context, const MaterialShaderArgument *arg,
+                                                   const MaterialTextureDef *texdef)
+{
+	while (texdef->nameHash != arg->u.nameHash)
+		++texdef;
+
+	const GfxImage *image;
+	if (texdef->semantic == TS_WATER_MAP)
+	{
+		water_t *water = texdef->u.water;
+		image = water->image;
+		const float floatTime = r_drawWater->current.enabled ? context.source->sceneFloatTime : rg_waterFloatTime;
+		if (water->writable.floatTime != floatTime)
+		{
+			water->writable.floatTime = floatTime;
+			R_UploadWaterTextureInternal(&water);
+		}
+	}
+	else
+	{
+		image = texdef->u.image;
+	}
+	if (rg_hasAnyImageOverrides && (context.source->flags & GFX_SOURCE_USE_TEXTURE_OVERRIDES))
+		R_OverrideImage(&image, texdef);
+	R_SetShaderTexture(context.state, arg, image);
+	return texdef;
+}
+
+// Store 14065C920 (PS4 PDB R_SetPassShaderStableArguments, gfx_d3d/r_shade.cpp:767). Returns whether a constant changed.
+bool R_SetPassShaderStableArguments(GfxCmdBufContext context, const MaterialShaderArgument *__restrict firstArg,
+                                    unsigned int argCount)
+{
+	const MaterialShaderArgument *arg = firstArg;
+	const Material *material = context.state->material;
+	bool changed = false;
+	if (R_SetCodeArguments(context, arg, argCount, context.state->stableConstantState, context.state->prim.stableConstantShadow, &changed))
+		return changed;
+
+	for (; arg->type == MTL_ARG_MATERIAL_CONST; ++arg)  // in the material's own constant buffer
+	{
+		if (--argCount == 0)
+			return changed;
+	}
+	for (; arg->type == MTL_ARG_LITERAL_CONST; ++arg)
+	{
+		context.state->stableConstantState[arg->dest] = CONSTANT_STATE_NONE;
+		memcpy(context.state->prim.stableConstantShadow[arg->dest], arg->u.literalConst, 16);
+		changed = true;
+		if (--argCount == 0)
+			return changed;
+	}
+	const MaterialTextureDef *texdef = material->textureTable;
+	for (; arg->type == MTL_ARG_MATERIAL_TEXTURE; ++arg)
+	{
+		texdef = R_SetTextureFromMaterial(context, arg, texdef);
+		if (--argCount == 0)
+			return changed;
+	}
+	texdef = material->textureTable;
+	for (; arg->type == MTL_ARG_MATERIAL_SAMPLER; ++arg)
+	{
+		while (texdef->nameHash != arg->u.nameHash)
+			++texdef;
+		R_SetShaderSampler(context, arg, texdef->samplerState);
+		if (--argCount == 0)
+			return changed;
+	}
+	return false;
+}
+// ==== END stable arguments ====

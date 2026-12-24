@@ -106,6 +106,27 @@ ENHANCED = {
     0x1402FB790: '?sub_1402FB790@@YAXXZ',
     0x1402AA2A0: '?sub_1402AA2A0@@YAXW4LocalClientNum_t@@@Z',
     0x1406AD9E0: '?sub_1406AD9E0@@YAXH@Z',   # the doppler's smoothing
+    # P0090: weapon delays exact at any step length
+    0x140284D50: '?PM_Weapon_WeaponTimeAdjust@@YAHPEAUpmove_t@@PEAUpml_t@@W4PlayerHandIndex@@@Z',
+    0x140273A90: '?Pmove@@YAXPEAUpmove_t@@@Z',
+    # P0091: a packet every 8 ms at any frame rate
+    0x14030E370: '?CL_SendCmd@@YAXW4LocalClientNum_t@@@Z',
+    # P0092: 20 snapshots a second to remote clients, up to 100 with sv_snapshotRate (with Com_InitDvars above)
+    0x1404D0F30: '?SV_SendMessageToClient@@YAXPEAUmsg_t@@PEAUclient_t@@@Z',
+    0x1404D1970: '?SV_UpdateArchiveSnapshot@@YAXXZ',
+    0x140462020: '?Com_ServerPacketEvent@@YAXXZ',
+    # P0093, P0094: the dynamic vertex buffer's end, stale shader constants, a missing material texture
+    0x14065D0B0: '?R_SetVertexData@@YAHPEAUGfxCmdBufState@@PEBXHH@Z',
+    0x14065C170: '?sub_14065C170@@YA_NUGfxCmdBufContext@@PEBUMaterialShaderArgument@@PEA_K@Z',
+    0x14065C920: '?R_SetPassShaderStableArguments@@YA_NUGfxCmdBufContext@@PEIBUMaterialShaderArgument@@I@Z',
+    # P0095: the microphone's gain clips; Windows' recording levels are left alone
+    0x140436470: '?Record_QueueAudioDataForEncoding@@YAHPEAUaudioSample_t@@@Z',
+    0x140550C40: '?Mixer_InitWaveInLineInfo@@YAXXZ',
+    # P0096 to P0098: skinning matrices with SSE. All three: the original callers of 140640610 count on registers it leaves
+    # alone, and compiled code doesn't promise that
+    0x140640610: '?R_MultiplySkelMat@@YAXPEBUDObjSkelMat@@0PEAU1@@Z',
+    0x1406408A0: '?R_SkinXModelCmd@@YAXPEAX@Z',
+    0x14063FB50: '?sub_14063FB50@@YA_NPEAUGfxSkinBuffer@@PEAXHPEBUDObjAnimMat@@PEBHGG@Z',
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

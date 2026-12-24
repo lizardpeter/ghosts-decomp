@@ -30,7 +30,8 @@ enum errorParm_t
 void Com_Error(errorParm_t code, const char *fmt, ...);
 int Com_HashKey(const char *string, int maxlen);  // universal/com_shared.cpp
 
-// qcommon/msg.cpp
+// qcommon/msg.cpp. The Store build's msg_t has no targetLocalNetID (the PS4 server's 0x30), as its netadr_s has no
+// localNetID: useZlib is at 0x30 (SV_SendMessageToClient 1404D0F30).
 struct msg_t
 {
 	int overflowed;
@@ -43,9 +44,9 @@ struct msg_t
 	int readcount;
 	int bit;
 	int lastEntityRef;
-	int targetLocalNetID;  // netsrc_t
 	int useZlib;
 };
+static_assert(sizeof(msg_t) == 0x38 && __builtin_offsetof(msg_t, useZlib) == 0x30, "msg_t layout (Store build)");
 
 // qcommon/qcommon.h: network addresses
 enum netadrtype_t
@@ -98,6 +99,7 @@ enum netsrc_t
 int NET_GetLoopPacket(netsrc_t sock, netadr_s *net_from, msg_t *net_message);
 bool NET_GetDeferredClientPacket(netadr_s *net_from, msg_t *net_message);
 int NET_GetClientPacket(netadr_s *net_from, msg_t *net_message);
+int NET_GetServerPacket(netadr_s *net_from, msg_t *net_message);
 
 // universal/com_memory.cpp: a large buffer borrowed from the stack-like LargeLocal region for one scope
 class LargeLocal

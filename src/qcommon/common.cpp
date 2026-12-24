@@ -78,6 +78,51 @@ void Com_EventLoop()
 	}
 }
 
+// ==== BEGIN serverpackets ====
+#include "server_mp/server_mp.h"
+
+int SV_ShouldDoBlockTest();                             // server_mp/sv_client_mp.cpp
+void SV_PacketEvent(netadr_s from, msg_t *msg);         // server_mp/sv_main_mp.cpp
+void SV_ProcessClientThinks();                          // server_mp/sv_client_mp.cpp
+
+// Store 140462020 (PS4 PDB Com_ServerPacketEvent, qcommon/common.cpp:4189). The server's packets, read by the server
+// thread's network loop sv_network_fps times a second; the commands in them move their players at once
+// (SV_ProcessClientThinks), between game frames. Under the block test (every client remote) the loopback's packets stop
+// once nothing has come from the network for 200 ms of game time.
+void Com_ServerPacketEvent()
+{
+	LargeLocal msgBuf_large_local(0x20000);
+	netadr_s adr;
+	msg_t netmsg;
+
+	MSG_Init(&netmsg, (unsigned char *)msgBuf_large_local.GetBuf(), 0x20000);
+	bool heard = true;
+	if (com_sv_running->current.enabled)
+	{
+		const int blockTest = SV_ShouldDoBlockTest();
+		heard = !blockTest;
+		while (NET_GetServerPacket(&adr, &netmsg))
+		{
+			SV_PacketEvent(adr, &netmsg);
+			heard = true;
+		}
+	}
+	if (heard && svs_loopbackProcessStopTime < svs_time + 200)
+		svs_loopbackProcessStopTime = svs_time + 200;
+
+	if (svs_time <= svs_loopbackProcessStopTime)
+	{
+		while (NET_GetLoopPacket(NS_SERVER, &adr, &netmsg))
+		{
+			if (com_sv_running->current.enabled)
+				SV_PacketEvent(adr, &netmsg);
+		}
+	}
+	if (com_sv_running->current.enabled)
+		SV_ProcessClientThinks();
+}
+// ==== END serverpackets ====
+
 // ==== BEGIN dvars ====
 // Com_InitDvars: the common dvars, com_maxfps among them. The Store build's list is the PS4 server's without the
 // dedicated server's (sv_config, consoleGame, ds_logfile) and with com_completionResolveCommand, playlistFilename and

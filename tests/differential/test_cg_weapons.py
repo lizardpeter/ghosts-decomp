@@ -3,7 +3,7 @@
 
 sub_1402FB790: the wall clock (Sys_Milliseconds, faked) against the last call's (forward, equal, backwards), the
 timescale (1, 0.5, 0, negative, NaN), cl_paused, 64 repeats (active or not; elapsed around 300; since-last around the
-interval; the now and counted flags; counts around 14028EEA0's limit, which is faked from 0 to 5), and a queue with
+interval; the now and counted flags; counts around BG_GetWeaponFireType's limit, which is faked from 0 to 5), and a queue with
 free slots, full, and entries stamped with the previous call's counter or others; 1402F6560 logged with its nine
 arguments.
 
@@ -250,7 +250,7 @@ def _repeat_input(r, scale=None):
         return None
     fakes = {"?Sys_Milliseconds@@YAHXZ": lambda mu: now,
              "?sub_140460E10@@YAMXZ": scale_fake,
-             "?sub_14028EEA0@@YAIH_N@Z": lambda mu: limits[arg(mu, 0) & 63],
+             "?BG_GetWeaponFireType@@YA?AW4weapFireType_t@@TWeapon@@_N@Z": lambda mu: limits[arg(mu, 0) & 63],
              "?sub_1402F6560@@YAXH_KHH_N111H@Z": handler}
     return {"args": [], "setup": setup, "fakes": fakes, "now": now, "last": last}
 

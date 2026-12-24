@@ -26,17 +26,80 @@ bool BG_UsingAlternate(const playerState_s *ps);                          // bga
 const ADSOverlay *BG_GetOverlay(Weapon weapon, bool isAlternate);
 void BG_GetWeaponAttachments(Weapon weapon, bool isAlternate, const WeaponAttachment *attachments[]);
 
-// The weapon whose definition holds the alternate mode's values (an inline of bg_weapons_util.h in both builds).
-static inline unsigned int BG_DefWeaponIndex(Weapon weapon, bool isAlternate)
+void BG_GetAllWeaponAttachments(Weapon weapon, const WeaponAttachment *attachments[]);
+
+// PS4 14009BFC0 (bgame/bg_weapons_util.cpp:154), Store 14028F400
+bool BG_HasUnderbarrelAmmo(Weapon weapon)
 {
-	const unsigned int index = weapon.data & 0xFF;
-	if (isAlternate
-		&& (!index || bg_weaponCompleteDefs[index]->altWeapon || !bg_weaponDefs[index] || bg_weaponDefs[index]->oldWeapon)
-		&& (unsigned char)bg_weaponCompleteDefs[index]->altWeapon)
+	const WeaponCompleteDef *completeDef = bg_weaponCompleteDefs[weapon.data & 0xFF];
+	if (!(weapon.data & 0xFF))
+		return false;
+	const unsigned int underBarrel = (weapon.data >> 17) & 3;
+	if (underBarrel && completeDef->underBarrels[underBarrel - 1]->weapClass)
+		return true;
+	return completeDef && completeDef->altWeapon;
+}
+
+// PS4 140097600 (bgame/bg_weapons_util.cpp:1576), Store 1402890B0
+bool BG_AltSharesAmmo(Weapon weapon)
+{
+	const WeaponAttachment *attachments[4];
+	BG_GetAllWeaponAttachments(weapon, attachments);
+	bool shares = false;
+	for (unsigned int i = 0; i < 4 && !shares; ++i)
 	{
-		return (unsigned char)bg_weaponCompleteDefs[index]->altWeapon;
+		if (attachments[i])
+			shares = attachments[i]->shareAmmoWithAlt;
 	}
-	return index;
+	return shares;
+}
+
+// PS4 14009BB10 (bgame/bg_weapons_util.cpp:2346), Store 14028EEA0
+weapFireType_t BG_GetWeaponFireType(Weapon weapon, bool isAlternate)
+{
+	const weapFireType_t fireType = bg_weaponDefs[BG_DefWeaponIndex(weapon, isAlternate)]->fireType;
+	const WeaponAttachment *attachments[4];
+	BG_GetWeaponAttachments(weapon, isAlternate, attachments);
+	for (int i = 0; i < 4; ++i)
+	{
+		if (attachments[i] && attachments[i]->ammogeneral)
+			return attachments[i]->ammogeneral->fireType;
+	}
+	return fireType;
+}
+
+// PS4 140099250 (bgame/bg_weapons_util.cpp:2369), Store 14028BCF0
+float BG_GetBurstFireCooldown(Weapon weapon, bool isAlternate)
+{
+	return bg_weaponDefs[BG_DefWeaponIndex(weapon, isAlternate)]->burstFireCooldown;
+}
+
+// PS4 14009CA40 (bgame/bg_weapons_util.cpp:2830), Store 14028FC20
+bool BG_InheritsPerks(Weapon weapon, bool isAlternate)
+{
+	const bool inheritsPerks = bg_weaponDefs[BG_DefWeaponIndex(weapon, isAlternate)]->inheritsPerks;
+	const WeaponAttachment *attachments[4];
+	BG_GetWeaponAttachments(weapon, isAlternate, attachments);
+	for (int i = 0; i < 4; ++i)
+	{
+		if (attachments[i] && attachments[i]->general)
+			return attachments[i]->general->inheritsPerks;
+	}
+	return inheritsPerks;
+}
+
+// PS4 14009BBF0 (bgame/bg_weapons_util.cpp:6306), Store 14028EF90
+weapType_t BG_GetWeaponType(Weapon weapon, bool isAlternate)
+{
+	const weapType_t weapType = bg_weaponDefs[BG_DefWeaponIndex(weapon, isAlternate)]->weapType;
+	const WeaponAttachment *attachments[4];
+	BG_GetWeaponAttachments(weapon, isAlternate, attachments);
+	for (int i = 0; i < 4; ++i)
+	{
+		if (attachments[i] && attachments[i]->weaponType != WEAPTYPE_NONE)
+			return attachments[i]->weaponType;
+	}
+	return weapType;
 }
 
 // The attachments' view-center scales multiplied (the first attachment's replaces 1, the others multiply; 0 means

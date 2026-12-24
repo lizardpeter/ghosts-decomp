@@ -359,7 +359,7 @@ extern const dvar_t *cl_paused;
 extern "C" void Com_Memcpy(void *dest, const void *src, const unsigned int count);
 int Sys_Milliseconds();
 float sub_140460E10();
-unsigned int sub_14028EEA0(int weapon, bool isAlternate);
+weapFireType_t BG_GetWeaponFireType(Weapon weapon, bool isAlternate);  // bgame/bg_weapons_util.cpp
 void sub_1402F6560(int a, unsigned long long b, int weapon, int d, bool e, bool isAlternate, bool g, bool h, int i);
 
 struct RepeatClock
@@ -410,7 +410,7 @@ void sub_1402FB790()
 		}
 		if (!t->counted)
 		{
-			const unsigned int limit = sub_14028EEA0(*(const int *)&t->event[0x10], t->event[0x19]);
+			const unsigned int limit = BG_GetWeaponFireType(*(const Weapon *)&t->event[0x10], t->event[0x19]);
 			if (limit - 1 <= 3 && t->count >= limit)
 			{
 				t->count = 0;

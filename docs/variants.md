@@ -49,10 +49,14 @@ The enhanced DLL compiles `src/` and `enhanced/` together. Enhanced objects link
   the clock, `com_maxfps` and the exact frame cap (P0013, P0026, P0080) and the 5 ms ticks (P0014 to P0017, P0026 to P0028), all of them run in a
   Prison Break match (Vulkan build): moving, firing, reloading, aiming, jumping, crouching, changing weapon. That run
   drew about 3 frames a second, and a frame runs at most 20 ticks (100 ms), so below 10 frames a second the player is
-  slower than real time; how it plays at a normal frame rate hasn't been seen. The Vulkan package also
+  slower than real time; how it plays at a normal frame rate hasn't been seen. The engine set
+  (P0090 to P0098: weapon delays, packets, snapshots, buffers and constants, microphone, skinning) runs too. The Vulkan package also
   runs P0081 to P0084 (waits before the input is read, exclusive fullscreen, refresh rate, key times). **Not installed
   yet:** the key-table checks in `enhanced/client/cl_keys.cpp`, whose table of key names isn't identified in the Store
   build, and in the Direct3D package the frame-latency wait and late key input (P0004, P0009, in R_SyncGpu).
+- **Some memory is under the game's own integrity check** (`data_validation_enabled`; 14017AB80 compares it with checksums
+  and ends the game with "TAMPER DETECTED"): every dvar (149B85150, 0x66000 bytes) and the view angles, among others.
+  Change a dvar with `Dvar_Set*`, never through a cast. The emulated tests don't run the check; only the game does.
 - `enhanced/include/` holds headers only the enhanced build uses. Win32 functions the original exe doesn't import
   are real imports of the enhanced DLL (tools/recon/lib/*.def).
 - tests/enhanced/ runs in the same emulator as the differential tests, but checks each change's intended

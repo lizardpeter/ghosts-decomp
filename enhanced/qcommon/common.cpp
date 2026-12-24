@@ -14,6 +14,54 @@
 
 extern const dvar_t *com_sv_running;
 
+// ==== BEGIN serverpackets ====
+// Com_ServerPacketEvent: src/qcommon/common.cpp's, then the snapshots due between game frames (P0092,
+// enhanced/server_mp/sv_snapshot_mp.cpp).
+#include "server_mp/server_mp.h"
+
+int SV_ShouldDoBlockTest();
+void SV_PacketEvent(netadr_s from, msg_t *msg);
+void SV_ProcessClientThinks();
+void SV_RegisterSnapshotRate();
+void SV_SnapshotsBetweenFrames();
+void SV_FastNetworkLoop();
+
+void Com_ServerPacketEvent()
+{
+	LargeLocal msgBuf_large_local(0x20000);
+	netadr_s adr;
+	msg_t netmsg;
+
+	MSG_Init(&netmsg, (unsigned char *)msgBuf_large_local.GetBuf(), 0x20000);
+	bool heard = true;
+	if (com_sv_running->current.enabled)
+	{
+		const int blockTest = SV_ShouldDoBlockTest();
+		heard = !blockTest;
+		while (NET_GetServerPacket(&adr, &netmsg))
+		{
+			SV_PacketEvent(adr, &netmsg);
+			heard = true;
+		}
+	}
+	if (heard && svs_loopbackProcessStopTime < svs_time + 200)
+		svs_loopbackProcessStopTime = svs_time + 200;
+
+	if (svs_time <= svs_loopbackProcessStopTime)
+	{
+		while (NET_GetLoopPacket(NS_SERVER, &adr, &netmsg))
+		{
+			if (com_sv_running->current.enabled)
+				SV_PacketEvent(adr, &netmsg);
+		}
+	}
+	if (com_sv_running->current.enabled)
+		SV_ProcessClientThinks();
+	SV_FastNetworkLoop();
+	SV_SnapshotsBetweenFrames();
+}
+// ==== END serverpackets ====
+
 // ==== BEGIN dvars ====
 // Com_InitDvars: the common dvars, com_maxfps among them. The Store build's list is the PS4 server's without the
 // dedicated server's (sv_config, consoleGame, ds_logfile) and with com_completionResolveCommand, playlistFilename and
@@ -105,4 +153,5 @@ void Com_InitDvars()
 	accessToSubscriberContent = Dvar_RegisterBool("accessToSubscriberContent", true, 0, "Whether to display the subscriber maps.");
 	cl_modifiedDebugPlacement = Dvar_RegisterBool("cl_modifiedDebugPlacement", false, 0,
 		"Modify the location of debug output (outside of safe area)");
+	SV_RegisterSnapshotRate();
 }

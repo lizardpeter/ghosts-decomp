@@ -169,3 +169,54 @@ void CL_MouseMove(LocalClientNum_t localClientNum, usercmd_s *cmd, float frameti
 	cl->clViewangles[1] = aimOutput.yaw;
 	sub_14027B800(&aimOutput, cmd);
 }
+
+// Store 14030E370 (src/client_mp/cl_input.cpp), enhanced (records/patches.tsv P0091): a packet to another machine
+// every 8 ms (125 a second) instead of every 1000 / cl_maxpackets (33 ms by default), on a clock of its own. The
+// original waits for the first frame at least an interval after the last packet, so the rate depended on the frame
+// rate (B0062); here the time a frame is late is taken off the next wait. The commands are P0016's 5 ms ones, so a
+// frame without a new command has nothing to say and waits, for a frame up to CL_IDLE_PACKET_MSEC after the last packet.
+// Everything else is the original's: nothing while a cinematic plays, one packet a second before the game state has
+// come, every frame to a local server.
+#define CL_PACKET_MSEC 8
+#define CL_IDLE_PACKET_MSEC 50
+
+struct PacketClock
+{
+	int due;  // cls.realtime at which the next packet may go
+	int armed;
+};
+PacketClock cl_packetClock;
+
+extern int unk_143E96824;  // client_mp: a client mode, 0..3 (name unknown)
+void CL_WritePacket(LocalClientNum_t localClientNum);
+
+static bool CL_PacketDue(const clientConnection_t *clc, const clientActive_t *cl)
+{
+	const outPacket_t *last = &cl->outPackets[(clc->netchan.outgoingSequence - 1) & cl->packetBackupMask];
+	const int sinceLast = cls.realtime - last->p_realtime;
+	if (!cl_packetClock.armed || cl_packetClock.due - cls.realtime > CL_PACKET_MSEC || sinceLast < 0)
+		cl_packetClock.due = cls.realtime;  // the first packet, or the clock went back (a new connection)
+	if (cls.realtime < cl_packetClock.due)
+		return false;
+	if (last->p_cmdNumber == cl->cmdNumber && sinceLast >= 0 && sinceLast < CL_IDLE_PACKET_MSEC)
+		return false;
+	cl_packetClock.armed = 1;
+	cl_packetClock.due += CL_PACKET_MSEC;
+	if (cl_packetClock.due <= cls.realtime)  // frames longer than the interval: a packet a frame, none owed
+		cl_packetClock.due = cls.realtime + 1;
+	return true;
+}
+
+void CL_SendCmd(LocalClientNum_t localClientNum)
+{
+	clientConnection_t *clc = CL_GetLocalClientConnection(localClientNum);
+	const connstate_t connstate = CL_GetLocalClientUIGlobals(localClientNum)->connectionState;
+
+	if (connstate == CA_CINEMATIC || connstate == CA_LOGO || unk_143E96824 == 2)
+		return;
+	if (connstate != CA_PRIMED && connstate != CA_ACTIVE && cls.realtime < clc->connectLastSendTime + 1000)
+		return;
+	if (clc->netchan.remoteAddressType != NA_LOOPBACK && !CL_PacketDue(clc, CL_GetLocalClientGlobals(localClientNum)))
+		return;
+	CL_WritePacket(localClientNum);
+}
