@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 24">
+<title>Left on the D-pad</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.87"/></filter><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="-3.82" y1="0" x2="10.17" y2="0"><stop offset="0" stop-color="#57b91c"/><stop offset="0.5" stop-color="#ff0000"/><stop offset="1" stop-color="#fde268"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0.63" y1="0" x2="13.36" y2="0"><stop offset="0" stop-color="#ffe95f"/><stop offset="0.5" stop-color="#d7ae4d"/><stop offset="1" stop-color="#ffff56"/></linearGradient></defs>
+<path fill="#000000" fill-opacity="1" filter="url(#g)" d="M2.75 12.88L12.78 2.28L12.94 22.56Z"/>
+<path fill="url(#r)" d="M3.41 10.35L12.78 0.52L12.78 20.18Z"/>
+<path fill="url(#f)" d="M2.74 10.35L8.84 4.59L8.84 16.11Z"/>
+</svg>

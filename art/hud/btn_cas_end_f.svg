@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A slot's end, chosen</title>
+<defs><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient></defs>
+<path fill="url(#f)" d="M0.57 32.2L21.62 1L63.26 1L63.4 63.06L21.29 63.15Z"/>
+<path fill="none" stroke="#6e6e6e" stroke-width="0.99" stroke-opacity="0.97" d="M0.71 31.6L21.66 0.52L63.49 0.51L63.49 63.54L21.77 63.56L0.9 32.37L0.67 30.86"/>
+</svg>

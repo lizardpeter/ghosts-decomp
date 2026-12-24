@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<title>An enemy</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.29"/></filter><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="11.52" x2="0" y2="29.14"><stop offset="0" stop-color="#ff992f"/><stop offset="0.5" stop-color="#ffef50"/><stop offset="1" stop-color="#ff5358"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="10.47" x2="0" y2="19.96"><stop offset="0" stop-color="#00000e"/><stop offset="1" stop-color="#59331a"/></linearGradient></defs>
+<circle cx="17.74" cy="17.52" r="9.23" fill="#000000" fill-opacity="0.14" filter="url(#g)"/>
+<circle cx="17.74" cy="17.52" r="5.9" fill="#352215" fill-opacity="0.82"/>
+<circle cx="17.74" cy="17.52" r="4.92" fill="url(#r)"/>
+<circle cx="17.74" cy="17.52" r="3.05" fill="url(#f)"/>
+</svg>

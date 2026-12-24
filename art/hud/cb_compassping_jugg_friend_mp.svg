@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A friendly juggernaut</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.54"/></filter></defs>
+<path fill="#50ffff" fill-opacity="0.62" stroke="#63ffff" stroke-width="7.99" stroke-opacity="1" filter="url(#g)" d="M31.57 13.58L49.9 31.91L31.57 50.25L13.24 31.91Z"/>
+<path fill="#00ffff" fill-opacity="0" stroke="#ffffff" stroke-width="4.33" d="M31.57 13.58L49.9 31.91L31.57 50.25L13.24 31.91Z"/>
+<circle cx="31.57" cy="31.91" r="5.06" fill="#ffffff"/>
+</svg>

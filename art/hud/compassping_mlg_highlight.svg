@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<title>The player watched (broadcaster)</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.24"/></filter><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="8.43" x2="0" y2="20.94"><stop offset="0" stop-color="#ffffb1"/><stop offset="0.5" stop-color="#ffff92"/><stop offset="1" stop-color="#ffff29"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="6.49" x2="0" y2="21.39"><stop offset="0" stop-color="#ffff00"/><stop offset="0.5" stop-color="#7d7900"/><stop offset="1" stop-color="#6e6800"/></linearGradient></defs>
+<path fill="#929100" fill-opacity="1" filter="url(#g)" d="M17.94 5.24L26.83 19.99L17.94 25.47L9.05 19.99Z"/>
+<path fill="#d2c400" fill-opacity="1" d="M17.94 6L25.36 25.42L17.94 15.32L10.53 25.42Z"/>
+<path fill="url(#r)" d="M17.94 6.96L24.43 24.47L17.94 19.96L11.46 24.47Z"/>
+<path fill="url(#f)" fill-opacity="1" d="M17.94 11.11L21.64 21.11L17.94 18.01L14.24 21.11Z"/>
+</svg>

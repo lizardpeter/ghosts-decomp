@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<title>A teammate</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.57"/></filter><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="12.6" x2="0" y2="18.25"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#6ef8ff"/><stop offset="1" stop-color="#7ef5ff"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="6.08" x2="0" y2="20.74"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#46d1e5"/><stop offset="1" stop-color="#379eca"/></linearGradient></defs>
+<path fill="#0d383e" fill-opacity="0.54" filter="url(#g)" d="M17.86 9.3L24.36 23.78L17.86 18.11L11.36 23.78Z"/>
+<path fill="#273d41" fill-opacity="0.86" d="M17.86 5.83L25.48 25.59L17.86 19.59L10.24 25.59Z"/>
+<path fill="url(#r)" d="M17.86 6.92L24.51 24.62L17.86 19.7L11.21 24.62Z"/>
+<path fill="url(#f)" fill-opacity="1" d="M17.86 11.27L23.97 23.32L17.86 19.75L11.75 23.32Z"/>
+</svg>

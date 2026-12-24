@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 64">
+<title>A button's left end</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.6"/></filter><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="3.67" x2="0" y2="53.47"><stop offset="0" stop-color="#4c4c4c" stop-opacity="0.2"/><stop offset="0.5" stop-color="#2c2c2b" stop-opacity="0.19"/><stop offset="1" stop-color="#000000" stop-opacity="0.19"/></linearGradient><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="5.2" y1="0" x2="241.48" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.04"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="64"><rect x="0" y="0" width="256" height="64" fill="url(#m)"/></mask></defs>
+<g mask="url(#fade)">
+<path fill="#000000" fill-opacity="0.2" filter="url(#g)" d="M-9 0.69L300 1.16L300 58.03L-9 58.22Z"/>
+<path fill="url(#f)" d="M-9 1.37L300 1.36L300 51.92L-9 51.94Z"/>
+<path fill="none" stroke="#4e4f4e" stroke-width="1.54" stroke-opacity="0.57" d="M-9 1.5L300 1.49L300 52.44L-9 52.44Z"/>
+</g>
+</svg>

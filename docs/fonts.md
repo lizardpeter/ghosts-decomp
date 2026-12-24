@@ -29,3 +29,34 @@ Each letter is drawn from the best outline there is, measured with the letter pu
 - The texture is BC3, 31 MB with its mips at 2160 lines. Making it takes about two seconds on two threads.
 - **Not yet:** the Direct3D package, which leaves the texture alone (`Load_Texture` keeps the texels only in `enhanced/gfx_vk/`);
   the menus' and the HUD's pictures.
+
+## Finding the typefaces
+
+The game holds no font file: none in the exe, its DLLs or 415 multiplayer fast files (searched for TrueType and OpenType tables), only
+the texture. What each font is was found by measuring files against it. A letter from the file is put on the extent of the game's, and
+the difference is the root mean square of the coverage, the middle one over all letters. The right file is 5 to 13% away, a wrong
+weight 15 to 20%, another face 25% and more.
+
+| File measured | Result |
+|---|---|
+| Eurostile (URW 1992, version 1.10) | **used**: smallFont 6%, the digital fonts' letters 10 to 13% |
+| EuroStyle Normal (Alex Bokov) | a near copy of it, not needed |
+| Eurostile-Bold | **used**: the four bold fonts, 5 to 6% |
+| Eurostile-Demi | the same letters and weight as Eurostile-Bold (stem to capital height 0.192 in both), not needed |
+| Eurostile Extended #2 | **used**: extraBigFont 11% |
+| Eurostile Extended Black, the Obliques | no font of the game |
+
+**Still wanted:**
+
+1. **bigFont, normalFont, hudBigFont** (the menus, most of the HUD): Eurostile in a weight between regular (stem to capital height
+   0.113) and Demi (0.192); the game's is about 0.15. *Eurostile Medium* is the likely one, not measured yet. It goes to
+   `assets/fonts/eurostile-medium.ttf`; the game takes it if it matches. Until then these letters are traced.
+2. **The digits of the digital fonts.** See above for what they are not. To recognise them: rectangular strokes, corners that are
+   pieces of their own with a gap beside them, an arrowhead between the two uprights at half height, a seven with a corner at its left.
+   Players' copies on FontStruct (Ghosts7seg, CoD: Ghosts Hud Display) are redrawings. It may have been made for the game.
+   It goes to `assets/fonts/hud-digits.ttf`.
+
+Rule: text comes from the typeface's own file, or stays the game's own. Letters and digits are not redrawn by hand.
+
+**To add a file:** put it in `assets/fonts` under one of the names in `FILES` (`enhanced/gfx_d3d/r_font.cpp`). It must have TrueType outlines
+(an `.otf` has to be converted, as Extended #2 was with fontTools' cu2qu) and a Unicode character map of format 4.

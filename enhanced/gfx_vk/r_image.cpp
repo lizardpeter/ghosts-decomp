@@ -3,6 +3,7 @@
 // Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
 #if defined(IW6_VULKAN)
 #include "enhanced/font_texture.h"
+#include "enhanced/hud_art.h"
 #include "database/db_local.h"
 #include "database/xasset_type.h"
 #include "gfx_d3d/com_call.h"
@@ -526,6 +527,8 @@ void Load_Texture(GfxImageLoadDef **remoteLoadDef, GfxImage *image)
 	}
 	if (image->mapType == MAPTYPE_2D)
 	{
+		if (R_MakeHudArt(image))  // P0122
+			return;
 		R_KeepFontImage(image, *remoteLoadDef);  // P0120
 		Image_Create2DTexture_PC(image, image->width, image->height, image->levelCount, 0, imageFormat, initData);
 	}

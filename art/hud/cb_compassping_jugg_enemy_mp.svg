@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>An enemy juggernaut</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.52"/></filter></defs>
+<path fill="#ff7b00" fill-opacity="0.63" stroke="#ff890f" stroke-width="7.95" stroke-opacity="1" filter="url(#g)" d="M31.58 13.57L49.92 31.92L31.58 50.26L13.23 31.92Z"/>
+<path fill="#ff0000" fill-opacity="0" stroke="#ffffff" stroke-width="4.3" d="M31.58 13.57L49.92 31.92L31.58 50.26L13.23 31.92Z"/>
+<circle cx="31.58" cy="31.92" r="4.98" fill="#ffffff"/>
+</svg>

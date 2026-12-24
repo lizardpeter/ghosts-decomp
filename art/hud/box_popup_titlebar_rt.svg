@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 32">
+<title>A pop-up's title bar, right</title>
+<defs><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="1.09" x2="0" y2="30.6"><stop offset="0" stop-color="#302f32"/><stop offset="0.5" stop-color="#1c191c"/><stop offset="1" stop-color="#000200"/></linearGradient></defs>
+<path fill="url(#f)" d="M-8 0L4 0L4 32.01L-8 32.05Z"/>
+<path fill="none" stroke="#98979b" stroke-width="1.01" stroke-opacity="0.76" d="M-8 0.15L3.55 0.15L3.55 31.85L-8 31.86"/>
+</svg>

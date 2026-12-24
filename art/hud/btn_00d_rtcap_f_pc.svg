@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 67">
+<title>A button's right end, chosen</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.11"/></filter><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="1.81" x2="0" y2="49.96"><stop offset="0" stop-color="#ffffff" stop-opacity="0.73"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.73"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.73"/></linearGradient></defs>
+<path fill="#000000" fill-opacity="0.27" filter="url(#g)" d="M-9 3.51L119.45 4.33L120.68 59.32L-9 57.57Z"/>
+<path fill="url(#f)" d="M-9 0.89L115.99 0.99L116.02 52L-9 51.93Z"/>
+<path fill="none" stroke="#373737" stroke-width="1.51" stroke-opacity="0.84" d="M-9 1.22L116.23 1.23L116.28 51.81L-9 51.8Z"/>
+</svg>
