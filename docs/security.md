@@ -48,6 +48,8 @@ function is client-only and will be located in the Store build by matching.
 | S21 | LUI's Lua `package` library | `package.loadlib` and `require`'s C loader are compiled in and registered (luaopen_package registers "loadlib"; 1401C6710 and 1401DAA90 call LoadLibraryA + GetProcAddress), so any Lua the UI runs can load a native DLL and call into it | whoever controls LUI scripts: fastfiles (signature-checked, S15), mods | don't open `loadlib` and the C searchers | Store 1401C6710, 1401DAA90 | found while mapping network paths (records/bugs.tsv B0031) |
 | S22 | `Load_Texture` / texture streaming upload | faces × mips subresource entries written into a 4096-entry stack array with no bound | fastfiles (signature-checked, S15), mods | bound the count, or allocate | Store 14062BA80, 14062B580 `gfx_d3d/r_image.cpp` | found in reconstruction (records/bugs.tsv B0032) |
 | S23 | `R_EnumDisplayModes` | driver-reported mode count used as the capacity of a 256-entry array | local system (many display modes) | clamp to the array | Store 14062FC90 `gfx_d3d/r_init.cpp` | found in reconstruction (records/bugs.tsv B0036) |
+| S24 | stb_image's JPEG header reader | a Huffman table's codes (up to 4,080) written into room for 256 on the stack, over the return address (no stack cookie; RCE) | whoever answers for the services that send pictures → client | replace the decoder | Store 140699D30, 14069A620 `mjpeg/stb_image.c` | found in reconstruction (records/bugs.tsv B0136) |
+| S25 | `CL_VoicePacket` | a voice message names its own talker, never compared with the sender: anyone can speak as any player and have it passed on (B0129); its sizes and counts are checked | network peer | compare the talker with the sender's address, or accept only what the host passes on | client, Store 14031DC80 | found in reconstruction (records/bugs.tsv B0129) |
 
 ## Audit targets (no known bug yet)
 
@@ -59,7 +61,7 @@ a test that demonstrates the original behaviour.
 
 ## Enhanced build implementation status (2026-11-12)
 
-This is **not** a claim that S1–S23 are all resolved. The list above is
+This is **not** a claim that S1–S25 are all resolved. The list above is
 the upstream risk inventory, not a completed implementation checklist.
 
 | Surface | Status | Evidence and limits |
@@ -72,6 +74,7 @@ the upstream risk inventory, not a completed implementation checklist.
 | S17 (signed keyname / bind OOB write) | **Store-match guards now integrated; native gameplay validation pending** | Three Store-specific candidate entrypoints from `analysis/iw6mp64_MSStore_ship/match/functions.tsv`: `1403106D0` (bind, 0.75 caller evidence), `140310D20` (bind_swap, 0.89 named registration), `140310EB0` (unbind, 0.89 named registration). The enhanced package now redirects all three to `enhanced/client/security_keys.cpp`, which rejects indices outside 0..255; `enhanced/client/cl_keys.cpp` also protects source-linked accessors. `tests/direct/security_bind_native.py` checks the cross-build evidence and package guard list; `tests/enhanced/test_security_keys.py` exercises invalid inputs and a valid unbind using the actual Store `cmd_args`. Independent native disassembly/launch checks are still outstanding. PS4 reference addresses must never be used as Store hooks. |
 | S20 (legacy SOCKS5 credentials) | **Disabled in canonical direct package** | `enhanced/direct/security.cpp` provides a no-op for the vulnerable Store `NET_OpenSocks` entry 14054F5B0. `tools/offline/package.py` redirects that entry only in direct mode; no SOCKS proxy is supported. |
 | S23 (display-mode enumeration overflow) | **Native enhanced redirect committed; awaiting validation** | Store 14062FC90 is mapped to `Iw6SecureEnumDisplayModes` in the canonical direct package. `enhanced/gfx_d3d/security_modes.cpp` limits untrusted DXGI mode-list writes, validates refresh denominators, and bounds mode name tables. P0040; `tests/enhanced/test_security_modes.py` and the independent packaged-entry audit are present. CI has not yet passed. |
+| S24 (downloaded JPEGs) | **Fixed in enhanced** | libjpeg-turbo 3.2.2 replaces the decoder (P0067) in both packages. `tests/enhanced/test_jpeg.py` runs the exe's own caller with the overflowing file, 18 other bad ones and 240 damaged at random. Not run in the native game. |
 | Fastfile, script, mod, and peer identity trust | **Outstanding** | Keep original signature checks; reject untrusted executable scripts. Shared-key authentication is not per-user identity, encryption, or a substitute for a fresh session handshake. |
 
 **Important limitation:** the new v3 wire authenticates possession of one

@@ -111,7 +111,7 @@ class Game:
             "getBuildNumber": self._build, "?Sys_IsMainThread@@YA_NXZ": lambda mu: self.main_thread,
             "?Sys_Microseconds@@YA_JXZ": lambda mu: self.now, "?Sys_Milliseconds@@YAHXZ": lambda mu: self.now // 1000,
             "?Com_ErrorEntered@@YA_NXZ": lambda mu: 0,
-            "?SCR_UpdateFrame@@YAXXZ": lambda mu: self.drawn.append(("frame", self.now)),
+            self.env.data("SCR_UpdateFrame"): lambda mu: self.drawn.append(("frame", self.now)),
         })
         value, _, written, _ = self.env.call(symbol, args, ret, self._setup, fakes)
         assert not (isinstance(value, str) and value.startswith("fault")), (symbol, args, value)

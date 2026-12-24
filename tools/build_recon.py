@@ -47,6 +47,7 @@ compiler: no thread-safe statics or TLS guards, which VS2012 didn't have and the
 """
 import csv
 import os
+import re
 import subprocess
 import tomllib
 import sys
@@ -88,6 +89,30 @@ def run(*cmd, quiet_duplicates=False):
         print("\n".join(lines))
     if r.returncode:
         raise subprocess.CalledProcessError(r.returncode, cmd)
+
+
+def external_objects(build_dir, unwind):
+    """The current library releases the enhanced build links (tools/external/libraries.py, ENHANCED), as C: [object].
+    Always -O2: upstream's code, not a reconstruction. Their globals are not exported or matched by name."""
+    sys.path.insert(0, str(ROOT / "tools" / "external"))
+    from libraries import ENHANCED
+    objs = []
+    for lib in ENHANCED:
+        src = ROOT / "external" / lib["dir"]
+        units = [f for u in lib.get("units", [])
+                 for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
+        for ref in lib.get("sources", []):  # "file.mk:VARIABLE", a make variable listing sources
+            mk, var = ref.split(":")
+            text = (src / mk).read_text().replace("\\\n", " ")
+            units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
+        for unit in units:
+            obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            flags = [f for f in CFLAGS if f not in ("-O0", "-Wall", "-Werror")]
+            run("clang", "-std=c11", *flags, "-O2", "-w", "-ffunction-sections", *unwind, *lib["flags"],
+                *[f"-I{ROOT / 'external' / i}" for i in lib["includes"]], "-c", src / unit, "-o", obj)
+            objs.append(obj)
+    return objs
 
 
 def nm(obj, *flags):
@@ -246,6 +271,8 @@ def main():
     (BUILD / "fltused.c").write_text("int _fltused = 0;\n")
     run("clang", *CFLAGS, "-c", BUILD / "fltused.c", "-o", BUILD / "fltused.obj")
     env_objs = [BUILD / "fltused.obj"]
+    if enhanced:
+        env_objs += external_objects(BUILD, unwind)
 
     defined, exports, rows = set(), [], []
     for obj in sources:

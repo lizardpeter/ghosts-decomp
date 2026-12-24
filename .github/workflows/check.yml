@@ -90,6 +90,23 @@ jobs:
           git diff --exit-code -- STATUS.md analysis/graph analysis/*/renderer || {
             echo "::error::generated files are stale: run tools/status.py, tools/graph/sync.py and tools/renderer/d3d11_calls.py"; exit 1; }
 
+  # The open-source libraries in external/ are upstream's files, compile for Windows x64, and hold the constants
+  # records/external.tsv says the Store exes contain; the functions records/library.tsv names are still found, and the
+  # method that names them is right on the Xbox One server, whose names are known (docs/external-libraries.md).
+  # Fixed runner image: which tables a compiler keeps depends on its version.
+  external-libraries:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/external/vendor.py --check
+      - run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 >/dev/null
+          pip install -q --break-system-packages pefile numpy==2.2.1 capstone==5.0.6
+          for b in iw6mp64_MSStore_ship iw6sp64_MSStore_ship iw6_ds_ps4 iw6_ds_xb3; do python3 tools/fetch_originals.py $b .work/originals --only exe; done
+      - run: python3 tools/external/check.py
+      - run: python3 tools/external/identify.py --validate
+      - run: python3 tools/external/extent.py
+
   vulkan:
     # its own job: it needs no game files, and a failure elsewhere shouldn't hide it
     runs-on: ubuntu-latest

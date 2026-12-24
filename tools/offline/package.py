@@ -106,6 +106,48 @@ ENHANCED = {
     0x1402FB790: '?sub_1402FB790@@YAXXZ',
     0x1402AA2A0: '?sub_1402AA2A0@@YAXW4LocalClientNum_t@@@Z',
     0x1406AD9E0: '?sub_1406AD9E0@@YAXH@Z',   # the doppler's smoothing
+    # P0063: zlib 1.4 for both copies of zlib 1.1.4. All three of a copy or none: they share the stream's state.
+    0x140695CC0: 'db_inflateInit2_',  # fastfiles
+    0x140695810: 'db_inflate',
+    0x140695C60: 'db_inflateEnd',
+    0x14056D7D0: 'inflateInit2_',     # .iwd files, saves, network messages
+    0x14056D320: 'inflate',
+    0x14056D770: 'inflateEnd',
+    0x14056B640: 'deflateInit2_',
+    0x14056B220: 'deflate',
+    0x14056B570: 'deflateEnd',
+    # P0064: FLAC 1.5.0 for streamed sounds. All of them or none: a decoder belongs to the library that made it.
+    0x1406CADC0: 'FLAC__stream_decoder_new',
+    0x1406CA750: 'FLAC__stream_decoder_delete',
+    0x1406CAA70: 'FLAC__stream_decoder_init_stream',
+    0x1406CB340: 'FLAC__stream_decoder_set_metadata_respond',
+    0x1406CB160: 'FLAC__stream_decoder_process_until_end_of_metadata',
+    0x1406CB090: 'FLAC__stream_decoder_process_single',
+    0x1406CA9F0: 'FLAC__stream_decoder_get_decode_position',
+    0x1406CB1F0: 'FLAC__stream_decoder_reset',
+    # P0066: libtomcrypt 1.18.2 and libtommath 1.3.0 for RSA and elliptic curve keys. All of a kind or none: they share
+    # the key.
+    0x14078A070: 'rsa_import',        # signed fastfiles, bdRSAKey
+    0x140789D70: 'rsa_verify_hash_ex',
+    0x1407E27F0: 'rsa_encrypt_key_ex',
+    0x140789D20: 'rsa_free',
+    0x1407E29A0: 'ecc_make_key',      # bdECCKey
+    0x1407E2CC0: 'ecc_export',
+    0x1407E2C90: 'ecc_free',
+    # P0067: libjpeg-turbo 3.2.2 for downloaded pictures. Both: the size decides whether the picture is decoded.
+    0x140699D30: '?sub_140699D30@@YAHPEBXHPEAH11@Z',  # the size
+    0x14069A620: '?sub_14069A620@@YAPEAXPEBXHPEAXHHHHHIHHP6AXXZ2@Z',  # into the texture
+    # P0065: voice chat is Opus at 48 kHz. All of them or none, with the two calls below: the packets, the buffers and
+    # the format are one.
+    0x140435A20: '?Decode_Init@@YA_NH@Z',
+    0x140435BF0: '?Encode_Init@@YA_NH@Z',
+    0x140436470: '?Record_QueueAudioDataForEncoding@@YAHPEAUaudioSample_t@@@Z',
+    0x140551A10: '?Voice_IncomingVoiceData@@YAHPEBUSessionData@@HPEAEH@Z',
+    0x140436970: '?DSOUNDRecord_NewSample@@YAPEAUdsound_sample_t@@XZ',
+    0x140435EF0: '?DSound_NewSample@@YAPEAUdsound_sample_t@@XZ',
+    0x140435FF0: '?DSound_SampleFrame@@YAXPEAUdsound_sample_t@@@Z',
+    0x140436A30: '?sub_140436A30@@YAHPEAUdsound_sample_t@@@Z',  # starts the microphone
+    0x140436740: '?sub_140436740@@YAXXZ',                       # takes what it recorded
     # P0090: weapon delays exact at any step length
     0x140284D50: '?PM_Weapon_WeaponTimeAdjust@@YAHPEAUpmove_t@@PEAUpml_t@@W4PlayerHandIndex@@@Z',
     0x140273A90: '?Pmove@@YAXPEAUpmove_t@@@Z',
@@ -119,8 +161,7 @@ ENHANCED = {
     0x14065D0B0: '?R_SetVertexData@@YAHPEAUGfxCmdBufState@@PEBXHH@Z',
     0x14065C170: '?sub_14065C170@@YA_NUGfxCmdBufContext@@PEBUMaterialShaderArgument@@PEA_K@Z',
     0x14065C920: '?R_SetPassShaderStableArguments@@YA_NUGfxCmdBufContext@@PEIBUMaterialShaderArgument@@I@Z',
-    # P0095: the microphone's gain clips; Windows' recording levels are left alone
-    0x140436470: '?Record_QueueAudioDataForEncoding@@YAHPEAUaudioSample_t@@@Z',
+    # P0095: Windows' recording levels are left alone (the gain and the mute: 140436470, with P0065)
     0x140550C40: '?Mixer_InitWaveInLineInfo@@YAXXZ',
     # P0096 to P0098: skinning matrices with SSE. All three: the original callers of 140640610 count on registers it leaves
     # alone, and compiled code doesn't promise that
@@ -166,6 +207,9 @@ STARTUP_COMMANDS = (0x1409991B0, 0x14085D550, 0x140807245)
 # P0062: single calls sent to a function of ours, which calls the original itself. {call: (original target, export)}
 CALLS = {
     0x14052E6AE: (0x14052C1A0, 'Iw6DirectAddHomeDirectory'),  # FS_Startup: fs_homepath's players2 is searched too
+    # P0065: Live_Init's Dvar_RegisterInt calls for the voice messages a second, 100 and 20
+    0x14054C49F: (0x14053D9A0, 'Iw6VoiceRegisterMessageLimit'),      # maxVoicePacketsPerSec
+    0x14054C4CE: (0x14053D9A0, 'Iw6VoiceRegisterHostMessageLimit'),  # maxVoicePacketsPerSecForServer
 }
 
 

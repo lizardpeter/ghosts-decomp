@@ -12,18 +12,11 @@ INIT = "?Mixer_InitWaveInLineInfo@@YAXXZ"
 
 
 def _capture(env, samples, mute=0, level=65535.0, scaler=1.0, held=1, original=False, queued=0):
-    """The encoder's frames, the average level, the sent packets and the return value for one block."""
-    r = random.Random(1)
-    speex, state = V._speex(r, 160)
+    """The block after its gain, the average level, the sent messages and the return value. No codec is set up, so the
+    enhanced function (P0065: Opus) encodes nothing; test_voice_chat.py has the sound itself."""
+    speex, _ = V._speex(random.Random(1), 160)
     speex[V.SPEEX_WRITE] = lambda mu: 38
-    frames, sent = [], []
-    encode = speex[V.SPEEX_ENCODE]
-
-    def frame(mu):
-        encode(mu)
-        frames.append(struct.unpack("<160h", CURRENT["m"].observed[-1][3]))
-        return 1
-    speex[V.SPEEX_ENCODE] = frame
+    sent = []
 
     def setup(w):
         CURRENT["m"] = w.m
@@ -44,10 +37,11 @@ def _capture(env, samples, mute=0, level=65535.0, scaler=1.0, held=1, original=F
     else:
         value, _, written, _ = env.call(RECORD, [V.SAMPLE], "int", setup, fakes)
     assert isinstance(value, int), value
+    block = bytes(env.machine.mu.mem_read(V.BUFFER, 2 * len(samples)))
     at = va("voice_current_voicelevel")
     average = struct.unpack("<f", b"".join(written.get(at + i, b"\0") for i in range(4)))[0]
-    assert original or va("voice_current_scaler") not in written, "the gain is put back"
-    return frames, average, len(sent), value
+    assert original or va("voice_current_scaler") not in written, "the gain is left as it was"
+    return struct.unpack(f"<{len(samples)}h", block), average, len(sent), value
 
 
 LOUD = [30000 if i % 2 else -30000 for i in range(320)]
@@ -57,25 +51,24 @@ def test_unity_gain_is_the_original(env):
     r = random.Random(2)
     for _ in range(5):
         samples = [r.randint(-32768, 32767) for _ in range(500)]
-        assert _capture(env, samples) == _capture(env, samples, original=True)
+        assert _capture(env, samples)[:2] == _capture(env, samples, original=True)[:2]
 
 
 def test_loud_samples_clip(env):
-    frames, average, _, _ = _capture(env, LOUD, scaler=1.5)
-    assert set(frames[0]) == {-32768, 32767} and 32767 <= average <= 32768
+    block, average, _, _ = _capture(env, LOUD, scaler=1.5)
+    assert set(block) == {-32768, 32767} and 32767 <= average <= 32768
     wrapped, _, _, _ = _capture(env, LOUD, scaler=1.5, original=True)
-    assert set(wrapped[0]) == {20536, -20536}, "the original wraps to the other sign"
+    assert set(wrapped) == {20536, -20536}, "the original wraps to the other sign"
 
 
 def test_record_level_is_a_gain(env):
-    frames, _, _, _ = _capture(env, LOUD, level=32767.5)
-    assert set(frames[0]) == {-15000, 15000}
+    assert set(_capture(env, LOUD, level=32767.5)[0]) == {-15000, 15000}
 
 
 def test_mute(env):
-    frames, average, sent, value = _capture(env, LOUD, mute=1, queued=3)
-    assert not frames and average == 0.0 and value == 0 and sent == 1, "what was said before the mute still goes out"
-    assert _capture(env, LOUD, mute=1, held=0)[:2] == ([], 0.0)
+    block, average, sent, value = _capture(env, LOUD, mute=1, queued=3)
+    assert set(block) == {0} and average == 0.0 and value == 0 and sent == 1, "what was said before the mute still goes out"
+    assert _capture(env, LOUD, mute=1, held=0)[:2] == ((0,) * len(LOUD), 0.0)
 
 
 def test_no_recording_device_is_touched(env):

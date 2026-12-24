@@ -448,7 +448,7 @@ class Machine:
         for lo, hi in self._ranges:  # only these: a call into Python for every other write is most of a long run's time
             self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write, begin=lo, end=hi - 1)
         self.tsc = 0
-        self._hooked, self._fakes, self._observe, self.observed = set(), {}, {}, []
+        self._hooked, self._fakes, self._observe, self.observed = {}, {}, {}, []
         self._rdtsc_cb = uccallback(self.mu, HOOK_INSN_CPUID_CFUNC)(self._on_rdtsc)
         for insn in (UC_X86_INS_RDTSC, UC_X86_INS_RDTSCP):
             self.mu._Uc__do_hook_add(UC_HOOK_INSN, self._rdtsc_cb, 1, 0, insn)
@@ -621,8 +621,7 @@ class Machine:
 
     def _hook_at(self, va):
         if va not in self._hooked:
-            self._hooked.add(va)
-            self.mu.hook_add(UC_HOOK_CODE, self._on_hooked, begin=va, end=va)
+            self._hooked[va] = self.mu.hook_add(UC_HOOK_CODE, self._on_hooked, begin=va, end=va)
 
     def _on_hooked(self, mu, address, size, user):
         spec = self._observe.get(address)
@@ -641,6 +640,8 @@ class Machine:
         fn = self._fakes.get(address)
         if fn:
             value = fn(mu)
+            if mu.reg_read(UC_X86_REG_RIP) != address:
+                return  # it went on somewhere itself: into a function it was given (win32_display.Callbacks)
             rsp = mu.reg_read(UC_X86_REG_RSP)
             ret = struct.unpack("<Q", bytes(mu.mem_read(rsp, 8)))[0]
             if value is not None:
@@ -666,6 +667,9 @@ class Machine:
         self.imports_called = []
         self.tsc = 0x100000000
         self._fakes, self._observe, self.observed = dict(fakes or {}), dict(observe or {}), []
+        # The emulator goes through every hook there is at each instruction, so those of earlier calls don't stay.
+        for a in [a for a in self._hooked if a not in self._fakes and a not in self._observe]:
+            mu.hook_del(self._hooked.pop(a))
         for a in list(self._fakes) + list(self._observe):
             self._hook_at(a)
         if setup:
