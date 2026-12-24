@@ -122,6 +122,7 @@ The packets are Opus's own, so voice works only between players on the enhanced 
 microphone to speaker without the network, against 426. A listener costs the sender about 90 kbit/s with headers, and a
 host pays that for every listener it passes a voice on to. The exe has no quality setting for voice (its code always
 asks for Speex's 3), so there is none here. The talk key, talking detection, muting and the voice meter work as before.
+Voice also leaves the Windows recording devices alone now (P0068): the original set them all to 100% while it ran.
 Not tried yet: real microphones and sound cards, and a match between two machines; the test stands in for DirectSound and
 the session.
 

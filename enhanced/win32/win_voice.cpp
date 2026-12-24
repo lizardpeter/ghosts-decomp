@@ -1,6 +1,7 @@
 // win32/win_voice.cpp, enhanced (P0065): a player's voice packets decoded by that player's own decoder, and the limits
-// on voice messages. Voice_Init, Voice_GetLocalVoiceData, Voice_Playback and Voice_Shutdown stay the exe's.
+// on voice messages; and (P0068) the Windows recording devices are left alone. Voice_Init, Voice_GetLocalVoiceData, Voice_Playback and Voice_Shutdown stay the exe's.
 #include <stdio.h>
+#include <string.h>
 
 #include "groupvoice/dsound_voice.h"
 #include "groupvoice/voice_codec.h"
@@ -15,6 +16,27 @@ extern dsound_sample_t *s_clientSamples[VOICE_MAX_CLIENTS] VOICE_STATIC(s_client
 extern int s_clientTalkTime[VOICE_MAX_CLIENTS] VOICE_STATIC(s_clientTalkTime);  // the HUD's "is talking" for 300 ms
 extern bool playing VOICE_STATIC(playing);
 extern const dvar_t *winvoice_save_voice;
+
+// A recording device's mixer line, as Mixer_InitWaveInLineInfo saves it
+struct WaveInLineInfo
+{
+	int valid;
+	unsigned int mixer;
+	unsigned int line;
+	unsigned int level;
+	unsigned int mute;
+};
+extern WaveInLineInfo s_waveInLineInfo[8] VOICE_STATIC(s_waveInLineInfo);
+static_assert(sizeof(s_waveInLineInfo) == 0xA0, "s_waveInLineInfo");
+
+// 140550C40 (P0068, B0140): the original finds every recording device's line and saves its level and mute here, so that
+// Voice_Init can set them (winvoice_mic_reclevel, 100% by default; winvoice_mic_mute), CL_VoiceFrame's 140551FC0 set the
+// level again, and Voice_Shutdown restore them. All of them skip a line that isn't valid, so with none saved no device
+// is ever changed. winvoice_mic_mute mutes the game's own recording (groupvoice/record.cpp).
+void Mixer_InitWaveInLineInfo()
+{
+	memset(s_waveInLineInfo, 0, sizeof(s_waveInLineInfo));
+}
 
 // 140551A10: CL_VoicePacket (14031DC80) calls it for each packet of a message, CL_WriteVoicePacket (14031E380) with
 // winvoice_loopback. A packet is one Opus frame here, any frame lost before it made up for.

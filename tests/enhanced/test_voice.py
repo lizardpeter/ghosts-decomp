@@ -29,7 +29,8 @@ HOST, ME, TALKER = 0, 2, 5  # clients: the host, this game's player when it list
 VOICE_INIT, VOICE_FRAME = 0x140551B60, 0x14031DB30
 VOICE_PACKET, INCOMING = 0x14031DC80, 0x140551A10
 PATCHED = {va: package.ENHANCED[va] for va in (
-    0x140435A20, 0x140435BF0, 0x140436470, 0x140551A10, 0x140436970, 0x140435EF0, 0x140435FF0, 0x140436A30, 0x140436740)}
+    0x140435A20, 0x140435BF0, 0x140436470, 0x140551A10, 0x140436970, 0x140435EF0, 0x140435FF0, 0x140436A30, 0x140436740,
+    0x140550C40)}
 SAMPLES, PACKETS, PACKET_COUNT, SENT = 0x149D62B80, 0x1442BE170, 0x1442BEB98, 0x1442BEBA0
 
 DRIVER_SOURCE = r"""
@@ -163,7 +164,7 @@ def packets_of(data):
 
 class Run:
     def __init__(self, env, enhanced, mic=None, schedule=(), players=(TALKER,), ms=1000, talk=1, hitch=(-1, 0), host=False,
-                 dvars=None, fail_buffer=0, listeners=(HOST,)):
+                 dvars=None, fail_buffer=0, listeners=(HOST,), recorders=0):
         self.env, self.mu, machine = env, env.machine.mu, env.machine
         mu = self.mu
         if not any(low <= AREA <= high for low, high, _ in mu.mem_regions()):
@@ -194,6 +195,7 @@ class Run:
                 "api-ms-win-crt-heap-l1-1-0.dll!malloc": lambda mu: self.allocate(arg(mu, 0), b"\xA5"),
                 "api-ms-win-crt-heap-l1-1-0.dll!calloc": lambda mu: self.allocate(arg(mu, 0) * arg(mu, 1), b"\0"),
                 "api-ms-win-crt-heap-l1-1-0.dll!free": self.free, "user32.dll!GetDesktopWindow": rax(1),
+                "winmm.dll!mixerGetNumDevs": rax(recorders), "winmm.dll!waveInGetNumDevs": rax(recorders),
                 "dsound.dll!#6": device(16), "dsound.dll!#11": device(0),
                 **{f"api-ms-win-crt-math-l1-1-0.dll!{n}": real(f, c) for n, f, c in (
                     ("exp", math.exp, 1), ("log", math.log, 1), ("sqrt", math.sqrt, 1), ("cos", math.cos, 1),
@@ -224,8 +226,7 @@ class Run:
             0x1405CF0D0: lambda mu: 0, 0x1405CF0E0: lambda mu: 0, 0x1405CEF40: lambda mu: 0, 0x1405CF540: lambda mu: 0,
             0x14031C9C0: lambda mu: 0, 0x140551870: lambda mu: 1,  # nobody muted
             0x14031C040: route, 0x1405AA0B0: lambda mu: 1, 0x14046A2D0: lambda mu: 0, 0x140535CF0: lambda mu: 0,
-            0x14046A460: send, 0x14031D3E0: lambda mu: 0,
-            0x140550C40: lambda mu: 0}                      # no mixer line
+            0x14046A460: send, 0x14031D3E0: lambda mu: 0}
 
         def setup(w):
             for at, name in DVAR_POINTERS.items():
@@ -254,6 +255,7 @@ class Run:
         try:
             result, _, written, observed = machine.call(CODE + entry, [JOB], "int", setup, fakes,
                                                         {env.dll.exports[n]: "" for n in PATCHED.values()}, 0)
+            self.device_calls = [n.split("!")[1] for n in machine.imports_called if n.lower().startswith("winmm")]
         finally:
             for at, old in saved:
                 mu.mem_write(at, old)
@@ -494,6 +496,22 @@ def test_loud_samples_clip(env):
         purity.append(tone_of(part)[1] / math.sqrt(2) / part.std())
     print(f"  how much of the sound is the tone: {purity[0]:.2f}, the original {purity[1]:.2f}")
     assert purity[0] > 0.95 > 0.8 > purity[1], purity
+
+
+def test_recording_devices_left_alone(env):
+    """B0140 (P0068): Windows' recording devices. The original sets each one's level and mute when voice starts."""
+    for muted in (0, 1):
+        ours, theirs = (Run(env, enhanced, ms=32, recorders=2, dvars={"winvoice_mic_mute": muted}).device_calls
+                        for enhanced in (True, False))
+        assert not ours and theirs.count("mixerSetControlDetails") == 4, (ours, theirs)
+
+
+def test_microphone_mute(env):
+    """P0068: winvoice_mic_mute mutes the game's own recording: nothing is sent, with the talk key or by level."""
+    for push in (0, 1):
+        dvars = {"cl_pushToTalk": push, "winvoice_mic_threshold": 2000.0}
+        heard, muted = (Run(env, True, mic=speech(MS), ms=320, dvars={**dvars, "winvoice_mic_mute": m}) for m in (0, 1))
+        assert heard.sent and not muted.sent, push
 
 
 def test_damaged_packets(env):

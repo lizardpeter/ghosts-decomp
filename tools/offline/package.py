@@ -136,6 +136,7 @@ ENHANCED = {
     0x140435FF0: '?DSound_SampleFrame@@YAXPEAUdsound_sample_t@@@Z',
     0x140436A30: '?sub_140436A30@@YAHPEAUdsound_sample_t@@@Z',  # starts the microphone
     0x140436740: '?sub_140436740@@YAXXZ',                       # takes what it recorded
+    0x140550C40: '?Mixer_InitWaveInLineInfo@@YAXXZ',            # P0068: no Windows recording device is changed
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

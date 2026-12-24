@@ -9,6 +9,7 @@
 #include "client/client.h"
 #include "groupvoice/dsound_voice.h"
 #include "groupvoice/voice_codec.h"
+#include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
 
 struct SessionData;
@@ -34,6 +35,8 @@ static_assert(offsetof(voiceCommunication_t, voicePacketCount) == 0xA28, "voiceC
 extern voiceCommunication_t cl_voiceCommunication;
 extern float voice_current_voicelevel;  // the last block's average level: the voice meter, and talking without a key
 extern float voice_current_scaler;      // winvoice_mic_scaler, 0.5 to 1.5, kept by Voice_GetLocalVoiceData
+
+extern const dvar_t *winvoice_mic_mute;
 
 void CL_WriteVoicePacket(LocalClientNum_t localClientNum);
 bool Voice_IsLocalClientTalking(SessionData *session, LocalClientNum_t localClientNum);
@@ -68,7 +71,8 @@ void SendQueued()
 // 140436470: scales the block by the microphone's gain and takes its average level; while the player talks, encodes it
 // a frame at a time (what is left over waits in s_partial for the next block) and sends the packets.
 // Returns the bytes encoded. B0127: a scaled sample is clipped to the 16-bit range instead of wrapping. What was left
-// over when the player stopped talking isn't put before the next words.
+// over when the player stopped talking isn't put before the next words. P0068: winvoice_mic_mute silences the block here,
+// not the Windows device.
 int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 {
 	const int length = sample->lengthInSamples;
@@ -76,6 +80,12 @@ int Record_QueueAudioDataForEncoding(audioSample_t *sample)
 	voice_current_voicelevel = 0.0f;
 	if (sample->bytesPerSample != 2 || length <= 0)
 		return 0;
+	if (winvoice_mic_mute->current.enabled)
+	{
+		memset(samples, 0, length * sizeof(short));
+		s_partialSamples = 0;
+		return 0;
+	}
 	float level = 0.0f;
 	for (int i = 0; i < length; ++i)
 	{
