@@ -14,20 +14,20 @@ Vulkan build draws the **plain shapes** among them from vectors at twice the scr
   coordinates and the size the game knows stay, so nothing that places a picture changes. A change of resolution counts from the
   next start. The Direct3D package isn't changed.
 
-## So far: 117 pictures
+## So far: 152 pictures
 
 | Group | Pictures |
 |---|---|
 | Minimap | the players' arrows (you, teammates, party, firing, the broadcaster's), enemy dots with above and below, juggernauts, an enemy's target, the portable radar's ring, the objective rings; air strike, transport plane, sentry guns, ground drone, quadcopter and other drones, care packages, boxes of supplies and ammunition, a team-mate shouting |
 | Objective markers | `waypoint_*`: CAPTURE, CONTESTED, DEFEND, LOSING, TAKING with A, B or C, and ESCORT; their words and letters are Eurostile Bold, from its file |
 | In a match | the hit marker, the ammunition bar with its line and background, the crosshair, the charge's and the mine's sights, the scroll arrows, the grenade pointer, the D-pad arrow, the enemy counters |
-| Menus | buttons (`btn_00a`, `btn_00d`, `btn_cas`), name boxes, title bars, pop-up bars, scoreboard end, slanted ends, clan hexagon, arrows |
+| Menus | buttons (`btn_00a`, `btn_00d`, `btn_cas`), name boxes, title bars, pop-up bars, scoreboard end, slanted ends, clan hexagon, arrows, the lists' and scroll bars' arrows, dots, corner triangles, the scoreboard's speakers and the sides' frames |
 
 ## How they were made, and how close they are
 
 Each picture's structure was set by hand and its numbers (corners, widths, colours, glows) fitted to the game's picture: drawn, averaged
 down to the game's size and compared, until the difference stopped falling. The difference is the root mean square over the picture
-of colour times coverage and of coverage. The middle one is 3.1%, the worst 7.3% (`cb_compassping_ugv_enemy`: hard, unsmoothed
+of colour times coverage and of coverage. The middle one is 2.3%, the worst 7.3% (`cb_compassping_ugv_enemy`: hard, unsmoothed
 pixels in the game's picture). Pieces that lie side by side
 (a button's left end, middle and right end, the magazine's end and bar) are made from one drawing so that no seam shows.
 
@@ -35,5 +35,5 @@ pixels in the game's picture). Pieces that lie side by side
 
 - `blitz_time_*`, whose digits are the HUD's unidentified seven-segment ones.
 - The hit markers with a yellow sign under them, whose signs are painted.
-- The controllers' buttons, the scoreboard's and the pop-ups' other parts, the widgets, Extinction's menus.
+- The controllers' buttons, the scoreboard's scroll keys, the pop-ups' round icons, the sliders, the lobby's film icons, Extinction's menus.
 - Extinction's D-pad arrows (16x8): too small to tell their shape from; they stay the game's.

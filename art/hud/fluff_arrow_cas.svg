@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>Arrow</title>
+<defs><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="11.33" y1="0" x2="54.54" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.29"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.69"/></linearGradient></defs>
+<path fill="url(#f)" d="M9.28 24.21L33.12 24.11L33.14 12.94L54.08 32L33.13 51.08L33.14 40.08L7.92 40.04Z"/>
+</svg>

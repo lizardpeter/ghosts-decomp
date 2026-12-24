@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+<title>Speaking</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.53"/></filter></defs>
+<path fill="#ffffff" fill-opacity="1" d="M3.14 9.82L9.75 9.82L15.86 4.25L16.72 4.25L16.72 23.43L15.86 23.43L9.75 18.01L3.14 18.01Z" filter="url(#g)"/>
+<path fill="none" stroke="#ffffff" stroke-opacity="1" stroke-width="1.32" d="M18.63 10.13C20.84 10.28 20.84 17.62 18.63 17.84M21.27 7.08C24.89 11.47 24.89 16.5 21.27 20.82" filter="url(#g)"/>
+<path fill="#ffffff" d="M3.14 9.82L9.75 9.82L15.86 4.25L16.72 4.25L16.72 23.43L15.86 23.43L9.75 18.01L3.14 18.01Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="0.05" d="M3.14 9.82L9.75 9.82L15.86 4.25L16.72 4.25L16.72 23.43L15.86 23.43L9.75 18.01L3.14 18.01Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="1.77" d="M18.63 10.13C20.84 10.28 20.84 17.62 18.63 17.84M21.27 7.08C24.89 11.47 24.89 16.5 21.27 20.82"/>
+</svg>

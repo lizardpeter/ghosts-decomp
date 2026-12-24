@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+<title>Muted</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.08"/></filter></defs>
+<path fill="#ffffff" fill-opacity="1" d="M3.75 10.4L10.05 10.4L16.01 4.87L16.14 4.87L16.14 22.86L16.01 22.86L10.05 17.43L3.75 17.43Z" filter="url(#g)"/>
+<path fill="none" stroke="#ffffff" stroke-opacity="1" stroke-width="0.16" d="M19.12 10.35L26.42 17.65M26.42 10.35L19.12 17.65" filter="url(#g)"/>
+<path fill="#c8cad0" d="M3.75 10.4L10.05 10.4L16.01 4.87L16.14 4.87L16.14 22.86L16.01 22.86L10.05 17.43L3.75 17.43Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="1.36" d="M3.75 10.4L10.05 10.4L16.01 4.87L16.14 4.87L16.14 22.86L16.01 22.86L10.05 17.43L3.75 17.43Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="1.73" d="M19.12 10.35L26.42 17.65M26.42 10.35L19.12 17.65"/>
+</svg>
