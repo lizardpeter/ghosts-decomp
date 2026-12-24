@@ -98,7 +98,8 @@ def external_objects(build_dir, unwind):
     objs = []
     for lib in ENHANCED:
         src = ROOT / "external" / lib["dir"]
-        for unit in lib["units"]:
+        units = [f for u in lib["units"] for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
+        for unit in units:
             obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
             flags = [f for f in CFLAGS if f not in ("-O0", "-Wall", "-Werror")]

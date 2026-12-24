@@ -99,4 +99,28 @@ ENHANCED = [
                [f"src/libFLAC/{n}.c" for n in ("bitmath", "bitreader", "cpu", "crc", "fixed", "format", "lpc", "md5", "memory")],
          includes=["config/flac-1.5.0", "flac-1.5.0/include", "flac-1.5.0/src/libFLAC/include"], flags=["-DHAVE_CONFIG_H"],
          note="streamed sounds, decoding only (enhanced/sound/flac_decoder.cpp)"),
+    dict(name="libtomcrypt (enhanced)", version="1.18.2", dir="libtomcrypt-1.18.2", license="public domain",
+         url="https://github.com/libtom/libtomcrypt", commit="7e7eb695d581782f04b24dc444cbfde86af59853",
+         files=["LICENSE", "README.md", "changes", "src/headers", "src/pk/ecc", "src/pk/rsa", "src/pk/pkcs1",
+                "src/pk/asn1/der", "src/math/ltm_desc.c", "src/math/multi.c", "src/math/rand_prime.c",
+                "src/hashes/sha1.c", "src/hashes/sha2/sha256.c", "src/hashes/helper/hash_memory.c",
+                "src/misc/burn_stack.c", "src/misc/zeromem.c", "src/misc/mem_neq.c", "src/misc/pk_get_oid.c",
+                "src/misc/crypt/crypt_ltc_mp_descriptor.c", "src/misc/crypt/crypt_hash_descriptor.c",
+                "src/misc/crypt/crypt_hash_is_valid.c", "src/misc/crypt/crypt_prng_descriptor.c",
+                "src/misc/crypt/crypt_prng_is_valid.c"],
+         units=["src/pk/ecc/ecc.c", "src/pk/ecc/ltc_*.c"] +
+               [f"src/pk/ecc/ecc_{n}.c" for n in ("export", "free", "get_size", "make_key", "sizes")] +
+               [f"src/pk/rsa/rsa_{n}.c" for n in ("encrypt_key", "exptmod", "free", "import", "make_key", "verify_hash")] +
+               [f"src/pk/pkcs1/pkcs_1_{n}.c" for n in ("mgf1", "oaep_encode", "pss_decode", "v1_5_decode", "v1_5_encode")] +
+               ["src/pk/asn1/der/**/*.c", "src/math/*.c", "src/hashes/**/*.c", "src/misc/**/*.c",
+                "../config/libtom/libtom_iw6.c"],
+         includes=["config/libtom", "libtomcrypt-1.18.2/src/headers", "libtommath-1.3.0"],
+         flags=["-include", "options.h", "-DLTC_SOURCE"],
+         note="fastfile signatures and DemonWare's keys (enhanced/libtomcrypt/)"),
+    dict(name="libtommath (enhanced)", version="1.3.0", dir="libtommath-1.3.0", license="public domain",
+         url="https://github.com/libtom/libtommath", commit="95d80fd8229d05dd6cb4ec88bc8d4f5377ff00ef",
+         files=["LICENSE", "README.md", "changes.txt", "bn_*.c", "tommath*.h", ":!bn_s_mp_rand_platform.c",
+                ":!bn_mp_fread.c", ":!bn_mp_fwrite.c"],
+         units=["bn_*.c", "../config/libtom/random.c"], includes=["config/libtom", "libtommath-1.3.0"],
+         flags=["-include", "options.h"], note="libtomcrypt's numbers"),
 ]

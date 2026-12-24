@@ -125,6 +125,15 @@ ENHANCED = {
     0x1406CB090: 'FLAC__stream_decoder_process_single',
     0x1406CA9F0: 'FLAC__stream_decoder_get_decode_position',
     0x1406CB1F0: 'FLAC__stream_decoder_reset',
+    # P0066: libtomcrypt 1.18.2 and libtommath 1.3.0 for RSA and elliptic curve keys. All of a kind or none: they share
+    # the key.
+    0x14078A070: 'rsa_import',        # signed fastfiles, bdRSAKey
+    0x140789D70: 'rsa_verify_hash_ex',
+    0x1407E27F0: 'rsa_encrypt_key_ex',
+    0x140789D20: 'rsa_free',
+    0x1407E29A0: 'ecc_make_key',      # bdECCKey
+    0x1407E2CC0: 'ecc_export',
+    0x1407E2C90: 'ecc_free',
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

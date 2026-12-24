@@ -91,6 +91,8 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 |---|---|---|---|
 | [zlib](../external/zlib-1.4), both copies | 1.1.4 | 1.4 | P0063 |
 | [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0064 |
+| [LibTomCrypt](../external/libtomcrypt-1.18.2) (RSA and elliptic curve keys) | 1.17 | 1.18.2 | P0066 |
+| [LibTomMath](../external/libtommath-1.3.0), under it | 0.41 | 1.3.0 | P0066 |
 
 **zlib (P0063).** The game only calls `inflateInit_`, `inflateInit2_`, `inflate`, `inflateEnd`, `deflateInit_`, `deflate`
 and `deflateEnd` and never looks into the state, so `enhanced/zlib/` and `enhanced/db_zlib/` replace the three functions
@@ -103,10 +105,19 @@ game's own changed copy and stays; what it unpacks goes through zlib 1.4.
 `external/config/flac-1.5.0/` holds the options, a stand-in for `share/compat.h` without the Windows file headers, and
 `stream_decoder_iw6.c`, which compiles upstream's decoder and turns off its filling in of missing frames.
 
+**LibTomCrypt and LibTomMath (P0066).** `enhanced/libtomcrypt/` replaces the functions that handle a key, because they
+share its numbers: four for RSA (reading, checking a signature, encrypting, freeing), which the fastfile check and
+DemonWare's `bdRSAKey` call, and three for elliptic curves (making, writing, freeing), which `bdECCKey` calls. The exe has
+no function that reads another player's key or works out a shared secret. The key structures of the two versions are laid
+out the same. `external/config/libtom/` holds the options, the calls and the random numbers (`BCryptGenRandom`, through the
+exe's own import). Checked with the game's own key and the signatures of two real fastfiles.
+
+Left as the exe has them: SHA-256, SHA-1, MD5, Tiger and `hash_memory`, whose code is the same in 1.18.2 but for a check
+that the data's 64-bit length doesn't wrap around, and Yarrow with its AES in counter mode. DemonWare still starts a Yarrow for each key, but
+the replaced functions don't draw from it. Yarrow did change (it notes whether it is ready); nothing else uses it.
+
 What the others need:
 
-- **LibTomCrypt / LibTomMath** 1.17 / 0.41 -> 1.18.2 / 1.3.0: RSA signature checks of fastfiles, and DemonWare's key
-  exchange, which the enhanced build doesn't use online.
 - **stb_image** -> libjpeg-turbo or a current stb_image: one caller (140514F40), for downloaded pictures.
 - **Speex** -> Opus: Speex has no newer line worth moving to; its authors replaced it with Opus. The packets differ, so
   voice would work only between players on the enhanced build.
