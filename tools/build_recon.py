@@ -47,6 +47,7 @@ compiler: no thread-safe statics or TLS guards, which VS2012 didn't have and the
 """
 import csv
 import os
+import re
 import subprocess
 import tomllib
 import sys
@@ -98,7 +99,12 @@ def external_objects(build_dir, unwind):
     objs = []
     for lib in ENHANCED:
         src = ROOT / "external" / lib["dir"]
-        units = [f for u in lib["units"] for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
+        units = [f for u in lib.get("units", [])
+                 for f in (sorted(str(p.relative_to(src)) for p in src.glob(u)) if "*" in u else [u])]
+        for ref in lib.get("sources", []):  # "file.mk:VARIABLE", a make variable listing sources
+            mk, var = ref.split(":")
+            text = (src / mk).read_text().replace("\\\n", " ")
+            units += re.search(rf"^{var}\s*=(.*)$", text, re.M).group(1).split()
         for unit in units:
             obj = build_dir / "obj" / "external" / lib["dir"] / Path(unit).with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)

@@ -49,6 +49,7 @@ function is client-only and will be located in the Store build by matching.
 | S22 | `Load_Texture` / texture streaming upload | faces × mips subresource entries written into a 4096-entry stack array with no bound | fastfiles (signature-checked, S15), mods | bound the count, or allocate | Store 14062BA80, 14062B580 `gfx_d3d/r_image.cpp` | found in reconstruction (records/bugs.tsv B0032) |
 | S23 | `R_EnumDisplayModes` | driver-reported mode count used as the capacity of a 256-entry array | local system (many display modes) | clamp to the array | Store 14062FC90 `gfx_d3d/r_init.cpp` | found in reconstruction (records/bugs.tsv B0036) |
 | S24 | stb_image's JPEG header reader | a Huffman table's codes (up to 4,080) written into room for 256 on the stack, over the return address (no stack cookie; RCE) | whoever answers for the services that send pictures → client | replace the decoder | Store 140699D30, 14069A620 `mjpeg/stb_image.c` | found in reconstruction (records/bugs.tsv B0136) |
+| S25 | `CL_VoicePacket` | a voice message names its own talker, never compared with the sender: anyone can speak as any player and have it passed on (B0129); its sizes and counts are checked | network peer | compare the talker with the sender's address, or accept only what the host passes on | client, Store 14031DC80 | found in reconstruction (records/bugs.tsv B0129) |
 
 ## Audit targets (no known bug yet)
 
