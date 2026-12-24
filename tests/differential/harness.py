@@ -306,7 +306,8 @@ class Machine:
         self._ranges = [(img.base, img.base + img.size) for img in images] + [(TLS_BLOCK, TLS_BLOCK + 0x10000)]
         self._journal = {}
         self._setup_journal = {}
-        self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write)
+        for lo, hi in self._ranges:  # only these: a call into Python for every other write is most of a long run's time
+            self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write, begin=lo, end=hi - 1)
         self.tsc = 0
         self._hooked, self._fakes, self._observe, self.observed = set(), {}, {}, []
         self._rdtsc_cb = uccallback(self.mu, HOOK_INSN_CPUID_CFUNC)(self._on_rdtsc)
