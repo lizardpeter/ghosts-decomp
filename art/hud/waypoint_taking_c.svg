@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>TAKING C</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.65"/></filter><filter id="h" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.35"/></filter><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="14.31" x2="0" y2="26.97"><stop offset="0" stop-color="#000018" stop-opacity="0"/><stop offset="1" stop-color="#ffff00" stop-opacity="0.25"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="45.62" x2="0" y2="60.31"><stop offset="0" stop-color="#ebd61f"/><stop offset="1" stop-color="#c3a120"/></linearGradient><radialGradient id="w" gradientUnits="userSpaceOnUse" cx="22.6" cy="35" r="39.01"><stop offset="0" stop-color="#ffff00"/><stop offset="1" stop-color="#fff700"/></radialGradient></defs>
+<path fill="#140e06" fill-opacity="0.37" filter="url(#g)" d="M32.4 0.29L64.76 31.76L32.4 63.23L0.04 31.76Z"/>
+<path fill="#b19a1c" fill-opacity="1" filter="url(#h)" d="M9.4 40L55.4 40L32.4 63.23Z"/>
+<path fill="url(#t)" fill-opacity="1" d="M32.4 0.29L64.76 31.76L0.04 31.76Z"/>
+<path fill="url(#b)" d="M32.4 63.23L64.76 31.76L0.04 31.76Z"/>
+<path fill="none" stroke="#000015" stroke-opacity="0" stroke-width="1" d="M32.4 3.47L60.7 31.76L32.4 60.06L4.11 31.76Z"/>
+<path fill="none" stroke="#070307" stroke-opacity="0.47" stroke-width="1" d="M32.4 1.97L62.2 31.76L32.4 61.56L2.61 31.76Z"/>
+<path fill="#0b0b08" fill-opacity="1" d="M0.04 31.76L9.36 22.7L55.44 22.7L64.76 31.76L56.23 40.05L8.57 40.05Z"/><g transform="matrix(1 0 0 1 11.1 0)"><text font-family="Eurostile" font-weight="bold" font-size="12.28" x="0" y="35.04" letter-spacing="0.15" fill="url(#w)">TAKING</text></g><g transform="matrix(1.18 0 0 1 26.15 0)"><text font-family="Eurostile" font-weight="bold" font-size="18.01" x="0" y="53.25" fill="#000000">C</text></g>
+</svg>

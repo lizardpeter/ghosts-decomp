@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 128">
+<title>Arrow</title>
+<defs><filter id="s" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.78"/></filter></defs>
+<path fill="#000000" fill-opacity="0.78" filter="url(#s)" d="M39.34 12.87L50.97 12.9L24.52 63.78L51.1 114.86L39.4 114.89L12.84 63.78Z"/>
+<path fill="#ffffff" d="M34.43 4.98L46.07 5.01L19.62 55.89L46.19 106.97L34.5 107L7.94 55.89Z"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>CONTESTED C</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.67"/></filter><filter id="h" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.36"/></filter><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="14.43" x2="0" y2="26.12"><stop offset="0" stop-color="#005c3f" stop-opacity="0"/><stop offset="1" stop-color="#ffff00" stop-opacity="0.23"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="45.69" x2="0" y2="61.25"><stop offset="0" stop-color="#ead71f"/><stop offset="1" stop-color="#c29d20"/></linearGradient><radialGradient id="w" gradientUnits="userSpaceOnUse" cx="30.46" cy="35" r="32.85"><stop offset="0" stop-color="#ffff00"/><stop offset="1" stop-color="#fff300"/></radialGradient></defs>
+<path fill="#120000" fill-opacity="0.38" filter="url(#g)" d="M32.4 0.3L64.76 31.76L32.4 63.23L0.04 31.76Z"/>
+<path fill="#b19d1d" fill-opacity="1" filter="url(#h)" d="M9.4 40L55.4 40L32.4 63.23Z"/>
+<path fill="url(#t)" fill-opacity="1" d="M32.4 0.3L64.76 31.76L0.04 31.76Z"/>
+<path fill="url(#b)" d="M32.4 63.23L64.76 31.76L0.04 31.76Z"/>
+<path fill="none" stroke="#000019" stroke-opacity="0" stroke-width="1" d="M32.4 4.4L59.76 31.76L32.4 59.12L5.04 31.76Z"/>
+<path fill="none" stroke="#070608" stroke-opacity="0.47" stroke-width="1" d="M32.4 1.97L62.19 31.76L32.4 61.55L2.61 31.76Z"/>
+<path fill="#0d0c09" fill-opacity="1" d="M0.04 31.76L9.38 22.68L55.42 22.68L64.76 31.76L56.24 40.05L8.57 40.05Z"/><g transform="matrix(1 0 0 1 5.21 0)"><text font-family="Eurostile" font-weight="bold" font-size="10.74" x="0" y="35.09" letter-spacing="-0.28" fill="url(#w)">CONTESTED</text></g><g transform="matrix(1.18 0 0 1 26.15 0)"><text font-family="Eurostile" font-weight="bold" font-size="18.01" x="0" y="53.26" fill="#000000">C</text></g>
+</svg>

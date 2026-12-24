@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A care package</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.08"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.77"/></filter></defs>
+<path fill="none" fill-opacity="1" stroke="#ff8300" stroke-opacity="1" stroke-width="5.95" filter="url(#a)" d="M20.07 14.02L43.94 14.02L43.94 53.97L20.07 53.97Z"/>
+<path fill="#ff8300" fill-opacity="1" filter="url(#a)" d="M16.03 10.02L21.94 10.02L21.94 15.94L16.03 15.94ZM16.03 52.06L21.94 52.06L21.94 57.97L16.03 57.97ZM42.06 10.02L47.97 10.02L47.97 15.94L42.06 15.94ZM42.06 52.06L47.97 52.06L47.97 57.97L42.06 57.97Z"/>
+<path fill="#ff8300" fill-opacity="1" filter="url(#a)" d="M32 31.73C32 23.52 40.44 23.52 40.44 32.48C40.44 32.2 35.38 40.14 32 40.89C28.63 40.14 23.56 32.2 23.56 32.48C23.56 23.52 32 23.52 32 31.73Z"/>
+<path fill="none" fill-opacity="1" stroke="#ff8300" stroke-opacity="1" stroke-width="4.13" filter="url(#b)" d="M20.07 14.02L43.94 14.02L43.94 53.97L20.07 53.97Z"/>
+<path fill="#ff8300" fill-opacity="1" filter="url(#b)" d="M16.03 10.02L21.94 10.02L21.94 15.94L16.03 15.94ZM16.03 52.06L21.94 52.06L21.94 57.97L16.03 57.97ZM42.06 10.02L47.97 10.02L47.97 15.94L42.06 15.94ZM42.06 52.06L47.97 52.06L47.97 57.97L42.06 57.97Z"/>
+<path fill="#ff8300" fill-opacity="1" filter="url(#b)" d="M32 31.73C32 23.52 40.44 23.52 40.44 32.48C40.44 32.2 35.38 40.14 32 40.89C28.63 40.14 23.56 32.2 23.56 32.48C23.56 23.52 32 23.52 32 31.73Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="4.03" d="M20.07 14.02L43.94 14.02L43.94 53.97L20.07 53.97Z"/>
+<path fill="#ffffff" d="M16.03 10.02L21.94 10.02L21.94 15.94L16.03 15.94ZM16.03 52.06L21.94 52.06L21.94 57.97L16.03 57.97ZM42.06 10.02L47.97 10.02L47.97 15.94L42.06 15.94ZM42.06 52.06L47.97 52.06L47.97 57.97L42.06 57.97Z"/>
+<path fill="#ffffff" d="M32 31.73C32 23.52 40.44 23.52 40.44 32.48C40.44 32.2 35.38 40.14 32 40.89C28.63 40.14 23.56 32.2 23.56 32.48C23.56 23.52 32 23.52 32 31.73Z"/>
+</svg>

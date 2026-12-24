@@ -1314,6 +1314,7 @@ iw6mp64_MSStore_ship	140674970	matches	src/gfx_d3d/rb_backend.cpp	differential t
 iw6mp64_MSStore_ship	1406700E0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated; every callee a logged fake)
 iw6mp64_MSStore_ship	1406700D0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated; every callee a logged fake)
 iw6_ds_ps4	1400AC8B0	compiles	src/client/cl_gamepad.cpp	the server build has no LUI, no logo to stop, no CL_KeyEvent for other keys and other binding numbers; src follows the Store build and matches there
+iw6_ds_ps4	140124110	matches	include/qcommon/cmd.h	tests/differential/test_cmd.py; an inline the PS4 server has a function of its own for
 iw6mp64_MSStore_ship	14030AAB0	matches	src/client/cl_gamepad.cpp	differential test against the Store build (emulated; the key takers, bindings, LUI and menus faked and logged)
 iw6mp64_MSStore_ship	140310760	matches	src/client/cl_keys.cpp	differential test against the Store build (emulated; CL_GamepadButtonEvent faked and logged)
 iw6_ds_ps4	140199C50	compiles	src/qcommon/common.cpp	the dedicated server's differs (the ping server, frame time average); src follows the Store build and matches there

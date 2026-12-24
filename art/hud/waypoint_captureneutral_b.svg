@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>CAPTURE B</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.76"/></filter><filter id="h" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.33"/></filter><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="7.66" x2="0" y2="27.11"><stop offset="0" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.12"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="42.43" x2="0" y2="58.3"><stop offset="0" stop-color="#d6d5d6"/><stop offset="1" stop-color="#898a89"/></linearGradient><radialGradient id="w" gradientUnits="userSpaceOnUse" cx="27.75" cy="35" r="31.92"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient></defs>
+<path fill="#0d0d0d" fill-opacity="0.38" filter="url(#g)" d="M32.42 0.34L64.73 31.75L32.42 63.17L0.1 31.75Z"/>
+<path fill="#9e9e9e" fill-opacity="1" filter="url(#h)" d="M9.42 40L55.42 40L32.42 63.17Z"/>
+<path fill="url(#t)" fill-opacity="1" d="M32.42 0.34L64.73 31.75L0.1 31.75Z"/>
+<path fill="url(#b)" d="M32.42 63.17L64.73 31.75L0.1 31.75Z"/>
+<path fill="none" stroke="#000000" stroke-opacity="0" stroke-width="1" d="M32.42 4.54L59.63 31.75L32.42 58.97L5.2 31.75Z"/>
+<path fill="none" stroke="#000000" stroke-opacity="0.5" stroke-width="1" d="M32.42 1.94L62.23 31.75L32.42 61.57L2.6 31.75Z"/>
+<path fill="#151616" fill-opacity="1" d="M0.1 31.75L9.49 22.63L55.34 22.63L64.73 31.75L56.13 40.12L8.71 40.12Z"/><g transform="matrix(0.98 0 0 1 6.09 0)"><text font-family="Eurostile" font-weight="bold" font-size="12.79" x="0" y="35.49" letter-spacing="-0.22" fill="url(#w)">CAPTURE</text></g><g transform="matrix(1.13 0 0 1 26.32 0)"><text font-family="Eurostile" font-weight="bold" font-size="18.4" x="0" y="53.4" fill="#000000">B</text></g>
+</svg>

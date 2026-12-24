@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>An air strike</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.82"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.05"/></filter></defs>
+<path fill="none" fill-opacity="0.83" stroke="#53ffff" stroke-opacity="0.83" stroke-width="5.18" filter="url(#a)" d="M33.55 3.02L39.46 29.83L54.94 42.62L54.88 48.2L40.65 47.05L39.84 48.6L48.19 58.88L46.63 62.3L39.1 58.99L38.43 56.15L35.43 57.19L32.49 54.82L29.54 57.19L26.54 56.15L25.87 58.99L18.34 62.3L16.78 58.88L25.13 48.6L24.32 47.05L10.1 48.2L10.03 42.62L25.51 29.83L31.42 3.02Z"/>
+<path fill="#53ffff" fill-opacity="0.83" stroke="#53ffff" stroke-opacity="0.83" stroke-width="3.07" filter="url(#a)" d="M32.49 19.94L35.4 26.19L35.02 36.4L29.95 36.4L29.57 26.19Z"/>
+<path fill="none" fill-opacity="0" stroke="#53ffff" stroke-opacity="0" stroke-width="4.25" filter="url(#b)" d="M33.55 3.02L39.46 29.83L54.94 42.62L54.88 48.2L40.65 47.05L39.84 48.6L48.19 58.88L46.63 62.3L39.1 58.99L38.43 56.15L35.43 57.19L32.49 54.82L29.54 57.19L26.54 56.15L25.87 58.99L18.34 62.3L16.78 58.88L25.13 48.6L24.32 47.05L10.1 48.2L10.03 42.62L25.51 29.83L31.42 3.02Z"/>
+<path fill="#53ffff" fill-opacity="0" stroke="#53ffff" stroke-opacity="0" stroke-width="2.14" filter="url(#b)" d="M32.49 19.94L35.4 26.19L35.02 36.4L29.95 36.4L29.57 26.19Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="2.11" d="M33.55 3.02L39.46 29.83L54.94 42.62L54.88 48.2L40.65 47.05L39.84 48.6L48.19 58.88L46.63 62.3L39.1 58.99L38.43 56.15L35.43 57.19L32.49 54.82L29.54 57.19L26.54 56.15L25.87 58.99L18.34 62.3L16.78 58.88L25.13 48.6L24.32 47.05L10.1 48.2L10.03 42.62L25.51 29.83L31.42 3.02Z"/>
+<path fill="#ffffff" d="M32.49 19.94L35.4 26.19L35.02 36.4L29.95 36.4L29.57 26.19Z"/>
+</svg>

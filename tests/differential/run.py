@@ -104,6 +104,16 @@ def read_tsv(path):
         return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
+def matched_elsewhere():
+    """The symbols that records/ claims for a build other than this one."""
+    claimed = {}
+    for r in read_tsv(ROOT / "records" / "functions.tsv"):
+        if r["build"] != BUILD and r["status"] in MATCHED and not r["src"].startswith("enhanced/"):
+            claimed.setdefault(r["build"], set()).add(int(r["va"], 16))
+    return {name for build, vas in claimed.items()
+            for name, (va, kind) in symbols.table(build).items() if va in vas}
+
+
 def main():
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
     cases = sys.argv[sys.argv.index("--cases") + 1] if "--cases" in sys.argv else "test_*"
@@ -220,9 +230,20 @@ def main():
             if r[4] != "pass" and r[1] not in claimed:
                 unclaimed += 1
         failed -= unclaimed
-    print(f"{len(results) - failed - known - unclaimed}/{len(results)} passed" +
+    elsewhere = 0
+    if "--check-records" in sys.argv and BUILD == reference_build():
+        # src/ follows the Store build, so a function may be reconstructed from and claimed for that one only: its own run
+        # checks it there, and this build says nothing about it.
+        mine = {r["va"] for r in read_tsv(ROOT / "records" / "functions.tsv") if r["build"] == BUILD}
+        others = matched_elsewhere()
+        for r in results:
+            if r[4] != "pass" and r[1] not in mine and r[2] in others:
+                elsewhere += 1
+        failed -= elsewhere
+    print(f"{len(results) - failed - known - unclaimed - elsewhere}/{len(results)} passed" +
           (f", {known} known failure(s)" if known else "") +
-          (f", {unclaimed} failing but not claimed for {BUILD}" if unclaimed else ""))
+          (f", {unclaimed} failing but not claimed for {BUILD}" if unclaimed else "") +
+          (f", {elsewhere} claimed for and tested against another build only" if elsewhere else ""))
     sys.exit(1 if failed else 0)
 
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A drone's gun, firing</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.05"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.38"/></filter></defs>
+<path fill="#00d1c6" fill-opacity="0.48" filter="url(#a)" d="M25 6L39 6L36 14L28 14Z"/>
+<path fill="#00ffff" fill-opacity="0.4" filter="url(#b)" d="M32 2L32.8 7.2L34.4 5.8L34 8L38 7L35.6 11.6L34 13L30 13L28.4 11.6L26 7L30 8L29.6 5.8L31.2 7.2ZM31 14L33 14L33 19L34 19L34 25L33 25L33 28L31 28L31 25L30 25L30 19L31 19Z"/>
+<path fill="#ffffff" d="M32 2L32.8 7.2L34.4 5.8L34 8L38 7L35.6 11.6L34 13L30 13L28.4 11.6L26 7L30 8L29.6 5.8L31.2 7.2ZM31 14L33 14L33 19L34 19L34 25L33 25L33 28L31 28L31 25L30 25L30 19L31 19Z"/>
+<circle cx="32" cy="31.95" r="5.15" fill="#ffffff"/>
+</svg>

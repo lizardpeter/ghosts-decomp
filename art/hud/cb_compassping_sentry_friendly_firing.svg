@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A sentry gun, firing</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.8"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.81"/></filter></defs>
+<path fill="none" fill-opacity="1" stroke="#52ffff" stroke-opacity="1" stroke-width="6.05" filter="url(#a)" d="M31.84 9.65L31.84 61.53"/>
+<path fill="#52ffff" fill-opacity="1" stroke="#52ffff" stroke-opacity="1" stroke-width="1.99" filter="url(#a)" d="M35.77 23.97L35.81 32.05L27.87 32.05L27.91 23.97Z"/>
+<path fill="none" fill-opacity="1" stroke="#52ffff" stroke-opacity="1" stroke-width="5.54" filter="url(#a)" d="M15.04 31.84L28.17 44.12M48.64 31.84L35.5 44.12"/>
+<path fill="none" fill-opacity="1" stroke="#52ffff" stroke-opacity="1" stroke-width="4.99" filter="url(#a)" d="M38.34 41.4L38.3 50.55L25.38 50.55L25.33 41.4Z"/>
+<path fill="none" fill-opacity="0" stroke="#52ffff" stroke-opacity="0" stroke-width="4.46" filter="url(#b)" d="M31.84 9.65L31.84 61.53"/>
+<path fill="#52ffff" fill-opacity="0" stroke="#52ffff" stroke-opacity="0" stroke-width="0.4" filter="url(#b)" d="M35.77 23.97L35.81 32.05L27.87 32.05L27.91 23.97Z"/>
+<path fill="none" fill-opacity="0" stroke="#52ffff" stroke-opacity="0" stroke-width="3.95" filter="url(#b)" d="M15.04 31.84L28.17 44.12M48.64 31.84L35.5 44.12"/>
+<path fill="none" fill-opacity="0" stroke="#52ffff" stroke-opacity="0" stroke-width="3.4" filter="url(#b)" d="M38.34 41.4L38.3 50.55L25.38 50.55L25.33 41.4Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="4.06" d="M31.84 9.65L31.84 61.53"/>
+<path fill="#ffffff" d="M35.77 23.97L35.81 32.05L27.87 32.05L27.91 23.97Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="3.55" d="M15.04 31.84L28.17 44.12M48.64 31.84L35.5 44.12"/>
+<path fill="none" stroke="#ffffff" stroke-width="3" d="M38.34 41.4L38.3 50.55L25.38 50.55L25.33 41.4Z"/>
+<circle cx="31.84" cy="10.6" r="6.9" fill="#52ffff" fill-opacity="1" filter="url(#a)"/>
+<circle cx="31.84" cy="12.02" r="5.89" fill="#ffffff" fill-opacity="1" filter="url(#b)"/>
+</svg>

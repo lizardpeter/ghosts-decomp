@@ -7,6 +7,8 @@ A file's name is the game's image, and its viewBox that image's size. What is un
 - fill and stroke: a colour or a gradient; fill-opacity, stroke-opacity, opacity (of a shape, not of a group);
   stroke-width, with mitred corners and butt ends
 - linearGradient and radialGradient, gradientUnits="userSpaceOnUse", with gradientTransform
+- text in one of the game's typefaces, whose letters are taken from its file in assets/fonts as they are: font-family and
+  font-weight as in FONTS, font-size, x, y and letter-spacing; the letters stand their own widths apart
 - mask="url(#...)": a mask of one white rect over the whole picture, whose opacity or gradient is the mask; up to three
 - filter="url(#...)": a feGaussianBlur
 Anything else is an error, so a picture never looks different in the game than in an editor.
@@ -14,6 +16,7 @@ Anything else is an error, so a picture never looks different in the game than i
 import argparse
 import math
 import re
+import struct
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -24,11 +27,113 @@ SVG = "{http://www.w3.org/2000/svg}"
 FLAT = 0.01  # how far a curve's lines may be from it, in the picture's units
 SAME = (1, 0, 0, 1, 0, 0)
 INHERITED = {"fill": "black", "stroke": "none", "stroke-width": "1", "fill-opacity": "1", "stroke-opacity": "1", "filter": None}
-KNOWN = {"id", "d", "x", "y", "width", "height", "points", "cx", "cy", "r", "transform", "opacity", "mask", *INHERITED}
+KNOWN = {"id", "d", "font-family", "font-weight", "font-size", "letter-spacing", "x", "y", "width", "height", "points", "cx", "cy", "r", "transform", "opacity", "mask", *INHERITED}
+
+
+FONTS = {("Eurostile", "normal"): "eurostile-regular.ttf", ("Eurostile", "bold"): "eurostile-bold.ttf",
+         ("Eurostile Extended", "normal"): "eurostile-extended.ttf"}
 
 
 class ArtError(ValueError):
     pass
+
+
+class Typeface:
+    """The outlines and widths of a TrueType file's letters (a cmap of format 4, simple glyphs)."""
+    files = {}
+
+    def __init__(self, path):
+        d = self.data = path.read_bytes()
+        count, = struct.unpack_from(">H", d, 4)
+        self.tables = {d[i:i + 4]: struct.unpack_from(">I", d, i + 8)[0] for i in range(12, 12 + 16 * count, 16)}
+        self.em, = struct.unpack_from(">H", d, self.tables[b"head"] + 18)
+        self.long, = struct.unpack_from(">h", d, self.tables[b"head"] + 50)
+        self.widths, = struct.unpack_from(">H", d, self.tables[b"hhea"] + 34)
+
+    @classmethod
+    def named(cls, family, weight):
+        if (family, weight) not in FONTS:
+            raise ArtError(f"font {family} {weight}")
+        path = ROOT / "assets/fonts" / FONTS[family, weight]
+        if path not in cls.files:
+            cls.files[path] = cls(path)
+        return cls.files[path]
+
+    def glyph(self, letter):
+        d, cmap = self.data, self.tables[b"cmap"]
+        for i in range(struct.unpack_from(">H", d, cmap + 2)[0]):
+            platform, encoding, at = struct.unpack_from(">HHI", d, cmap + 4 + 8 * i)
+            at += cmap
+            if (platform, encoding) != (3, 1) or struct.unpack_from(">H", d, at)[0] != 4:
+                continue
+            n = struct.unpack_from(">H", d, at + 6)[0] // 2
+            ends, starts, deltas = (struct.unpack_from(f">{n}H", d, at + 14 + k) for k in (0, 2 * n + 2, 4 * n + 2))
+            for k in range(n):
+                if starts[k] <= letter <= ends[k]:
+                    where = at + 16 + 6 * n + 2 * k
+                    offset, = struct.unpack_from(">H", d, where)
+                    if not offset:
+                        return (letter + deltas[k]) & 0xFFFF
+                    glyph, = struct.unpack_from(">H", d, where + offset + 2 * (letter - starts[k]))
+                    return (glyph + deltas[k]) & 0xFFFF if glyph else 0
+        return 0
+
+    def letter(self, letter):
+        """(its loops, y up; how far the next letter is), for an em of 1"""
+        d, glyph = self.data, self.glyph(ord(letter))
+        if not glyph:
+            raise ArtError(f"no letter {letter!r}")
+        width = struct.unpack_from(">H", d, self.tables[b"hmtx"] + 4 * min(glyph, self.widths - 1))[0] / self.em
+        loca = self.tables[b"loca"]
+        if self.long:
+            first, last = struct.unpack_from(">II", d, loca + 4 * glyph)
+        else:
+            first, last = (2 * v for v in struct.unpack_from(">HH", d, loca + 2 * glyph))
+        if first == last:
+            return [], width
+        at = self.tables[b"glyf"] + first
+        count, = struct.unpack_from(">h", d, at)
+        if count < 0:
+            raise ArtError(f"letter {letter!r} is made of parts")
+        ends = struct.unpack_from(f">{count}H", d, at + 10)
+        at += 10 + 2 * count
+        at += 2 + struct.unpack_from(">H", d, at)[0]
+        flags = []
+        while len(flags) <= ends[-1]:
+            again = d[at] & 8
+            flags += [d[at]] * (1 + d[at + 1] if again else 1)
+            at += 2 if again else 1
+        axes = []
+        for short, same in ((2, 16), (4, 32)):
+            v, axis = 0, []
+            for flag in flags[:ends[-1] + 1]:
+                if flag & short:
+                    v += d[at] if flag & same else -d[at]
+                    at += 1
+                elif not flag & same:
+                    v += struct.unpack_from(">h", d, at)[0]
+                    at += 2
+                axis.append(v / self.em)
+            axes.append(axis)
+        loops, start = [], 0
+        for end in ends:
+            points = [(axes[0][i], axes[1][i], flags[i] & 1) for i in range(start, end + 1)]
+            start = end + 1
+            whole = []  # with the points between two that are off the curve
+            for a, b in zip(points, points[1:] + points[:1]):
+                whole.append(a)
+                if not a[2] and not b[2]:
+                    whole.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 1))
+            on = next(i for i, p in enumerate(whole) if p[2])
+            whole = whole[on:] + whole[:on + 1]
+            loop = []
+            for i, p in enumerate(whole):
+                if not p[2]:
+                    loop += curve([whole[i - 1][:2], p[:2], whole[i + 1][:2]], FLAT / 16)
+                elif not i or whole[i - 1][2]:
+                    loop.append(p[:2])
+            loops.append(loop)
+        return loops, width
 
 
 def times(m, n):
@@ -73,11 +178,11 @@ def transform(text):
     return m
 
 
-def curve(points):
+def curve(points, flat=FLAT):
     """A Bezier curve's points after its first."""
     bend = max(math.hypot(a[0] - 2 * b[0] + c[0], a[1] - 2 * b[1] + c[1]) for a, b, c in zip(points, points[1:], points[2:]))
     order = len(points) - 1
-    n = max(1, math.ceil(math.sqrt(order * (order - 1) / 8 * bend / FLAT)))
+    n = max(1, math.ceil(math.sqrt(order * (order - 1) / 8 * bend / flat)))
     out = []
     for i in range(1, n + 1):
         t, p = i / n, points
@@ -131,6 +236,15 @@ def outlines(node):
     if tag == "rect":
         x, y, w, h = (float(node.get(k, 0)) for k in ("x", "y", "width", "height"))
         return [([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], True)]
+    if tag == "text":
+        face = Typeface.named(node.get("font-family"), node.get("font-weight", "normal"))
+        x, y, size, space = (float(node.get(k, 0)) for k in ("x", "y", "font-size", "letter-spacing"))
+        out = []
+        for letter in node.text:
+            loops, width = face.letter(letter)
+            out += [([(x + a * size, y - b * size) for a, b in loop], True) for loop in loops]
+            x += width * size + space
+        return out
     if tag == "circle":
         x, y, r = (float(node.get(k, 0)) for k in ("cx", "cy", "r"))
         k = r * 0.5522847498
