@@ -54,6 +54,28 @@ pieces of their own with a gap beside them, an arrowhead between the two upright
 Players' copies on FontStruct (Ghosts7seg, CoD: Ghosts Hud Display) are redrawings. It may have been made for the game.
 It goes to `assets/fonts/hud-digits.ttf`.
 
+**Looked for by picture:** MyFonts' WhatTheFont (December 2026) offered 90 fonts for them; the ones looked at, by their previews of 6, 8, 9 and 5:
+
+| Font | Why not |
+|---|---|
+| Radiac (the nearest) | dots under the ends of 6, 9 and 5, no corner pieces, no arrowheads |
+| FF ThreeSix 01 Mono 108 Bold | round-ended segments |
+| MBF Reanimatic | the corners are joined to the bars |
+| C-Nation | thin strokes, hairline cuts elsewhere |
+| Recon | diagonals through 6, 8 and 9 |
+| Klaxon One | wide, several upright cuts through each digit |
+
+The rest of the 90, WhatFontIs and Font Squirrel's Matcherator have not been gone through.
+
+**What the digits are, measured** (hudDigitalFont40, in its texels; one set of numbers for all ten digits, 2 to 3% from the game's):
+
+- 20 wide, 22 high, the same left and right. Thirteen pieces at most: three bars, and on each side two corners, two uprights and an arrowhead.
+- Uprights 4 wide, bars 4 high and 10.4 to 10.5 long, 0.75 between a bar and an upright.
+- Arrowhead at half height, its point outwards at 10.8 from the top and its base 4.5 to 5 high on the inner side; cuts of 0.3 to 0.4 above and below it.
+  In 2 and 5 it is the end of the upright. 0, 1 and 7 have it too.
+- Corners taken off by 1.4 if straight, or by a radius of 2.2 if round: the texels fit both (3% and 2% off there), so they don't say which.
+- The three smaller fonts were made for their own sizes: this one scaled down is 14 to 20% from them.
+
 Rule: text comes from the typeface's own file, or stays the game's own. Letters and digits are not redrawn by hand.
 
 **To add a file:** put it in `assets/fonts` under one of the names in `FILES` (`enhanced/gfx_d3d/r_font.cpp`). It must have TrueType outlines
