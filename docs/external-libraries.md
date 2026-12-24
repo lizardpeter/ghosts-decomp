@@ -93,6 +93,7 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 | [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0064 |
 | [LibTomCrypt](../external/libtomcrypt-1.18.2) (RSA and elliptic curve keys) | 1.17 | 1.18.2 | P0066 |
 | [LibTomMath](../external/libtommath-1.3.0), under it | 0.41 | 1.3.0 | P0066 |
+| [libjpeg-turbo](../external/libjpeg-turbo-3.2.2) (decoding only), instead of stb_image | 1.x | 3.2.2 | P0067 |
 
 **zlib (P0063).** The game only calls `inflateInit_`, `inflateInit2_`, `inflate`, `inflateEnd`, `deflateInit_`, `deflate`
 and `deflateEnd` and never looks into the state, so `enhanced/zlib/` and `enhanced/db_zlib/` replace the three functions
@@ -116,9 +117,19 @@ Left as the exe has them: SHA-256, SHA-1, MD5, Tiger and `hash_memory`, whose co
 that the data's 64-bit length doesn't wrap around, and Yarrow with its AES in counter mode. DemonWare still starts a Yarrow for each key, but
 the replaced functions don't draw from it. Yarrow did change (it notes whether it is ready); nothing else uses it.
 
+**libjpeg-turbo (P0067).** stb_image has one user, 140514F40, which draws a downloaded JPEG into a named image. It asks
+for the size (140699D30), lends the decoder memory (14069A6E0), has it decode into a mapped copy of the texture (14069A620)
+and takes the memory back (140699D10). `enhanced/mjpeg/jpeg_picture.cpp` replaces the first and the third; the other two
+only note a pointer that nothing reads any more. The two functions the caller passes for a pixel's offset and for storing
+it do just that, so the rows are written directly. Nothing yields to other work, in either version. The current stb_image
+reads progressive files too, but by its own notes it is for programs that can avoid problematic images, and these come
+from the network.
+`external/config/libjpeg-turbo-3.2.2/` has the options and `iw6_jpeg.c`, which makes damage the library would go on after an
+error. Compared with the exe's decoder on 21 pictures: within 3 of 255, but for the exe's own mistake at the right edge
+(B0137) and pictures at most 4 pixels wide, whose color libjpeg-turbo doesn't smooth. Its encoder is there for the test.
+
 What the others need:
 
-- **stb_image** -> libjpeg-turbo or a current stb_image: one caller (140514F40), for downloaded pictures.
 - **Speex** -> Opus: Speex has no newer line worth moving to; its authors replaced it with Opus. The packets differ, so
   voice would work only between players on the enhanced build.
 - **ODE: no.** The game's copy is a fork of 0.5.0 with its own solver loop, memory and shapes. A current ODE (0.16.6) would

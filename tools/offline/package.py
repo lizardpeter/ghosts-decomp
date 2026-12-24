@@ -134,6 +134,9 @@ ENHANCED = {
     0x1407E29A0: 'ecc_make_key',      # bdECCKey
     0x1407E2CC0: 'ecc_export',
     0x1407E2C90: 'ecc_free',
+    # P0067: libjpeg-turbo 3.2.2 for downloaded pictures. Both: the size decides whether the picture is decoded.
+    0x140699D30: '?sub_140699D30@@YAHPEBXHPEAH11@Z',  # the size
+    0x14069A620: '?sub_14069A620@@YAPEAXPEBXHPEAXHHHHHIHHP6AXXZ2@Z',  # into the texture
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

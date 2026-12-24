@@ -123,4 +123,19 @@ ENHANCED = [
                 ":!bn_mp_fread.c", ":!bn_mp_fwrite.c"],
          units=["bn_*.c", "../config/libtom/random.c"], includes=["config/libtom", "libtommath-1.3.0"],
          flags=["-include", "options.h"], note="libtomcrypt's numbers"),
+    dict(name="libjpeg-turbo (enhanced)", version="3.2.2", dir="libjpeg-turbo-3.2.2", license="IJG, BSD-3-Clause",
+         url="https://github.com/libjpeg-turbo/libjpeg-turbo", commit="1c00544ba99ec151c3f4aa3c93c099f9079950cc",
+         files=["ChangeLog.md", "LICENSE.md", "README.ijg", "README.md", "src/j*.c", "src/j*.h", "src/wrapper/j*.c",
+                "src/wrapper/template.c", "simd/*.h", ":!src/*icc.c", ":!src/j?trans.c", ":!src/jdatadst-tj.c",
+                ":!src/jdatasrc-tj.c", ":!src/jcstest.c", ":!src/jpegtran.c", ":!src/j?arith.c", ":!src/jaricom.c"],
+         units=[*(f"src/{n}.c" for n in (
+             "jcomapi", "jdapimin", "jdatasrc", "jdhuff", "jdinput", "jdlhuff", "jdmarker", "jdmaster", "jdphuff",
+             "jerror", "jmemmgr", "jmemnobs", "jpeg_nbits")),
+             *(f"src/wrapper/{n}-{bits}.c" for bits in (8, 12, 16) for n in (
+                 "jdapistd", "jdcolor", "jddiffct", "jdlossls", "jdmainct", "jdpostct", "jdsample", "jutils")),
+             *(f"src/wrapper/{n}-{bits}.c" for bits in (8, 12) for n in (
+                 "jdcoefct", "jddctmgr", "jdmerge", "jidctflt", "jidctfst", "jidctint", "jidctred", "jquant1", "jquant2")),
+             "../config/libjpeg-turbo-3.2.2/iw6_jpeg.c"],
+         includes=["config/libjpeg-turbo-3.2.2", "libjpeg-turbo-3.2.2/src"], flags=["-include", "options.h"],
+         note="downloaded pictures, in place of stb_image (enhanced/mjpeg/jpeg_picture.cpp). The encoder is for the tests"),
 ]
