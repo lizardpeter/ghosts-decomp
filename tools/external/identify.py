@@ -55,7 +55,7 @@ CLUSTER_GAP = 0x5000
 CONTENT, STRONG = 0.45, 0.75
 
 # original source folders (as the PDBs give them) -> library
-SOURCES = [(r"(db_)?zlib/", "zlib"), (r"physics/ode/src/", "ode"), (r"mjpeg/stb_image\.c", "stb_image"), (r".*/speex-1\.1\.9/", "speex"),
+SOURCES = [(r"(db_)?zlib/", "zlib"), (r"physics/ode/src/", "ode"), (r"mjpeg/stb_image\.c", "stb_image"), (r".*/speex(-1\.1\.9)?(/|$)", "speex"),
            (r".*/libtomcrypt-1\.17/", "libtomcrypt"), (r".*/libtommath-0\.41/", "libtommath"),
            (r".*/libs/libnatpmp/", "libnatpmp")]
 
