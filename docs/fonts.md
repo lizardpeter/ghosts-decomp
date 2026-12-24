@@ -13,11 +13,14 @@ Each letter is drawn from the best outline there is, measured with the letter pu
 | boldFont, objectiveFont, hudNormalFont, hudSmallFont | Eurostile Demi (the same drawings are also sold as Bold) | `eurostile-bold.ttf` | 5 to 6% |
 | extraBigFont (the menus' titles) | Eurostile Extended #2, regular | `eurostile-extended.ttf` | 11% |
 | bigFont, normalFont, hudBigFont (menus, most of the HUD) | a weight between the two, which we have no file of | traced from bigFont; `eurostile-medium.ttf` is used if it is there | |
-| the digits of hudDigitalFont20 to 40 | seven-segment | drawn in code (`SegmentOutline`) | 4 to 23% |
+| the digits of hudDigitalFont20 to 40 (ammunition, score, time) | seven-segment, not identified | `hud-digits.ttf` is used if it is there and matches; until then the game's own digits, enlarged | |
 | consoleFont | a typewriter face with strokes a texel wide | only enlarged | |
 
 - A file is used for a font only if its letters are the font's: the middle difference (root mean square of the coverage) over
-  letters and digits is under 12%. A letter the file doesn't have, Cyrillic for one, is traced.
+  letters is under 14%; the digits are looked for by themselves. A letter the file doesn't have, Cyrillic for one, is traced.
+- **The digits' typeface:** none of 834 font files in dafont's LCD category (December 2026) is it, nor DSEG7: the closest is 24% away, where
+  the right files are 5 to 13%. Capacitor, which players name, has other joints and a slanted seven. The gaps between the segments
+  are finer than the texels, so tracing them gives lumps; no drawing of ours stands in for them.
 - Tracing recovers an outline from a glyph's texels: each says how much of it the letter covers. bigFont's letters are about as
   large as the menus' on a 2160-line screen.
 - The files go in `fonts` next to the exe in the Vulkan package. Without them all text is traced.

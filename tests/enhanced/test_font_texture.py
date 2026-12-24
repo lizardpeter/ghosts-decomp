@@ -5,7 +5,7 @@ The outlines, built for the machine the tests run on, with fonts made here from 
   largest font and in a smaller one, and averaged down again they are the old texture's: the layout stays;
 - with the typeface's file, made here too, they are closer still. One whose letters are others', or that is cut off or damaged, changes
   nothing and nothing outside it is read;
-- the HUD's seven-segment digits are drawn from their shapes, and other digits aren't taken for them.
+- digits of another typeface than the font's letters come from the file that has them, and without one stay the game's own, only enlarged.
 The BC3 blocks hold what is put into them. R_RegisterFont, emulated, finds the original's font."""
 import ctypes as C
 import math
@@ -24,7 +24,6 @@ SHAPES = {  # contours in a unit box, y up, clockwise
     "Z": [[(0, 0), (0, .2), (.65, .8), (0, .8), (0, 1), (1, 1), (1, .8), (.35, .2), (1, .2), (1, 0)]],
     "V": [[(0, 1), (.3, 1), (.5, .35), (.7, 1), (1, 1), (.65, 0), (.35, 0)]],
     "D": [[(0, 0), (0, 1), (.7, 1), (1, .7), (1, .3), (.7, 0)], [(.3, .22), (.6, .22), (.72, .38), (.72, .62), (.6, .78), (.3, .78)]]}
-LIT = [0x7D, 0x60, 0x37, 0x67, 0x6A, 0x4F, 0x5F, 0x61, 0x7F, 0x6F]
 
 
 class Glyph(C.Structure):
@@ -185,47 +184,26 @@ def test_the_typefaces_own_file(env):
         draw(pixels, fonts, bytes(damaged), len(damaged))  # returns
 
 
-def segments(letter, w, h, size):
-    """A seven-segment digit in a 20 x 23 cell, without the slants."""
-    lit, out = LIT[ord(letter) - 48], bytearray()
-    boxes = [(4.75, 0, 15.25, 4), (4.75, 9.5, 15.25, 13.5), (4.75, 19, 15.25, 23), (0, 0, 4, 11.5), (0, 11.5, 4, 23), (16, 0, 20, 11.5),
-             (16, 11.5, 20, 23)]
-    boxes = [b for i, b in enumerate(boxes) if lit >> i & 1]
-    if lit & 1:
-        boxes += [(0, 0, 4, 4), (16, 0, 20, 4)]
-    if lit & 4:
-        boxes += [(0, 19, 4, 23), (16, 19, 20, 23)]
-    for y in range(h * size):
-        for x in range(w * size):
-            n = 0
-            for j in range(4):
-                for i in range(4):
-                    u, v = (x + (i + .5) / 4) * 20 / (w * size), (y + (j + .5) / 4) * 23 / (h * size)
-                    n += any(a <= u < c and b <= v < d for a, b, c, d in boxes)
-            out.append(round(n * 255 / 16))
-    return bytes(out)
-
-
-def test_seven_segment_digits(env):
+def test_digits_of_another_typeface(env):
+    digits = dict(zip("01234", (SHAPES[c] for c in "ZVDHL")))
+    shapes = dict(SHAPES, **digits)
     pixels = bytearray(SIDE * SIDE)
-    # the one is only its right column; its glyph is as wide as the others here
-    f = font(pixels, "0123456", 1, 2, 16, 18, 30, segments)
-    g = font(pixels, "789", 1, 24, 16, 18, 30, segments)
-    glyphs = (Glyph * 10)(*[f.glyphs[i] for i in range(7)], *[g.glyphs[i] for i in range(3)])
-    f = Font(b"fonts/x", 30, 10, None, None, glyphs)
-    texture = draw(pixels, [f])
-    eight = cut(texture, glyphs[8], SCALE)
-    # the gaps between the bars and the uprights are open, and the arrowheads are there
-    wide = 16 * SCALE
-    row = eight[2 * SCALE * wide:(2 * SCALE + 1) * wide]
-    assert min(row[10:22]) < 200 and row[6] == 255 and row[32] == 255, list(row)
-    letters = bytearray(SIDE * SIDE)
-    odd = font(letters, "HLZVD", 2, 2, 20, 28, 40)
+    mine = lambda c, w, h, k: picture({"0": "Z", "1": "V", "2": "D", "3": "H", "4": "L"}.get(c, c), w, h, k)
+    f = font(pixels, "HLZVD", 2, 2, 20, 28, 40)
+    g = font(pixels, "01234", 2, 40, 20, 28, 40, mine)
+    glyphs = (Glyph * 10)(*[f.glyphs[i] for i in range(5)], *[g.glyphs[i] for i in range(5)])
+    f = Font(b"fonts/x", 40, 10, None, None, glyphs)
+    letters_only = typeface(SHAPES)
+    texture = draw(pixels, [f], letters_only)
+    for i in range(5):  # the letters from the file, the digits as the screen showed them
+        c, d = glyphs[i], glyphs[5 + i]
+        assert rms(cut(texture, c, SCALE), picture(chr(c.letter), 20, 28, SCALE)) < .03
+        true, got = mine(chr(d.letter), 20, 28, SCALE), cut(texture, d, SCALE)
+        assert rms(got, true) > .05 and rms(got, stretched(d, pixels)) < .09, (chr(d.letter), rms(got, true), rms(got, stretched(d, pixels)))
+    texture = draw(pixels, [f], typeface(shapes))
     for i in range(5):
-        odd.glyphs[i].letter = ord("0") + i  # digits of another shape, and not all ten
-    texture = draw(letters, [odd])
-    for i, c in enumerate("HLZVD"):
-        assert rms(cut(texture, odd.glyphs[i], SCALE), picture(c, 20, 28, SCALE)) < .1
+        d = glyphs[5 + i]
+        assert rms(cut(texture, d, SCALE), mine(chr(d.letter), 20, 28, SCALE)) < .03
 
 
 def test_blocks(env):

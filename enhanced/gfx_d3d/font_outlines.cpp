@@ -6,7 +6,9 @@
 //
 // 1. a typeface's own file (font_file.cpp, P0121), if one of the files at hand has this font's letters: which one is
 //    measured, each letter put where the game's is;
-//    The seven-segment digits of the HUD's digital fonts are in no such file; they are drawn here (SegmentOutline);
+//    A font's digits may be from another file than its letters: the HUD's digital fonts have Eurostile's letters and
+//    seven-segment digits. Where no file has them they stay the game's own, enlarged: their joints are finer than the
+//    texels, so no outline can be recovered from them;
 // 2. the outlines of a larger font of the same typeface;
 // 3. outlines recovered from its own texels. Each texel holds how much of it the letter covers; the outline is the 0.5
 //    level of a finer field, corrected until what it covers in each texel is what the texel says. A light smoothing
@@ -29,9 +31,8 @@ const int BORDER = 2;        // empty texels around a glyph
 const int STEPS = 12;
 const float SPECK_HEIGHT = 28.0f;  // a font this high has specks of a texel; they grow as its square
 const float SMOOTHING = 0.1f;
-const float SAME_FONT = 0.12f;  // how far (root mean square) a font's glyphs may be from the outlines, the middle one
+const float SAME_FONT = 0.14f;  // how far (root mean square) a font's glyphs may be from the outlines, the middle one
 const float SAME_GLYPH = 0.25f;  // and how far one glyph the font file has
-const float SAME_DIGITS = 0.24f;  // a font's digits from seven-segment ones, the middle one
 const int PLACE_STEPS = 3;
 
 inline float Abs(float v) { return v < 0.0f ? -v : v; }
@@ -437,7 +438,7 @@ struct Source  // a font and the outlines of its glyphs, null where it has none 
 	const Font_s *font;
 	Outline *outlines;
 	int like;       // the larger font (an index) it is drawn from, or -1
-	bool segments;  // its digits are seven-segment ones
+	bool ownDigits;  // its digits are of another typeface than its letters, and no file has them
 };
 
 struct Atlas
@@ -452,7 +453,8 @@ struct Atlas
 	int current;       // the font at work
 };
 
-bool IsLetter(unsigned c) { return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }
+bool IsDigit(unsigned c) { return c >= '0' && c <= '9'; }
+bool IsLetter(unsigned c) { return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }
 
 void AddInOrder(float *seen, int count, float value)
 {
@@ -484,70 +486,8 @@ bool FileOutline(const FontFile *file, unsigned letter, Outline *o)
 	return o->lines && LinesExtent(o);
 }
 
-// A seven-segment digit, y down in a 20 x 23 cell. Each side is a column of three: the two uprights, their ends cut
-// slantwise at the middle, and the arrowhead between the cuts, which every lit upright has. The bars lie between the
-// columns, and where a bar ends without an upright its corner is lit alone.
-bool SegmentOutline(unsigned letter, Outline *o)
-{
-	const float W = 20.0f, H = 23.0f, T = 4.0f, GAP = 0.75f, CUT = 0.35f, ROUND = 0.6f, MID = 0.5f * H, TIP = 2.0f;
-	//                         top, middle, bottom, left up, left down, right up, right down
-	static const unsigned char LIT[10] = {0x7D, 0x60, 0x37, 0x67, 0x6A, 0x4F, 0x5F, 0x61, 0x7F, 0x6F};
-	*o = {};
-	if (letter < '0' || letter > '9')
-		return false;
-	const unsigned lit = LIT[letter - '0'];
-	const bool bar[3] = {(lit & 1) != 0, (lit & 2) != 0, (lit & 4) != 0};
-	const bool up[2] = {(lit & 8) != 0, (lit & 0x20) != 0}, down[2] = {(lit & 0x10) != 0, (lit & 0x40) != 0};
-	float *const lines = (float *)malloc(sizeof(float) * 4 * 64);
-	if (!lines)
-		return false;
-	int count = 0;
-	const auto shape = [&](const float *xy, int points, bool mirrorX, bool mirrorY) {
-		for (int i = 0; i < points; ++i)
-		{
-			// a mirrored shape is walked backwards, so that all go the same way round
-			const bool back = mirrorX != mirrorY;
-			const int from = back ? points - 1 - i : i, to = back ? (2 * points - 2 - i) % points : (i + 1) % points;
-			float *const l = lines + 4 * count++;
-			for (int end = 0; end < 2; ++end)
-			{
-				const float x = xy[2 * (end ? to : from)], y = xy[2 * (end ? to : from) + 1];
-				l[2 * end] = mirrorX ? W - x : x;
-				l[2 * end + 1] = mirrorY ? H - y : y;
-			}
-		}
-	};
-	const float barY[3] = {0.0f, MID - 0.5f * T, H - T};
-	for (int i = 0; i < 3; ++i)
-		if (bar[i])
-		{
-			const float x0 = T + GAP, x1 = W - T - GAP, y = barY[i];
-			const float box[] = {x0, y, x1, y, x1, y + T, x0, y + T};
-			shape(box, 4, false, false);
-		}
-	const float upright[] = {ROUND, 0.0f, T, 0.0f, T, MID - TIP - CUT, 0.0f, MID - CUT, 0.0f, ROUND};
-	const float corner[] = {ROUND, 0.0f, T, 0.0f, T, T, ROUND, T, 0.0f, T - ROUND, 0.0f, ROUND};
-	const float head[] = {0.0f, MID, T, MID - TIP, T, MID + TIP};
-	for (int side = 0; side < 2; ++side)
-	{
-		if (up[side])
-			shape(upright, 5, side == 1, false);
-		else if (bar[0])
-			shape(corner, 6, side == 1, false);
-		if (down[side])
-			shape(upright, 5, side == 1, true);
-		else if (bar[2])
-			shape(corner, 6, side == 1, true);
-		if (up[side] || down[side])
-			shape(head, 3, side == 1, false);
-	}
-	o->lines = lines;
-	o->lineCount = count;
-	return LinesExtent(o);
-}
-
-// The middle difference of a font's letters and digits from a file's or another font's
-float FontDifference(const Atlas *a, const Font_s *font, const FontFile *file, const Source *other)
+// The middle difference of a font's letters, or of its digits, from a file's or another font's
+float FontDifference(const Atlas *a, const Font_s *font, bool digits, const FontFile *file, const Source *other)
 {
 	float seen[64];
 	int count = 0;
@@ -555,7 +495,7 @@ float FontDifference(const Atlas *a, const Font_s *font, const FontFile *file, c
 	{
 		const Glyph *const glyph = &font->glyphs[i];
 		const Rect r = GlyphRect(glyph, a->width, a->height);
-		if (!IsLetter(glyph->letter) || !r.w)
+		if (!(digits ? IsDigit(glyph->letter) : IsLetter(glyph->letter)) || !r.w)
 			continue;
 		Placement p;
 		Outline own = {};
@@ -566,57 +506,44 @@ float FontDifference(const Atlas *a, const Font_s *font, const FontFile *file, c
 	return count ? seen[count / 2] : 1.0f;
 }
 
-// Whether a font's digits are seven-segment ones, all in all
-bool HasSegments(const Atlas *a, const Font_s *font)
-{
-	float seen[10];
-	int count = 0;
-	for (int i = 0; i < font->glyphCount && count < 10; ++i)
-	{
-		const Rect r = GlyphRect(&font->glyphs[i], a->width, a->height);
-		Outline o;
-		Placement p;
-		if (font->glyphs[i].letter < '0' || font->glyphs[i].letter > '9' || !r.w)
-			continue;
-		AddInOrder(seen, count++, SegmentOutline(font->glyphs[i].letter, &o) ? Compare(a, r, &o, &p) : 1.0f);
-		free(o.lines);
-	}
-	return count == 10 && seen[5] < SAME_DIGITS;
-}
-
 struct FileSearch
 {
 	const Atlas *a;
-	float difference[MAX_FONT_FILES];
+	float difference[2][MAX_FONT_FILES];  // the letters', the digits'
 };
 
 void CompareFile(void *data, int index)
 {
 	FileSearch *const s = (FileSearch *)data;
-	s->difference[index] = FontDifference(s->a, s->a->sources[s->a->current].font, &s->a->files[index], nullptr);
+	for (int digits = 0; digits < 2; ++digits)
+		s->difference[digits][index] = FontDifference(s->a, s->a->sources[s->a->current].font, digits, &s->a->files[index], nullptr);
 }
 
-// The current font's outlines from the file that has its letters, for the glyphs that are the same there
+// The current font's outlines from the files that have its letters and its digits, for the glyphs that are the same there
 void ReadFiles(Atlas *a, FontParallelFor parallelFor)
 {
 	FileSearch search;
 	search.a = a;
 	parallelFor(CompareFile, &search, a->fileCount);
-	int best = -1;
-	for (int i = 0; i < a->fileCount; ++i)
-		if (search.difference[i] < (best < 0 ? SAME_FONT : search.difference[best]))
-			best = i;
-	if (best < 0)
-		return;
+	int best[2] = {-1, -1};
+	for (int digits = 0; digits < 2; ++digits)
+		for (int i = 0; i < a->fileCount; ++i)
+			if (search.difference[digits][i] < (best[digits] < 0 ? SAME_FONT : search.difference[digits][best[digits]]))
+				best[digits] = i;
 	Source *const s = &a->sources[a->current];
+	s->ownDigits = best[0] >= 0 && best[1] < 0;
 	for (int i = 0; i < s->font->glyphCount; ++i)
 	{
+		const unsigned letter = s->font->glyphs[i].letter;
+		const int file = best[IsDigit(letter)];
 		const Rect r = GlyphRect(&s->font->glyphs[i], a->width, a->height);
+		if (file < 0 || !r.w)
+			continue;
 		Outline o;
 		Placement p;
-		if (r.w && FileOutline(&a->files[best], s->font->glyphs[i].letter, &o) && Compare(a, r, &o, &p) <= SAME_GLYPH)
+		if (FileOutline(&a->files[file], letter, &o) && Compare(a, r, &o, &p) <= SAME_GLYPH)
 			s->outlines[i] = o;
-		else if (r.w)
+		else
 			free(o.lines);
 	}
 }
@@ -630,7 +557,7 @@ void TraceGlyph(void *data, int index)
 	const Rect r = GlyphRect(glyph, a->width, a->height);
 	if (!r.w || s->outlines[index].lines)
 		return;
-	if (s->segments && SegmentOutline(glyph->letter, &s->outlines[index]))
+	if (s->ownDigits && IsDigit(glyph->letter))
 		return;
 	if (s->like >= 0)
 	{
@@ -656,7 +583,7 @@ void DrawGlyph(void *data, int index)
 	Outline own = {};
 	const bool traced = o->cover && Usable(o);
 	if (!Usable(o))
-		o = s->like >= 0 ? OutlineOf(&a->sources[s->like], glyph->letter) : nullptr;
+		o = s->like >= 0 && !(s->ownDigits && IsDigit(glyph->letter)) ? OutlineOf(&a->sources[s->like], glyph->letter) : nullptr;
 	if (!traced && (!o || !Place(a->pixels, a->width, r, o, &p)))
 	{
 		if (!Enlarge(a->pixels, a->width, r, &own))
@@ -727,13 +654,12 @@ bool DrawFontAtlas(const unsigned char *pixels, int width, int height, const Fon
 		Source *const s = &sources[a.current];
 		s->outlines = next;
 		next += s->font->glyphCount > 0 ? s->font->glyphCount : 0;
-		s->segments = HasSegments(&a, s->font);
 		if (fileCount)
 			ReadFiles(&a, parallelFor);
 		float least = SAME_FONT;
 		for (int i = 0; i < a.current; ++i)
 		{
-			const float d = sources[i].like < 0 ? FontDifference(&a, s->font, nullptr, &sources[i]) : 1.0f;
+			const float d = sources[i].like < 0 ? FontDifference(&a, s->font, false, nullptr, &sources[i]) : 1.0f;
 			if (d < least)
 			{
 				least = d;
