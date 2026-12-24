@@ -13,6 +13,8 @@ void *malloc(__SIZE_TYPE__ size);
 void *calloc(__SIZE_TYPE__ count, __SIZE_TYPE__ size);
 void *realloc(void *ptr, __SIZE_TYPE__ size);
 void free(void *ptr);
+int atoi(const char *str);
+double atof(const char *str);
 
 #ifdef __cplusplus
 }

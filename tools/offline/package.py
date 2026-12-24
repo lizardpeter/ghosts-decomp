@@ -148,7 +148,52 @@ ENHANCED = {
     0x140435FF0: '?DSound_SampleFrame@@YAXPEAUdsound_sample_t@@@Z',
     0x140436A30: '?sub_140436A30@@YAHPEAUdsound_sample_t@@@Z',  # starts the microphone
     0x140436740: '?sub_140436740@@YAXXZ',                       # takes what it recorded
-    0x140550C40: '?Mixer_InitWaveInLineInfo@@YAXXZ',            # P0068: no Windows recording device is changed
+    # P0090: weapon delays exact at any step length
+    0x140284D50: '?PM_Weapon_WeaponTimeAdjust@@YAHPEAUpmove_t@@PEAUpml_t@@W4PlayerHandIndex@@@Z',
+    0x140273A90: '?Pmove@@YAXPEAUpmove_t@@@Z',
+    # P0091: a packet every 8 ms at any frame rate
+    0x14030E370: '?CL_SendCmd@@YAXW4LocalClientNum_t@@@Z',
+    # P0092: 20 snapshots a second to remote clients, up to 100 with sv_snapshotRate (with Com_InitDvars above)
+    0x1404D0F30: '?SV_SendMessageToClient@@YAXPEAUmsg_t@@PEAUclient_t@@@Z',
+    0x1404D1970: '?SV_UpdateArchiveSnapshot@@YAXXZ',
+    0x140462020: '?Com_ServerPacketEvent@@YAXXZ',
+    # P0093, P0094: the dynamic vertex buffer's end, stale shader constants, a missing material texture
+    0x14065D0B0: '?R_SetVertexData@@YAHPEAUGfxCmdBufState@@PEBXHH@Z',
+    0x14065C170: '?sub_14065C170@@YA_NUGfxCmdBufContext@@PEBUMaterialShaderArgument@@PEA_K@Z',
+    0x14065C920: '?R_SetPassShaderStableArguments@@YA_NUGfxCmdBufContext@@PEIBUMaterialShaderArgument@@I@Z',
+    # P0095: Windows' recording levels are left alone (the gain and the mute: 140436470, with P0065)
+    0x140550C40: '?Mixer_InitWaveInLineInfo@@YAXXZ',
+    # P0096 to P0098: skinning matrices with SSE. All three: the original callers of 140640610 count on registers it leaves
+    # alone, and compiled code doesn't promise that
+    0x140640610: '?R_MultiplySkelMat@@YAXPEBUDObjSkelMat@@0PEAU1@@Z',
+    0x1406408A0: '?R_SkinXModelCmd@@YAXPEAX@Z',
+    0x14063FB50: '?sub_14063FB50@@YA_NPEAUGfxSkinBuffer@@PEAXHPEBUDObjAnimMat@@PEBHGG@Z',
+    # P0070, P0071: the settings' ranges, defaults and what is saved
+    0x14053D490: '?Dvar_RegisterBool@@YAPEBUdvar_t@@PEBD_NI0@Z',
+    0x14053D570: '?Dvar_RegisterColor@@YAPEBUdvar_t@@PEBDMMMMI0@Z',
+    0x14053D770: '?Dvar_RegisterEnum@@YAPEBUdvar_t@@PEBDQEBQEBDHI0@Z',
+    0x14053D870: '?Dvar_RegisterFloat@@YAPEBUdvar_t@@PEBDMMMI0@Z',
+    0x14053D9A0: '?Dvar_RegisterInt@@YAPEBUdvar_t@@PEBDHHHI0@Z',
+    0x14053DDA0: '?Dvar_RegisterString@@YAPEBUdvar_t@@PEBD0I0@Z',
+    0x14053DE70: '?Dvar_RegisterVec2@@YAPEBUdvar_t@@PEBDMMMMI0@Z',
+    0x14053DF90: '?Dvar_RegisterVec3@@YAPEBUdvar_t@@PEBDMMMMMI0@Z',
+    0x14053E0C0: '?Dvar_RegisterVec3Color@@YAPEBUdvar_t@@PEBDMMMMI0@Z',
+    0x14053E1E0: '?Dvar_RegisterVec4@@YAPEBUdvar_t@@PEBDMMMMMMI0@Z',
+    # P0077: the GDK isn't started, so it isn't shut down either (the game crashed as it closed)
+    0x1401A1A30: '?sub_1401A1A30@@YAXXZ',
+    # P0076: a match doesn't change the player's field of view scale
+    0x14053EF60: '?Dvar_SetFromStringByNameFromSource@@YAPEBUdvar_t@@PEBD0W4DvarSetSource@@@Z',
+    0x1402E8D20: '?CG_GetViewFov@@YAMW4LocalClientNum_t@@@Z',
+    0x1402E9060: '?sub_1402E9060@@YAMXZ',
+    # P0072: frame caps for the menus and loading screens; P0073: the console (~), with P0070's descriptions
+    0x14031B6A0: '?SCR_UpdateScreen@@YAXXZ',
+    0x14030F710: '?CL_KeyEvent@@YAXW4LocalClientNum_t@@HHI@Z',
+    0x14030F4B0: '?CL_CharEvent@@YAXW4LocalClientNum_t@@H@Z',
+    0x140463CE0: '?Dvar_Command@@YAHXZ',
+    0x140313C80: '?CL_ForwardCommandToServer@@YAXW4LocalClientNum_t@@PEBD@Z',
+    # P0074: no build number over the menu; P0075: the enhanced settings in the options menus
+    0x14050B110: '?UI_RefreshViewport@@YAXW4LocalClientNum_t@@@Z',
+    0x140218A20: '?LUI_LoadLuaFile@@YA_NPEBDPEAUlua_State@@@Z',
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }

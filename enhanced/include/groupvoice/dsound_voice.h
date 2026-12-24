@@ -2,6 +2,8 @@
 #pragma once
 #include <stddef.h>
 
+#include "groupvoice/groupvoice.h"
+
 struct WaveFormat  // WAVEFORMATEX
 {
 	unsigned short tag;
@@ -122,24 +124,6 @@ struct dsound_sample_t
 static_assert(offsetof(dsound_sample_t, dwBufferSize) == 0x10 && offsetof(dsound_sample_t, stopPosition) == 0x24 &&
               offsetof(dsound_sample_t, frequency) == 0x34 && offsetof(dsound_sample_t, playing) == 0x44 &&
               offsetof(dsound_sample_t, playMode) == 0x4C && sizeof(dsound_sample_t) == 0x50, "dsound_sample_t");
-
-// The capture callback's block (audioSample_t of the same PDB, with a 64-bit pointer)
-struct audioSample_t
-{
-	unsigned char *buffer;
-	int lengthInBytes;
-	int lengthInSamples;
-	int bytesPerSample;
-	int frequency;
-	bool stereo;
-	int channels;
-	int sampleOffset;
-};
-static_assert(offsetof(audioSample_t, lengthInBytes) == 0x8 && offsetof(audioSample_t, bytesPerSample) == 0x10 &&
-              offsetof(audioSample_t, sampleOffset) == 0x20 && sizeof(audioSample_t) == 0x28, "audioSample_t");
-
-// record.cpp
-int Record_QueueAudioDataForEncoding(audioSample_t *sample);
 
 // voice_devices.cpp: one player's decoded samples into that player's playback buffer
 void VoicePlayback_Write(dsound_sample_t *sample, short *samples, int count);

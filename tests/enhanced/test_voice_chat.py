@@ -1,4 +1,4 @@
-"""P0065 (B0123 to B0128): voice chat is Opus at 48 kHz, with a decoder for each player and less delay.
+"""P0065 (B0123 to B0126, B0128): voice chat is Opus at 48 kHz, with a decoder for each player and less delay.
 
 The exe's own voice path runs around both codecs, frame by frame on one clock: Voice_Init, then CL_VoiceFrame every frame:
 a microphone (a DirectSound capture buffer the driver fills), Record_QueueAudioDataForEncoding, CL_WriteVoicePacket; what it
@@ -217,7 +217,6 @@ class Run:
             0x14053D490: register, 0x14053D870: register,  # Dvar_RegisterBool, Dvar_RegisterFloat
             0x14053C7E0: lambda mu: 25000,                 # Dvar_GetInt("rate")
             env.table["?Sys_Milliseconds@@YAHXZ"]: lambda mu: self.clock(),
-            env.dll.exports["?Sys_Milliseconds@@YAHXZ"]: lambda mu: self.clock(),
             0x14030EE10: lambda mu: talk,                  # IN_IsTalkKeyHeld
             0x140323150: lambda mu: 1, 0x140323090: lambda mu: SESSION, 0x1403230A0: lambda mu: SESSION,  # the lobby
             0x14054C090: lambda mu: SESSION, 0x14032A070: lambda mu: 0,
@@ -228,9 +227,15 @@ class Run:
             0x14031C040: route, 0x1405AA0B0: lambda mu: 1, 0x14046A2D0: lambda mu: 0, 0x140535CF0: lambda mu: 0,
             0x14046A460: send, 0x14031D3E0: lambda mu: 0}
 
+        exe_names = {va: name for name, va in env.table.items()}
+        for at, fn in list(fakes.items()):  # the enhanced build's own version of each, where it has one
+            if exe_names.get(at) in env.dll.exports:
+                fakes[env.dll.exports[exe_names[at]]] = fn
+
         def setup(w):
             for at, name in DVAR_POINTERS.items():
                 w.u64(at, self.dvars[name])
+            w.write(env.table["?cl_talkKeyHeld@@3_NA"], bytes([talk]))
             w.u32(0x1441CB828, FRAME_MS)  # the frame's length, for the level's hold
         body = b"".join(struct.pack("<ii1400s", when, len(m), m) for when, m in schedule)
         assert len(body) < MIC - SCHEDULE and 2 * 48 * ms * len(players) < RINGS - OUT
@@ -261,7 +266,7 @@ class Run:
                 mu.mem_write(at, old)
                 mu.ctl_remove_cache(at, at + 5)
         self.result = result
-        self.entered = {o[0] for o in observed}
+        self.entered = {o[0] for o in observed} & set(env.dll.exports.values())
         if isinstance(result, str):
             return
         want = {env.dll.exports[n] for at, n in PATCHED.items()} if enhanced else set()
@@ -484,7 +489,7 @@ def test_talking(env):
 
 
 def test_loud_samples_clip(env):
-    """B0127: winvoice_mic_scaler above 1. The original turns a loud sample into its opposite sign."""
+    """B0178: winvoice_mic_scaler above 1. The original turns a loud sample into its opposite sign."""
     t = np.arange(MS * 48) / RATE
     sent = (30000 * np.sin(2 * np.pi * 400 * t)).astype(np.int16)
     purity = []
@@ -499,7 +504,7 @@ def test_loud_samples_clip(env):
 
 
 def test_recording_devices_left_alone(env):
-    """B0140 (P0068): Windows' recording devices. The original sets each one's level and mute when voice starts."""
+    """B0179 (P0095): Windows' recording devices. The original sets each one's level and mute when voice starts."""
     for muted in (0, 1):
         ours, theirs = (Run(env, enhanced, ms=32, recorders=2, dvars={"winvoice_mic_mute": muted}).device_calls
                         for enhanced in (True, False))
@@ -507,7 +512,7 @@ def test_recording_devices_left_alone(env):
 
 
 def test_microphone_mute(env):
-    """P0068: winvoice_mic_mute mutes the game's own recording: nothing is sent, with the talk key or by level."""
+    """P0095: winvoice_mic_mute mutes the game's own recording: nothing is sent, with the talk key or by level."""
     for push in (0, 1):
         dvars = {"cl_pushToTalk": push, "winvoice_mic_threshold": 2000.0}
         heard, muted = (Run(env, True, mic=speech(MS), ms=320, dvars={**dvars, "winvoice_mic_mute": m}) for m in (0, 1))
@@ -572,7 +577,8 @@ def limits(env):
         target, symbol = package.CALLS[call]
         got = []
         env.call(symbol, [0x1408738C0, 20, 0, 0x7FFFFFFF, 0, 0], "int64", fakes={
-            target: lambda mu: got.append([arg(mu, i) & 0xFFFFFFFF for i in (1, 2, 3)]) or 7})
+            at: lambda mu: got.append([arg(mu, i) & 0xFFFFFFFF for i in (1, 2, 3)]) or 7
+            for at in (target, env.dll.exports["?Dvar_RegisterInt@@YAPEBUdvar_t@@PEBDHHHI0@Z"])})
         found += [got[0][0]]
         assert got[0][1:] == [0, 0x7FFFFFFF]
     return found

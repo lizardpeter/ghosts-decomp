@@ -1,4 +1,4 @@
-"""P0066 (B0130, B0131): RSA and elliptic curve keys run on libtomcrypt 1.18.2 and libtommath 1.3.0.
+"""P0066 (B0139, B0140): RSA and elliptic curve keys run on libtomcrypt 1.18.2 and libtommath 1.3.0.
 
 The exe's own callers run around both versions: DBX_AuthLoad_ValidateSignature_Try (140348C60), DemonWare's bdRSAKey
 (1407DE9D0, 1407DE5D0, 1407DE5C0) and bdECCKey (1407E02A0, 1407E0180, 1407E0150). For the enhanced run the exe's seven
@@ -411,7 +411,7 @@ def test_bad_signatures(env):
     twin = [(public(small[0]), shifted, digest, 3, SHA256, 8)]
     assert [r[2] for e in (False, True) for r in check(env, e, twin)] == [0, 0]
 
-    # B0131: v1.5 with bytes after the hash, with the padding cut short to make room, which 1.17 lets through (CVE-2016-6129)
+    # B0140: v1.5 with bytes after the hash, with the padding cut short to make room, which 1.17 lets through (CVE-2016-6129)
     digest = rnd.randbytes(32)
     long = [(der_key, pkcs15(key, digest, short=k), digest, 1, SHA256, 0) for k in (1, 20, 150)]
     assert [r[2] for r in check(env, False, long)] == [1, 1, 1]
@@ -527,7 +527,7 @@ def test_encryption_for_the_server(env):
 
 
 def test_a_key_the_server_sent_damaged(env):
-    """B0130: bdRSAKey takes a key it couldn't read for a good one, and its destructor frees it again."""
+    """B0139: bdRSAKey takes a key it couldn't read for a good one, and its destructor frees it again."""
     bad = public(rsa_key(1024)[0])[:-9]
     ok, _, _, _, run = rsa_class(env, False, bad, b"x", freed_twice=True)
     assert ok == 0 and len(run.bad) >= 8, run.bad  # the original frees what is free already

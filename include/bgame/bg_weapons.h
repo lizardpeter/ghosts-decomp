@@ -26,7 +26,47 @@ enum weaponstate_t
 	WEAPON_FIRING = 0x6,
 	WEAPON_RECHAMBERING = 0x7,
 	WEAPON_RELOADING = 0x8,
+	WEAPON_RELOADING_INTERUPT = 0x9,
+	WEAPON_RELOAD_START = 0xA,
+	WEAPON_RELOAD_START_INTERUPT = 0xB,
+	WEAPON_RELOAD_END = 0xC,
+	WEAPON_MELEE_WAIT_FOR_RESULT = 0xD,
+	WEAPON_MELEE_FIRE = 0xE,
+	WEAPON_MELEE_END = 0xF,
+	WEAPON_OFFHAND_INIT = 0x10,
+	WEAPON_OFFHAND_PREPARE = 0x11,
+	WEAPON_OFFHAND_HOLD = 0x12,
+	WEAPON_OFFHAND_HOLD_PRIMED = 0x13,
+	WEAPON_OFFHAND_FIRE = 0x14,
+	WEAPON_OFFHAND_DETONATE = 0x15,
+	WEAPON_OFFHAND_END = 0x16,
 };
+
+enum weapType_t
+{
+	WEAPTYPE_NONE = 0x0,
+	WEAPTYPE_BULLET = 0x1,
+	WEAPTYPE_GRENADE = 0x2,
+	WEAPTYPE_PROJECTILE = 0x3,
+	WEAPTYPE_RIOTSHIELD = 0x4,
+	WEAPTYPE_NUM = 0x5,
+};
+
+enum weapFireType_t
+{
+	WEAPON_FIRETYPE_FULLAUTO = 0x0,
+	WEAPON_FIRETYPE_SINGLESHOT = 0x1,
+	WEAPON_FIRETYPE_BURSTFIRE2 = 0x2,
+	WEAPON_FIRETYPE_BURSTFIRE_FIRST = 0x2,
+	WEAPON_FIRETYPE_BURSTFIRE3 = 0x3,
+	WEAPON_FIRETYPE_BURSTFIRE4 = 0x4,
+	WEAPON_FIRETYPE_BURSTFIRE_LAST = 0x4,
+	WEAPON_FIRETYPE_DOUBLEBARREL = 0x5,
+	WEAPON_FIRETYPECOUNT = 0x6,
+};
+
+#define WEAPANIM_TOGGLE 0x800  // PlayerActiveWeaponState::weapAnim: flipped to restart an animation (name unknown)
+#define PWHF_TRIGGER_PULLED 0x1  // weapHandFlags: a trigger pull waits to be fired (UpdatePendingTriggerPull; name unknown)
 
 struct PlayerActiveWeaponState
 {
@@ -62,12 +102,21 @@ struct WeaponDef
 	XModel **gunXModel;           // 0x8: the viewmodel per variation (Weapon bits 8..13)
 	unsigned char unknown10[0x38 - 0x10];
 	const void **unknownModels38; // 0x38: the variation falls back to 0 when its gunXModel is missing and this is set
-	unsigned char unknown40[0x138 - 0x40];
+	unsigned char unknown40[0x94 - 0x40];
+	weapType_t weapType;       // 0x94
+	unsigned char unknown98[0xA4 - 0x98];
+	weapFireType_t fireType;   // 0xA4
+	float burstFireCooldown;   // 0xA8: milliseconds
+	unsigned char unknownAC[0x138 - 0xAC];
 	const void *turretZoomSound;  // 0x138: played while a turret scope zooms (PS4 PDB: fireStopSoundPlayer; the Store
 	                              // build's name unknown)
 	unsigned char unknown140[0x358 - 0x140];
 	const XModel *viewModelExtra[2];  // 0x358, 0x360: two more models kept loaded with the viewmodel (names unknown)
-	unsigned char unknown368[0x5E8 - 0x368];
+	unsigned char unknown368[0x3B0 - 0x368];
+	int iAmmoIndex;          // 0x3B0: a shared ammunition's index, 0 for a weapon with its own
+	unsigned char unknown3B4[0x3C0 - 0x3B4];
+	int iClipIndex;          // 0x3C0: the same for the clip
+	unsigned char unknown3C4[0x5E8 - 0x3C4];
 	int overlayInterface;    // 0x5E8: WeapOverlayInteface_t, 2 a turret scope (PS4 PDB)
 	unsigned char unknown5EC[0x640 - 0x5EC];
 	float fGunMaxPitch;  // 0x640: degrees the viewmodel's recoil may reach
@@ -78,9 +127,17 @@ struct WeaponDef
 	float turretScopeZoomRate;     // degrees of FOV per second while the forward/back keys zoom the scope
 	float turretScopeZoomMin;
 	float turretScopeZoomMax;
-	unsigned char unknown964[0xA56 - 0x964];
+	unsigned char unknown964[0xA4F - 0x964];
+	bool inheritsPerks;  // 0xA4F
+	unsigned char unknownA50[0xA56 - 0xA50];
 	bool meleeOnly;  // 0xA56, as in the PS4 PDB
-	unsigned char unknownA57[0xA88 - 0xA57];
+	unsigned char unknownA57[0xA5C - 0xA57];
+	bool clipOnly;  // 0xA5C
+	unsigned char unknownA5D[0xA75 - 0xA5D];
+	bool hasDetonator;  // 0xA75
+	unsigned char unknownA76[0xA79 - 0xA76];
+	bool holdButtonToThrow;  // 0xA79
+	unsigned char unknownA7A[0xA88 - 0xA7A];
 	bool oldWeapon;  // 0xA88
 };
 
@@ -95,14 +152,36 @@ struct AttViewKick
 	float adsViewKickCenterSpeed;
 };
 
+struct AttAmmoGeneral
+{
+	unsigned char unknown0[0xC];
+	weapFireType_t fireType;
+};
+
+struct AttGeneral
+{
+	bool boltAction;
+	bool inheritsPerks;
+};
+
 struct WeaponAttachment
 {
-	unsigned char unknown0[0x28];
+	unsigned char unknown0[0x14];
+	weapType_t weaponType;  // 0x14: 0 keeps the weapon's
+	int weapClass;          // 0x18: weapClass_t; an underbarrel with ammo of its own has one other than 0 (a rifle)
+	unsigned char unknown1C[0x28 - 0x1C];
 	XModel **viewModels;  // 0x28: the attachment's viewmodel per variation (name unknown)
-	unsigned char unknown30[0xB8 - 0x30];
+	unsigned char unknown30[0x38 - 0x30];
+	const AttAmmoGeneral *ammogeneral;
+	unsigned char unknown40[0x58 - 0x40];
+	const AttGeneral *general;
+	unsigned char unknown60[0xB8 - 0x60];
 	const AttViewKick *viewKick;
 	unsigned char unknownC0[0x10C - 0xC0];
 	float viewCenterScale;  // 0: no change
+	int loadIndex;
+	bool hideIronSightsWithThisAttachment;
+	bool shareAmmoWithAlt;  // 0x115
 };
 
 struct WeaponCompleteDef
@@ -235,15 +314,20 @@ struct playerState_s
 	float mantleState_startPosition[3];  // mantleState.startPosition
 	unsigned char unknown284[0x2A8 - 0x284];
 	float leanf;
-	unsigned char unknown2AC[0x2E4 - 0x2AC];
+	PlayerActiveWeaponState weapState[NUM_WEAPON_HANDS];
 	Weapon weaponsEquipped[15];
 	PlayerEquippedWeaponState weapEquippedData[15];
-	unsigned char unknown410[0x41C - 0x410];
+	Weapon weapCommon_offHandWeapon;
+	unsigned char unknown414[0x41C - 0x414];
 	Weapon weapCommon_weapon;
 	int weapCommon_weapFlags;         // PWF_ALT_MODE
 	float weapCommon_fWeaponPosFrac;  // 0 hip .. 1 fully aimed down the sight (Pmove's ADS transition)
 	float weapCommon_aimSpreadScale;  // weapCommon.aimSpreadScale
-	unsigned char unknown42C[0x634 - 0x42C];
+	unsigned char unknown42C[0x43C - 0x42C];
+	PlayerHandIndex weapCommon_lastWeaponHand;  // LEFT while two weapons are held
+	GlobalAmmo weapCommon_ammoNotInClip[MAX_AMMO_SLOTS];
+	ClipAmmo weapCommon_ammoInClip[MAX_AMMO_SLOTS];
+	unsigned char unknown620[0x634 - 0x620];
 	float hipViewValue;               // cg.hipViewValue, copied by CG_AddViewWeapon at the hip (name unknown)
 	unsigned char unknown638[0xE08 - 0x638];
 	int meleeChargeEnt;
@@ -266,6 +350,18 @@ static_assert(__builtin_offsetof(playerState_s, locationSelectionInfo) == 0x23C,
 static_assert(__builtin_offsetof(playerState_s, weaponsEquipped) == 0x2E4, "playerState_s layout");
 static_assert(__builtin_offsetof(playerState_s, weapEquippedData) == 0x320, "playerState_s layout");
 static_assert(__builtin_offsetof(playerState_s, meleeChargeEnt) == 0xE08, "playerState_s layout");
+static_assert(__builtin_offsetof(playerState_s, weapState) == 0x2AC, "playerState_s layout");
+static_assert(__builtin_offsetof(playerState_s, weapCommon_lastWeaponHand) == 0x43C, "playerState_s layout");
+static_assert(__builtin_offsetof(playerState_s, weapCommon_ammoNotInClip) == 0x440, "playerState_s layout");
+static_assert(__builtin_offsetof(playerState_s, weapCommon_ammoInClip) == 0x530, "playerState_s layout");
+static_assert(__builtin_offsetof(WeaponDef, weapType) == 0x94, "WeaponDef layout");
+static_assert(__builtin_offsetof(WeaponDef, fireType) == 0xA4, "WeaponDef layout");
+static_assert(__builtin_offsetof(WeaponDef, inheritsPerks) == 0xA4F, "WeaponDef layout");
+static_assert(__builtin_offsetof(WeaponDef, hasDetonator) == 0xA75, "WeaponDef layout");
+static_assert(__builtin_offsetof(WeaponDef, iClipIndex) == 0x3C0, "WeaponDef layout");
+static_assert(__builtin_offsetof(WeaponDef, clipOnly) == 0xA5C, "WeaponDef layout");
+static_assert(__builtin_offsetof(WeaponAttachment, shareAmmoWithAlt) == 0x115, "WeaponAttachment layout");
+static_assert(__builtin_offsetof(WeaponAttachment, general) == 0x58, "WeaponAttachment layout");
 static_assert(sizeof(playerState_s) == 0x3328, "playerState_s size (Store build)");
 static_assert(__builtin_offsetof(playerState_s, gravity) == 0x5C, "playerState_s layout");
 static_assert(__builtin_offsetof(playerState_s, jumpOriginZ) == 0x84, "playerState_s layout");
@@ -298,6 +394,19 @@ struct weaponState_t
 	int shellShockDuration;
 	int shellShockFadeTime;
 };
+
+// The weapon whose definition holds the alternate mode's values (an inline of bg_weapons_util.h in both builds).
+static inline unsigned int BG_DefWeaponIndex(Weapon weapon, bool isAlternate)
+{
+	const unsigned int index = weapon.data & 0xFF;
+	if (isAlternate
+		&& (!index || bg_weaponCompleteDefs[index]->altWeapon || !bg_weaponDefs[index] || bg_weaponDefs[index]->oldWeapon)
+		&& (unsigned char)bg_weaponCompleteDefs[index]->altWeapon)
+	{
+		return (unsigned char)bg_weaponCompleteDefs[index]->altWeapon;
+	}
+	return index;
+}
 
 const WeaponDef *BG_WeaponDef(const Weapon weapon, bool isAlternate);              // bgame/bg_weapons_util.h:384
 unsigned long long BG_ClipForWeapon(const Weapon weapon, bool isAlternate);       // bgame/bg_weapons_ammo.cpp:45

@@ -6,6 +6,8 @@ enum CriticalSection
 {
 	CRITSECT_CONSOLE = 0x0,
 	CRITSECT_KEY_BINDINGS = 0xC,
+	CRITSECT_CBUF = 0x22,
+	CRITSECT_LUI = 0x2C,      // the menus' Lua (LUI/LUI.cpp)
 	// the remaining values are in the PDB (analysis/iw6_ds_ps4/pdb/types.h)
 };
 
@@ -30,7 +32,8 @@ enum errorParm_t
 void Com_Error(errorParm_t code, const char *fmt, ...);
 int Com_HashKey(const char *string, int maxlen);  // universal/com_shared.cpp
 
-// qcommon/msg.cpp
+// qcommon/msg.cpp. The Store build's msg_t has no targetLocalNetID (the PS4 server's 0x30), as its netadr_s has no
+// localNetID: useZlib is at 0x30 (SV_SendMessageToClient 1404D0F30).
 struct msg_t
 {
 	int overflowed;
@@ -43,9 +46,9 @@ struct msg_t
 	int readcount;
 	int bit;
 	int lastEntityRef;
-	int targetLocalNetID;  // netsrc_t
 	int useZlib;
 };
+static_assert(sizeof(msg_t) == 0x38 && __builtin_offsetof(msg_t, useZlib) == 0x30, "msg_t layout (Store build)");
 
 // qcommon/qcommon.h: network addresses
 enum netadrtype_t
@@ -98,6 +101,7 @@ enum netsrc_t
 int NET_GetLoopPacket(netsrc_t sock, netadr_s *net_from, msg_t *net_message);
 bool NET_GetDeferredClientPacket(netadr_s *net_from, msg_t *net_message);
 int NET_GetClientPacket(netadr_s *net_from, msg_t *net_message);
+int NET_GetServerPacket(netadr_s *net_from, msg_t *net_message);
 
 // universal/com_memory.cpp: a large buffer borrowed from the stack-like LargeLocal region for one scope
 class LargeLocal
@@ -116,5 +120,6 @@ int SEH_GetCurrentLanguage();
 #define LANGUAGE_FRENCH 1
 
 int I_stricmp(const char *s0, const char *s1);
+int I_strnicmp(const char *s0, const char *s1, int n);
 void I_strncpyz(char *dest, const char *src, int destsize);
 char *I_strupr(char *s);

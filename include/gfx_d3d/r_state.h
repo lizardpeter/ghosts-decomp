@@ -202,17 +202,21 @@ struct GfxCmdBufSourceState
 	float cameraOrigin[3];                        // 0x27A0 viewParms.camera.origin
 	unsigned char unknown27AC[0x2900 - 0x27AC];   // the rest of viewParms.camera, eyeOffset, shadowLookupMatrix
 	unsigned short constVersions[291];            // 0x2900
-	unsigned char unknown2B46[0x2C10 - 0x2B46];   // matrixVersions, ...
+	unsigned char unknown2B46[0x2BD6 - 0x2B46];
+	unsigned short matrixVersions[29];            // 0x2BD6: per matrix (four forms each) of the code constants from 291 on
 	const GfxPlacement *objectPlacement[3];       // 0x2C10 (0x28F0 in the xb3 server)
 	unsigned char unknown2C28[8];
 	unsigned int renderFlags;                     // 0x2C30 (0x2910 in the xb3 server)
-	unsigned char unknown2C34[4];
+	unsigned char maxSamplerFilter;               // 0x2C34
+	unsigned char unknown2C35[3];
 	GfxScaledPlacement skinnedPlacement;          // 0x2C38
 	const GfxPlacement *objectPlacementPrevFrame;  // 0x2C58
 	GfxScaledPlacement skinnedPlacementPrevFrame;  // 0x2C60
 	int cameraView;                               // 0x2C80 (the xb3 PDB's order: just before viewMode)
 	int viewMode;                                 // 0x2C84 (GfxViewMode)
-	unsigned char unknown2C88[0x2CC0 - 0x2C88];   // sceneDef
+	int sceneTime;                                // 0x2C88 sceneDef.time
+	float sceneFloatTime;                         // 0x2C8C sceneDef.floatTime
+	unsigned char unknown2C90[0x2CC0 - 0x2C90];   // the rest of sceneDef
 	GfxViewport sceneViewport;                    // 0x2CC0
 	GfxDepthStencilMode depthStencilMode;         // 0x2CD0
 	bool multiSampled;                            // 0x2CD4 (Store): R_InitCmdBufSourceState's flags bit 1
@@ -231,6 +235,8 @@ static_assert(sizeof(GfxCmdBufSourceState) == 0x2D10, "GfxCmdBufSourceState (Sto
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.data) == 0x2698, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, cameraOrigin) == 0x27A0, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, objectPlacement) == 0x2C10, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, matrixVersions) == 0x2BD6, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, sceneFloatTime) == 0x2C8C, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, renderFlags) == 0x2C30, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, skinnedPlacementPrevFrame) == 0x2C60, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, cameraView) == 0x2C80, "GfxCmdBufSourceState");
@@ -239,6 +245,7 @@ static_assert(__builtin_offsetof(GfxCmdBufSourceState, renderTargetHeight) == 0x
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.renderTargetSuites) == 0x267C, "GfxCmdBufSourceState");
 
 #define GFX_SOURCE_VIEWPORT_IS_DIRTY 0x01
+#define GFX_SOURCE_USE_TEXTURE_OVERRIDES 0x04
 #define GFX_SOURCE_NO_PREPASS 0x10
 
 struct GfxCmdBufContext

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run the differential tests and check records/functions.tsv against the results.
 
-    python3 tests/differential/run.py [--build <id>] [--check-records] [-k substring]
+    python3 tests/differential/run.py [--build <id>] [--check-records] [-k substring] [--cases test_x]
+
+--cases reads the hand-written cases of one file only and runs just those functions (all files together take gigabytes).
 
 Without --build, tests run against the reference build (MAP + PDB) with build/recon.dll; with --build, against
 that build (the Store build) with build/<id>/recon.dll, addresses from tools/symbols.py. A hand-written case
@@ -104,6 +106,7 @@ def read_tsv(path):
 
 def main():
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
+    cases = sys.argv[sys.argv.index("--cases") + 1] if "--cases" in sys.argv else "test_*"
     mapsyms = {name: va for name, (va, kind) in symbols.table(BUILD).items()}
     linked = read_tsv(OUT / "recon.symbols.tsv")
     exported = [r["symbol"] for r in linked]
@@ -116,7 +119,7 @@ def main():
     recon_to_orig = {va: mapsyms[name] for name, va in recon.exports.items() if name in mapsyms}
 
     explicit = {}
-    for test in sorted(Path(__file__).parent.glob("test_*.py")):
+    for test in sorted(Path(__file__).parent.glob(cases + ".py")):
         spec = importlib.util.spec_from_file_location(test.stem, test)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
@@ -127,7 +130,7 @@ def main():
     results, failed = [], 0
     skipped_fakes = set()
     for sym in sorted(exported, key=lambda s: mapsyms.get(s, 0)):
-        if only and only not in sym:
+        if only and only not in sym or cases != "test_*" and sym not in explicit:
             continue
         va = mapsyms[sym]
         case = explicit.get(sym)
@@ -194,7 +197,7 @@ def main():
     if "--check-records" in sys.argv:
         passed = {(r[0], r[1]) for r in results if r[4] == "pass"}
         records = {(r["build"], r["va"]): r for r in read_tsv(ROOT / "records" / "functions.tsv")
-                   if r["build"] == BUILD}
+                   if r["build"] == BUILD and not r["src"].startswith("enhanced/")}  # tests/enhanced checks those
         for key, r in records.items():
             if r["status"] in MATCHED and key not in passed:
                 print(f"FAIL records claim {r['status']} for {key[0]}:{key[1]} without a passing test")
@@ -212,7 +215,7 @@ def main():
         # A build without a MAP exports every function it has a name for, claimed or not. Only functions that
         # records/ claims for this build must pass; for the rest a failure is information (the function may
         # differ in this build, or need inputs and identifications nobody has written yet).
-        claimed = {r["va"] for r in read_tsv(ROOT / "records" / "functions.tsv") if r["build"] == BUILD}
+        claimed = {r["va"] for r in read_tsv(ROOT / "records" / "functions.tsv") if r["build"] == BUILD and not r["src"].startswith("enhanced/")}
         for r in results:
             if r[4] != "pass" and r[1] not in claimed:
                 unclaimed += 1

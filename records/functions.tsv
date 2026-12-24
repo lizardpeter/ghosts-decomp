@@ -1319,3 +1319,189 @@ iw6mp64_MSStore_ship	140310760	matches	src/client/cl_keys.cpp	differential test 
 iw6_ds_ps4	140199C50	compiles	src/qcommon/common.cpp	the dedicated server's differs (the ping server, frame time average); src follows the Store build and matches there
 iw6_ds_ps4	140199D10	compiles	src/qcommon/common.cpp	the dedicated server's differs (no com_maxfps, client or renderer); src follows the Store build and matches there
 iw6_ds_ps4	140244D60	matches	src/win32/win_main.cpp	differential test (emulated, original vs recon)
+iw6mp64_MSStore_ship	14027B4B0	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14027B510	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14027B810	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14027BAB0	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14027CC90	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140280FE0	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140284D50	matches	src/bgame/bg_weapons.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1402852F0	matches	src/bgame/bg_weapons_ammo.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1402853F0	matches	src/bgame/bg_weapons_ammo.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1402860E0	matches	src/bgame/bg_weapons_ammo.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140286370	matches	src/bgame/bg_weapons_ammo.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1402890B0	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14028BCF0	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14028EEA0	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14028EF90	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14028F400	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14028FC20	matches	src/bgame/bg_weapons_util.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1404D0F30	matches	src/server_mp/sv_snapshot_mp.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1404D1970	matches	src/server_mp/sv_snapshot_mp.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140462020	matches	src/qcommon/common.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140435BE0	matches	src/groupvoice/encode.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140435BF0	matches	src/groupvoice/encode.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140435D20	matches	src/groupvoice/encode.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140435DB0	matches	src/groupvoice/encode.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140436470	matches	src/groupvoice/record.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14031DFC0	matches	src/client_mp/cl_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14031E6C0	matches	src/client_mp/cl_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14031E760	matches	src/client_mp/cl_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140550C40	matches	src/win32/win_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140550FC0	matches	src/win32/win_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140551100	matches	src/win32/win_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140551240	matches	src/win32/win_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140551DE0	matches	src/win32/win_voice.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140640610	matches	src/gfx_d3d/r_model_skin.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1406408A0	matches	src/gfx_d3d/r_model_skin.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14065C170	matches	src/gfx_d3d/r_shade.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	1406629E0	matches	src/gfx_d3d/r_shade.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14065C6C0	matches	src/gfx_d3d/r_shade.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14065C460	matches	src/gfx_d3d/r_shade.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14065CE30	matches	src/gfx_d3d/r_shade.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14065C920	matches	src/gfx_d3d/r_shade.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14063FB50	matches	src/gfx_d3d/r_model_skin.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	14052EDA0	matches	src/universal/com_math.cpp	differential test against the Store build (emulated)
+iw6mp64_MSStore_ship	140444360	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404443E0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404444C0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404446C0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404446D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404447D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444810	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404448D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444940	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404449B0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444BF0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444C30	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444CA0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140444E50	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404451F0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445280	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445560	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445670	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445690	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445770	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404459D0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445B10	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445B60	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445BA0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140445BE0	matches	src/qcommon/cmd.cpp	tests/differential/test_cmd.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053BDE0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053BF30	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053BFE0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C090	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C370	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C400	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C420	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C430	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C450	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C470	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C4F0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C510	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C560	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C650	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C700	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C740	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C7E0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C820	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C940	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053CC00	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053CC40	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053CD50	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D130	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D480	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D490	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D570	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D770	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D870	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053D9A0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053DA90	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053DDA0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053DE70	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053DF90	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E0C0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E1E0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E320	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E650	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E7E0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E830	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053E8D0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053EAD0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053EC20	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053ED90	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053EED0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053EF50	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053EF60	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053EFD0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F060	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F070	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F0D0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F230	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F2A0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F460	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F4F0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F550	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053F5F0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053FBC0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053FCF0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053FDF0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053FF80	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140540080	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1405401C0	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140540390	matches	src/universal/dvar.cpp	tests/differential/test_dvar.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14031B6A0	matches	src/client_mp/cl_scrn_mp.cpp	tests/differential/test_cl_scrn.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629CA0	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629DC0	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629F50	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629C90	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629B80	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629C20	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629B40	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629C70	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629C50	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140629740	matches	src/gfx_d3d/r_font.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404F1540	matches	src/stringed/stringed_hooks.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404F1DD0	matches	src/stringed/stringed_hooks.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404F1E70	matches	src/stringed/stringed_hooks.cpp	tests/differential/test_r_font.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14030FB30	matches	src/client/cl_keys.cpp	tests/differential/test_cl_fields.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14030FD40	matches	src/client/cl_keys.cpp	tests/differential/test_cl_fields.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14030FF90	matches	src/client/cl_keys.cpp	tests/differential/test_cl_fields.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1403101A0	matches	src/client/cl_keys.cpp	tests/differential/test_cl_fields.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140310420	matches	src/client/cl_keys.cpp	tests/differential/test_cl_fields.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140311190	matches	src/client/cl_keys.cpp	tests/differential/test_cl_fields.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140463DB0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140463CE0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404645B0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404648D0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404648E0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140464520	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140464330	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404644A0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404642E0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1404648F0	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140464930	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140463C30	matches	src/qcommon/dvar_cmds.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14053C660	matches	src/universal/dvar.cpp	tests/differential/test_dvar_cmds.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14066A490	matches	src/gfx_d3d/r_utils.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14064B940	matches	src/gfx_d3d/r_rendercmds.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14064BDD0	matches	src/gfx_d3d/r_rendercmds.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14064BF50	matches	src/gfx_d3d/r_rendercmds.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14064AF00	matches	src/gfx_d3d/r_rendercmds.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14063B440	matches	src/gfx_d3d/r_material.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14063B480	matches	src/gfx_d3d/r_material.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140344000	matches	src/client/screen_placement.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140344130	matches	src/client/screen_placement.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140344570	matches	src/client/screen_placement.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140344690	matches	src/client/screen_placement.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140344A10	matches	src/client/screen_placement.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140313870	matches	src/client_mp/cl_main_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140313930	matches	src/client_mp/cl_main_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140313BA0	matches	src/client_mp/cl_main_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140313C80	matches	src/client_mp/cl_main_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140305770	matches	src/client_mp/cl_cgame_mp.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	1403094E0	matches	src/client/cl_console.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14064C1E0	matches	src/gfx_d3d/r_rendercmds.cpp	tests/differential/test_draw2d.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	14050B110	matches	src/ui_mp/ui_main_mp.cpp	tests/differential/test_ui_main.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140218A20	matches	src/LUI/LUI.cpp	tests/differential/test_lui.py against the Store build; mutation-checked
+iw6mp64_MSStore_ship	140310950	matches	src/client/cl_keys.cpp	differential test against the Store build (emulated)

@@ -1,4 +1,4 @@
-// RSA, enhanced (P0066, B0130, B0131): libtomcrypt 1.18.2 and libtommath 1.3.0 instead of the exe's 1.17 and 0.41.
+// RSA, enhanced (P0066, B0139, B0140): libtomcrypt 1.18.2 and libtommath 1.3.0 instead of the exe's 1.17 and 0.41.
 //
 // Two places use it. DBX_AuthLoad_ValidateSignature_Try (140348C60) checks a signed fastfile: it reads the game's public
 // key from its DER form, checks the 0x100-byte PSS signature of the header's SHA-256 and frees the key. DemonWare's

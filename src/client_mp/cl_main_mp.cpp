@@ -9,6 +9,9 @@
 // didn't do and clears both flags.
 
 #include "client/client.h"
+#include "client/screen_placement.h"
+#include "gfx_d3d/r_draw2d.h"
+#include "qcommon/cmd.h"
 
 void R_SyncGpu(int (*WorkCallback)(unsigned long long));  // gfx_d3d/r_init.cpp
 void IN_Frame();                                         // win32/win_input.cpp
@@ -78,4 +81,43 @@ void sub_140316290(int msec, float frametime)
 		frame_msec = 200;
 	old_com_frameTime = com_frameTime;
 	sub_14018F6C0();
+}
+
+void CL_AddReliableCommand(LocalClientNum_t localClientNum, const char *cmd);
+
+// Store 140313870 (names and prototypes from here on: the 360 client's, x360_mp_0909, client_mp/cl_main_mp.cpp). Text at a
+// place of the virtual screen.
+void CL_DrawText(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
+                 int horzAlign, int vertAlign, float xScale, float yScale, const float *const color, int style)
+{
+	ScrPlace_ApplyRect(scrPlace, &x, &y, &xScale, &yScale, horzAlign, vertAlign);
+	R_AddCmdDrawText(text, maxChars, font, x, y, xScale, yScale, 0.0f, color, style);
+}
+
+// Store 140313930. In the window's pixels.
+void CL_DrawTextPhysical(const char *text, int maxChars, Font_s *font, float x, float y, float xScale, float yScale,
+                         const float *const color, int style)
+{
+	R_AddCmdDrawText(text, maxChars, font, x, y, xScale, yScale, 0.0f, color, style);
+}
+
+// Store 140313BA0
+void CL_DrawTextWithCursor(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
+                           int horzAlign, int vertAlign, float xScale, float yScale, const float *const color, int style,
+                           int cursorPos, char cursor)
+{
+	ScrPlace_ApplyRect(scrPlace, &x, &y, &xScale, &yScale, horzAlign, vertAlign);
+	R_AddCmdDrawTextWithCursor(text, maxChars, font, x, y, xScale, yScale, 0.0f, color, style, cursorPos, cursor);
+}
+
+// Store 140313C80, client_mp/cl_main_mp.cpp:2130 on the 360. A command nobody here knows is the server's, once connected; the
+// 360's "Unknown command" is compiled out.
+void CL_ForwardCommandToServer(LocalClientNum_t localClientNum, const char *string)
+{
+	const char *cmd = Cmd_Argv(0);
+	if (*cmd == '-')
+		return;
+	if (clientUIActives[0].connectionState < CA_CONNECTED || *cmd == '+')
+		return;
+	CL_AddReliableCommand(localClientNum, Cmd_Argc() < 2 ? cmd : string);
 }

@@ -11,17 +11,9 @@
 #include "gfx_d3d/r_xsurface.h"
 #include "physics/physpreset.h"
 #include "universal/com_math.h"
+#include "xanim/bone_matrices.h"
 
 struct Material;
-
-// A bone's base pose (model space): rotation quaternion and translation; transWeight is 2 / |quat|^2.
-struct DObjAnimMat
-{
-	float quat[4];
-	float trans[3];
-	float transWeight;
-};
-static_assert(sizeof(DObjAnimMat) == 0x20, "DObjAnimMat");
 
 struct ReactiveMotionModelPart
 {
