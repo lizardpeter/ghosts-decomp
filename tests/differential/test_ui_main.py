@@ -8,7 +8,7 @@ from syms import va
 
 STORE = "iw6mp64_MSStore_ship"
 LC = "W4LocalClientNum_t@@"
-CTX = va("unk_149A9A380")
+CTX = va("unk_149A9A380", STORE)
 state = {}
 _ret = lambda key: lambda mu: state[key]
 FAKES = {
