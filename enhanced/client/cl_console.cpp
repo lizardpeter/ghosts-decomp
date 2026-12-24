@@ -26,6 +26,7 @@
 #include "qcommon/cmd.h"
 #include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
+#include "qcommon/threads.h"
 
 #include <ctype.h>
 #include <string.h>
@@ -909,6 +910,8 @@ static void Con_Register()
 // The end of each frame's 2D (enhanced/client_mp/cl_scrn_mp.cpp)
 void Con_DrawConsole()
 {
+	if (!Sys_IsMainThread())
+		return;  // (as the 360 client's) the render thread draws the loading screen while the main thread is busy
 	if (!con_matchPrefixOnly)
 		Con_Register();
 	if (!Key_IsCatcherActive(LOCAL_CLIENT_0, KEYCATCH_CONSOLE) || !cls.consoleFont)

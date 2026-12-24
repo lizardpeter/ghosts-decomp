@@ -23,6 +23,7 @@ class Game:
     def __init__(self, env, width=1920, height=1080, state=0):
         self.env, self.memory, self.strings, self.free = env, {}, {}, 0x580000
         self.drawn, self.typed, self.errors, self.server, self.lui, self.now = [], [], [], [], [], 0
+        self.main_thread = 1
         cls = va("cls")
         self.poke(cls + 0x108, struct.pack("<i", 1))          # rendererStarted
         self.poke(cls + 0x114, struct.pack("<i", 1))          # uiStarted
@@ -107,7 +108,7 @@ class Game:
             f"?sub_140222ED0@@YAX{LC}HHHH@Z": lambda mu: self.lui.append(mu.reg_read(td.UC_X86_REG_R8) & 0xFFFFFFFF),
             f"?UI_KeyEvent@@YAX{LC}HH@Z": lambda mu: None,
             f"?CL_ExecBinding@@YAX{LC}HHH@Z": lambda mu: self.lui.append("binding"),
-            "getBuildNumber": self._build,
+            "getBuildNumber": self._build, "?Sys_IsMainThread@@YA_NXZ": lambda mu: self.main_thread,
             "?Sys_Microseconds@@YA_JXZ": lambda mu: self.now, "?Sys_Milliseconds@@YAHXZ": lambda mu: self.now // 1000,
             "?Com_ErrorEntered@@YA_NXZ": lambda mu: 0,
             "?SCR_UpdateFrame@@YAXXZ": lambda mu: self.drawn.append(("frame", self.now)),
@@ -223,6 +224,14 @@ def test_tilde_opens_and_closes(env):
     assert _is_open(g) and g.var("con_outputVisible", "<b") == 1
     g.press(ESC)
     assert not _is_open(g)
+
+
+def test_not_drawn_by_the_render_thread(env):
+    g = _game(env)
+    g.press("`")
+    assert g.shown()
+    g.main_thread = 0
+    assert not g.frame()
 
 
 def test_restricted(env):
