@@ -123,6 +123,9 @@ def foreign_names(build: str, wanted) -> dict:
     if not wanted or not refs:
         return {}
     want_keys = {w: _signature_keys(d) for w, d in demangle(wanted).items()}
+    # what records/ names stays that, whatever a match says (sub_ names say the name is unknown)
+    named = {r["va"]: r["name"] for r in read_tsv(ROOT / "records" / "names.tsv")
+             if r["build"] == build and not r["name"].startswith("sub_")}
     out = {}
     for ref in refs:
         names_at = {}
@@ -139,7 +142,7 @@ def foreign_names(build: str, wanted) -> dict:
                     count[i][k] = count[i].get(k, 0) + 1
         for r in matched:
             ns = names_at.get(r["ref_va"], [])
-            if r["ref_build"] != ref or len(ns) != 1 or ns[0] not in dm:
+            if r["ref_build"] != ref or len(ns) != 1 or ns[0] not in dm or named.get(r["target_va"], r["ref_name"]) != r["ref_name"]:
                 continue
             for i, k in enumerate(_signature_keys(dm[ns[0]])):
                 if count[i].get(k) == 1:
