@@ -39,6 +39,7 @@ BUILD = sys.argv[sys.argv.index("--build") + 1] if "--build" in sys.argv else re
 OUT = ROOT / "build" if BUILD == reference_build() else ROOT / "build" / BUILD
 MATCHED = {"matches", "integrated"}
 MIN_USABLE = 20
+ENDLESS = 5  # an automatic case is given up once this many inputs ran into the limit and none was usable
 csv.field_size_limit(1 << 30)
 
 
@@ -157,7 +158,7 @@ def main():
         if target is None:
             verdict, used = "missing: no export with the original decorated name", 0
         else:
-            verdict, used = "pass", 0
+            verdict, used, endless = "pass", 0, 0
             for inp in case["inputs"]:
                 args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
                 # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
@@ -180,6 +181,9 @@ def main():
                 limit = case.get("instruction_limit", 2_000_000)
                 want = m.call(va, args, case["ret"], setup, fakes, observe, limit)
                 if isinstance(want[0], str) and want[0].startswith("fault"):
+                    endless += "instruction limit" in want[0]
+                    if how == "auto" and not used and endless == ENDLESS:
+                        break  # it waits for something no generated input brings: each more costs millions of steps
                     continue  # the original itself crashes on this input: not a usable case
                 got = m.call(target, args, case["ret"], setup, fakes, observe, limit)
                 got = (*got[:3], [tuple(canonical_code(x, m, recon, recon_to_orig) if isinstance(x, int) else x
@@ -194,7 +198,9 @@ def main():
                                + ("" if want[3] == got[3] else first_call_difference(want[3], got[3])) + f"\n       recon   ={got[0]!r}")
                     break
             if verdict == "pass" and used < min(MIN_USABLE, len(case["inputs"])):
-                verdict = f"untestable: original faults on {len(case['inputs']) - used}/{len(case['inputs'])} inputs"
+                verdict = (f"untestable: original runs into the instruction limit on {ENDLESS} inputs, none usable"
+                           if endless == ENDLESS and not used and how == "auto" else
+                           f"untestable: original faults on {len(case['inputs']) - used}/{len(case['inputs'])} inputs")
         failed += verdict != "pass"
         results.append([BUILD, f"{va:09X}", sym, used, verdict])
         tag = "ok  " if verdict == "pass" else ("UNTESTABLE" if verdict.startswith("untestable") else "FAIL")
