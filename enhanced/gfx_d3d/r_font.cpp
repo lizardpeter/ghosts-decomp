@@ -45,7 +45,8 @@ const unsigned FIRST_LETTER = ' ', DELETE_CODE = 0x7F;
 
 // The typeface's files, in `fonts` next to the exe (assets/fonts, docs/fonts.md); any may be missing
 const char *const FILES[] = {"eurostile-regular.ttf", "eurostile-medium.ttf", "eurostile-bold.ttf",
-                             "eurostile-extended.ttf", "hud-digits.ttf"};
+                             "eurostile-extended.ttf", "hud-digits-40.ttf", "hud-digits-30.ttf", "hud-digits-25.ttf",
+                             "hud-digits-20.ttf"};
 const int FILE_COUNT = sizeof(FILES) / sizeof(FILES[0]);
 static_assert(FILE_COUNT <= MAX_FONT_FILES);
 

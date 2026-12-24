@@ -13,14 +13,14 @@ Each letter is drawn from the best outline there is, measured with the letter pu
 | boldFont, objectiveFont, hudNormalFont, hudSmallFont | Eurostile Demi (the same drawings are also sold as Bold) | `eurostile-bold.ttf` | 5 to 6% |
 | extraBigFont (the menus' titles) | Eurostile Extended #2, regular | `eurostile-extended.ttf` | 11% |
 | bigFont, normalFont, hudBigFont (menus, most of the HUD) | Eurostile T Medium, between the two | `eurostile-medium.ttf` | 4 to 5% |
-| the digits of hudDigitalFont20 to 40 (ammunition, score, time) | seven-segment, not identified | `hud-digits.ttf` is used if it is there and matches; until then the game's own digits, enlarged | |
+| the digits of hudDigitalFont40, 30, 25, 20 (ammunition, score, time) | seven-segment, not identified | `hud-digits-40.ttf`, `-30`, `-25`, `-20`: ours, measured from the game's (below) | 3%, 6%, 9%, 3% |
 | consoleFont | a typewriter face with strokes a texel wide | only enlarged | |
 
 - A file is used for a font only if its letters are the font's: the middle difference (root mean square of the coverage) over
   letters is under 14%; the digits are looked for by themselves. A letter the file doesn't have, Cyrillic for one, is traced.
 - **The digits' typeface:** none of 834 font files in dafont's LCD category (December 2026) is it, nor DSEG7: the closest is 24% away, where
   the right files are 5 to 13%. Capacitor, which players name, has other joints and a slanted seven. The gaps between the segments
-  are finer than the texels, so tracing them gives lumps; no drawing of ours stands in for them.
+  are finer than the texels, so tracing them gives lumps: the digits are measured instead.
 - Tracing recovers an outline from a glyph's texels: each says how much of it the letter covers. bigFont's letters are about as
   large as the menus' on a 2160-line screen.
 - The files go in `fonts` next to the exe in the Vulkan package. Without them all text is traced.
@@ -49,10 +49,11 @@ weight 15 to 20%, another face 25% and more.
 | the regular thickened by a constant all round (0.0125 em) | 10% from bigFont, but w, k and a 17 to 20%: the menus' weight is a drawing of its own |
 | Eurostile Extended Black, the Obliques | no font of the game |
 
-**Still wanted: the digits of the digital fonts.** See above for what they are not. To recognise them: rectangular strokes, corners that are
-pieces of their own with a gap beside them, an arrowhead between the two uprights at half height, a seven with a corner at its left.
-Players' copies on FontStruct (Ghosts7seg, CoD: Ghosts Hud Display) are redrawings. It may have been made for the game.
-It goes to `assets/fonts/hud-digits.ttf`.
+## The HUD's digits
+
+Their typeface's file is still wanted; it may have been made for the game. Until then `tools/art/hud_digits.py` makes four files, one for each
+size, from measurements. If the real one turns up it takes their place in `assets/fonts` and in `FILES`. Players' copies on FontStruct
+(Ghosts7seg, CoD: Ghosts Hud Display) are redrawings.
 
 **Looked for by picture:** MyFonts' WhatTheFont (December 2026) offered 90 fonts for them; the ones looked at, by their previews of 6, 8, 9 and 5:
 
@@ -74,9 +75,13 @@ The rest of the 90, WhatFontIs and Font Squirrel's Matcherator have not been gon
 - Arrowhead at half height, its point outwards at 10.8 from the top and its base 4.5 to 5 high on the inner side; cuts of 0.3 to 0.4 above and below it.
   In 2 and 5 it is the end of the upright. 0, 1 and 7 have it too.
 - Corners taken off by 1.4 if straight, or by a radius of 2.2 if round: the texels fit both (3% and 2% off there), so they don't say which.
-- The three smaller fonts were made for their own sizes: this one scaled down is 14 to 20% from them.
+- They are drawn round.
+- The three smaller fonts are the same design fitted to their own texels: 40's scaled down is 14 to 20% from them, so each has its own
+  numbers (`SIZES`). 30 and 20 also have a gap between a corner and its upright, which 40 and 25 lost. A gap that a size has on one side only
+  is shared between the two.
 
-Rule: text comes from the typeface's own file, or stays the game's own. Letters and digits are not redrawn by hand.
+Rule: text comes from the typeface's own file, or stays the game's own. Letters and digits are not redrawn by eye; the HUD's digits are the one
+exception to the first half, and are measured.
 
 **To add a file:** put it in `assets/fonts` under one of the names in `FILES` (`enhanced/gfx_d3d/r_font.cpp`). It must have TrueType outlines
 (an `.otf` has to be converted, as Extended #2 was with fontTools' cu2qu) and a Unicode character map of format 4.
