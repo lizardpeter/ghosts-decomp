@@ -41,7 +41,7 @@ weight 15 to 20%, another face 25% and more.
 |---|---|
 | Eurostile (URW 1992, version 1.10) | **used**: smallFont 6%, the digital fonts' letters 10 to 13% |
 | EuroStyle Normal (Alex Bokov) | a near copy of it, not needed |
-| Eurostile-Bold | **used**: the four bold fonts, 5 to 6% |
+| Eurostile-Bold | **used**: the four bold fonts, 5 to 6%; the words and letters of the objective markers (docs/hud-art.md) |
 | Eurostile-Demi | the same letters and weight as Eurostile-Bold (stem to capital height 0.192 in both), not needed |
 | Eurostile Extended #2 | **used**: extraBigFont 11% |
 | Eurostile Extended Black, the Obliques | no font of the game |

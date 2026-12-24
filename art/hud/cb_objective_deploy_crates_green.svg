@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A box of supplies</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.46"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.64"/></filter></defs>
+<path fill="none" fill-opacity="1" stroke="#5bffff" stroke-opacity="1" stroke-width="5.79" filter="url(#a)" d="M11.21 13.35L54.81 13.35L54.81 50.81L11.21 50.81Z"/>
+<path fill="#5bffff" fill-opacity="1" filter="url(#a)" d="M33.01 30.5C33.01 16.26 47.73 16.26 47.73 31.97C47.73 34.22 38.9 42.81 33.01 44.28C27.12 42.81 18.29 34.22 18.29 31.97C18.29 16.26 33.01 16.26 33.01 30.5Z"/>
+<path fill="none" fill-opacity="1" stroke="#5bffff" stroke-opacity="1" stroke-width="4.1" filter="url(#b)" d="M11.21 13.35L54.81 13.35L54.81 50.81L11.21 50.81Z"/>
+<path fill="#5bffff" fill-opacity="1" filter="url(#b)" d="M33.01 30.5C33.01 16.26 47.73 16.26 47.73 31.97C47.73 34.22 38.9 42.81 33.01 44.28C27.12 42.81 18.29 34.22 18.29 31.97C18.29 16.26 33.01 16.26 33.01 30.5Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="4.94" d="M11.21 13.35L54.81 13.35L54.81 50.81L11.21 50.81Z"/>
+<path fill="#ffffff" d="M33.01 30.5C33.01 16.26 47.73 16.26 47.73 31.97C47.73 34.22 38.9 42.81 33.01 44.28C27.12 42.81 18.29 34.22 18.29 31.97C18.29 16.26 33.01 16.26 33.01 30.5Z"/>
+</svg>

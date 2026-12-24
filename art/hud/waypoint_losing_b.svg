@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>LOSING B</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.62"/></filter><filter id="h" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.46"/></filter><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="11.37" x2="0" y2="28.32"><stop offset="0" stop-color="#000044" stop-opacity="0"/><stop offset="1" stop-color="#ffff00" stop-opacity="0.21"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="42.24" x2="0" y2="59.96"><stop offset="0" stop-color="#ebd91f"/><stop offset="1" stop-color="#c0a01f"/></linearGradient><radialGradient id="w" gradientUnits="userSpaceOnUse" cx="18.63" cy="35" r="27.13"><stop offset="0" stop-color="#ffff00"/><stop offset="1" stop-color="#ebd700"/></radialGradient></defs>
+<path fill="#110d00" fill-opacity="0.37" filter="url(#g)" d="M32.4 0.23L64.76 31.75L32.4 63.28L0.03 31.75Z"/>
+<path fill="#b59e1d" fill-opacity="0.96" filter="url(#h)" d="M9.4 40L55.4 40L32.4 63.28Z"/>
+<path fill="url(#t)" fill-opacity="1" d="M32.4 0.23L64.76 31.75L0.03 31.75Z"/>
+<path fill="url(#b)" d="M32.4 63.28L64.76 31.75L0.03 31.75Z"/>
+<path fill="none" stroke="#000000" stroke-opacity="0" stroke-width="1" d="M32.4 4.62L59.53 31.75L32.4 58.88L5.27 31.75Z"/>
+<path fill="none" stroke="#070507" stroke-opacity="0.45" stroke-width="1" d="M32.4 2L62.15 31.75L32.4 61.51L2.64 31.75Z"/>
+<path fill="#0b0b08" fill-opacity="1" d="M0.03 31.75L9.36 22.66L55.43 22.66L64.76 31.75L56.23 40.06L8.56 40.06Z"/><g transform="matrix(1.06 0 0 1 10.69 0)"><text font-family="Eurostile" font-weight="bold" font-size="12.4" x="0" y="35.14" letter-spacing="-0.3" fill="url(#w)">LOSING</text></g><g transform="matrix(1.17 0 0 1 26.24 0)"><text font-family="Eurostile" font-weight="bold" font-size="17.99" x="0" y="53.2" fill="#000000">B</text></g>
+</svg>

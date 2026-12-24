@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A sentry gun</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.86"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.18"/></filter></defs>
+<path fill="none" fill-opacity="1" stroke="#53ffff" stroke-opacity="1" stroke-width="5.83" filter="url(#a)" d="M31.84 18.49L31.84 61.55"/>
+<path fill="#53ffff" fill-opacity="1" stroke="#53ffff" stroke-opacity="1" stroke-width="1.84" filter="url(#a)" d="M35.71 24.07L35.85 32.1L27.83 32.1L27.97 24.07Z"/>
+<path fill="none" fill-opacity="1" stroke="#53ffff" stroke-opacity="1" stroke-width="5.41" filter="url(#a)" d="M15.04 31.84L28.16 44.11M48.64 31.84L35.52 44.11"/>
+<path fill="none" fill-opacity="1" stroke="#53ffff" stroke-opacity="1" stroke-width="4.89" filter="url(#a)" d="M38.36 41.39L38.29 50.56L25.39 50.56L25.32 41.39Z"/>
+<path fill="none" fill-opacity="0" stroke="#53ffff" stroke-opacity="0" stroke-width="4.02" filter="url(#b)" d="M31.84 18.49L31.84 61.55"/>
+<path fill="#53ffff" fill-opacity="0" stroke="#53ffff" stroke-opacity="0" stroke-width="0.05" filter="url(#b)" d="M35.71 24.07L35.85 32.1L27.83 32.1L27.97 24.07Z"/>
+<path fill="none" fill-opacity="0" stroke="#53ffff" stroke-opacity="0" stroke-width="3.6" filter="url(#b)" d="M15.04 31.84L28.16 44.11M48.64 31.84L35.52 44.11"/>
+<path fill="none" fill-opacity="0" stroke="#53ffff" stroke-opacity="0" stroke-width="3.07" filter="url(#b)" d="M38.36 41.39L38.29 50.56L25.39 50.56L25.32 41.39Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="3.99" d="M31.84 18.49L31.84 61.55"/>
+<path fill="#ffffff" d="M35.71 24.07L35.85 32.1L27.83 32.1L27.97 24.07Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="3.57" d="M15.04 31.84L28.16 44.11M48.64 31.84L35.52 44.11"/>
+<path fill="none" stroke="#ffffff" stroke-width="3.05" d="M38.36 41.39L38.29 50.56L25.39 50.56L25.32 41.39Z"/>
+</svg>

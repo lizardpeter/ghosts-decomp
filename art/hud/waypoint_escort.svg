@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>ESCORT</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.8"/></filter><filter id="h" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.31"/></filter><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="10.26" x2="0" y2="28.05"><stop offset="0" stop-color="#4e0000" stop-opacity="0"/><stop offset="1" stop-color="#26e8ff" stop-opacity="0.16"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="39.32" x2="0" y2="66.09"><stop offset="0" stop-color="#3cdef7"/><stop offset="1" stop-color="#1e82bb"/></linearGradient><radialGradient id="w" gradientUnits="userSpaceOnUse" cx="19.88" cy="35" r="28.55"><stop offset="0" stop-color="#37cdff"/><stop offset="1" stop-color="#33bfe6"/></radialGradient></defs>
+<path fill="#000b0f" fill-opacity="0.37" filter="url(#g)" d="M32.41 0.31L64.75 31.75L32.41 63.18L0.06 31.75Z"/>
+<path fill="#2387ad" fill-opacity="1" filter="url(#h)" d="M9.41 40L55.41 40L32.41 63.18Z"/>
+<path fill="url(#t)" fill-opacity="1" d="M32.41 0.31L64.75 31.75L0.06 31.75Z"/>
+<path fill="url(#b)" d="M32.41 63.18L64.75 31.75L0.06 31.75Z"/>
+<path fill="none" stroke="#000000" stroke-opacity="0.19" stroke-width="1" d="M32.41 2.68L61.48 31.75L32.41 60.82L3.34 31.75Z"/>
+<path fill="none" stroke="#000006" stroke-opacity="0.4" stroke-width="1" d="M32.41 1.7L62.45 31.75L32.41 61.79L2.36 31.75Z"/>
+<path fill="#0a0f10" fill-opacity="1" d="M0.06 31.75L9.43 22.64L55.38 22.64L64.75 31.75L56.07 40.18L8.74 40.18Z"/><g transform="matrix(1.06 0 0 1 8.64 0)"><text font-family="Eurostile" font-weight="bold" font-size="12.71" x="0" y="35.52" letter-spacing="-0.01" fill="url(#w)">ESCORT</text></g>
+</svg>

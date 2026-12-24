@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<title>A team-mate shouting</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.34"/></filter></defs>
+<path fill="#00387f" fill-opacity="0.1" filter="url(#a)" d="M6 6L26 6L26 24L6 24Z"/>
+<path fill="#77e0ff" d="M16.94 5.13L24.15 24.08L16.94 18.7L9.72 24.08Z"/>
+<path fill="#1c7ba5" d="M16.94 10.8L21.94 21.92L16.94 16.93L11.93 21.92Z"/>
+<path fill="none" stroke="#67d9e5" stroke-width="1.25" d="M8.82 9.3L5.78 17.2M25.05 9.3L28.09 17.2M12.88 8.04L8.1 20.9M21 8.04L25.77 20.9"/>
+</svg>

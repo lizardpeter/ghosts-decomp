@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>A box of ammunition</title>
+<defs><filter id="a" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.88"/></filter><filter id="b" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.79"/></filter></defs>
+<path fill="none" fill-opacity="1" stroke="#39e4e2" stroke-opacity="1" stroke-width="4.1" filter="url(#a)" d="M11 13L55 13L55 50.98L11 50.98Z"/>
+<path fill="#39e4e2" fill-opacity="1" stroke="#39e4e2" stroke-opacity="1" stroke-width="0.12" filter="url(#a)" d="M25.22 19.95L44.97 19.95L44.97 26L25.22 26C20.48 26 20.48 19.95 25.22 19.95ZM25.22 28.97L44.97 28.97L44.97 35.03L25.22 35.03C20.48 35.03 20.48 28.97 25.22 28.97ZM25.22 38.01L44.97 38.01L44.97 44.06L25.22 44.06C20.48 44.06 20.48 38.01 25.22 38.01Z"/>
+<path fill="none" fill-opacity="0" stroke="#39e4e2" stroke-opacity="0" stroke-width="4.44" filter="url(#b)" d="M11 13L55 13L55 50.98L11 50.98Z"/>
+<path fill="#39e4e2" fill-opacity="0" stroke="#39e4e2" stroke-opacity="0" stroke-width="0.46" filter="url(#b)" d="M25.22 19.95L44.97 19.95L44.97 26L25.22 26C20.48 26 20.48 19.95 25.22 19.95ZM25.22 28.97L44.97 28.97L44.97 35.03L25.22 35.03C20.48 35.03 20.48 28.97 25.22 28.97ZM25.22 38.01L44.97 38.01L44.97 44.06L25.22 44.06C20.48 44.06 20.48 38.01 25.22 38.01Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="3.98" d="M11 13L55 13L55 50.98L11 50.98Z"/>
+<path fill="#ffffff" d="M25.22 19.95L44.97 19.95L44.97 26L25.22 26C20.48 26 20.48 19.95 25.22 19.95ZM25.22 28.97L44.97 28.97L44.97 35.03L25.22 35.03C20.48 35.03 20.48 28.97 25.22 28.97ZM25.22 38.01L44.97 38.01L44.97 44.06L25.22 44.06C20.48 44.06 20.48 38.01 25.22 38.01Z"/>
+</svg>

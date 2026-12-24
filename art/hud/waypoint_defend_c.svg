@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>DEFEND C</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.62"/></filter><filter id="h" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.45"/></filter><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="4.75" x2="0" y2="32.19"><stop offset="0" stop-color="#7d0000" stop-opacity="0"/><stop offset="1" stop-color="#00b7ef" stop-opacity="0.15"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="38.77" x2="0" y2="64.02"><stop offset="0" stop-color="#3ad7f1"/><stop offset="1" stop-color="#1f7dab"/></linearGradient><radialGradient id="w" gradientUnits="userSpaceOnUse" cx="21.52" cy="35" r="32.28"><stop offset="0" stop-color="#57ffff"/><stop offset="1" stop-color="#1595d5"/></radialGradient></defs>
+<path fill="#000d0e" fill-opacity="0.37" filter="url(#g)" d="M32.4 0.2L64.75 31.74L32.4 63.28L0.06 31.74Z"/>
+<path fill="#2387ad" fill-opacity="0.97" filter="url(#h)" d="M9.4 40L55.4 40L32.4 63.28Z"/>
+<path fill="url(#t)" fill-opacity="1" d="M32.4 0.2L64.75 31.74L0.06 31.74Z"/>
+<path fill="url(#b)" d="M32.4 63.28L64.75 31.74L0.06 31.74Z"/>
+<path fill="none" stroke="#000000" stroke-opacity="0" stroke-width="1" d="M32.4 4.56L59.58 31.74L32.4 58.92L5.23 31.74Z"/>
+<path fill="none" stroke="#00000a" stroke-opacity="0.44" stroke-width="1" d="M32.4 1.95L62.19 31.74L32.4 61.53L2.61 31.74Z"/>
+<path fill="#0a1113" fill-opacity="1" d="M0.06 31.74L9.41 22.62L55.4 22.62L64.75 31.74L56.14 40.14L8.67 40.14Z"/><g transform="matrix(1.08 0 0 1 8.78 0)"><text font-family="Eurostile" font-weight="bold" font-size="12.7" x="0" y="35.46" letter-spacing="-0.23" fill="url(#w)">DEFEND</text></g><g transform="matrix(1.21 0 0 1 26.1 0)"><text font-family="Eurostile" font-weight="bold" font-size="17.75" x="0" y="54.16" fill="#000000">C</text></g>
+</svg>

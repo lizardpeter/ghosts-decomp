@@ -13,7 +13,7 @@ Records: `records/patches.tsv` P0070-P0075, `records/bugs.tsv` B0130-B0134.
 | P0024 options in the settings menu | LUI_LoadLuaFile 140218A20 | **done** (P0075) for Max FPS, Menu FPS Limit, Loading Screen FPS Limit, Field of View Scale and the range of Field of View |
 | P0026, P0117 developer console | CL_KeyEvent 14030F710, CL_CharEvent 14030F4B0, SCR_UpdateScreen, Dvar_Command 140463CE0, CL_ForwardCommandToServer 140313C80 | **done** (P0073). The Store build has none of it (B0132) |
 | P0120, P0121 sharp text | the font texture as it loads: R_RegisterFont 140629C70, Load_Texture 14062BA80, SCR_UpdateScreen 14031B6A0 | **done** in the Vulkan build (docs/fonts.md). The text's back end needn't be rebuilt for it |
-| P0122 the HUD's and the menus' art | the images as they load: Load_Texture 14062BA80 | **started** in the Vulkan build: 76 pictures (docs/hud-art.md) |
+| P0122 the HUD's and the menus' art | the images as they load: Load_Texture 14062BA80 | **started** in the Vulkan build: 117 pictures (docs/hud-art.md) |
 | P0123 equipment icons from their larger pictures | the same | not looked at |
 
 ## The console
