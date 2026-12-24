@@ -298,6 +298,18 @@ def _wait(r):
     return {"args": [], "setup": setup}
 
 
+def _server_argv(r):
+    """An argument of the server's command at some nesting, there or past the last."""
+    nesting, words = r.randint(0, 7), [r.choice(["", "map", "a b", "x" * 40]) for _ in range(r.randint(0, 5))]
+
+    def setup(w):
+        base = va("?sv_cmd_args@@3UCmdArgs@@A")
+        w.write(base, struct.pack("<i", nesting))
+        w.write(base + 0x44 + 4 * nesting, struct.pack("<i", len(words)))
+        w.u64(base + 0x68 + 8 * nesting, w.alloc(b"".join(struct.pack("<Q", w.cstr(x)) for x in words) + b"\0" * 8))
+    return {"args": [r.randint(0, 6)], "setup": setup}
+
+
 CF, SF = "iw6s@qcommon/cmd.cpp@@cmd_functions", "iw6s@qcommon/cmd.cpp@@sv_cmd_functions"
 CASES = [
     case("?Cmd_Wait_f@@YAXXZ", 159, 40, _wait),
@@ -332,4 +344,7 @@ CASES = [
                                                     "set x y", "seta", " seta x y", "quit", "Seta q", ""]).encode())],
         "setup": world(r)}, fakes={SINGLE: log("Cmd_ExecuteSingleCommand", "iis")}),
     case("?Cmd_Init@@YAXXZ", 1708, 60, _simple()),
+    # cmd.h's inline, which the PS4 server has a function of its own for (the Store build has none)
+    {"symbol": "?SV_Cmd_Argv@@YAPEBDH@Z", "ret": "cstr", "build": "iw6_ds_ps4",
+     "inputs": [_server_argv(random.Random(i)) for i in range(300)]},
 ]

@@ -37,7 +37,7 @@ from pathlib import Path
 import pefile
 from unicorn.unicorn_py3.arch.intel import HOOK_INSN_CPUID_CFUNC  # rdtsc hooks share the cpuid callback type
 from unicorn.unicorn_py3.unicorn import uccallback
-from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_64, Uc, UcError
+from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, Uc, UcError
 from unicorn import x86_const
 from unicorn.x86_const import (UC_X86_REG_RIP, UC_X86_INS_RDTSC, UC_X86_INS_RDTSCP, UC_X86_REG_MXCSR, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX, UC_X86_REG_RBP,
                                UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_RSP, UC_X86_REG_XMM0,
@@ -402,6 +402,7 @@ class Machine:
                 self._stub_names[stub + 2] = name
                 self.mu.mem_write(stub, b"\x31\xc0\xc3")
                 self.mu.mem_write(slot, struct.pack("<Q", stub))
+        self.mu.mem_protect(STUBS, STUBS_SIZE, UC_PROT_READ | UC_PROT_EXEC)  # a stray write stops here
         self.mu.hook_add(UC_HOOK_CODE, self._on_stub, begin=STUBS, end=STUBS + STUBS_SIZE - 1)
         for name in self._stub_names.values():
             if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith(("api-ms-win-crt-", "vcruntime")):
@@ -444,7 +445,8 @@ class Machine:
         self._ranges = [(img.base, img.base + img.size) for img in images] + [(TLS_BLOCK, TLS_BLOCK + 0x10000)]
         self._journal = {}
         self._setup_journal = {}
-        self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write)
+        for lo, hi in self._ranges:  # only these: a call into Python for every other write is most of a long run's time
+            self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write, begin=lo, end=hi - 1)
         self.tsc = 0
         self._hooked, self._fakes, self._observe, self.observed = set(), {}, {}, []
         self._rdtsc_cb = uccallback(self.mu, HOOK_INSN_CPUID_CFUNC)(self._on_rdtsc)
@@ -700,6 +702,7 @@ class Machine:
         mu.reg_write(UC_X86_REG_RBP, 0)
         mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
         self._journal = {}
+        thread = bytes(mu.mem_read(TEB, STUBS - TEB))  # and the TLS block after it
         self._stopped = False
         try:
             mu.emu_start(va, SENTINEL, count=limit)
@@ -708,6 +711,8 @@ class Machine:
             fault = None if rip == SENTINEL or self._stopped else f"fault: instruction limit reached at {rip:#x}"
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
+            # a write that ran off the end of the heap went on through these: the calls after this one need them
+            mu.mem_write(TEB, thread)
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
         # whole aligned qwords, so a stored pointer can be recognised (run.py normalize_writes).
         changed = set()
