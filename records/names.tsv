@@ -834,6 +834,7 @@ iw6mp64_MSStore_ship	1408B1D80	data	iw6s@_external/gdk/xgameruntime.cpp@@gameVer
 iw6mp64_MSStore_ship	1408B1E00	data	iw6s@_external/gdk/xgameruntime.cpp@@userFamily	userFamily	_external/gdk/xgameruntime.cpp	disassembly	0.95	descriptive IID storage passed by the reconstructed GDK thunks; 16 bytes in original rdata
 iw6mp64_MSStore_ship	1408B1E10	data	iw6s@_external/gdk/xgameruntime.cpp@@userVersion	userVersion	_external/gdk/xgameruntime.cpp	disassembly	0.95	descriptive IID storage passed by the reconstructed GDK thunks; 16 bytes in original rdata
 iw6mp64_MSStore_ship	1401A1930	function	?sub_1401A1930@@YA_NXZ	sub_1401A1930	win32/gdk.cpp	unnamed	0	name unknown: game-side GDK initialization, bool in AL; runtime/title failure popups and ordered subsystem initialization
+iw6mp64_MSStore_ship	1401A1A30	function	?sub_1401A1A30@@YAXXZ	sub_1401A1A30	win32/gdk.cpp	unnamed	0	name unknown: the GDK's shutdown as the game exits, once, from 14054E4E0: the invites, saves and task sets, then XGameRuntimeUninitialize
 iw6mp64_MSStore_ship	1406D6240	function	?sub_1406D6240@@YAXPEAX@Z	sub_1406D6240		unnamed	0	name unknown: SDK configuration initialization called after storing SCID pointer
 iw6mp64_MSStore_ship	1401A12D0	function	?sub_1401A12D0@@YAXXZ	sub_1401A12D0		unnamed	0	name unknown: game-save initialization callback
 iw6mp64_MSStore_ship	1401A85F0	function	?sub_1401A85F0@@YAXXZ	sub_1401A85F0		unnamed	0	name unknown: users initialization callback
@@ -2647,7 +2648,7 @@ iw6mp64_MSStore_ship	1406570B0	function	?R_SetEndTime@@YAXH@Z	R_SetEndTime	gfx_d
 iw6mp64_MSStore_ship	140377180	function	?DB_StreamTabulationSetMsec@@YAXH@Z	DB_StreamTabulationSetMsec	database	pdb-code	0.8	the Xbox 360 beta's (x360_mp_0909, PDB names) decompilation: Com_Frame_Try_Block_Function calls it at the same place, between the same callees
 iw6mp64_MSStore_ship	140226B20	function	?LUI_IsMenuOpenAndVisible@@YAHW4LocalClientNum_t@@PEBD@Z	LUI_IsMenuOpenAndVisible	LUI/LUI_CoD.cpp	pdb-code	0.8	tools/match pair with the Xbox 360 beta's by strings; Com_UpdateAllGamePadCheats calls it
 iw6mp64_MSStore_ship	140549590	function	?GPad_IsButtonPressed@@YA_NHW4GamePadButton@@@Z	GPad_IsButtonPressed	win32/win_gamepad.cpp	pdb-code	0.8	the Xbox 360 beta's Com_UpdateAllGamePadCheats (inlined in Com_Frame_Try_Block_Function here) calls it at the same place
-iw6mp64_MSStore_ship	140444810	function	?Cbuf_InsertText@@YAXW4LocalClientNum_t@@PEBD@Z	Cbuf_InsertText	qcommon/cmd.cpp	pdb-code	0.8	tools/match pair with the PS4 server's; Com_UpdateAllGamePadCheats calls it
+iw6mp64_MSStore_ship	140444810	function	?Cbuf_InsertText@@YAXW4LocalClientNum_t@@PEBD@Z	Cbuf_InsertText	qcommon/cmd.cpp	pdb-code	0.95	moves the buffer's text up and puts the new text and a line end before it, as the PS4 server's
 iw6mp64_MSStore_ship	1406A6DD0	function	?SND_PlayLocalSoundAliasByName@@YAXW4LocalClientNum_t@@PEBDH@Z	SND_PlayLocalSoundAliasByName	sound/snd.cpp	pdb-code	0.8	tools/match pair with the Xbox 360 beta's; Com_UpdateAllGamePadCheats calls it
 iw6mp64_MSStore_ship	140547D00	function	?RMsg_SendMessages@@YAXXZ	RMsg_SendMessages	qcommon/rmsg.cpp	pdb-code	0.8	the Xbox 360 beta's (x360_mp_0909, PDB names) decompilation: Com_Frame_Try_Block_Function calls it at the same place, between the same callees
 iw6mp64_MSStore_ship	140313D80	function	?CL_Frame@@YAXW4LocalClientNum_t@@@Z	CL_Frame	client_mp/cl_main_mp.cpp	pdb-code	0.8	the Xbox 360 beta's (x360_mp_0909, PDB names) decompilation: Com_Frame_Try_Block_Function calls it at the same place, between the same callees
@@ -2850,3 +2851,248 @@ iw6mp64_MSStore_ship	1401AC080	function	?sub_1401AC080@@YAPEAXPEAUGfxSkinBuffer@
 iw6mp64_MSStore_ship	1401ABF80	function	?sub_1401ABF80@@YA_NPEAUGfxSkinBuffer@@HPEAUGfxSkinSurface@@@Z	sub_1401ABF80	gfx_d3d	unnamed	0	name unknown: takes 8 bytes of the buffer and links the surface into one of its lists with a compare-exchange
 iw6mp64_MSStore_ship	1401AFA60	function	?sub_1401AFA60@@YAPEAUDObjSkelMat@@G@Z	sub_1401AFA60	gfx_d3d	unnamed	0	name unknown: the hair library's bone matrices (0x3F80 bytes, 254 of them) of an entity for this frame, or null
 iw6mp64_MSStore_ship	1401AF310	function	?sub_1401AF310@@YAXGH@Z	sub_1401AF310	gfx_d3d	unnamed	0	name unknown: stores the bone count for the hair library and moves the matrices by the view origin
+iw6mp64_MSStore_ship	1404443D0	function	iw6s@qcommon/cmd.cpp@@Cbuf_AddServerText_f	Cbuf_AddServerText_f	qcommon/cmd.cpp	callee	0.9	the empty function Cmd_ExecuteSingleCommand compares a command's function with before giving the line to the server (the PS4 server compares with its folded empty function); 360 client name
+iw6mp64_MSStore_ship	140444360	function	?Cbuf_AddCall@@YAXW4LocalClientNum_t@@P6AX0@Z@Z	Cbuf_AddCall	qcommon/cmd.cpp	pdb-code	0.95	the PS4 server's code: under critical section 0x22, up to 32 function pointers a client, the count beside cmd_textArray
+iw6mp64_MSStore_ship	1404446C0	function	?Cbuf_ExecuteBuffer@@YAXW4LocalClientNum_t@@HPEBD@Z	Cbuf_ExecuteBuffer	qcommon/cmd.cpp	pdb-code	0.95	calls Cbuf_ExecuteBufferInternal with Cmd_ExecuteSingleCommand
+iw6mp64_MSStore_ship	1404446D0	function	?Cbuf_ExecuteBufferInternal@@YAXW4LocalClientNum_t@@HPEBDP6AX0H1@Z@Z	Cbuf_ExecuteBufferInternal	qcommon/cmd.cpp	pdb-code	0.95	splits a text into lines and calls the function given for each, as the PS4 server's
+iw6mp64_MSStore_ship	1404447D0	function	?Cbuf_Init@@YAXXZ	Cbuf_Init	qcommon/cmd.cpp	pdb-code	0.95	sets up cmd_textArray[0] (0x10000 bytes) under critical section 0x22
+iw6mp64_MSStore_ship	140444940	function	?Cmd_AddServerCommandInternal@@YAXPEBDP6AXXZPEAUcmd_function_s@@@Z	Cmd_AddServerCommandInternal	qcommon/cmd.cpp	pdb-code	0.95	Cmd_AddCommandInternal's twin over the second list (sv_cmd_functions)
+iw6mp64_MSStore_ship	140444BF0	function	?Cmd_EndTokenizedString@@YAXXZ	Cmd_EndTokenizedString	qcommon/cmd.cpp	pdb-code	0.95	takes the innermost line's arguments off the pools, as the PS4 server's
+iw6mp64_MSStore_ship	140444C30	function	?Cmd_ExecFromDisk@@YA_NW4LocalClientNum_t@@HPEBD@Z	Cmd_ExecFromDisk	qcommon/cmd.cpp	pdb-code	0.95	FS_ReadFile, then Cbuf_ExecuteBufferInternal with Cmd_ExecuteSingleCommandFromDisk and cheat protection on
+iw6mp64_MSStore_ship	140444CA0	function	?Cmd_Exec_f@@YAXXZ	Cmd_Exec_f	qcommon/cmd.cpp	pdb-code	0.95	registered as "exec"; the strings config_mp.cfg, keys_mp.cfg, keys.cfg
+iw6mp64_MSStore_ship	140444E50	function	?Cmd_ExecuteSingleCommand@@YAXW4LocalClientNum_t@@HPEBD@Z	Cmd_ExecuteSingleCommand	qcommon/cmd.cpp	pdb-code	0.95	tokenizes, looks the command up, then Dvar_Command and SV_GameCommand, as the PS4 server's
+iw6mp64_MSStore_ship	1404451F0	function	?Cmd_ExecuteSingleCommandFromDisk@@YAXW4LocalClientNum_t@@HPEBD@Z	Cmd_ExecuteSingleCommandFromDisk	qcommon/cmd.cpp	pdb-code	0.95	compares the line's start with "unbindall", "bind ", "seta " (DISKCMD_WL)
+iw6mp64_MSStore_ship	140445280	function	?Cmd_Init@@YAXXZ	Cmd_Init	qcommon/cmd.cpp	pdb-code	0.95	registers exec and wait
+iw6mp64_MSStore_ship	140445560	function	?Cmd_RemoveCommand@@YAXPEBD@Z	Cmd_RemoveCommand	qcommon/cmd.cpp	pdb-code	0.95	unlinks a name from cmd_functions
+iw6mp64_MSStore_ship	140445670	function	?Cmd_Shutdown@@YAXXZ	Cmd_Shutdown	qcommon/cmd.cpp	pdb-code	0.95	clears both command lists
+iw6mp64_MSStore_ship	140445690	function	?Cmd_TokenizeString@@YAXPEBD@Z	Cmd_TokenizeString	qcommon/cmd.cpp	pdb-code	0.95	Cmd_TokenizeStringWithLimit with 512 less the arguments in use
+iw6mp64_MSStore_ship	140445770	function	?Cmd_TokenizeStringInternal@@YAHPEBDHQEAPEBDPEAUCmdArgsPrivate@@@Z	Cmd_TokenizeStringInternal	qcommon/cmd.cpp	pdb-code	0.95	the tokenizer, as the PS4 server's
+iw6mp64_MSStore_ship	1404459D0	function	?Cmd_TokenizeStringWithLimit@@YAXPEBDH@Z	Cmd_TokenizeStringWithLimit	qcommon/cmd.cpp	pdb-code	0.95	as the PS4 server's
+iw6mp64_MSStore_ship	140445B10	function	?Cmd_Wait_f@@YAXXZ	Cmd_Wait_f	qcommon/cmd.cpp	pdb-code	0.95	registered as "wait"
+iw6mp64_MSStore_ship	140445B60	function	?SV_Cmd_ArgvBuffer@@YAXHPEADH@Z	SV_Cmd_ArgvBuffer	qcommon/cmd.cpp	pdb-code	0.95	copies an argument of sv_cmd_args, as the PS4 server's
+iw6mp64_MSStore_ship	140445BA0	function	?SV_Cmd_EndTokenizedString@@YAXXZ	SV_Cmd_EndTokenizedString	qcommon/cmd.cpp	pdb-code	0.95	Cmd_EndTokenizedString for sv_cmd_args
+iw6mp64_MSStore_ship	140445BE0	function	?SV_Cmd_TokenizeString@@YAXPEBD@Z	SV_Cmd_TokenizeString	qcommon/cmd.cpp	pdb-code	0.95	Cmd_TokenizeString for sv_cmd_args
+iw6mp64_MSStore_ship	140313C80	function	?CL_ForwardCommandToServer@@YAXW4LocalClientNum_t@@PEBD@Z	CL_ForwardCommandToServer	client_mp/cl_main_mp.cpp	callee	0.9	what Cmd_ExecuteSingleCommand does last: a line not starting with - or + becomes a reliable command (Quake 3's CL_ForwardCommandToServer; 360 client name)
+iw6mp64_MSStore_ship	140310950	function	?Key_IsValidGamePadChar@@YA_ND@Z	Key_IsValidGamePadChar	client/cl_keys.cpp	callee	0.9	the character test in Cmd_TokenizeStringInternal, as the PS4 server's
+iw6mp64_MSStore_ship	14045F7F0	function	?Com_CheckError@@YAXXZ	Com_CheckError	qcommon/common.cpp	callee	0.9	called after SV_WaitServer before a server command, as in the PS4 server; longjmps when an error is pending
+iw6mp64_MSStore_ship	14052E9E0	function	FS_ReadFile	FS_ReadFile	universal/com_files.cpp	callee	0.9	called by Cmd_ExecFromDisk and Cmd_Exec_f with a file name and a buffer pointer
+iw6mp64_MSStore_ship	1469CEDA0	data	?sv_cmd_args@@3UCmdArgs@@A	sv_cmd_args	qcommon/cmd.cpp	pdb-layout+callers	0.95	the arguments SV_Cmd_TokenizeString fills
+iw6mp64_MSStore_ship	1469CED98	data	?cmd_wait@@3HA	cmd_wait	qcommon/cmd.cpp	pdb-code	0.95	set by Cmd_Wait_f, counted down in Cbuf_Execute
+iw6mp64_MSStore_ship	1469CEE48	data	iw6s@qcommon/cmd.cpp@@cmd_functions	cmd_functions	qcommon/cmd.cpp	pdb-code	0.95	the list Cmd_AddCommandInternal adds to
+iw6mp64_MSStore_ship	1469D1E78	data	iw6s@qcommon/cmd.cpp@@sv_cmd_functions	sv_cmd_functions	qcommon/cmd.cpp	pdb-code	0.95	the list Cmd_AddServerCommandInternal adds to
+iw6mp64_MSStore_ship	1469CEE50	data	iw6s@qcommon/cmd.cpp@@cmd_argsPrivate	cmd_argsPrivate	qcommon/cmd.cpp	pdb-layout	0.95	CmdArgsPrivate used by Cmd_TokenizeString (totalUsedArgvPool at +0x3020)
+iw6mp64_MSStore_ship	1469D1E80	data	iw6s@qcommon/cmd.cpp@@sv_cmd_argsPrivate	sv_cmd_argsPrivate	qcommon/cmd.cpp	pdb-layout	0.95	CmdArgsPrivate used by SV_Cmd_TokenizeString
+iw6mp64_MSStore_ship	1469D4EA8	data	iw6s@qcommon/cmd.cpp@@cmd_textArray	cmd_textArray	qcommon/cmd.cpp	pdb-code	0.95	CmdText filled by Cbuf_Init
+iw6mp64_MSStore_ship	1469D4EB8	data	iw6s@qcommon/cmd.cpp@@cmd_funcCount	cmd_funcCount	qcommon/cmd.cpp	pdb-code	0.95	the count Cbuf_AddCall limits to 32
+iw6mp64_MSStore_ship	1469D4EC0	data	iw6s@qcommon/cmd.cpp@@cmd_text_buf	cmd_text_buf	qcommon/cmd.cpp	pdb-code	0.95	the 0x10000 bytes Cbuf_Init gives cmd_textArray[0]
+iw6mp64_MSStore_ship	1469E4EC0	data	iw6s@qcommon/cmd.cpp@@cmd_funcArray	cmd_funcArray	qcommon/cmd.cpp	pdb-code	0.95	the functions Cbuf_AddCall stores
+iw6mp64_MSStore_ship	140997D98	data	iw6s@qcommon/cmd.cpp@@DISKCMD_WL	DISKCMD_WL	qcommon/cmd.cpp	pdb-code	0.95	the three strings Cmd_ExecuteSingleCommandFromDisk compares with
+iw6mp64_MSStore_ship	1469E6DC0	data	iw6s@qcommon/cmd.cpp@Cmd_Init@Cmd_Exec_f_VAR	Cmd_Exec_f_VAR	qcommon/cmd.cpp	pdb-code	0.95	list node of "exec"
+iw6mp64_MSStore_ship	1469E6DD8	data	iw6s@qcommon/cmd.cpp@Cmd_Init@Cmd_Wait_f_VAR	Cmd_Wait_f_VAR	qcommon/cmd.cpp	pdb-code	0.95	list node of "wait"
+iw6mp64_MSStore_ship	1404C5BD0	function	?SV_WaitServer@@YAXXZ	SV_WaitServer	server_mp/sv_main_pc_mp.cpp	callee	0.9	called before Com_CheckError and a server command in Cmd_ExecuteSingleCommand, as in the PS4 server
+iw6mp64_MSStore_ship	140463CE0	function	?Dvar_Command@@YAHXZ	Dvar_Command	qcommon/dvar_cmds.cpp	pdb-code	0.95	what Cmd_ExecuteSingleCommand tries after the commands; finds the dvar named by argument 0 and sets it
+iw6mp64_MSStore_ship	1404C0110	function	?SV_GameCommand@@YAHXZ	SV_GameCommand	server_mp/sv_game_mp.cpp	callee	0.9	what Cmd_ExecuteSingleCommand tries with com_sv_running on, as the PS4 server's
+iw6mp64_MSStore_ship	14036F6D0	function	?DB_ReadRawFile@@YAPEADPEBDPEADH@Z	DB_ReadRawFile	database/db_file_load.cpp	callee	0.9	Cmd_Exec_f reads every other config through it
+iw6mp64_MSStore_ship	140501A10	function	?UI_IncExpressionExecuteTime@@YAXXZ	UI_IncExpressionExecuteTime	ui/ui_expressions.cpp	callee	0.9	the end of Cbuf_ExecuteBufferInternal, as in the PS4 server
+iw6mp64_MSStore_ship	14053D480	function	?Dvar_OverrideCheatProtection@@YAX_N@Z	Dvar_OverrideCheatProtection	universal/dvar.cpp	pdb-code	0.95	stores its argument in isCheatOverride; called round a config file's run
+iw6mp64_MSStore_ship	140545440	function	?Com_DefaultExtension@@YAXPEADHPEBD@Z	Com_DefaultExtension	universal/q_shared.cpp	callee	0.9	Cmd_Exec_f adds ".cfg" with it
+iw6mp64_MSStore_ship	140545510	function	?Com_GetFilenameSubString@@YAPEBDPEBD@Z	Com_GetFilenameSubString	universal/q_shared.cpp	callee	0.9	Cmd_Exec_f compares what it returns with config_mp.cfg
+iw6mp64_MSStore_ship	140545B90	function	?I_strnicmp@@YAHPEBD0H@Z	I_strnicmp	universal/q_shared.cpp	callee	0.95	compares a line's start with DISKCMD_WL
+iw6mp64_MSStore_ship	14052E9D0	function	FS_FreeFile	FS_FreeFile	universal/com_files.cpp	callee	0.9	frees FS_ReadFile's buffer in Cmd_ExecFromDisk (jumps to Hunk_FreeTempMemory, as the PS4 server's)
+iw6mp64_MSStore_ship	1404449B0	function	?Cmd_ArgsBuffer@@YAXHPEADH@Z	Cmd_ArgsBuffer	qcommon/cmd.cpp	lineage	0.85	joins the arguments from an index on with spaces into a buffer; the 360 client's Cmd_ArgsBuffer
+iw6mp64_MSStore_ship	14053C420	function	?Dvar_DisableRegistration@@YAXXZ	Dvar_DisableRegistration	universal/dvar.cpp	match+code	0.6	empty; the PS4 server's is a store that only asserts read. Which of 14053C420 and 14053C470 is which is a guess
+iw6mp64_MSStore_ship	14053C470	function	?Dvar_EnableRegistration@@YAXXZ	Dvar_EnableRegistration	universal/dvar.cpp	match+code	0.6	empty; see 14053C420
+iw6mp64_MSStore_ship	14053C400	function	?Dvar_CompareNames@@YA_NPEBUdvar_t@@0@Z	Dvar_CompareNames	universal/dvar.cpp	pdb-code	0.95	I_stricmp of two dvars' names below 0, given to the sort in 14053FB50 (Dvar_Sort)
+iw6mp64_MSStore_ship	14053C510	function	?Dvar_ErrorCleanup@@YAXXZ	Dvar_ErrorCleanup	universal/dvar.cpp	pdb-code	0.95	counts g_dvarCritSect's two counts down to 0
+iw6mp64_MSStore_ship	14053F060	function	?Dvar_SetInAutoExec@@YAX_N@Z	Dvar_SetInAutoExec	universal/dvar.cpp	pdb-code	0.95	stores the byte Dvar_SetCommand tests
+iw6mp64_MSStore_ship	14053CD50	function	?Dvar_IsValidName@@YA_NPEBD@Z	Dvar_IsValidName	universal/dvar.cpp	pdb-code	0.95	letters, digits and _ only
+iw6mp64_MSStore_ship	14053BF30	function	?Dvar_AssignCurrentStringValue@@YAXPEAUdvar_t@@PEATDvarValue@@PEBD@Z	Dvar_AssignCurrentStringValue	universal/dvar.cpp	pdb-code	0.95	shares the latched or reset string when equal, else copies
+iw6mp64_MSStore_ship	14053BFE0	function	?Dvar_AssignResetStringValue@@YAXPEAUdvar_t@@PEATDvarValue@@PEBD@Z	Dvar_AssignResetStringValue	universal/dvar.cpp	pdb-code	0.95	shares the current or latched string when equal, else copies
+iw6mp64_MSStore_ship	14053C4F0	function	?Dvar_EnumToString@@YAPEBDPEBUdvar_t@@@Z	Dvar_EnumToString	universal/dvar.cpp	pdb-code	0.95	strings[current.integer], "" without strings
+iw6mp64_MSStore_ship	14053CC40	function	?Dvar_IndexStringToEnumString@@YAPEBDPEBUdvar_t@@PEBD@Z	Dvar_IndexStringToEnumString	universal/dvar.cpp	pdb-code	0.95	a number's string in the enum's list, as the PS4 server's
+iw6mp64_MSStore_ship	1405401C0	function	?Dvar_ValueToString@@YAPEBDPEBUdvar_t@@TDvarValue@@@Z	Dvar_ValueToString	universal/dvar.cpp	pdb-code	0.95	a switch on the type with "%g" formats, as the PS4 server's
+iw6mp64_MSStore_ship	14053FCF0	function	?Dvar_StringToEnum@@YAHPEBTDvarLimits@@PEBD@Z	Dvar_StringToEnum	universal/dvar.cpp	pdb-code	0.95	-1337 for no such string
+iw6mp64_MSStore_ship	14053FBC0	function	?Dvar_StringToColor@@YAXPEBDQEAE@Z	Dvar_StringToColor	universal/dvar.cpp	pdb-code	0.95	sscanf "%g %g %g %g" to four bytes
+iw6mp64_MSStore_ship	14053FDF0	function	?Dvar_StringToValue@@YA?ATDvarValue@@ETDvarLimits@@PEBD@Z	Dvar_StringToValue	universal/dvar.cpp	pdb-code	0.95	a switch on the type, as the PS4 server's
+iw6mp64_MSStore_ship	14053C450	function	?Dvar_DisplayableValue@@YAPEBDPEBUdvar_t@@@Z	Dvar_DisplayableValue	universal/dvar.cpp	pdb-code	0.95	Dvar_ValueToString of the value at 0x10 (current)
+iw6mp64_MSStore_ship	14053C430	function	?Dvar_DisplayableLatchedValue@@YAPEBDPEBUdvar_t@@@Z	Dvar_DisplayableLatchedValue	universal/dvar.cpp	pdb-code	0.95	Dvar_ValueToString of the value at 0x20 (latched)
+iw6mp64_MSStore_ship	14053C090	function	?Dvar_ClampValueToDomain@@YA?ATDvarValue@@ET1@T1@TDvarLimits@@@Z	Dvar_ClampValueToDomain	universal/dvar.cpp	pdb-code	0.95	called by Dvar_MakeExplicitType between Dvar_StringToValue and the update
+iw6mp64_MSStore_ship	140540080	function	?Dvar_ValueInDomain@@YA_NETDvarValue@@TDvarLimits@@@Z	Dvar_ValueInDomain	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant's first test
+iw6mp64_MSStore_ship	140540390	function	?Dvar_ValuesEqual@@YAHETDvarValue@@0@Z	Dvar_ValuesEqual	universal/dvar.cpp	pdb-code	0.95	compares two values by type, as the PS4 server's
+iw6mp64_MSStore_ship	14053F2A0	function	?Dvar_SetLatchedValue@@YAXPEAUdvar_t@@TDvarValue@@@Z	Dvar_SetLatchedValue	universal/dvar.cpp	pdb-code	0.95	changes the value at 0x20
+iw6mp64_MSStore_ship	14053F5F0	function	?Dvar_SetVariant@@YAXPEAUdvar_t@@TDvarValue@@W4DvarSetSource@@@Z	Dvar_SetVariant	universal/dvar.cpp	pdb-code	0.95	the tests of flags by source, as the PS4 server's
+iw6mp64_MSStore_ship	14053C560	function	?Dvar_FindMalleableVar@@YAPEAUdvar_t@@PEBD@Z	Dvar_FindMalleableVar	universal/dvar.cpp	pdb-code	0.95	the hash table's lookup under the read lock
+iw6mp64_MSStore_ship	14053C650	function	?Dvar_FindVar@@YAPEBUdvar_t@@PEBD@Z	Dvar_FindVar	universal/dvar.cpp	match+code	0.8	jumps to Dvar_FindMalleableVar
+iw6mp64_MSStore_ship	14053F460	function	?Dvar_SetModified@@YAXPEBUdvar_t@@@Z	Dvar_SetModified	universal/dvar.cpp	pdb-code	0.95	sets the byte Dvar_ClearModified clears
+iw6mp64_MSStore_ship	14053C740	function	?Dvar_GetFloat@@YAMPEBD@Z	Dvar_GetFloat	universal/dvar.cpp	pdb-code	0.95	the current float, or atof of the string
+iw6mp64_MSStore_ship	14053C820	function	?Dvar_GetString@@YAPEBDPEBD@Z	Dvar_GetString	universal/dvar.cpp	pdb-code	0.95	the current string or the enum's
+iw6mp64_MSStore_ship	14053C940	function	?Dvar_GetVariantString@@YAPEBDPEBD@Z	Dvar_GetVariantString	universal/dvar.cpp	pdb-code	0.95	Dvar_ValueToString of the dvar with a name
+iw6mp64_MSStore_ship	14053CC00	function	?Dvar_GetVariantStringWithDefault@@YAPEBDPEBD0@Z	Dvar_GetVariantStringWithDefault	universal/dvar.cpp	pdb-code	0.95	the same with an answer for no dvar
+iw6mp64_MSStore_ship	14053FF80	function	?Dvar_UpdateResetValue@@YAXPEAUdvar_t@@TDvarValue@@@Z	Dvar_UpdateResetValue	universal/dvar.cpp	pdb-code	0.95	changes the value at 0x30
+iw6mp64_MSStore_ship	14053D130	function	?Dvar_MakeExplicitType@@YAXPEAUdvar_t@@PEBDEITDvarValue@@TDvarLimits@@@Z	Dvar_MakeExplicitType	universal/dvar.cpp	pdb-code	0.95	converts a string dvar to the type it is registered with
+iw6mp64_MSStore_ship	14053E320	function	?Dvar_Reregister@@YAXPEAUdvar_t@@PEBDEITDvarValue@@TDvarLimits@@1@Z	Dvar_Reregister	universal/dvar.cpp	pdb-code	0.95	the string about script dvars and permission sets
+iw6mp64_MSStore_ship	14053DA90	function	?Dvar_RegisterNew@@YAPEBUdvar_t@@PEBDEITDvarValue@@TDvarLimits@@0@Z	Dvar_RegisterNew	universal/dvar.cpp	pdb-code	0.95	the string "Can't create dvar"
+iw6mp64_MSStore_ship	14053DE70	function	?Dvar_RegisterVec2@@YAPEBUdvar_t@@PEBDMMMMI0@Z	Dvar_RegisterVec2	universal/dvar.cpp	pdb-code	0.95	registers type 2
+iw6mp64_MSStore_ship	14053DF90	function	?Dvar_RegisterVec3@@YAPEBUdvar_t@@PEBDMMMMMI0@Z	Dvar_RegisterVec3	universal/dvar.cpp	pdb-code	0.95	registers type 3
+iw6mp64_MSStore_ship	14053E0C0	function	?Dvar_RegisterVec3Color@@YAPEBUdvar_t@@PEBDMMMMI0@Z	Dvar_RegisterVec3Color	universal/dvar.cpp	pdb-code	0.95	registers type 9 with minimum 0
+iw6mp64_MSStore_ship	14053E1E0	function	?Dvar_RegisterVec4@@YAPEBUdvar_t@@PEBDMMMMMMI0@Z	Dvar_RegisterVec4	universal/dvar.cpp	pdb-code	0.95	registers type 4
+iw6mp64_MSStore_ship	14053D570	function	?Dvar_RegisterColor@@YAPEBUdvar_t@@PEBDMMMMI0@Z	Dvar_RegisterColor	universal/dvar.cpp	pdb-code	0.95	registers type 8 with four bytes
+iw6mp64_MSStore_ship	14053E8D0	function	?Dvar_SetBoolFromSource@@YAXPEBUdvar_t@@_NW4DvarSetSource@@@Z	Dvar_SetBoolFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetBool with a source
+iw6mp64_MSStore_ship	14053F230	function	?Dvar_SetIntFromSource@@YAXPEBUdvar_t@@HW4DvarSetSource@@@Z	Dvar_SetIntFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetInt with a source
+iw6mp64_MSStore_ship	14053EED0	function	?Dvar_SetFloatFromSource@@YAXPEBUdvar_t@@MW4DvarSetSource@@@Z	Dvar_SetFloatFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetFloat with a source
+iw6mp64_MSStore_ship	14053ED90	function	?Dvar_SetFloat@@YAXPEBUdvar_t@@M@Z	Dvar_SetFloat	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant with a float or its "%g" text
+iw6mp64_MSStore_ship	14053F4F0	function	?Dvar_SetString@@YAXPEBUdvar_t@@PEBD@Z	Dvar_SetString	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant with a copy of the string or the enum's index
+iw6mp64_MSStore_ship	14053EFD0	function	?Dvar_SetFromStringFromSource@@YAXPEBUdvar_t@@PEBDW4DvarSetSource@@@Z	Dvar_SetFromStringFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_StringToValue, then Dvar_SetVariant
+iw6mp64_MSStore_ship	14053EF50	function	?Dvar_SetFromString@@YAXPEBUdvar_t@@PEBD@Z	Dvar_SetFromString	universal/dvar.cpp	pdb-code	0.95	the same from the engine
+iw6mp64_MSStore_ship	14053E830	function	?Dvar_SetBoolByName@@YAXPEBD_N@Z	Dvar_SetBoolByName	universal/dvar.cpp	pdb-code	0.95	Dvar_SetBool or an "External Dvar"
+iw6mp64_MSStore_ship	14053F0D0	function	?Dvar_SetIntByName@@YAXPEBDH@Z	Dvar_SetIntByName	universal/dvar.cpp	pdb-code	0.95	Dvar_SetInt or an "External Dvar"
+iw6mp64_MSStore_ship	14053EF60	function	?Dvar_SetFromStringByNameFromSource@@YAPEBUdvar_t@@PEBD0W4DvarSetSource@@@Z	Dvar_SetFromStringByNameFromSource	universal/dvar.cpp	pdb-code	0.95	Dvar_SetFromStringFromSource or an "External Dvar"
+iw6mp64_MSStore_ship	14053EAD0	function	?Dvar_SetCommand@@YAXPEBD0@Z	Dvar_SetCommand	universal/dvar.cpp	pdb-code	0.95	what "set" does; marks dvars 0x8000 while a startup config runs
+iw6mp64_MSStore_ship	14053EC20	function	?Dvar_SetDomainFunc@@YAXPEBUdvar_t@@P6A_NPEAU1@TDvarValue@@@Z@Z	Dvar_SetDomainFunc	universal/dvar.cpp	pdb-code	0.95	stores the function at 0x50 and tests the value with it
+iw6mp64_MSStore_ship	14053BDE0	function	?Dvar_AddFlags@@YAXPEBUdvar_t@@H@Z	Dvar_AddFlags	universal/dvar.cpp	pdb-code	0.95	ors flags into the dvar and dvar_modifiedFlags
+iw6mp64_MSStore_ship	14053E650	function	?Dvar_Reset@@YAXPEBUdvar_t@@W4DvarSetSource@@@Z	Dvar_Reset	universal/dvar.cpp	pdb-code	0.95	Dvar_SetVariant with the value at 0x30
+iw6mp64_MSStore_ship	140535750	function	CopyStringInternal	CopyStringInternal	universal/com_memory.cpp	callee	0.9	called for every string a dvar keeps
+iw6mp64_MSStore_ship	140535770	function	FreeStringInternal	FreeStringInternal	universal/com_memory.cpp	callee	0.9	called for every string a dvar drops
+iw6mp64_MSStore_ship	140546CC0	function	va	va	universal/q_shared.cpp	callee	0.9	Dvar_ValueToString returns its result for "%g"
+iw6mp64_MSStore_ship	140461CF0	function	?Com_LogFileOpen@@YA_NXZ	Com_LogFileOpen	qcommon/common.cpp	callee	0.9	the first call of Dvar_SetVariant, result unused, as in the PS4 server
+iw6mp64_MSStore_ship	149B7C93C	data	?dvarCount@@3HA	dvarCount	universal/dvar.cpp	pdb-code	0.95	compared with 4352 in Dvar_RegisterNew
+iw6mp64_MSStore_ship	149B7C930	data	?sv_dvar_modifiedFlags@@3PEAHEA	sv_dvar_modifiedFlags	universal/dvar.cpp	pdb-code	0.9	the flags Dvar_SetVariant marks after SV_WaitServer
+iw6mp64_MSStore_ship	149B7C944	data	iw6s@universal/dvar.cpp@@areDvarsSorted	areDvarsSorted	universal/dvar.cpp	pdb-code	0.95	cleared by Dvar_RegisterNew, set by the sort
+iw6mp64_MSStore_ship	149B7C946	data	iw6s@universal/dvar.cpp@@isLoadingAutoExecGlobalFlag	isLoadingAutoExecGlobalFlag	universal/dvar.cpp	pdb-code	0.95	stored by Dvar_SetInAutoExec
+iw6mp64_MSStore_ship	149B7C950	data	iw6s@universal/dvar.cpp@@sortedDvars	sortedDvars	universal/dvar.cpp	pdb-code	0.95	the pointer array Dvar_RegisterNew adds to
+iw6mp64_MSStore_ship	149B85150	data	iw6s@universal/dvar.cpp@@dvarPool	dvarPool	universal/dvar.cpp	pdb-code	0.95	4352 dvars of 0x60 bytes
+iw6mp64_MSStore_ship	149BEB150	data	iw6s@universal/dvar.cpp@@dvarHashTable	dvarHashTable	universal/dvar.cpp	pdb-code	0.95	1024 chains
+iw6mp64_MSStore_ship	149BED150	data	iw6s@universal/dvar.cpp@@g_dvarCritSect	g_dvarCritSect	universal/dvar.cpp	pdb-code	0.95	readCount, writeCount, tempPriority
+iw6mp64_MSStore_ship	140BC7200	data	iw6s@universal/dvar.cpp@@isCheatOverride	isCheatOverride	universal/dvar.cpp	pdb-code	0.95	stored by Dvar_OverrideCheatProtection
+iw6mp64_MSStore_ship	1408EF0E4	data	?dvar_allowedModifiedFlags@@3HA	dvar_allowedModifiedFlags	universal/dvar.cpp	pdb-code	0.9	TLS offset 0x94 (the template starts at 1408EF050), after dvar_modifiedFlags; Dvar_Init stores -1, Dvar_SetVariant tests it
+iw6mp64_MSStore_ship	1401951B0	function	sscanf	sscanf	ucrt	behaviour	0.9	the UCRT inline sscanf compiled into the exe: __stdio_common_vsscanf with the arguments after the format
+iw6mp64_MSStore_ship	14031B1F0	function	?CL_DrawSingleFrame@@YAHW4LocalClientNum_t@@I@Z	CL_DrawSingleFrame	client_mp/cl_scrn_mp.cpp	360 code	0.9	the 360 client's CL_DrawSingleFrame: called with (0, 3) by the frame, its result goes to SCR_DrawScreenField
+iw6mp64_MSStore_ship	14031B3D0	function	?SCR_DrawScreenField@@YAXW4LocalClientNum_t@@H@Z	SCR_DrawScreenField	client_mp/cl_scrn_mp.cpp	360 code	0.9	the switch on the connection state that clears the screen and draws the menus
+iw6mp64_MSStore_ship	1402ABA20	function	?CG_DrawFullScreenUI@@YAXW4LocalClientNum_t@@@Z	CG_DrawFullScreenUI	cgame_mp/cg_draw_mp.cpp	360 code	0.9	Menu_PaintFullscreen of the cgame's UI context: the first call of the 360 client's CL_DrawFullScreenMenus
+iw6mp64_MSStore_ship	14050B100	function	?UI_RefreshFullscreen@@YAXW4LocalClientNum_t@@@Z	UI_RefreshFullscreen	ui_mp/ui_main_mp.cpp	360 code	0.9	Menu_PaintFullscreen of the UI's context: the second call of CL_DrawFullScreenMenus
+iw6mp64_MSStore_ship	140182520	function	?CG_CharacterSceneActive@@YA_NXZ	CG_CharacterSceneActive	cgame/cg_characterscene.cpp	360 code	0.9	tested before the scene's debug picture in CL_DrawScreen
+iw6mp64_MSStore_ship	14067D180	function	?R_DrawCharacterSceneDebug@@YAXXZ	R_DrawCharacterSceneDebug	gfx_d3d/rb_drawprofile.cpp	360 code	0.85	drawn in CL_DrawScreen while a character scene is active
+iw6mp64_MSStore_ship	14067D130	function	?R_DrawBlurSceneDebug@@YAXXZ	R_DrawBlurSceneDebug	gfx_d3d/rb_drawprofile.cpp	360 code	0.85	the call after it in CL_DrawScreen
+iw6mp64_MSStore_ship	1403449C0	function	?ScrPlace_EndFrame@@YAXXZ	ScrPlace_EndFrame	client/screen_placement.cpp	360 code	0.9	the call before R_EndFrame in SCR_UpdateFrame; sets the active placement back to 3
+iw6mp64_MSStore_ship	14064D830	function	?R_SkinCacheReachedThreshold@@YAHXZ	R_SkinCacheReachedThreshold	gfx_d3d/r_rendercmds.cpp	360 code	0.9	its result decides CG_FreeClientCorpse at the end of SCR_UpdateFrame
+iw6mp64_MSStore_ship	1402CC920	function	?CG_FreeClientCorpse@@YAXW4LocalClientNum_t@@@Z	CG_FreeClientCorpse	cgame_mp/cg_ents_mp.cpp	360 code	0.9	called when the skinned cache is nearly full
+iw6mp64_MSStore_ship	1406A4E20	function	?SND_InitFXSounds@@YAXXZ	SND_InitFXSounds	sound/snd.cpp	360 code	0.8	the call after g_inFrontEnd is set in SCR_UpdateFrame; clears a counter
+iw6mp64_MSStore_ship	1442BE148	data	?scr_initialized@@3HA	scr_initialized	client_mp/cl_scrn_mp.cpp	360 code	0.95	tested by SCR_UpdateScreen with Com_ErrorEntered
+iw6mp64_MSStore_ship	1442BE14C	data	?updateScreenCalled@@3_NA	updateScreenCalled	client_mp/cl_scrn_mp.cpp	360 code	0.95	SCR_UpdateScreen's reentry flag
+iw6mp64_MSStore_ship	1442BE154	data	iw6s@client_mp/cl_scrn_mp.cpp@@s_lastUpdateScreenTime	s_lastUpdateScreenTime	client_mp/cl_scrn_mp.cpp	code	0.8	when the screen was last updated below CA_ACTIVE (name from Black Ops 2's Store build)
+iw6mp64_MSStore_ship	1444B9898	data	?g_inFrontEnd@@3_NA	g_inFrontEnd	database/db_registry.cpp	360 code	0.9	set to "disconnected" at the start of every frame
+iw6mp64_MSStore_ship	14030FB30	function	?Field_AdjustScroll@@YAXPEBUScreenPlacement@@PEAUfield_t@@@Z	Field_AdjustScroll	client/cl_keys.cpp	360 code	0.95	the 360 client's Field_AdjustScroll: the tests of R_TextWidth from the scroll position and the cursor
+iw6mp64_MSStore_ship	14030FF90	function	?Field_Draw@@YAXW4LocalClientNum_t@@PEAUfield_t@@HHHH@Z	Field_Draw	client/cl_keys.cpp	360 code	0.95	the 360 client's Field_Draw with Field_DrawTextOverride inlined
+iw6mp64_MSStore_ship	1403101A0	function	?Field_KeyDownEvent@@YA_NW4LocalClientNum_t@@PEBUScreenPlacement@@PEAUfield_t@@H@Z	Field_KeyDownEvent	client/cl_keys.cpp	360 code	0.95	the 360 client's: Insert, Delete, the arrows, Home, End, Ctrl+A, Ctrl+E
+iw6mp64_MSStore_ship	140310420	function	?Field_Paste@@YA_NW4LocalClientNum_t@@PEBUScreenPlacement@@PEAUfield_t@@@Z	Field_Paste	client/cl_keys.cpp	360 code	0.95	types the clipboard's text into a field; Field_CharEvent is inlined
+iw6mp64_MSStore_ship	14054DAD0	function	?Sys_GetClipboardData@@YAPEADXZ	Sys_GetClipboardData	win32/win_main.cpp	code	0.95	OpenClipboard, GetClipboardData(CF_TEXT), a copy cut at the first line end
+iw6mp64_MSStore_ship	140344AE0	function	?ScrPlace_HiResGetScaleX@@YAMXZ	ScrPlace_HiResGetScaleX	client/screen_placement.cpp	360 code	0.95	the first scale Field_AdjustScroll and Field_Draw ask for (applied to x)
+iw6mp64_MSStore_ship	140344B00	function	?ScrPlace_HiResGetScaleY@@YAMXZ	ScrPlace_HiResGetScaleY	client/screen_placement.cpp	360 code	0.95	the second scale (applied to y). The matcher's R_IsHiDef is wrong
+iw6mp64_MSStore_ship	1403449E0	function	?ScrPlace_GetActivePlacement@@YAPEBUScreenPlacement@@W4LocalClientNum_t@@@Z	ScrPlace_GetActivePlacement	client/screen_placement.cpp	360 code	0.95	the placement Field_Draw draws with
+iw6mp64_MSStore_ship	140508670	function	?UI_GetFontHandle@@YAPEAUFont_s@@PEBUScreenPlacement@@HM@Z	UI_GetFontHandle	ui_mp/ui_main_mp.cpp	pdb-code	0.95	a font by number, or by the size it will be drawn at
+iw6mp64_MSStore_ship	140313BA0	function	?CL_DrawTextWithCursor@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMMQEBMHHD@Z	CL_DrawTextWithCursor	client_mp/cl_main_mp.cpp	360 code	0.95	CL_DrawText with a cursor's position and letter
+iw6mp64_MSStore_ship	140313870	function	?CL_DrawText@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMMQEBMH@Z	CL_DrawText	client_mp/cl_main_mp.cpp	360 code	0.95	places a text, then R_AddCmdDrawText
+iw6mp64_MSStore_ship	140313930	function	?CL_DrawTextPhysical@@YAXPEBDHPEAUFont_s@@MMMMQEBMH@Z	CL_DrawTextPhysical	client_mp/cl_main_mp.cpp	360 code	0.95	R_AddCmdDrawText with no rotation
+iw6mp64_MSStore_ship	140344130	function	?ScrPlace_ApplyRectWithoutSplitScreenScaling@@YAXPEBUScreenPlacement@@PEAM111HH@Z	ScrPlace_ApplyRectWithoutSplitScreenScaling	client/screen_placement.cpp	360 code	0.95	moves and scales x, y, w and h by the two alignments
+iw6mp64_MSStore_ship	140344000	function	?ScrPlace_ApplyRect@@YAXPEBUScreenPlacement@@PEAM111HH@Z	ScrPlace_ApplyRect	client/screen_placement.cpp	360 code	0.95	moves and scales x, y, w and h by the two alignments
+iw6mp64_MSStore_ship	1404F1540	function	?SEH_DecodeLetter@@YAIPEBDPEAH@Z	SEH_DecodeLetter	stringed/stringed_hooks.cpp	pdb-code	0.95	GetGlyphFromUTF8, 0 and one byte for what isn't UTF-8
+iw6mp64_MSStore_ship	1404F1E70	function	?SEH_ReadCharFromString@@YAIPEAPEBD@Z	SEH_ReadCharFromString	stringed/stringed_hooks.cpp	pdb-code	0.95	the same, moving the text pointer
+iw6mp64_MSStore_ship	1404F1DD0	function	?SEH_PrintStrlen@@YAHPEBD@Z	SEH_PrintStrlen	stringed/stringed_hooks.cpp	pdb-code	0.95	counts letters without color codes and line ends
+iw6mp64_MSStore_ship	140629740	function	?GetGlyphFromUTF8@@YAHPEBEPEAH@Z	GetGlyphFromUTF8	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	140629B40	function	?R_FontGetRandomLetter@@YAIH@Z	R_FontGetRandomLetter	gfx_d3d/r_font.cpp	pdb-code	0.95	the string of 62 letters and digits
+iw6mp64_MSStore_ship	140629B80	function	?R_GetCharacterGlyph@@YAPEBUGlyph@@PEAUFont_s@@I@Z	R_GetCharacterGlyph	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	140629C20	function	?R_IsSpace@@YA_NI@Z	R_IsSpace	gfx_d3d/r_font.cpp	360 code	0.9	tab, line ends, space, 0xA0 and 0x2000 to 0x200B
+iw6mp64_MSStore_ship	140629C50	function	?R_NormalizedTextScale@@YAMPEAUFont_s@@M@Z	R_NormalizedTextScale	gfx_d3d/r_font.cpp	pdb-code	0.95	scale * 48 / pixelHeight
+iw6mp64_MSStore_ship	140629C70	function	?R_RegisterFont@@YAPEAUFont_s@@PEBDH@Z	R_RegisterFont	gfx_d3d/r_font.cpp	360 code	0.95	DB_FindXAssetHeader(ASSET_TYPE_FONT, name, imageTrack != 10)
+iw6mp64_MSStore_ship	140629C90	function	?R_TextHeight@@YAHPEAUFont_s@@@Z	R_TextHeight	gfx_d3d/r_font.cpp	pdb-code	0.95	pixelHeight
+iw6mp64_MSStore_ship	140629CA0	function	?R_TextLineBreakPosition@@YAPEBDPEBDHPEAUFont_s@@MPEAH@Z	R_TextLineBreakPosition	gfx_d3d/r_font.cpp	360 code	0.95	where a width runs out, and how many letters fit
+iw6mp64_MSStore_ship	140629DC0	function	?R_TextLineWrapPosition@@YAPEBDPEBDHHPEAUFont_s@@M@Z	R_TextLineWrapPosition	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	140629F50	function	?R_TextWidth@@YAHPEBDHPEAUFont_s@@@Z	R_TextWidth	gfx_d3d/r_font.cpp	pdb-code	0.95	the PS4 server's code
+iw6mp64_MSStore_ship	14036C290	function	?DB_FindXAssetHeader@@YA?ATXAssetHeader@@W4XAssetType@@PEBDH@Z	DB_FindXAssetHeader	database/db_registry.cpp	callee	0.95	called by every R_Register* with a type and a name
+iw6mp64_MSStore_ship	1442B5678	data	?cl_textChatEnabled@@3PEBUdvar_t@@EB	cl_textChatEnabled	client_mp/cl_main_mp.cpp	registration	0.8	the bool Message_Key and the chat line's drawing test
+iw6mp64_MSStore_ship	1408728D0	data	?colorWhite@@3QBMB	colorWhite	universal/q_shared.cpp	structure	0.95	four 1.0: the color of the text fields' text
+iw6mp64_MSStore_ship	140463C30	function	?Dvar_AddCommands@@YAXXZ	Dvar_AddCommands	qcommon/dvar_cmds.cpp	pdb-code	0.95	registers toggle, togglep, set, seta, reset and setfromdvar
+iw6mp64_MSStore_ship	140463DB0	function	?Dvar_GetCombinedString@@YAXQEADH@Z	Dvar_GetCombinedString	qcommon/dvar_cmds.cpp	pdb-code	0.95	joins the arguments from an index on, up to 4094 characters
+iw6mp64_MSStore_ship	1404642E0	function	?Dvar_Reset_f@@YAXXZ	Dvar_Reset_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "reset"
+iw6mp64_MSStore_ship	140464330	function	?Dvar_SetA_f@@YAXXZ	Dvar_SetA_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "seta"; the list from cl_freelook to ui_mousePitch
+iw6mp64_MSStore_ship	1404644A0	function	?Dvar_SetFromDvar_f@@YAXXZ	Dvar_SetFromDvar_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "setfromdvar"
+iw6mp64_MSStore_ship	140464520	function	?Dvar_Set_f@@YAXXZ	Dvar_Set_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "set"
+iw6mp64_MSStore_ship	1404645B0	function	?Dvar_ToggleInternal@@YA_NXZ	Dvar_ToggleInternal	qcommon/dvar_cmds.cpp	pdb-code	0.95	called by both toggle commands
+iw6mp64_MSStore_ship	1404648D0	function	?Dvar_TogglePrint_f@@YAXXZ	Dvar_TogglePrint_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "togglep"
+iw6mp64_MSStore_ship	1404648E0	function	?Dvar_Toggle_f@@YAXXZ	Dvar_Toggle_f	qcommon/dvar_cmds.cpp	pdb-code	0.95	registered as "toggle"
+iw6mp64_MSStore_ship	1404648F0	function	?Dvar_WriteSingleVariable@@YAXPEBUdvar_t@@PEAX@Z	Dvar_WriteSingleVariable	qcommon/dvar_cmds.cpp	360 code	0.95	writes seta lines for archived dvars
+iw6mp64_MSStore_ship	14053C660	function	?Dvar_ForEach@@YAXP6AXPEBUdvar_t@@PEAX@Z1@Z	Dvar_ForEach	universal/dvar.cpp	pdb-code	0.95	calls a function for every dvar in sorted order
+iw6mp64_MSStore_ship	14053FB50	function	?Dvar_Sort@@YAXXZ	Dvar_Sort	universal/dvar.cpp	pdb-code	0.95	sorts sortedDvars by name once, other threads waiting
+iw6mp64_MSStore_ship	140545A90	function	?I_strncat@@YAXPEADHPEBD@Z	I_strncat	universal/q_shared.cpp	callee	0.9	Dvar_GetCombinedString appends each argument with it
+iw6mp64_MSStore_ship	146B41168	data	iw6s@qcommon/dvar_cmds.cpp@@g_setaEnabled	g_setaEnabled	qcommon/dvar_cmds.cpp	pdb-code	0.95	the byte Dvar_SetA_f tests first
+iw6mp64_MSStore_ship	1409991B8	data	iw6s@qcommon/dvar_cmds.cpp@@exemptionList	exemptionList	qcommon/dvar_cmds.cpp	pdb-code	0.95	the six names Dvar_SetA_f compares with
+iw6mp64_MSStore_ship	146B43570	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Toggle_f_VAR	Dvar_Toggle_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "toggle"
+iw6mp64_MSStore_ship	146B43588	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_TogglePrint_f_VAR	Dvar_TogglePrint_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "togglep"
+iw6mp64_MSStore_ship	146B435A0	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Set_f_VAR	Dvar_Set_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "set"
+iw6mp64_MSStore_ship	146B435B8	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_SetA_f_VAR	Dvar_SetA_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "seta"
+iw6mp64_MSStore_ship	146B435D0	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_Reset_f_VAR	Dvar_Reset_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "reset"
+iw6mp64_MSStore_ship	146B435E8	data	iw6s@qcommon/dvar_cmds.cpp@Dvar_AddCommands@Dvar_SetFromDvar_f_VAR	Dvar_SetFromDvar_f_VAR	qcommon/dvar_cmds.cpp	pdb-code	0.95	list node of "setfromdvar"
+iw6mp64_MSStore_ship	140344570	function	?ScrPlace_ApplyX@@YAMPEBUScreenPlacement@@MH@Z	ScrPlace_ApplyX	client/screen_placement.cpp	360 code	0.95	the 360's switch on the alignment with x's scales; Con_CheckResize calls it for its left and right edges
+iw6mp64_MSStore_ship	140344690	function	?ScrPlace_ApplyY@@YAMPEBUScreenPlacement@@MH@Z	ScrPlace_ApplyY	client/screen_placement.cpp	360 code	0.95	the same for y
+iw6mp64_MSStore_ship	140344A10	function	?ScrPlace_GetFullPlacement@@YAPEBUScreenPlacement@@XZ	ScrPlace_GetFullPlacement	client/screen_placement.cpp	360 code	0.85	Con_CheckResize's placement (the 360's Con_DrawConsole passes it one)
+iw6mp64_MSStore_ship	1442D3F10	data	iw6s@client/screen_placement.cpp@@scrPlaceFull	scrPlaceFull	client/screen_placement.cpp	360 code	0.85	what ScrPlace_GetFullPlacement returns
+iw6mp64_MSStore_ship	14A37D56C	data	?unk_14A37D56C@@3PAMA	unk_14A37D56C	gfx_d3d	unnamed	0	name unknown: two floats, the tiled screenshot's scale (ScrPlace_ApplyRect's last step)
+iw6mp64_MSStore_ship	14A37D574	data	?unk_14A37D574@@3PAMA	unk_14A37D574	gfx_d3d	unnamed	0	name unknown: two floats, the tiled screenshot's tile (ScrPlace_ApplyRect's last step)
+iw6mp64_MSStore_ship	14066A490	function	?R_ConvertColorToBytes@@YAXQEBMQEAE@Z	R_ConvertColorToBytes	gfx_d3d/r_utils.cpp	360 code	0.95	four floats to four bytes, rounded with floor and clamped; -1 for null
+iw6mp64_MSStore_ship	14A3AE190	data	iw6s@gfx_d3d/r_rendercmds.cpp@@s_renderCmdBufferSize	s_renderCmdBufferSize	gfx_d3d/r_rendercmds.cpp	360 code	0.9	the PS4 server's s_renderCmdBufferSize, R_GetCommandBuffer's limit (less 0x2000 for commands from 9 on)
+iw6mp64_MSStore_ship	14064B940	function	?R_AddCmdDrawStretchPic@@YAXMMMMMMMMQEBMPEAUMaterial@@@Z	R_AddCmdDrawStretchPic	gfx_d3d/r_rendercmds.cpp	360 code	0.95	command 9, 0x38 bytes: material, rectangle, texture coordinates, color
+iw6mp64_MSStore_ship	14064AF00	function	?AddBaseDrawTextCmd@@YAPEAUGfxCmdDrawText2D@@PEBDHPEAUFont_s@@MMMMMQEBMHHD@Z	AddBaseDrawTextCmd	gfx_d3d/r_rendercmds.cpp	360 code	0.95	command 0x11 with the text behind it; the 360's style switch
+iw6mp64_MSStore_ship	14064BDD0	function	?R_AddCmdDrawText@@YAXPEBDHPEAUFont_s@@MMMMMQEBMH@Z	R_AddCmdDrawText	gfx_d3d/r_rendercmds.cpp	360 code	0.95	AddBaseDrawTextCmd without a cursor
+iw6mp64_MSStore_ship	14064BF50	function	?R_AddCmdDrawTextWithCursor@@YAXPEBDHPEAUFont_s@@MMMMMQEBMHHD@Z	R_AddCmdDrawTextWithCursor	gfx_d3d/r_rendercmds.cpp	360 code	0.95	AddBaseDrawTextCmd with a cursor's position and letter
+iw6mp64_MSStore_ship	14A34B478	data	?unk_14A34B478@@3PEAUMaterial@@EA	unk_14A34B478	gfx_d3d	unnamed	0	rgp.defaultMaterial: what R_AddCmdDrawStretchPic draws for no material
+iw6mp64_MSStore_ship	14063B440	function	?Material_IsDefault@@YA_NPEBUMaterial@@@Z	Material_IsDefault	gfx_d3d/r_material.cpp	360 code	0.9	compares the texture, constant and technique set pointers with the default material's
+iw6mp64_MSStore_ship	14063B480	function	?Material_Process2DTextureCoordsForAtlasing@@YAXPEBUMaterial@@PEAM111@Z	Material_Process2DTextureCoordsForAtlasing	gfx_d3d/r_material.cpp	360 code	0.95	rows, columns, r_atlasAnimFPS, TextureAtlas_GetCoords_ByIndex
+iw6mp64_MSStore_ship	14A2E2510	data	?r_atlasAnimFPS@@3PEBUdvar_t@@EB	r_atlasAnimFPS	gfx_d3d/r_dvars.cpp	string	0.95	Dvar_RegisterInt("r_atlasAnimFPS") stored here
+iw6mp64_MSStore_ship	14A37D50C	data	?unk_14A37D50C@@3IA	unk_14A37D50C	gfx_d3d	unnamed	0	name unknown: the 2D materials' time in ms
+iw6mp64_MSStore_ship	140548C60	function	?TextureAtlas_GetCoords_ByIndex@@YAXIIIAEAM000@Z	TextureAtlas_GetCoords_ByIndex	universal/textureatlas.cpp	360 code	0.9	the 360's, called by Material_Process2DTextureCoordsForAtlasing with the same arguments
+iw6mp64_MSStore_ship	1403094E0	function	?Con_CheckResize@@YAXXZ	Con_CheckResize	client/cl_console.cpp	360 code	0.95	the console's rectangle and lines from cl_modifiedDebugPlacement, ScrPlace_ApplyX/Y and the console font
+iw6mp64_MSStore_ship	143E909A0	data	iw6s@client/cl_console.cpp@@con	con	client/cl_console.cpp	360 code	0.9	the console's structure: Con_CheckResize writes +0x208 to +0x223
+iw6mp64_MSStore_ship	14064C1E0	function	?R_AddCmdProjectionSet2D@@YAXXZ	R_AddCmdProjectionSet2D	gfx_d3d/r_rendercmds.cpp	360 code	0.9	command 0x19, 8 bytes, the projection 0; SCR_DrawScreenField calls it where the 360's does
+iw6mp64_MSStore_ship	140437BB0	function	getBuildNumber	getBuildNumber	qcommon/buildnumber_mp.c	360 code	0.9	"%d %s" of the build number and its date
+iw6mp64_MSStore_ship	14050B110	function	?UI_RefreshViewport@@YAXW4LocalClientNum_t@@@Z	UI_RefreshViewport	ui_mp/ui_main_mp.cpp	360 code	0.9	the menus' part of the frame: Menu_Count, Menu_PaintViewport, the build number while disconnected (UI_DrawBuildNumber inlined), Menu_GetFocused and the UI catcher; the Store build adds the removed controller's popup and the cursor
+iw6mp64_MSStore_ship	149A9A380	data	?unk_149A9A380@@3UUiContext@@A	unk_149A9A380	ui_mp/ui_main_mp.cpp	unnamed	0	the client's UiContext (cursor +0x10, menuCount +0x1438), in its uiInfo_s
+iw6mp64_MSStore_ship	149A9E878	data	?unk_149A9E878@@3HA	unk_149A9E878	ui_mp/ui_main_mp.cpp	unnamed	0	name unknown: compared with UIMENU_SCOREBOARD by UI_RefreshViewport before it draws the cursor
+iw6mp64_MSStore_ship	149A9A375	data	?unk_149A9A375@@3PA_NA	unk_149A9A375	ui_mp/ui_main_mp.cpp	unnamed	0	name unknown: a flag per local client, set while the controllerremoved_popmenu is due
+iw6mp64_MSStore_ship	143AF5CF0	data	?unk_143AF5CF0@@3PEAUlua_State@@EA	unk_143AF5CF0	LUI/LUI_CoD.cpp	unnamed	0	LUI's lua_State pointer (LUI_CoD_CreateVM stores it)
+iw6mp64_MSStore_ship	1408728E0	data	?unk_1408728E0@@3QBMB	unk_1408728E0	ui_mp/ui_main_mp.cpp	unnamed	0	a color, 0.75 0.75 0.75 1
+iw6mp64_MSStore_ship	149A9A2D8	data	?ui_buildLocation@@3PEBUdvar_t@@EB	ui_buildLocation	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterVec2("ui_buildLocation") stored here
+iw6mp64_MSStore_ship	149A9A2E0	data	?ui_buildSize@@3PEBUdvar_t@@EB	ui_buildSize	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_buildSize") stored here
+iw6mp64_MSStore_ship	1499EF638	data	?ui_smallFont@@3PEBUdvar_t@@EB	ui_smallFont	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_smallFont") stored here
+iw6mp64_MSStore_ship	1499EF640	data	?ui_bigFont@@3PEBUdvar_t@@EB	ui_bigFont	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_bigFont") stored here
+iw6mp64_MSStore_ship	1499EF648	data	?ui_extraBigFont@@3PEBUdvar_t@@EB	ui_extraBigFont	ui_mp/ui_main_mp.cpp	string	0.95	Dvar_RegisterFloat("ui_extraBigFont") stored here
+iw6mp64_MSStore_ship	1499EF790	data	?unk_1499EF790@@3PEAUFont_s@@EA	unk_1499EF790	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/bigfont")
+iw6mp64_MSStore_ship	1499EF798	data	?unk_1499EF798@@3PEAUFont_s@@EA	unk_1499EF798	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/smallfont")
+iw6mp64_MSStore_ship	1499EF7B0	data	?unk_1499EF7B0@@3PEAUFont_s@@EA	unk_1499EF7B0	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/normalfont")
+iw6mp64_MSStore_ship	1499EF7B8	data	?unk_1499EF7B8@@3PEAUFont_s@@EA	unk_1499EF7B8	ui_mp/ui_main_mp.cpp	unnamed	0	R_RegisterFont("fonts/extrabigfont")
+iw6mp64_MSStore_ship	1499EF758	data	?unk_1499EF758@@3PEAUMaterial@@EA	unk_1499EF758	ui_mp/ui_main_mp.cpp	unnamed	0	Material_RegisterHandle("ui_cursor")
+iw6mp64_MSStore_ship	140222EA0	function	?LUI_CoD_IsLUIKeyCatcherActive@@YA_NW4LocalClientNum_t@@@Z	LUI_CoD_IsLUIKeyCatcherActive	LUI/LUI_CoD.cpp	360 code	0.95	Key_IsCatcherActive(0x40)
+iw6mp64_MSStore_ship	14021AA40	function	?LUI_OpenModalPopup@@YAXHPEBDPEAUlua_State@@@Z	LUI_OpenModalPopup	LUI/LUI_CoD.cpp	360 code	0.8	the "popupmenu" event with "immediate" and "isModal", as LUI_OpenMenu calls it on the 360
+iw6mp64_MSStore_ship	140523C70	function	?Menus_FindByName@@YAPEAUmenuDef_t@@PEBUUiContext@@PEBD@Z	Menus_FindByName	ui/ui_shared.cpp	360 code	0.9	the menu of a name in the context's
+iw6mp64_MSStore_ship	1405242B0	function	?Menus_MenuIsInStack@@YAHPEAUUiContext@@PEAUmenuDef_t@@@Z	Menus_MenuIsInStack	ui/ui_shared.cpp	360 code	0.85	tested with the menu Menus_FindByName found before Menu_IsVisible
+iw6mp64_MSStore_ship	1405246D0	function	?Menus_OpenByName@@YAHPEAUUiContext@@PEBD@Z	Menus_OpenByName	ui/ui_shared.cpp	360 code	0.85	opens the popup when LUI doesn't have the keys
+iw6mp64_MSStore_ship	1405227E0	function	?Menu_IsVisible@@YA_NPEAUUiContext@@PEAUmenuDef_t@@@Z	Menu_IsVisible	ui/ui_shared.cpp	360 code	0.9	the PS4 server's, matched
+iw6mp64_MSStore_ship	1405215C0	function	?Menu_Count@@YAHPEAUUiContext@@@Z	Menu_Count	ui/ui_shared.cpp	360 code	0.95	returns the context's +0x1438
+iw6mp64_MSStore_ship	140521860	function	?Menu_GetFocused@@YAPEAUmenuDef_t@@PEAUUiContext@@@Z	Menu_GetFocused	ui/ui_shared.cpp	360 code	0.9	UI_RefreshViewport drops the UI catcher when it is null
+iw6mp64_MSStore_ship	140523130	function	?Menu_PaintViewport@@YAXPEAUUiContext@@@Z	Menu_PaintViewport	ui/ui_shared.cpp	360 code	0.9	paints the menus that aren't fullscreen; UI_RefreshViewport's call after Menu_Count
+iw6mp64_MSStore_ship	140345100	function	?CL_AllLocalClientsDisconnected@@YA_NXZ	CL_AllLocalClientsDisconnected	client/splitscreen.cpp	360 code	0.9	tested before the build number, as on the 360
+iw6mp64_MSStore_ship	140527440	function	?UI_FormattedBuildNumber@@YAPEBDXZ	UI_FormattedBuildNumber	ui/ui_shared.cpp	360 code	0.95	"%s.%i.%i" with the FFOTD version, else "%s.%i"
+iw6mp64_MSStore_ship	140505860	function	?UI_DrawText@@YAXPEBUScreenPlacement@@PEBDHPEAUFont_s@@MMHHMQEBMH@Z	UI_DrawText	ui_mp/ui_main_mp.cpp	360 code	0.9	the 360's, called with the same arguments
+iw6mp64_MSStore_ship	1404F3890	function	?UI_DrawHandlePic@@YAXPEBUScreenPlacement@@MMMMHHQEBMPEAUMaterial@@@Z	UI_DrawHandlePic	ui/ui_main.cpp	360 code	0.9	draws ui_cursor
+iw6mp64_MSStore_ship	140222960	function	?LUI_CoD_Init@@YAX_N@Z	LUI_CoD_Init	LUI/LUI_CoD.cpp	360 code	0.95	"Main lua file %s not found!", "LUI: Unable to start the LUI system due to errors in main.lua"; calls LUI_LoadLuaFile("LUI.mp_menus.main")
+iw6mp64_MSStore_ship	1401E0800	function	?hks_load@@YAHPEAUlua_State@@AEBUHksCompilerSettings@@P6APEBD0PEAXPEA_K@Z2PEBD@Z	hks_load	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's: the default chunk name, then hks::Compiler
+iw6mp64_MSStore_ship	1401ED340	function	?lua_pcall@@YAHPEAUlua_State@@HHH@Z	lua_pcall	lua_integration/lua_build.cpp	360 code	0.95	a jump to hksi_lua_pcall
+iw6mp64_MSStore_ship	1401E61A0	function	?hksi_lua_pushlstring@@YAXPEAUlua_State@@PEBD_K@Z	hksi_lua_pushlstring	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's
+iw6mp64_MSStore_ship	1401E1060	function	?hks_obj_getfield@@YA?AUHksObject@@PEAUlua_State@@U1@1@Z	hks_obj_getfield	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's
+iw6mp64_MSStore_ship	1401E2180	function	?hks_obj_tolstring@@YAPEBDPEAUlua_State@@PEAUHksObject@@PEA_K@Z	hks_obj_tolstring	lua_integration/lua_build.cpp	pdb-code	0.95	the PS4 server's
+iw6mp64_MSStore_ship	140218A20	function	?LUI_LoadLuaFile@@YA_NPEBDPEAUlua_State@@@Z	LUI_LoadLuaFile	LUI/LUI.cpp	360 code	0.95	require(filename) under lua_pcall, "Failed to fully load and execute file %s\n"
+iw6mp64_MSStore_ship	143AF5D08	data	?unk_143AF5D08@@3HA	unk_143AF5D08	LUI/LUI.cpp	unnamed	0	name unknown: the depth of the thread that has LUI's critical section (0x2C)
+iw6mp64_MSStore_ship	143BB99CA	data	?unk_143BB99CA@@3_NA	unk_143BB99CA	LUI/LUI.cpp	unnamed	0	name unknown: Sys_IsMainThread() of the thread that has LUI's critical section
+iw6mp64_MSStore_ship	143BB99CB	data	?unk_143BB99CB@@3_NA	unk_143BB99CB	LUI/LUI.cpp	unnamed	0	name unknown: Sys_IsServerThread() of the thread that has LUI's critical section
+iw6mp64_MSStore_ship	14021AF60	function	?LUI_ReportMemoryUsage@@YAXXZ	LUI_ReportMemoryUsage	LUI/LUI.cpp	360 code	0.85	'Lua memory used: %d / %d KB'
+iw6mp64_MSStore_ship	140226040	function	?sub_140226040@@YAXPEBD@Z	sub_140226040	LUI/LUI_CoD.cpp	unnamed	0	name unknown: empty; LUI_Error passes it the message's parts
+iw6mp64_MSStore_ship	140226050	function	?sub_140226050@@YAXPEBD@Z	sub_140226050	LUI/LUI_CoD.cpp	unnamed	0	name unknown: empty; LUI_Error's last call

@@ -29,6 +29,7 @@ Ported from black-ops-1-decomp's x86-32 harness. What changed for x64 (docs/veri
 import hashlib
 import math
 import os
+import re
 import struct
 import tomllib
 from pathlib import Path
@@ -50,7 +51,11 @@ TEB = 0x00400000
 TLS_BLOCK = 0x00410000
 STUBS, STUBS_SIZE = 0x00420000, 0x00010000
 SCRATCH, SCRATCH_SIZE = 0x00500000, 0x00100000
+LOCALE = SCRATCH + SCRATCH_SIZE - 0x200  # localeconv's result
 INT_REGS = (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9)
+KEPT_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
+    "RBX", "RBP", "RSI", "RDI", "R12", "R13", "R14", "R15", "XMM6", "XMM7", "XMM8", "XMM9", "XMM10", "XMM11", "XMM12", "XMM13",
+    "XMM14", "XMM15")]
 RESET_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
     "RAX", "RBX", "RCX", "RDX", "RSI", "RDI", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15",
     *(f"XMM{i}" for i in range(16)))]
@@ -188,6 +193,111 @@ def _case(first, shift):
     return run
 
 
+def _atoi(mu):
+    """atoi in the C locale: spaces, a sign, digits; the value held to a long's range, as Windows' does."""
+    s, p = b"", mu.reg_read(UC_X86_REG_RCX)
+    while len(s) < 512 and (c := bytes(mu.mem_read(p, 1))) != b"\0":
+        s, p = s + c, p + 1
+    m = re.match(rb"[ \t\n\v\f\r]*([+-]?[0-9]+)", s)
+    v = max(-2**31, min(2**31 - 1, int(m.group(1)))) if m else 0
+    mu.reg_write(UC_X86_REG_RAX, v & 0xFFFFFFFF)
+
+
+def _atof(mu):
+    m = re.match(rb"[ \t\n\v\f\r]*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)",
+                 _text(mu, mu.reg_read(UC_X86_REG_RCX)))
+    _ret_double(mu, float(m.group(1)) if m else 0.0)
+
+
+def _strcspn(mu):
+    text, stop = _text(mu, mu.reg_read(UC_X86_REG_RCX)), _text(mu, mu.reg_read(UC_X86_REG_RDX))
+    mu.reg_write(UC_X86_REG_RAX, next((i for i, c in enumerate(text) if c in stop), len(text)))
+
+
+def _stack_arg(mu, i):
+    return struct.unpack("<Q", bytes(mu.mem_read(mu.reg_read(UC_X86_REG_RSP) + 0x28 + 8 * (i - 4), 8)))[0]
+
+
+def _format(mu, fmt, args):
+    """printf's text for a format and an argument list in memory."""
+    def one(m):
+        nonlocal args
+        flags, conv = m.group(1), chr(m.group(2)[0])
+        if conv == "%":
+            return b"%"
+        if b"*" in flags:
+            flags = flags.replace(b"*", b"%d" % struct.unpack("<i", bytes(mu.mem_read(args, 4)))[0])
+            args += 8
+        raw = bytes(mu.mem_read(args, 8))
+        args += 8
+        if conv == "p":
+            return b"%016X" % struct.unpack("<Q", raw)
+        flags = re.sub(rb"hh|h|ll|l|I64|z", b"", flags)
+        wide = m.group(1).endswith((b"ll", b"I64", b"z"))
+        if conv == "s":
+            va = struct.unpack("<Q", raw)[0]
+            return (b"%" + flags + b"s") % (_text(mu, va) if va else b"(null)")
+        if conv in "eEfgG":
+            return (b"%" + flags + conv.encode()) % struct.unpack("<d", raw)[0]
+        if conv in "di":
+            return (b"%" + flags + b"d") % struct.unpack("<q" if wide else "<i", raw[:8 if wide else 4])[0]
+        if conv == "c":
+            return raw[:1]
+        return (b"%" + flags + (b"d" if conv == "u" else conv.encode())) % struct.unpack(
+            "<Q" if wide or conv == "p" else "<I", raw[:8 if wide or conv == "p" else 4])[0]
+    return re.sub(rb"%([-+ #0-9.*]*(?:hh|h|ll|l|I64|z)?)([a-zA-Z%])", one, fmt)
+
+
+def _text(mu, va, most=1 << 16):
+    out = b""
+    while len(out) < most:
+        chunk = bytes(mu.mem_read(va, 256 - va % 256))
+        end = chunk.find(b"\0")
+        if end >= 0:
+            return out + chunk[:end]
+        out, va = out + chunk, va + len(chunk)
+    return out[:most]
+
+
+def _compare(limited, fold):
+    """strcmp, strncmp, _stricmp: -1, 0 or 1, as the CRT answers."""
+    def run(mu):
+        a, b = _text(mu, mu.reg_read(UC_X86_REG_RCX)), _text(mu, mu.reg_read(UC_X86_REG_RDX))
+        if limited:
+            n = mu.reg_read(UC_X86_REG_R8)
+            a, b = a[:n], b[:n]
+        if fold:
+            a, b = a.lower(), b.lower()
+        mu.reg_write(UC_X86_REG_RAX, ((a > b) - (a < b)) & 0xFFFFFFFF)
+    return run
+
+
+def _find(last):
+    """strchr, strrchr"""
+    def run(mu):
+        s, c = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFF
+        t = _text(mu, s) + b"\0"
+        at = t.rfind(bytes([c])) if last else t.find(bytes([c]))
+        mu.reg_write(UC_X86_REG_RAX, s + at if at >= 0 else 0)
+    return run
+
+
+def _strstr(mu):
+    s = mu.reg_read(UC_X86_REG_RCX)
+    at = _text(mu, s).find(_text(mu, mu.reg_read(UC_X86_REG_RDX)))
+    mu.reg_write(UC_X86_REG_RAX, s + at if at >= 0 else 0)
+
+
+def _is(chars):
+    """A character class in the C locale."""
+    def run(mu):
+        c = mu.reg_read(UC_X86_REG_RCX) & 0xFFFFFFFF
+        mu.reg_write(UC_X86_REG_RAX, int(c < 256 and c in chars))
+    return run
+
+
+_DIGITS, _ALPHA = b"0123456789", bytes(range(65, 91)) + bytes(range(97, 123))
+
 # CRT routines a build imports (the Store build links the CRT dynamically): exact Python versions, so code that
 # rounds or takes square roots through an import gets real results. Both runs reach the same stub.
 CRT_IMPORTS = {
@@ -197,6 +307,9 @@ CRT_IMPORTS = {
     "atan2": _atan2(False), "atan2f": _atan2(True),
     **{name + suffix: _unary(getattr(math, name), suffix == "f")
        for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log", "log10") for suffix in ("", "f")},
+    "atoi": _atoi, "atof": _atof, "strcmp": _compare(False, False), "strncmp": _compare(True, False), "_stricmp": _compare(False, True),
+    "strchr": _find(False), "strrchr": _find(True), "strstr": _strstr, "strcspn": _strcspn, "isdigit": _is(_DIGITS), "isalpha": _is(_ALPHA),
+    "isalnum": _is(_DIGITS + _ALPHA), "isspace": _is(b" \t\n\v\f\r"),
     "tolower": _case(ord("A"), 32), "toupper": _case(ord("a"), -32),
 }
 
@@ -291,7 +404,7 @@ class Machine:
                 self.mu.mem_write(slot, struct.pack("<Q", stub))
         self.mu.hook_add(UC_HOOK_CODE, self._on_stub, begin=STUBS, end=STUBS + STUBS_SIZE - 1)
         for name in self._stub_names.values():
-            if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith(("api-ms-win-crt-math", "api-ms-win-crt-string")):
+            if name.split("!", 1)[1] in CRT_IMPORTS and name.startswith(("api-ms-win-crt-", "vcruntime")):
                 self._import_fns[name.lower()] = CRT_IMPORTS[name.split("!", 1)[1]]
             # memory routines (VCRUNTIME140.dll in the Store build) really copy and fill, with their writes journaled
             # like an instruction's, so they are compared and rolled back
@@ -299,7 +412,32 @@ class Machine:
                 self._import_fns[name.lower()] = self._memmove
             elif name.split("!", 1)[1] == "memset":
                 self._import_fns[name.lower()] = self._memset
+            elif name.split("!", 1)[1] == "__intrinsic_setjmp":
+                self._import_fns[name.lower()] = self._setjmp
+            elif name.split("!", 1)[1] == "longjmp":
+                self._import_fns[name.lower()] = self._longjmp
+            elif name.split("!", 1)[1] == "strncpy":
+                self._import_fns[name.lower()] = self._strncpy
+            elif name.split("!", 1)[1] == "__stdio_common_vsprintf":
+                self._import_fns[name.lower()] = self._vsprintf
+            elif name.split("!", 1)[1] == "__stdio_common_vsnprintf_s":
+                self._import_fns[name.lower()] = self._vsnprintf_s
+            elif name.split("!", 1)[1] == "strncpy_s":
+                self._import_fns[name.lower()] = self._strncpy_s
+            elif name.split("!", 1)[1] == "strtod":
+                self._import_fns[name.lower()] = self._strtod
+            elif name.split("!", 1)[1] == "localeconv":
+                self._import_fns[name.lower()] = self._localeconv
+            elif name.split("!", 1)[1] == "__stdio_common_vsscanf":
+                self._import_fns[name.lower()] = self._vsscanf
         self.imports_called = []
+        # a fake may end the run with emu_stop (what the original does never to return): not the instruction limit
+        self._stopped, stop = False, self.mu.emu_stop
+
+        def emu_stop():
+            self._stopped = True
+            stop()
+        self.mu.emu_stop = emu_stop
         # Writes into any mapped image (the original's globals) are journaled so each call can be
         # rolled back and its side effects compared: see call().
         self.images = images
@@ -346,10 +484,106 @@ class Machine:
             self._emulated_write(dst, mu.mem_read(src, n))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
+    def _setjmp(self, mu):
+        """The registers a callee keeps, by the buffer's address (the buffer itself isn't written)."""
+        sp = mu.reg_read(UC_X86_REG_RSP)
+        self._jumps = getattr(self, "_jumps", {})
+        self._jumps[mu.reg_read(UC_X86_REG_RCX)] = (
+            sp, bytes(mu.mem_read(sp, 8)), [(r, mu.reg_read(r)) for r in KEPT_REGS])
+
+    def _longjmp(self, mu):
+        sp, back, regs = self._jumps[mu.reg_read(UC_X86_REG_RCX)]
+        value = mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF
+        for r, v in regs:
+            mu.reg_write(r, v)
+        mu.reg_write(UC_X86_REG_RSP, sp)  # the stub's own ret goes back to where setjmp was called
+        mu.mem_write(sp, back)
+        mu.reg_write(UC_X86_REG_RAX, value or 1)
+
     def _memset(self, mu):
         dst, c, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFF, mu.reg_read(UC_X86_REG_R8)
         if n:
             self._emulated_write(dst, bytes([c]) * n)
+        mu.reg_write(UC_X86_REG_RAX, dst)
+
+    def _vsprintf(self, mu):
+        """__stdio_common_vsprintf(options, buffer, count, format, locale, arglist)"""
+        options, buf, count = (mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
+        out = _format(mu, _text(mu, mu.reg_read(UC_X86_REG_R9)), _stack_arg(mu, 5))
+        n = len(out)
+        if buf and count:
+            if n < count:
+                self._emulated_write(buf, out + b"\0")
+            elif options & 1:  # _vsnprintf: a full buffer has no end
+                self._emulated_write(buf, out[:count])
+            else:
+                self._emulated_write(buf, out[:count - 1] + b"\0")
+        if buf and n > count or buf and n == count and not options & 1:
+            n = n if options & 2 else -1
+        mu.reg_write(UC_X86_REG_RAX, n & 0xFFFFFFFF)
+
+    def _vsnprintf_s(self, mu):
+        """__stdio_common_vsnprintf_s(options, buffer, size, most, format, locale, arglist)"""
+        buf, size, most = (mu.reg_read(r) for r in (UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
+        out = _format(mu, _text(mu, _stack_arg(mu, 4)), _stack_arg(mu, 6))
+        room = min(size - 1, most)
+        self._emulated_write(buf, out[:room] + b"\0")
+        mu.reg_write(UC_X86_REG_RAX, (len(out) if len(out) <= room else -1) & 0xFFFFFFFF)
+
+    def _strncpy_s(self, mu):
+        """strncpy_s(dest, size, source, count), for what fits or is cut off (_TRUNCATE)."""
+        dst, size, src, n = (mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
+        self._emulated_write(dst, _text(mu, src)[:min(n, size - 1)] + b"\0")
+        mu.reg_write(UC_X86_REG_RAX, 0)
+
+    def _strtod(self, mu):
+        """strtod(text, &end), decimal numbers only."""
+        text, end = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX)
+        m = re.match(rb"[ \t\n\v\f\r]*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)", _text(mu, text))
+        if end:
+            self._emulated_write(end, struct.pack("<Q", text + (m.end() if m else 0)))
+        _ret_double(mu, float(m.group(1)) if m else 0.0)
+
+    def _localeconv(self, mu):
+        """The C locale's lconv, whose first member is the decimal point."""
+        mu.mem_write(LOCALE + 0x100, b".\0")
+        mu.mem_write(LOCALE, struct.pack("<Q", LOCALE + 0x100))
+        mu.reg_write(UC_X86_REG_RAX, LOCALE)
+
+    def _vsscanf(self, mu):
+        """__stdio_common_vsscanf(options, buffer, count, format, locale, arglist): %g, %f, %i, %d."""
+        text, fmt, args = _text(mu, mu.reg_read(UC_X86_REG_RDX)), _text(mu, mu.reg_read(UC_X86_REG_R9)), _stack_arg(mu, 5)
+        pos = n = i = 0
+        while i < len(fmt):
+            c = fmt[i:i + 1]
+            i += 1
+            if c.isspace():
+                while text[pos:pos + 1].isspace():
+                    pos += 1
+                continue
+            if c != b"%":
+                if text[pos:pos + 1] != c:
+                    break
+                pos += 1
+                continue
+            kind = fmt[i:i + 1]
+            i += 1
+            pattern = (rb"\s*([+-]?[0-9]+)" if kind in b"id" else
+                       rb"\s*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)")
+            m = re.compile(pattern).match(text, pos)
+            if not m:
+                break
+            pos = m.end()
+            to = struct.unpack("<Q", bytes(mu.mem_read(args + 8 * n, 8)))[0]
+            self._emulated_write(to, struct.pack("<i", int(m.group(1)) & 0x7FFFFFFF) if kind in b"id" else
+                                 struct.pack("<f", min(max(float(m.group(1)), -3.4e38), 3.4e38)))
+            n += 1
+        mu.reg_write(UC_X86_REG_RAX, (n if n or pos < len(text) else -1) & 0xFFFFFFFF)
+
+    def _strncpy(self, mu):
+        dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
+        if n:
+            self._emulated_write(dst, _text(mu, src)[:n].ljust(n, b"\0"))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
     def _setup_write(self, va, data):
@@ -466,9 +700,12 @@ class Machine:
         mu.reg_write(UC_X86_REG_RBP, 0)
         mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
         self._journal = {}
+        self._stopped = False
         try:
             mu.emu_start(va, SENTINEL, count=limit)
-            fault = None
+            # stopped by the instruction limit: not a result (an endless loop in both runs would pass as equal)
+            rip = mu.reg_read(UC_X86_REG_RIP)
+            fault = None if rip == SENTINEL or self._stopped else f"fault: instruction limit reached at {rip:#x}"
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as

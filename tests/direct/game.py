@@ -12,6 +12,7 @@ sys.path[:0]=[str(ROOT/'tools/offline'),str(ROOT/'tests/differential')]
 import package
 import detachment_audit
 from harness import Image,Machine,original_exe,SCRATCH
+from both_copies import both
 from winsock import Winsock,sockaddr_in
 from unicorn.x86_const import UC_X86_REG_RAX,UC_X86_REG_RCX,UC_X86_REG_RDX,UC_X86_REG_R8,UC_X86_REG_R9
 
@@ -77,7 +78,7 @@ def main():
             assert name not in commands
             commands[name]=mu.reg_read(UC_X86_REG_RDX)
         def call(va,args,ret_type='int',setup=None,fakes=None):
-            result=m.call(va,args,ret=ret_type,setup=setup,fakes={0x14053E7E0:local_network,0x14053F550:set_string,**(fakes or {})})
+            result=m.call(va,args,ret=ret_type,setup=setup,fakes=both(dll,{0x14053E7E0:local_network,0x14053F550:set_string,**(fakes or {})}))
             assert not (isinstance(result[0],str) and result[0].startswith('fault')),result[0]
             # Model process lifetime: the differential harness normally rolls image
             # writes back, while this integration sequence intentionally keeps them.
@@ -176,7 +177,7 @@ def main():
         def get_memory(mu):ret(mu,struct.unpack('<Q',m.mu.mem_read(mu.reg_read(UC_X86_REG_RCX),8))[0])
         fakes={0x140545600:format_player,0x140546CC0:format_challenge,
                0x140534A60:allocate,0x140534C60:get_memory,0x140534B60:lambda mu:None}
-        result=call(0x140311310,[0],ret_type='void',fakes={0x14053E7E0:local_network,0x14053F550:set_string,**(fakes or {})})
+        result=call(0x140311310,[0],ret_type='void',fakes=both(dll,{0x14053E7E0:local_network,0x14053F550:set_string,**(fakes or {})}))
         sent=[entry for entry in result[3] if entry[:2]==('import','sendto')]
         assert len(sent)==1,result[3]
         assert sent[0][3][:6]==b'IW6D\x01\0' and sent[0][3][8:-2].startswith(b'\xff'*4+b'getchallenge 0 "Player1"\0'),sent

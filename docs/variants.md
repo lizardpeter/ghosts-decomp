@@ -50,7 +50,8 @@ The enhanced DLL compiles `src/` and `enhanced/` together. Enhanced objects link
   Prison Break match (Vulkan build): moving, firing, reloading, aiming, jumping, crouching, changing weapon. That run
   drew about 3 frames a second, and a frame runs at most 20 ticks (100 ms), so below 10 frames a second the player is
   slower than real time; how it plays at a normal frame rate hasn't been seen. The engine set
-  (P0090 to P0098: weapon delays, packets, snapshots, buffers and constants, microphone, skinning) runs too. The Vulkan package also
+  (P0090 to P0098: weapon delays, packets, snapshots, buffers and constants, microphone, skinning) runs too, and so do the console, the settings and
+  the menus' new options (P0070 to P0076). The Vulkan package also
   runs P0081 to P0084 (waits before the input is read, exclusive fullscreen, refresh rate, key times). **Not installed
   yet:** the key-table checks in `enhanced/client/cl_keys.cpp`, whose table of key names isn't identified in the Store
   build, and in the Direct3D package the frame-latency wait and late key input (P0004, P0009, in R_SyncGpu).

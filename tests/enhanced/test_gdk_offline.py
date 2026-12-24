@@ -109,3 +109,12 @@ def test_gdk_account_results_and_repair_ui_stay_unavailable(env):
                 expected_buffers = [a for a in args if isinstance(a, bytes)]
                 assert value == UNAVAILABLE and not writes and not observed, (symbol, value)
                 assert buffers == expected_buffers, (symbol, buffers)
+
+
+def test_shutdown_leaves_what_was_never_started(env):
+    # the original with no task set made: its number is 0, and slot -1 of the table is written
+    value, _, _, _ = env.machine.call(0x14045F2D0, [bytes(4 + 0x70 * 32 + 4)], 'void', None,
+                                      {0x1405D9BC0: lambda mu: 0, 0x1406AEF98: lambda mu: 0})
+    assert isinstance(value, str) and value.startswith('fault'), value
+    value, _, writes, observed = env.call('?sub_1401A1A30@@YAXXZ', [], ret='void', setup=_setup(1), fakes=_fakes(None))
+    assert value is None and not writes and not observed

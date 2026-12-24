@@ -13,19 +13,33 @@
 #include <iw6_static.h>
 
 #include "client/client.h"
+#include "client/screen_placement.h"
+#include "gfx_d3d/r_font.h"
 #include "qcommon/cmd.h"
 #include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
 
 #define IW6_SOURCE "client/cl_keys.cpp"
 
-struct ScreenPlacement;
-
 // Elsewhere in the client (Store build; docs/input.md, "The key path")
 extern const dvar_t *cl_bypassMouseInput;      // client_mp/cl_main_mp.cpp
 extern bool unk_14416A0F9[1];                  // per local client: Escape in game opens the main menu, not the in-game one (name unknown)
-void Message_Key(LocalClientNum_t localClientNum, int key);              // client/cl_keys.cpp, Store 140311190
-bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int ch);  // 14030FD40
+void Message_Key(LocalClientNum_t localClientNum, int key);
+bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int ch);
+Font_s *UI_GetFontHandle(const ScreenPlacement *scrPlace, int fontEnum, float scale);  // ui_mp/ui_main_mp.cpp
+float ScrPlace_HiResGetScaleX();
+float ScrPlace_HiResGetScaleY();
+void CL_DrawTextWithCursor(const ScreenPlacement *scrPlace, const char *text, int maxChars, Font_s *font, float x, float y,
+                           int horzAlign, int vertAlign, float xScale, float yScale, const float *const color, int style,
+                           int cursorPos, char cursor);                                // client_mp/cl_main_mp.cpp
+int SEH_PrintStrlen(const char *string);                                // stringed/stringed_hooks.cpp
+char *Sys_GetClipboardData();                                            // win32/win_main.cpp
+extern "C" void free(void *ptr);
+void Field_Clear(field_t *edit);                                         // qcommon/common.cpp
+void Com_sprintf(char *dest, int size, const char *fmt, ...);
+void CL_AddReliableCommand(LocalClientNum_t localClientNum, const char *cmd);
+extern const dvar_t *cl_textChatEnabled;                                // client_mp/cl_main_mp.cpp
+extern const float colorWhite[4];
 const ScreenPlacement *sub_140344A20(LocalClientNum_t localClientNum);  // the placement the chat line is drawn with
 void CL_StopLogoOrCinematic(LocalClientNum_t localClientNum);           // client_mp/cl_main_mp.cpp, Store 140316A40
 int UI_SetActiveMenu(LocalClientNum_t localClientNum, int menu);         // ui_mp/ui_main_mp.cpp
@@ -46,6 +60,322 @@ bool CL_IsGamepadEnabled(LocalClientNum_t localClientNum);              // clien
 
 // The bindable commands; a key's binding is an index into this table (0 = unbound). File static.
 IW6_STATIC const char *g_bindCommands[45] IW6_AT("", "g_bindCommands");
+
+// ==== text fields: the chat line, the menus' edit boxes, and in the enhanced build the console's input line ====
+// A character from 0x80 to 0xFF is kept as two bytes, 0xC2 and itself, which the editing treats as one.
+
+#define FIELD_LEAD_BYTE ((char)0xC2)
+
+// Store 14030FB30 (360 client's Field_AdjustScroll, client/cl_keys.cpp:664). Moves the scroll position so the cursor shows, and
+// sets how many letters fit the field.
+void Field_AdjustScroll(const ScreenPlacement *scrPlace, field_t *edit)
+{
+	float widthInPixels = (float)edit->widthInPixels;
+	float scale = edit->charHeight / 48.0f;
+	Font_s *font;
+	if (edit->fixedSize)
+	{
+		const float scaleX = ScrPlace_HiResGetScaleX();
+		scale = scale / scaleX * scrPlace->scaleRealToVirtual[0];
+		const float scaleY = ScrPlace_HiResGetScaleY();
+		widthInPixels = widthInPixels / scaleY * scrPlace->scaleRealToVirtual[1];
+		font = cls.consoleFont;
+	}
+	else
+	{
+		font = UI_GetFontHandle(scrPlace, 0, scale);
+	}
+	const float normalizedScale = R_NormalizedTextScale(font, scale);
+
+	if (widthInPixels > (float)R_TextWidth(edit->buffer, 0, font) * normalizedScale)
+	{
+		edit->scroll = 0;
+		edit->drawWidth = SEH_PrintStrlen(edit->buffer);
+		return;
+	}
+
+	// back while the text from there on still fits
+	float width = 0.0f;
+	while (width < widthInPixels && edit->scroll > 0)
+	{
+		width = (float)R_TextWidth(&edit->buffer[edit->scroll - 1], 0, font) * normalizedScale;
+		if (width >= widthInPixels)
+			break;
+		edit->scroll--;
+	}
+
+	// one step at a time until the cursor is inside
+	float cursorPixel;
+	do
+	{
+		const float scrollWidth = (float)R_TextWidth(&edit->buffer[edit->scroll], 0, font) * normalizedScale;
+		const float cursorWidth = (float)R_TextWidth(&edit->buffer[edit->cursor], 0, font) * normalizedScale;
+		cursorPixel = scrollWidth - cursorWidth;
+		if (cursorPixel < 0.0f)
+		{
+			if (!edit->scroll)
+				cursorPixel = 0.0f;
+			else
+				edit->scroll--;
+		}
+		else if (cursorPixel >= widthInPixels)
+		{
+			edit->scroll++;
+		}
+	} while (cursorPixel < 0.0f || cursorPixel >= widthInPixels);
+
+	const int len = (int)strlen(&edit->buffer[edit->scroll]);
+	edit->drawWidth = edit->cursor - edit->scroll;
+	width = 0.0f;
+	while (width < widthInPixels && edit->drawWidth < len)
+	{
+		width = (float)R_TextWidth(&edit->buffer[edit->scroll], edit->drawWidth + 1, font) * normalizedScale;
+		if (width < widthInPixels)
+			edit->drawWidth++;
+	}
+}
+
+// Store 14030FF90 (360 client, client/cl_keys.cpp:644, with Field_DrawTextOverride :578 inlined)
+void Field_Draw(LocalClientNum_t localClientNum, field_t *edit, int x, int y, int horzAlign, int vertAlign)
+{
+	char str[1024];
+
+	if (!edit->drawWidth)
+		edit->drawWidth = 256;
+	I_strncpyz(str, &edit->buffer[edit->scroll], 256 - edit->scroll);
+
+	const int cursorPos = edit->cursor - edit->scroll;
+	const int drawLen = edit->drawWidth;
+	const ScreenPlacement *scrPlace = ScrPlace_GetActivePlacement(localClientNum);
+	const char cursorChar = playerKeys[localClientNum].overstrikeMode ? '_' : '|';
+	Font_s *font;
+	float xScale = 1.0f;
+	float yScale = 1.0f;
+	int style = 0;
+	if (edit->fixedSize)
+	{
+		font = cls.consoleFont;
+	}
+	else
+	{
+		const float scale = edit->charHeight / 48.0f;
+		font = UI_GetFontHandle(scrPlace, 0, scale);
+		xScale = R_NormalizedTextScale(font, scale);
+		yScale = xScale;
+		if (vertAlign == 5)
+		{
+			xScale = ScrPlace_HiResGetScaleX() * xScale * scrPlace->scaleVirtualToReal[0];
+			yScale = ScrPlace_HiResGetScaleY() * yScale * scrPlace->scaleVirtualToReal[1];
+		}
+		style = 3;
+	}
+	const int height = R_TextHeight(font);
+	CL_DrawTextWithCursor(scrPlace, str, drawLen, font, (float)x, (float)(y + (int)((float)height * yScale)), horzAlign,
+	                      vertAlign, xScale, yScale, colorWhite, style, cursorPos, cursorChar);
+}
+
+// Store 140310420 (360 client's Field_Paste, client/cl_keys.cpp:741; Field_CharEvent inlined). Types the clipboard's text.
+bool Field_Paste(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit)
+{
+	char *cbd = Sys_GetClipboardData();
+	if (!cbd)
+		return false;
+	const int pasteLen = (int)strlen(cbd);
+	for (int i = 0; i < pasteLen; i++)
+		Field_CharEvent(localClientNum, scrPlace, edit, cbd[i]);
+	free(cbd);
+	return true;
+}
+
+static void Field_NextCharacter(field_t *edit, int len)
+{
+	if (edit->cursor < len && edit->buffer[edit->cursor] == FIELD_LEAD_BYTE)
+		edit->cursor++;
+}
+
+static void Field_PreviousCharacter(field_t *edit)
+{
+	edit->cursor--;
+	if (edit->cursor > 0 && edit->buffer[edit->cursor - 1] == FIELD_LEAD_BYTE)
+		edit->cursor--;
+}
+
+// Store 1403101A0 (360 client's Field_KeyDownEvent, client/cl_keys.cpp:776). True if the text changed: but Delete, which
+// changes it, says no.
+bool Field_KeyDownEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int key)
+{
+	PlayerKeyState *keyState = &playerKeys[localClientNum];
+	const int isCtrlDown = keyState->keys[K_CTRL].down;
+	const int len = (int)strlen(edit->buffer);
+	bool isModified = false;
+
+	if ((key == K_INS || key == K_KP_INS) && keyState->keys[K_SHIFT].down)
+	{
+		isModified = Field_Paste(localClientNum, scrPlace, edit);
+	}
+	else if (key == K_DEL)
+	{
+		if (edit->cursor < len)
+		{
+			// (the length moved takes the byte after the end along for a two-byte character)
+			const int size = edit->buffer[edit->cursor] == FIELD_LEAD_BYTE ? 2 : 1;
+			memmove(&edit->buffer[edit->cursor], &edit->buffer[edit->cursor + size], len - edit->cursor);
+		}
+	}
+	else if (key == K_RIGHTARROW)
+	{
+		Field_NextCharacter(edit, len);
+		if (edit->cursor < len)
+			edit->cursor++;
+		if (isCtrlDown)
+		{
+			while (edit->cursor < len && isalnum(edit->buffer[edit->cursor]))
+			{
+				Field_NextCharacter(edit, len);
+				edit->cursor++;
+			}
+			while (edit->cursor < len && !isalnum(edit->buffer[edit->cursor]))
+			{
+				Field_NextCharacter(edit, len);
+				edit->cursor++;
+			}
+		}
+	}
+	else if (key == K_LEFTARROW)
+	{
+		if (edit->cursor > 0)
+			Field_PreviousCharacter(edit);
+		if (isCtrlDown)
+		{
+			while (edit->cursor > 0 && isalnum(edit->buffer[edit->cursor - 1]))
+				Field_PreviousCharacter(edit);
+		}
+		if (edit->cursor < edit->scroll)
+			edit->scroll = edit->cursor;
+	}
+	else if (key == K_HOME || (tolower(key) == 'a' && isCtrlDown))
+	{
+		edit->cursor = 0;
+	}
+	else if (key == K_END || (tolower(key) == 'e' && isCtrlDown))
+	{
+		edit->cursor = len;
+	}
+	else if (key == K_INS)
+	{
+		keyState->overstrikeMode = !keyState->overstrikeMode;
+	}
+
+	if (cls.uiStarted)
+		Field_AdjustScroll(scrPlace, edit);
+	return isModified;
+}
+
+// Store 14030FD40 (360 client's Field_CharEvent, client/cl_keys.cpp:858, with the Store build's own two-byte characters).
+// Control characters: 1 (Ctrl+A) to the start, 3 (Ctrl+C) clears, 5 (Ctrl+E) to the end, 8 rubs out, 0x16 (Ctrl+V) pastes.
+bool Field_CharEvent(LocalClientNum_t localClientNum, const ScreenPlacement *scrPlace, field_t *edit, int ch)
+{
+	int len = (int)strlen(edit->buffer);
+	bool isModified;
+
+	switch (ch)
+	{
+	case 'v' - 'a' + 1:
+		isModified = Field_Paste(localClientNum, scrPlace, edit);
+		break;
+	case 'c' - 'a' + 1:
+		Field_Clear(edit);
+		isModified = true;
+		break;
+	case 'h' - 'a' + 1:
+		isModified = edit->cursor > 0;
+		if (isModified)
+		{
+			const int size = edit->cursor > 1 && edit->buffer[edit->cursor - 2] == FIELD_LEAD_BYTE ? 2 : 1;
+			memmove(&edit->buffer[edit->cursor - size], &edit->buffer[edit->cursor], len + 1 - edit->cursor);
+			edit->cursor -= size;
+		}
+		break;
+	case 'a' - 'a' + 1:
+		edit->cursor = 0;
+		edit->scroll = 0;
+		return false;
+	case 'e' - 'a' + 1:
+		edit->cursor = len;
+		isModified = false;
+		break;
+	default:
+	{
+		if (ch < ' ' || ch > 0xFF)
+			return false;
+		const int overstrike = playerKeys[localClientNum].overstrikeMode;
+		if (overstrike && edit->cursor == 255)
+			return false;
+		const bool isTwoBytes = (ch >> 7) & 1;
+		if (len >= (overstrike ? 256 : 255) - isTwoBytes)
+			return false;
+
+		if (overstrike && edit->buffer[edit->cursor] == FIELD_LEAD_BYTE)
+		{
+			// over a two-byte character
+			if (isTwoBytes)
+			{
+				edit->cursor++;
+			}
+			else
+			{
+				memmove(&edit->buffer[edit->cursor], &edit->buffer[edit->cursor + 1], len - edit->cursor);
+				len--;
+			}
+			edit->buffer[edit->cursor] = (char)ch;
+		}
+		else
+		{
+			if (isTwoBytes)
+			{
+				// (moves the text without its end)
+				memmove(&edit->buffer[edit->cursor + 1], &edit->buffer[edit->cursor], len - edit->cursor);
+				edit->buffer[edit->cursor] = FIELD_LEAD_BYTE;
+				edit->cursor++;
+			}
+			if (!overstrike)
+				memmove(&edit->buffer[edit->cursor + 1], &edit->buffer[edit->cursor], len + 1 - edit->cursor);
+			edit->buffer[edit->cursor] = (char)ch;
+		}
+		edit->cursor++;
+		if (edit->cursor == len + 1)
+			edit->buffer[edit->cursor] = 0;
+		isModified = true;
+		break;
+	}
+	}
+	Field_AdjustScroll(scrPlace, edit);
+	return isModified;
+}
+
+// Store 140311190 (Black Ops' and the 360 client's Message_Key, client/cl_keys.cpp:1553 on the 360). The chat line's keys.
+void Message_Key(LocalClientNum_t localClientNum, int key)
+{
+	PlayerKeyState *keyState = &playerKeys[localClientNum];
+	char buffer[1024];
+
+	if (cl_textChatEnabled->current.enabled && key != K_ESCAPE)
+	{
+		if (key != K_ENTER && key != K_KP_ENTER)
+		{
+			Field_KeyDownEvent(localClientNum, sub_140344A20(localClientNum), &keyState->chatField, key);
+			return;
+		}
+		if (keyState->chatField.buffer[0] && clientUIActives[0].connectionState == CA_ACTIVE)
+		{
+			Com_sprintf(buffer, sizeof(buffer), keyState->chat_team ? "say_team \"\x1f%s\"\n" : "say \"\x1f%s\"\n",
+			            keyState->chatField.buffer);
+			CL_AddReliableCommand(localClientNum, buffer);
+		}
+	}
+	clientUIActives[0].keyCatchers &= ~KEYCATCH_MESSAGE;
+	Field_Clear(&keyState->chatField);
+}
 
 // 1400AD210  client/cl_keys.cpp:1697
 int Key_GetOverstrikeMode(LocalClientNum_t localClientNum)
@@ -307,6 +637,18 @@ void Key_SwapBind_f()
 	Key_SetBinding(LOCAL_CLIENT_0, keys[1], bindings[0]);
 }
 
+// The Store build has no developer console; what the 360 client does for one at these two places is done by these functions, so
+// that enhanced/client/cl_console.cpp can. A key: true if the console took it.
+bool CL_ConsoleKeyEvent(LocalClientNum_t localClientNum, int key, int down)
+{
+	return false;
+}
+
+// (360 client, client/cl_keys.cpp)
+void CL_ConsoleCharEvent(LocalClientNum_t localClientNum, int key)
+{
+}
+
 // Store 14030F710 (Black Ops' CL_KeyEvent, client/cl_keys.cpp:2219: lineage). A key or mouse button went down or up
 // (Com_EventLoop's SE_KEY, or CL_GamepadButtonEvent for keys that aren't gamepad buttons). Updates the key state,
 // then gives the key to the first taker: location selection, Escape, LUI (which sees every key unless the console
@@ -361,6 +703,9 @@ void CL_KeyEvent(LocalClientNum_t localClientNum, int key, int down, unsigned in
 		if (keyState->anyKeyDown < 0)
 			keyState->anyKeyDown = 0;
 	}
+
+	if (CL_ConsoleKeyEvent(localClientNum, key, down))
+		return;
 
 	// selecting a location (airstrike map): Escape cancels, a fire key confirms, everything else is eaten
 	if ((uiGlobals->keyCatchers & KEYCATCH_LOCATION_SELECTION) && down > 0)
@@ -504,7 +849,10 @@ void CL_CharEvent(LocalClientNum_t localClientNum, int key)
 		return;
 	const int keyCatchers = CL_GetLocalClientUIGlobals(localClientNum)->keyCatchers;
 	if (keyCatchers & KEYCATCH_CONSOLE)
+	{
+		CL_ConsoleCharEvent(localClientNum, key);
 		return;
+	}
 	if (keyCatchers & KEYCATCH_MESSAGE)
 	{
 		Field_CharEvent(localClientNum, sub_140344A20(localClientNum), &playerKeys[localClientNum].chatField, key);

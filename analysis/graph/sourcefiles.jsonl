@@ -2386,6 +2386,7 @@
 {"path": "server_mp/sv_ccmds_mp.cpp", "subsystem": "server_mp"}
 {"path": "server_mp/sv_client_mp.cpp", "subsystem": "server_mp"}
 {"path": "server_mp/sv_demo_mp.cpp", "subsystem": "server_mp"}
+{"path": "server_mp/sv_game_mp.cpp", "subsystem": "server_mp"}
 {"path": "server_mp/sv_init_mp.cpp", "subsystem": "server_mp"}
 {"path": "server_mp/sv_live_mp.cpp", "subsystem": "server_mp"}
 {"path": "server_mp/sv_main_mp.cpp", "subsystem": "server_mp"}

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'tools/offline'), str(ROOT / 'tests/differential')]
 import package
 from harness import Image, Machine, original_exe
+from both_copies import both
 from unicorn.x86_const import (UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9,
                                UC_X86_REG_RSP)
 
@@ -75,7 +76,7 @@ class Game:
 
     def call(self, va, args=(), ret='void', setup=None, **more):
         """Runs va and keeps what it wrote, as a process does."""
-        result = self.m.call(va, list(args), ret=ret, setup=setup, fakes={**self.fakes, **more.pop('fakes', {})},
+        result = self.m.call(va, list(args), ret=ret, setup=setup, fakes=both(self.dll, {**self.fakes, **more.pop('fakes', {})}),
                              limit=20_000_000, **more)
         assert not isinstance(result[0], str), result[0]
         for address, value in result[2].items():

@@ -5,7 +5,9 @@
 // The cgame reads the client's usercmd ring through CL_GetCurrentCmdNumber and CL_GetUserCmd, and hands the
 // predicted origin and vehicle state back for the next command (CL_SetUserCmdOrigin, sub_140306FD0).
 
+#include "client/screen_placement.h"
 #include "client_mp/client_mp.h"
+#include "gfx_d3d/r_draw2d.h"
 #include "qcommon/qcommon.h"
 
 static_assert(__builtin_offsetof(clientActive_t, cgameOrigin) == 0x3580, "clientActive_t layout (Store build)");
@@ -90,4 +92,15 @@ void CL_SetUserCmdWeapons(LocalClientNum_t localClientNum, unsigned int weapon, 
 void CL_SetExtraButtons(LocalClientNum_t localClientNum, int buttons)
 {
 	CL_GetLocalClientGlobals(localClientNum)->cgameExtraButtons |= buttons;
+}
+
+void Material_Process2DTextureCoordsForAtlasing(const Material *material, float *s0, float *s1, float *t0, float *t1);
+
+// Store 140305770, client_mp/cl_cgame_mp.cpp:990 on the 360
+void CL_DrawStretchPic(const ScreenPlacement *scrPlace, float x, float y, float w, float h, int horzAlign, int vertAlign,
+                       float s1, float t1, float s2, float t2, const float *const color, Material *material)
+{
+	ScrPlace_ApplyRect(scrPlace, &x, &y, &w, &h, horzAlign, vertAlign);
+	Material_Process2DTextureCoordsForAtlasing(material, &s1, &s2, &t1, &t2);
+	R_AddCmdDrawStretchPic(x, y, w, h, s1, t1, s2, t2, color, material);
 }
