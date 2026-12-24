@@ -12,7 +12,8 @@ Records: `records/patches.tsv` P0070-P0075, `records/bugs.tsv` B0130-B0134.
 | P0017 build number in the menus | UI_RefreshViewport 14050B110 (UI_DrawBuildNumber inlined) | **done** (P0074): ui_drawBuildNumber, default 0. The number players see is the menus' own (LUI.ButtonHelperText asks Engine.GetBuildNumber, 140242D70): the options script (P0075) empties it by the same setting |
 | P0024 options in the settings menu | LUI_LoadLuaFile 140218A20 | **done** (P0075) for Max FPS, Menu FPS Limit, Loading Screen FPS Limit, Field of View Scale and the range of Field of View |
 | P0026, P0117 developer console | CL_KeyEvent 14030F710, CL_CharEvent 14030F4B0, SCR_UpdateScreen, Dvar_Command 140463CE0, CL_ForwardCommandToServer 140313C80 | **done** (P0073). The Store build has none of it (B0132) |
-| P0120-P0123 sharp text and HUD art | front end: R_RegisterFont 140629C70, R_TextWidth 140629F50, R_AddCmdDrawText 14064BDD0, R_AddCmdDrawStretchPic 14064B940, ScrPlace_ApplyRect 140344000 | **functions rebuilt**. Still to rebuild: the back end, RB_DrawText2DCmd 1406732F0, DrawText2D 14066EDF0, RB_DrawText3DCmd 140673410, RB_DrawTextInSpace 140673460, RB_DrawCharInSpace 140670F20. The enhancement comes after them |
+| P0120, P0121 sharp text | the font texture as it loads: R_RegisterFont 140629C70, Load_Texture 14062BA80, SCR_UpdateScreen 14031B6A0 | **done** in the Vulkan build (docs/fonts.md). The text's back end needn't be rebuilt for it |
+| P0122, P0123 the HUD's and the menus' art | the images as they load: Load_Texture 14062BA80 | next |
 
 ## The console
 

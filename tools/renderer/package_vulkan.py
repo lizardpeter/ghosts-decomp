@@ -94,6 +94,7 @@ def main():
     (args.output / "recon.dll").write_bytes(dll_bytes)
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     shutil.copyfile(ROOT / "tools/direct/LaunchDirect.ps1", args.output / "LaunchDirect.ps1")
+    shutil.copytree(ROOT / "assets/fonts", args.output / "fonts")  # the text's typefaces (P0121)
     print(f"{args.output / manifest['exe_name']}: {len(manifest['vulkan'])} Vulkan functions installed, with the "
           f"enhanced game's {len(manifest['guards']) + len(manifest['enhanced'])}")
 

@@ -13,6 +13,7 @@
 #include "client/client.h"
 #include "client_mp/client_mp.h"
 #include "enhanced/console.h"
+#include "enhanced/font_texture.h"
 #include "enhanced/render_time.h"
 #include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
@@ -81,6 +82,7 @@ void SCR_UpdateScreen()
 	if (scr_initialized && !Com_ErrorEntered())
 	{
 		updateScreenCalled = true;
+		R_UpdateFontTexture();  // P0120
 		SCR_UpdateFrame();
 		updateScreenCalled = false;
 	}

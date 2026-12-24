@@ -11,6 +11,8 @@ extern "C" {
 int rand(void);
 int atoi(const char *str);
 double atof(const char *str);
+void *malloc(__SIZE_TYPE__ size);
+void free(void *block);
 
 #ifdef __cplusplus
 }
