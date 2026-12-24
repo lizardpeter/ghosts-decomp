@@ -9,6 +9,10 @@ extern "C" {
 #endif
 
 int rand(void);
+void *malloc(__SIZE_TYPE__ size);
+void *calloc(__SIZE_TYPE__ count, __SIZE_TYPE__ size);
+void *realloc(void *ptr, __SIZE_TYPE__ size);
+void free(void *ptr);
 
 #ifdef __cplusplus
 }

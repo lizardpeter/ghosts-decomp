@@ -48,6 +48,7 @@ function is client-only and will be located in the Store build by matching.
 | S21 | LUI's Lua `package` library | `package.loadlib` and `require`'s C loader are compiled in and registered (luaopen_package registers "loadlib"; 1401C6710 and 1401DAA90 call LoadLibraryA + GetProcAddress), so any Lua the UI runs can load a native DLL and call into it | whoever controls LUI scripts: fastfiles (signature-checked, S15), mods | don't open `loadlib` and the C searchers | Store 1401C6710, 1401DAA90 | found while mapping network paths (records/bugs.tsv B0031) |
 | S22 | `Load_Texture` / texture streaming upload | faces × mips subresource entries written into a 4096-entry stack array with no bound | fastfiles (signature-checked, S15), mods | bound the count, or allocate | Store 14062BA80, 14062B580 `gfx_d3d/r_image.cpp` | found in reconstruction (records/bugs.tsv B0032) |
 | S23 | `R_EnumDisplayModes` | driver-reported mode count used as the capacity of a 256-entry array | local system (many display modes) | clamp to the array | Store 14062FC90 `gfx_d3d/r_init.cpp` | found in reconstruction (records/bugs.tsv B0036) |
+| S24 | `CL_VoicePacket` | a voice message names its own talker, never compared with the sender: anyone can speak as any player and have it passed on (B0129); its sizes and counts are checked | network peer | compare the talker with the sender's address, or accept only what the host passes on | client, Store 14031DC80 | found in reconstruction (records/bugs.tsv B0129) |
 
 ## Audit targets (no known bug yet)
 

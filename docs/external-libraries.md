@@ -91,6 +91,7 @@ release (`ENHANCED` in `tools/external/libraries.py`), compiled into the enhance
 |---|---|---|---|
 | [zlib](../external/zlib-1.4), both copies | 1.1.4 | 1.4 | P0063 |
 | [FLAC](../external/flac-1.5.0) (decoding only) | 1.2.1 | 1.5.0 | P0064 |
+| [Opus](../external/opus-1.6.1), instead of Speex | 1.1.9 | 1.6.1 | P0065 |
 
 **zlib (P0063).** The game only calls `inflateInit_`, `inflateInit2_`, `inflate`, `inflateEnd`, `deflateInit_`, `deflate`
 and `deflateEnd` and never looks into the state, so `enhanced/zlib/` and `enhanced/db_zlib/` replace the three functions
@@ -103,13 +104,32 @@ game's own changed copy and stays; what it unpacks goes through zlib 1.4.
 `external/config/flac-1.5.0/` holds the options, a stand-in for `share/compat.h` without the Windows file headers, and
 `stream_decoder_iw6.c`, which compiles upstream's decoder and turns off its filling in of missing frames.
 
+**Opus (P0065).** Speex's own authors replaced it with Opus. The build is the float one for SSE2, without the neural
+`dnn/` parts; its options are `external/config/opus/config.h`. `enhanced/groupvoice/voice_codec.cpp` is all that calls it.
+The packets are Opus's own, so voice works only between players on the enhanced build. The path, with the exe's numbers:
+
+| Step | Original | Enhanced |
+|---|---|---|
+| Recording, playback | 8192 Hz, buffers of 51,200 bytes | 48 kHz, 96,000 bytes (1 s) |
+| Gathering samples | 160 a frame, in a buffer of 640 (1469C4C40) | 960 a frame (20 ms), in a buffer of our own |
+| Codec | Speex at 8 kbit/s, one decoder for everyone | Opus at 64 kbit/s, a decoder for each player |
+| Packet | up to 256 bytes in the outgoing slot, 1 to 254 on the wire | up to 254: a sequence number and one frame |
+| Message | 10 packets or 200 ms | what a game frame made, at most 10 packets and 1200 bytes |
+| Messages a second, to all listeners together | 100; 20 for a host | 850; 3400 for a host (4 voices to 17 players) |
+| Waiting before it plays | 366 ms | 80 ms; what would wait over 400 ms is dropped |
+
+1200 bytes is because the direct connection carries 1262 and refuses more. In the emulated test it takes 86 ms from
+microphone to speaker without the network, against 426. A listener costs the sender about 90 kbit/s with headers, and a
+host pays that for every listener it passes a voice on to. The exe has no quality setting for voice (its code always
+asks for Speex's 3), so there is none here. The talk key, talking detection, muting and the voice meter work as before.
+Not tried yet: real microphones and sound cards, and a match between two machines; the test stands in for DirectSound and
+the session.
+
 What the others need:
 
 - **LibTomCrypt / LibTomMath** 1.17 / 0.41 -> 1.18.2 / 1.3.0: RSA signature checks of fastfiles, and DemonWare's key
   exchange, which the enhanced build doesn't use online.
 - **stb_image** -> libjpeg-turbo or a current stb_image: one caller (140514F40), for downloaded pictures.
-- **Speex** -> Opus: Speex has no newer line worth moving to; its authors replaced it with Opus. The packets differ, so
-  voice would work only between players on the enhanced build.
 - **ODE: no.** The game's copy is a fork of 0.5.0 with its own solver loop, memory and shapes. A current ODE (0.16.6) would
   change how every ragdoll, vehicle and dropped object moves and break the structures the engine reads directly.
 

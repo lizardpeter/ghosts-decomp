@@ -23,6 +23,10 @@ double tan(double);
 double sin(double);
 double exp(double);
 double log(double);
+double acos(double);
+double cos(double);
+double pow(double, double);
+double ceil(double);
 
 // fabs is a compiler intrinsic in VC11 x64 (andpd with a sign mask on the double), never a CRT call.
 static inline double fabs(double x) { return __builtin_fabs(x); }

@@ -125,6 +125,17 @@ ENHANCED = {
     0x1406CB090: 'FLAC__stream_decoder_process_single',
     0x1406CA9F0: 'FLAC__stream_decoder_get_decode_position',
     0x1406CB1F0: 'FLAC__stream_decoder_reset',
+    # P0065: voice chat is Opus at 48 kHz. All of them or none, with the two calls below: the packets, the buffers and
+    # the format are one.
+    0x140435A20: '?Decode_Init@@YA_NH@Z',
+    0x140435BF0: '?Encode_Init@@YA_NH@Z',
+    0x140436470: '?Record_QueueAudioDataForEncoding@@YAHPEAUaudioSample_t@@@Z',
+    0x140551A10: '?Voice_IncomingVoiceData@@YAHPEBUSessionData@@HPEAEH@Z',
+    0x140436970: '?DSOUNDRecord_NewSample@@YAPEAUdsound_sample_t@@XZ',
+    0x140435EF0: '?DSound_NewSample@@YAPEAUdsound_sample_t@@XZ',
+    0x140435FF0: '?DSound_SampleFrame@@YAXPEAUdsound_sample_t@@@Z',
+    0x140436A30: '?sub_140436A30@@YAHPEAUdsound_sample_t@@@Z',  # starts the microphone
+    0x140436740: '?sub_140436740@@YAXXZ',                       # takes what it recorded
     # Not 14030D4A0 (movement scaled by `sensitivity`): the enhanced CL_MouseMove calls its own version, and the
     # original's other caller, the remote-control input 14030DF50, needs the scaled one.
 }
@@ -136,6 +147,9 @@ STARTUP_COMMANDS = (0x1409991B0, 0x14085D550, 0x140807245)
 # P0062: single calls sent to a function of ours, which calls the original itself. {call: (original target, export)}
 CALLS = {
     0x14052E6AE: (0x14052C1A0, 'Iw6DirectAddHomeDirectory'),  # FS_Startup: fs_homepath's players2 is searched too
+    # P0065: Live_Init's Dvar_RegisterInt calls for the voice messages a second, 100 and 20
+    0x14054C49F: (0x14053D9A0, 'Iw6VoiceRegisterMessageLimit'),      # maxVoicePacketsPerSec
+    0x14054C4CE: (0x14053D9A0, 'Iw6VoiceRegisterHostMessageLimit'),  # maxVoicePacketsPerSecForServer
 }
 
 
