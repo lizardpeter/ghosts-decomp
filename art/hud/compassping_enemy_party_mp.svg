@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<title>An enemy player</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.25"/></filter><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="6.74" x2="0" y2="20.77"><stop offset="0" stop-color="#ffe4c6"/><stop offset="0.5" stop-color="#ffc48c"/><stop offset="1" stop-color="#ffb12e"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="10.53" x2="0" y2="17.36"><stop offset="0" stop-color="#ff0000"/><stop offset="0.5" stop-color="#5d3200"/><stop offset="1" stop-color="#612800"/></linearGradient></defs>
+<path fill="#331800" fill-opacity="0.29" filter="url(#g)" d="M17.88 7.84L25.58 22.15L17.88 20.8L10.18 22.15Z"/>
+<path fill="#5b1900" fill-opacity="0.84" d="M17.88 5.7L25.44 25.42L17.88 19.67L10.33 25.42Z"/>
+<path fill="url(#r)" d="M17.88 6.71L24.65 24.6L17.88 19.73L11.12 24.6Z"/>
+<path fill="url(#f)" fill-opacity="1" d="M17.88 11.07L21.46 20.87L17.88 18.14L14.31 20.87Z"/>
+</svg>

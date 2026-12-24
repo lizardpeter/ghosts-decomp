@@ -26,9 +26,10 @@ def _statics(build):
     return out
 
 
-def va(name: str) -> int:
-    """A global or function by decorated or plain name (`playerKeys`, `?cmd_args@@3UCmdArgs@@A`)."""
-    return _names(BUILD or reference_build())[name]
+def va(name: str, build: str = None) -> int:
+    """A global or function by decorated or plain name (`playerKeys`, `?cmd_args@@3UCmdArgs@@A`), in the build the run is
+    of, or in `build`: what a file looks up as it is loaded must say which if only one build has it."""
+    return _names(build or BUILD or reference_build())[name]
 
 
 def static(source: str, name: str, scope: str = "") -> int:

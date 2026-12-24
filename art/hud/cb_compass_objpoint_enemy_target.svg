@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>An enemy's target</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
+<circle cx="32.02" cy="33.02" r="18.88" fill="none" stroke="#fc8b17" stroke-width="3.96" stroke-opacity="1" filter="url(#g)"/>
+<path fill="none" stroke="#ff890c" stroke-width="4.18" stroke-opacity="0.82" filter="url(#g)" d="M8.06 33.02L20.49 33.02M43.56 33.02L55.98 33.02M32.02 9.06L32.02 21.49M32.02 44.56L32.02 56.98"/>
+<circle cx="32.02" cy="33.02" r="18.88" fill="none" stroke="#ffffff" stroke-width="2.08" stroke-opacity="1"/>
+<path fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="1" d="M8.06 33.02L20.49 33.02M43.56 33.02L55.98 33.02M32.02 9.06L32.02 21.49M32.02 44.56L32.02 56.98"/>
+<circle cx="32.02" cy="33.02" r="3.36" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<title>The magazine's left end</title>
+<defs><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="18"><stop offset="0" stop-color="#ffffff" stop-opacity="0.79"/><stop offset="0.35" stop-color="#c9cac9" stop-opacity="0.8"/><stop offset="0.7" stop-color="#8f908f" stop-opacity="0.8"/><stop offset="0.86" stop-color="#7b777b" stop-opacity="0.8"/><stop offset="0.885" stop-color="#929292" stop-opacity="0.81"/><stop offset="1" stop-color="#929292" stop-opacity="0.81"/></linearGradient></defs>
+<path fill="url(#f)" d="M6.29 18L24 0.4L24 18Z"/>
+<path fill="#ffffff" fill-opacity="0.04" d="M6.29 18L24 0.4L24 18Z"/>
+</svg>

@@ -185,6 +185,8 @@ ENHANCED = {
     0x14053EF60: '?Dvar_SetFromStringByNameFromSource@@YAPEBUdvar_t@@PEBD0W4DvarSetSource@@@Z',
     0x1402E8D20: '?CG_GetViewFov@@YAMW4LocalClientNum_t@@@Z',
     0x1402E9060: '?sub_1402E9060@@YAMXZ',
+    # P0120: the font texture made for the screen's size (its texels are kept by the Vulkan build's Load_Texture)
+    0x140629C70: '?R_RegisterFont@@YAPEAUFont_s@@PEBDH@Z',
     # P0072: frame caps for the menus and loading screens; P0073: the console (~), with P0070's descriptions
     0x14031B6A0: '?SCR_UpdateScreen@@YAXXZ',
     0x14030F710: '?CL_KeyEvent@@YAXW4LocalClientNum_t@@HHI@Z',

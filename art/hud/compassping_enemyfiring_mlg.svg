@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<title>An enemy, firing (broadcaster)</title>
+<defs><filter id="g" filterUnits="userSpaceOnUse" x="-256" y="-256" width="768" height="768" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.32"/></filter><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="10.32" x2="0" y2="25.25"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#ffb56f"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="10.44" x2="0" y2="24.26"><stop offset="0" stop-color="#ffe8e5"/><stop offset="0.5" stop-color="#ffeedc"/><stop offset="1" stop-color="#ff9149"/></linearGradient></defs>
+<path fill="#ffb053" fill-opacity="1" filter="url(#g)" d="M18.06 5.67L30.15 16.67L18.06 29.8L5.97 16.67Z"/>
+<path fill="#ffebd8" fill-opacity="1" d="M18.06 6.53L25.3 25.67L18.06 21.08L10.81 25.67Z"/>
+<path fill="url(#r)" d="M18.06 5.84L26.17 26.47L18.06 13.02L9.94 26.47Z"/>
+<path fill="url(#f)" fill-opacity="1" d="M18.06 10.88L23.08 22.78L18.06 18.57L13.04 22.78Z"/>
+</svg>

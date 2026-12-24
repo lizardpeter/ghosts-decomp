@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<title>A name's box, chosen, middle</title>
+<defs><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="2.35" x2="0" y2="30.47"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#cfcfcf"/><stop offset="1" stop-color="#abaaab"/></linearGradient></defs>
+<path fill="#000000" fill-opacity="0.77" d="M0 0L32 0L32 2.42L0 2.42ZM0 30.28L32 30.28L32 32L0 32Z"/>
+<path fill="url(#f)" fill-opacity="0.77" d="M0 2.33L32 2.33L32 30.35L0 30.35Z"/>
+</svg>

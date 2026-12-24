@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<title>The crosshair</title>
+<defs><linearGradient id="d0" gradientUnits="userSpaceOnUse" x1="0.75" y1="0" x2="6.78" y2="0"><stop offset="0" stop-color="#090809" stop-opacity="0.26"/><stop offset="1" stop-color="#000000" stop-opacity="0.74"/></linearGradient><linearGradient id="l0" gradientUnits="userSpaceOnUse" x1="0.81" y1="0" x2="5.79" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.76"/></linearGradient><linearGradient id="d1" gradientUnits="userSpaceOnUse" x1="31.28" y1="0" x2="24.22" y2="0"><stop offset="0" stop-color="#090b09" stop-opacity="0.25"/><stop offset="1" stop-color="#000000" stop-opacity="0.86"/></linearGradient><linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="31.57" y1="0" x2="24.25" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.94"/></linearGradient><linearGradient id="d2" gradientUnits="userSpaceOnUse" x1="0" y1="-1.18" x2="0" y2="6.45"><stop offset="0" stop-color="#0e0f0e" stop-opacity="0.11"/><stop offset="1" stop-color="#000000" stop-opacity="0.72"/></linearGradient><linearGradient id="l2" gradientUnits="userSpaceOnUse" x1="0" y1="0.83" x2="0" y2="5.9"><stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.78"/></linearGradient><linearGradient id="d3" gradientUnits="userSpaceOnUse" x1="0" y1="31.11" x2="0" y2="24.6"><stop offset="0" stop-color="#090b09" stop-opacity="0.25"/><stop offset="1" stop-color="#000000" stop-opacity="0.83"/></linearGradient><linearGradient id="l3" gradientUnits="userSpaceOnUse" x1="0" y1="31.09" x2="0" y2="24"><stop offset="0" stop-color="#ffffff" stop-opacity="0.29"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.98"/></linearGradient></defs>
+<path fill="none" stroke="url(#d0)" stroke-width="3.01" d="M0 15.48L8 15.48"/>
+<path fill="none" stroke="url(#l0)" stroke-width="0.93" d="M0 15.48L8 15.48"/>
+<path fill="none" stroke="url(#d1)" stroke-width="3.01" d="M32 15.48L24.17 15.48"/>
+<path fill="none" stroke="url(#l1)" stroke-width="0.92" d="M32 15.48L24.17 15.48"/>
+<path fill="none" stroke="url(#d2)" stroke-width="3.01" d="M15.48 0L15.48 8"/>
+<path fill="none" stroke="url(#l2)" stroke-width="0.93" d="M15.48 0L15.48 8"/>
+<path fill="none" stroke="url(#d3)" stroke-width="3.02" d="M15.48 32L15.48 24.16"/>
+<path fill="none" stroke="url(#l3)" stroke-width="0.9" d="M15.48 32L15.48 24.16"/>
+</svg>
