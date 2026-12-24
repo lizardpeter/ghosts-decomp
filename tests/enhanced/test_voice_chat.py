@@ -196,6 +196,8 @@ class Run:
                 "api-ms-win-crt-heap-l1-1-0.dll!calloc": lambda mu: self.allocate(arg(mu, 0) * arg(mu, 1), b"\0"),
                 "api-ms-win-crt-heap-l1-1-0.dll!free": self.free, "user32.dll!GetDesktopWindow": rax(1),
                 "winmm.dll!mixerGetNumDevs": rax(recorders), "winmm.dll!waveInGetNumDevs": rax(recorders),
+                **{f"winmm.dll!mixer{n}": rax(0) for n in ("GetDevCapsA", "Open", "Close", "GetLineInfoA", "GetLineControlsA",
+                                                           "GetControlDetailsA", "SetControlDetails")},
                 "dsound.dll!#6": device(16), "dsound.dll!#11": device(0),
                 **{f"api-ms-win-crt-math-l1-1-0.dll!{n}": real(f, c) for n, f, c in (
                     ("exp", math.exp, 1), ("log", math.log, 1), ("sqrt", math.sqrt, 1), ("cos", math.cos, 1),
