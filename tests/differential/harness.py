@@ -640,6 +640,8 @@ class Machine:
         fn = self._fakes.get(address)
         if fn:
             value = fn(mu)
+            if mu.reg_read(UC_X86_REG_RIP) != address:
+                return  # it went on somewhere itself: into a function it was given (win32_display.Callbacks)
             rsp = mu.reg_read(UC_X86_REG_RSP)
             ret = struct.unpack("<Q", bytes(mu.mem_read(rsp, 8)))[0]
             if value is not None:
