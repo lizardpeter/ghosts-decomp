@@ -21,6 +21,7 @@ the exes contain, so nobody has to decompile them.
 
 `records/library.tsv` lists the functions, each with the reason (`how`):
 
+- `trace`: an upstream log message or compiler-emitted name has one owner in each Store listing (below).
 - `content`, `order`: `tools/external/identify.py` knows which function of the library it is;
 - `item`: it uses a string or table only that library has;
 - `between`: it lies between two such functions, close together, with nothing of anybody else's among them;
@@ -28,8 +29,8 @@ the exes contain, so nobody has to decompile them.
 
 | Library | Multiplayer | named | Campaign | named |
 |---|---:|---:|---:|---:|
-| xbox-live-api | 1,090 | 0 | 724 | 0 |
-| libHttpClient | 626 | 0 | 548 | 0 |
+| xbox-live-api | 1,102 | 31 | 736 | 31 |
+| libHttpClient | 627 | 50 | 548 | 50 |
 | libtomcrypt | 146 | 96 | 146 | 93 |
 | ode | 118 | 118 | 119 | 119 |
 | speex | 104 | 54 | 0 | 0 |
@@ -37,7 +38,7 @@ the exes contain, so nobody has to decompile them.
 | zlib | 75 | 45 | 57 | 38 |
 | flac | 50 | 19 | 47 | 19 |
 | stb_image | 23 | 0 | 0 | 0 |
-| **All** | **2,319** | **412** | **1,727** | **349** |
+| **All** | **2,332** | **493** | **1,739** | **430** |
 
 `STATUS.md` gives the total beside the reconstructed functions, never as part of them.
 
@@ -55,6 +56,29 @@ is named by its neighbours, and then only between two named functions with nothi
 - **The Store exe itself:** of the calls between two named functions, 624 of 626 (campaign: 539 of 540) are calls the
   reference makes too. The pairing never looks at calls, so this is independent evidence. The exceptions are inlining:
   the Store build's `deflateInit2_` contains `deflateReset`, for one.
+
+### Client library trace names
+
+Run `python3 tools/external/source_traces.py --evidence` to print the address, source definition, trace line,
+load instruction and string address for each identification. No exe or SDK is needed. The checked-in
+`records/library_traces.tsv` ties each reviewed name to lines in the pinned copy under `external/`.
+The script checks the full disassembly against the function inventory before testing uniqueness.
+It verifies the RIP-relative displacement in each load and combines uses of all copies of the same string.
+Two source definitions claiming the same function fail the check.
+
+In each build 42 definitions use `__FUNCTION__` and 39 use distinctive messages. For example, the multiplayer
+load at `1406D62A8` uses the name `XblInitialize` at `1408B3458`, corresponding to
+[xbox_live_global_api.cpp](../external/xbox-live-api/Source/Services/Common/xbox_live_global_api.cpp#L75).
+The campaign build independently supplies the same name at `1405F7668`. The multiplayer entry `1406D6240`
+keeps its old test symbol. A library identification adds no linker aliases.
+
+The two builds agree on all 81 instruction counts and all 21 calls between those functions.
+This checks correspondence across builds. Both compilers can still inline the same function.
+In particular the message `HCWebSocketSendMessageAsync` appears in a different routine in WinHTTP,
+and several URI parser methods share a single owner. Neither example supplies a name here.
+The `trace` rows have no numeric alignment score. They do not claim binary equivalence.
+After reviewing a new source site, use `python3 tools/external/source_traces.py --write` to merge
+the results into the existing library record. The full `extent.py` run applies the same step.
 
 ## What this does and doesn't show
 
