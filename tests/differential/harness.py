@@ -39,7 +39,7 @@ from unicorn.unicorn_py3.arch.intel import HOOK_INSN_CPUID_CFUNC  # rdtsc hooks 
 from unicorn.unicorn_py3.unicorn import uccallback
 from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, Uc, UcError
 from unicorn import x86_const
-from unicorn.x86_const import (UC_X86_REG_RIP, UC_X86_INS_RDTSC, UC_X86_INS_RDTSCP, UC_X86_REG_MXCSR, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX, UC_X86_REG_RBP,
+from unicorn.x86_const import (UC_X86_REG_RIP, UC_X86_INS_RDTSC, UC_X86_INS_RDTSCP, UC_X86_REG_MXCSR, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX,
                                UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_RSP, UC_X86_REG_XMM0,
                                UC_X86_REG_XMM1, UC_X86_REG_XMM2, UC_X86_REG_XMM3)
 
@@ -56,9 +56,6 @@ INT_REGS = (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9)
 KEPT_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
     "RBX", "RBP", "RSI", "RDI", "R12", "R13", "R14", "R15", "XMM6", "XMM7", "XMM8", "XMM9", "XMM10", "XMM11", "XMM12", "XMM13",
     "XMM14", "XMM15")]
-RESET_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
-    "RAX", "RBX", "RCX", "RDX", "RSI", "RDI", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15",
-    *(f"XMM{i}" for i in range(16)))]
 XMM_REGS = (UC_X86_REG_XMM0, UC_X86_REG_XMM1, UC_X86_REG_XMM2, UC_X86_REG_XMM3)
 MASK64 = (1 << 64) - 1
 
@@ -386,6 +383,11 @@ class Machine:
         if images:
             self.mu.mem_write(TEB + 0x2000 + 0x10, struct.pack("<Q", images[0].base))  # PEB.ImageBaseAddress
         self.mu.msr_write(0xC0000101, TEB)                                    # IA32_GS_BASE
+        # Keep CPU state only. Every call gets fresh registers, flags and segment bases
+        # without resetting the memory maps, hooks or values installed during setup.
+        self.mu.reg_write(x86_const.UC_X86_REG_EFLAGS, 2)
+        self.mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
+        self._entry_context = self.mu.context_save()
         # TLS: gs:[0x58] -> [block]; the original's TLS index variable stays 0, the slot the loader gives an exe
         self.mu.mem_map(TLS_BLOCK, 0x10000)
         self.mu.mem_write(TEB + 0x58, struct.pack("<Q", TEB + 0x3000))
@@ -686,9 +688,7 @@ class Machine:
                 slots.append((True, _float_bits(a)))
             else:
                 slots.append((False, a & MASK64))
-        # every call starts from the same registers, so nothing left over from an earlier call can differ
-        for r in RESET_REGS:
-            mu.reg_write(r, 0)
+        mu.context_restore(self._entry_context)
         # stack: [ret][shadow 4x8][arg5][arg6]... ; RSP % 16 == 8 at entry
         nstack = max(0, len(slots) - 4)
         top = STACK + STACK_SIZE - 0x100
@@ -703,9 +703,6 @@ class Machine:
             # MSVC also passes floating-point values of varargs in the integer register; harmless otherwise
             mu.reg_write(INT_REGS[i], v)
         mu.reg_write(UC_X86_REG_RSP, sp)
-        mu.reg_write(UC_X86_REG_RBP, 0)
-        mu.reg_write(x86_const.UC_X86_REG_EFLAGS, 2)  # initial flags, in particular DF clear at Win64 entry
-        mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
         self._journal = {}
         thread = bytes(mu.mem_read(TEB, STUBS - TEB))  # and the TLS block after it
         self._stopped = False

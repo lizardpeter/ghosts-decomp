@@ -42,6 +42,15 @@ class CallIsolation(unittest.TestCase):
         flags = self.machine.call(CODE + 48, [])[0]
         self.assertEqual(flags & (1 << 10), 0)  # direction flag
 
+    def test_cpu_context_restores_the_thread_base(self):
+        def change_thread(mu):
+            mu.msr_write(0xC0000101, TLS_BLOCK)  # IA32_GS_BASE
+
+        # mov rax, gs:[0x30] / ret
+        self.machine.poke(CODE + 32, b"\x65\x48\x8b\x04\x25\x30\0\0\0\xc3")
+        self.machine.call(CODE, [], fakes={CODE: change_thread})
+        self.assertEqual(self.machine.call(CODE + 32, [], ret="int64")[0], TEB)
+
     def test_fake_can_transfer_control_to_an_observed_callback(self):
         def redirect(mu):
             mu.reg_write(UC_X86_REG_RIP, CODE + 16)
