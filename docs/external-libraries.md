@@ -105,7 +105,7 @@ On x64 Linux, install `unicorn==2.1.4` and `pefile` and use a system C compiler.
 ```sh
 python3 tests/external/verify.py
 python3 tests/external/verify.py --suite flac --cases 1024 --seed 35 --report flac.tsv
-python3 tests/external/sweeps.py
+python3 tests/external/sweeps.py --report sweeps.tsv
 ```
 
 The verifier builds the pinned C in a temporary directory. It maps only the selected upstream routines
@@ -145,7 +145,24 @@ custom allocators. They do not verify the missing database checksum body or the 
 The optional sweeps enumerate all 65,536 byte pairs in three JPEG resampling cases and every
 bit pattern of lengths zero through 16 for zlib's `bi_flush`, `bi_windup` and `_tr_stored_block`.
 The stored block runs with both final-bit values, a fixed payload and a fixed output offset.
-These finite checks cover 1,245,176 cases across the two suites.
+Both FLAC UTF-8 readers also round-trip all 63,488 scalar values that encode in one to
+three bytes, separately on each build. The three sweeps cover 1,499,128 comparisons.
+
+### Reviewing library name changes
+
+Export the previous table before changing the reviewed evidence. Use a revision with the same
+underlying library extent. After regenerating the current table, run the comparison.
+
+```sh
+git show HEAD:records/library.tsv > .work/before.tsv
+# Update the evidence, regenerate the table and run the tests.
+python3 tools/external/review.py .work/before.tsv > .work/changes.tsv
+```
+
+The review command replays the traces and samples, checks every row including unchanged
+entries, and reports each address with its evidence. It distinguishes an added attribution,
+a new name on an existing entry, a corrected name and a change in supporting evidence.
+It checks record consistency. Run the verifier separately to compare behavior.
 
 The FLAC routine labelled `FLAC__bitreader_free` in each original content match also releases
 the reader itself. Its allocator trace agrees with `FLAC__bitreader_delete`. The adjacent
