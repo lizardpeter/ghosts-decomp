@@ -87,10 +87,23 @@ def load(build: str) -> dict[str, Fn]:
         f.name = f.name or r["pdb_name"] or r["ghidra_name"]
         f.extra["bytes_sha256"] = r["bytes_sha256"]
         f.extra["decompile"] = r["decompile"]
+    if not fns:
+        return fns
+
+    records = [r for r in read_tsv(ROOT / "records" / "functions.tsv") if r["build"] == build]
+    reconstructed = {r["va"] for r in records if r["status"] in LADDER[3:]}
     for r in read_tsv(ROOT / "records" / "names.tsv"):
-        if r["build"] != build or r["kind"] != "function" or r["va"] not in fns:
+        if r["build"] != build or r["kind"] != "function":
             continue
-        f = fns[r["va"]]
+        # Ghidra misses some callbacks and merges some entry points. Count an
+        # authored reconstruction at a recorded function address, without
+        # inventing a byte range or attributing the enclosing body's hash to it.
+        f = fns.get(r["va"])
+        if f is None:
+            if r["va"] not in reconstructed:
+                continue
+            f = get(r["va"])
+            f.name = r["name"]
         if not r["name"].startswith("sub_"):  # sub_<va>: identified as a function, name unknown
             f.name = r["name"]
             f.symbol = f.symbol or (r["symbol"] if r["symbol"].startswith("?") else "")
@@ -103,8 +116,8 @@ def load(build: str) -> dict[str, Fn]:
         f = fns[r["va"]]
         if f.status == "located":
             f.name, f.source, f.status = r["name"], r["source"], "named"
-    for r in read_tsv(ROOT / "records" / "functions.tsv"):
-        if r["build"] != build or r["va"] not in fns:
+    for r in records:
+        if r["va"] not in fns:
             continue
         f = fns[r["va"]]
         # Folded functions can have several records at one address. Keep the

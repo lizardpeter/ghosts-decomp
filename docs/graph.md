@@ -9,6 +9,10 @@ dependency order. No game files or database connection are required to generate 
 - Look up an instance by `build:va`. Its `name`, original `source` and `line` belong
   to that build. An empty source or line zero means unknown. The separate `src`
   field points to the reconstruction.
+- Ghidra can miss a callback or merge an entry point with a larger body. If
+  both an authored function identification and a reconstruction record exist
+  for that address in an analyzed build, the instance still appears with
+  size zero and no byte hash. It contributes no extra bytes to code coverage.
 - A function's shared key uses the decorated symbol when available. Ghidra
   labels alone never establish identity across builds, even after a successful
   differential test. Those functions keep the instance ID as their key.

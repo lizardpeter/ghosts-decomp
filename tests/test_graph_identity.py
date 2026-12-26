@@ -62,3 +62,37 @@ class GraphIdentityTests(unittest.TestCase):
                 (self.records / "functions.tsv").write_text("build\tva\tstatus\tsrc\tnote\n" + records)
                 f = model.load("first")["140001000"]
                 self.assertEqual((f.status, f.src, f.note), ("compiles", "src/first.cpp", "compiled"))
+
+    def test_recorded_callbacks_missing_from_analysis_have_no_invented_extent(self):
+        (self.records / "names.tsv").write_text(
+            "build\tva\tkind\tsymbol\tname\tsource\n"
+            "first\t140002000\tfunction\t?Run@@YAXXZ\tRun\tui/example.cpp\n"
+            "first\t140002010\tfunction\t?sub_140002010@@YAXXZ\tsub_140002010\t\n")
+        (self.records / "functions.tsv").write_text(
+            "build\tva\tstatus\tsrc\n"
+            "first\t140002000\tmatches\tsrc/ui/example.cpp\n"
+            "first\t140002010\tmatches\tsrc/ui/example.cpp\n")
+        first = model.load("first")
+        named, unnamed = first["140002000"], first["140002010"]
+        self.assertEqual((named.key, named.source), ("?Run@@YAXXZ", "ui/example.cpp"))
+        self.assertEqual((unnamed.key, unnamed.name), ("first:140002010", "sub_140002010"))
+        for f in (named, unnamed):
+            self.assertEqual((f.status, f.src), ("matches", "src/ui/example.cpp"))
+            self.assertEqual(f.size, 0)
+            self.assertNotIn("bytes_sha256", f.extra)
+
+    def test_require_both_records_in_an_analyzed_build(self):
+        (self.records / "names.tsv").write_text(
+            "build\tva\tkind\tsymbol\tname\tsource\n"
+            "first\t140002000\tdata\t\tGlobal\t\n"
+            "second\t140002010\tfunction\t\tOther\t\n"
+            "first\t140002020\tfunction\t\tNoReconstruction\t\n"
+            "absent\t140002030\tfunction\t\tUnavailable\t\n")
+        (self.records / "functions.tsv").write_text(
+            "build\tva\tstatus\tsrc\n"
+            "first\t140002000\tmatches\tsrc/ui/example.cpp\n"
+            "first\t140002010\tmatches\tsrc/ui/example.cpp\n"
+            "absent\t140002030\tmatches\tsrc/ui/example.cpp\n")
+        for build in ("first", "second"):
+            self.assertEqual(set(model.load(build)), {"140001000", "140001010"})
+        self.assertEqual(model.load("absent"), {})
