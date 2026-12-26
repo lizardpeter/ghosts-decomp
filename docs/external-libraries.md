@@ -34,12 +34,12 @@ the exes contain, so nobody has to decompile them.
 | libHttpClient | 627 | 50 | 548 | 50 |
 | libtomcrypt | 146 | 96 | 146 | 93 |
 | ode | 118 | 118 | 119 | 119 |
-| speex | 104 | 58 | 0 | 0 |
+| speex | 104 | 70 | 0 | 0 |
 | libtommath | 87 | 80 | 86 | 80 |
-| zlib | 75 | 57 | 58 | 45 |
-| flac | 50 | 31 | 47 | 31 |
+| zlib | 75 | 64 | 58 | 48 |
+| flac | 50 | 32 | 47 | 32 |
 | stb_image | 23 | 5 | 0 | 0 |
-| **All** | **2,332** | **526** | **1,740** | **449** |
+| **All** | **2,332** | **546** | **1,740** | **453** |
 
 `STATUS.md` gives the total beside the reconstructed functions, never as part of them.
 
@@ -73,7 +73,8 @@ load at `1406D62A8` uses the name `XblInitialize` at `1408B3458`, corresponding 
 The campaign build independently supplies the same name at `1405F7668`. The multiplayer entry `1406D6240`
 keeps its old test symbol. A library identification adds no linker aliases.
 
-The two builds agree on all 81 instruction counts and all 21 calls between those functions.
+The two builds agree on code size and instruction count for all 81 entries, the number of
+loads into each argument register and 22 calls across 21 distinct caller and callee pairs.
 This checks correspondence across builds. Both compilers can still inline the same function.
 In particular the message `HCWebSocketSendMessageAsync` appears in a different routine in WinHTTP,
 and several URI parser methods share a single owner. Neither example supplies a name here.
@@ -103,7 +104,7 @@ On x64 Linux, install `unicorn==2.1.4` and `pefile` and use a system C compiler.
 
 ```sh
 python3 tests/external/verify.py
-python3 tests/external/verify.py --suite flac --cases 1024 --seed 35
+python3 tests/external/verify.py --suite flac --cases 1024 --seed 35 --report flac.tsv
 python3 tests/external/sweeps.py
 ```
 
@@ -111,6 +112,8 @@ The verifier builds the pinned C in a temporary directory. It maps only the sele
 from the Ghidra listings into Unicorn, checking each byte count, instruction count and body hash.
 Only the vendored open-source C runs natively. Neither the original exe nor a reconstruction is needed.
 The comparison includes return values, modified buffers, padding and caller-owned state.
+Each suite checks the number of completed top-level calls at each listed address.
+The optional `--report` writes a TSV of the observed counts and seed after all suites pass.
 The default checks 128 inputs per address. The [test inventory](../records/library_tests.tsv)
 lists every address and source. When adding a case, update the suite and inventory together,
 run `python3 tools/external/samples.py --write` and rerun the verifier. The extent pipeline retains
@@ -126,6 +129,18 @@ an existing identification when it agrees, so counting only `sample` rows misses
 | `inflate` | 10 | 5 | Allocation, cleanup on failure, checksum callbacks and state transitions. MP has a second copy called by `db_inflate` and `db_inflate_blocks`. The PS4 PDB folds each tested `db_` alias with its ordinary zlib name. |
 | `readers` | 6 | 6 | FLAC allocation and cleanup, including null pointers, failed allocations and the no-assembly CPU setup. |
 | `words` | 6 | 6 | FLAC CRC, unary and Rice decoding, with the vendored CRC and unary tables supplied at the addresses expected by each listing. The original data pages are unavailable here. |
+| `refill` | 1 | 1 | FLAC input callbacks, short reads, partial tail words, buffer compaction and failure. |
+| `modes` | 8 | 0 | Speex mode callbacks, request forwarding, and integer PCM to float conversion. The two indistinguishable decode wrappers are omitted. |
+| `packets` | 6 | 0 | Speex allocation, ownership, in-band handlers, byte fills and overlapping moves. |
+| `streams` | 6 | 3 | zlib inflate initialization and teardown, version checks, window sizes, allocator failure and cleanup. |
+| `output` | 4 | 3 | zlib window wraparound, checksum callbacks, pending output and deflate buffer lifetime. |
+| **All** | **89** | **48** | |
+
+The main zlib entries accept an 80-byte stream. In MP, `db_inflateInit_` at `140695E80`
+and `db_inflateInit2_` at `140695CC0` require 88 bytes. Passing the other size returns
+`Z_VERSION_ERROR` in each case. The reference uses 32-bit zlib integer widths and translates
+the size argument for the shared prefix. These checks supply the initial Adler callback and
+custom allocators. They do not verify the missing database checksum body or the default heap.
 
 The optional sweeps enumerate all 65,536 byte pairs in three JPEG resampling cases and every
 bit pattern of lengths zero through 16 for zlib's `bi_flush`, `bi_windup` and `_tr_stored_block`.
