@@ -443,6 +443,7 @@ class Machine:
         # Writes into any mapped image (the original's globals) are journaled so each call can be
         # rolled back and its side effects compared: see call().
         self.images = images
+        self._raw_write = self.mu.mem_write
         self._ranges = [(img.base, img.base + img.size) for img in images] + [(TLS_BLOCK, TLS_BLOCK + 0x10000)]
         self._journal = {}
         self._setup_journal = []
@@ -482,12 +483,17 @@ class Machine:
         lo, hi = bounds
         self._remember(max(address, lo), min(address + size, hi))
 
-    def _emulated_write(self, va, data):
-        """A write made for the program by Python (an import such as memcpy): journaled as _on_write does."""
+    def _emulated_write(self, address, data):
+        """Journal a Python callback's write as if made by the emulated program."""
+        if not data:
+            return
+        end = address + len(data)
+        if address < STUBS + STUBS_SIZE and end > STUBS:
+            raise _CallFault("write to read-only import stubs")
         for lo, hi in self._ranges:
-            if va < hi and va + len(data) > lo:
-                self._remember(max(va, lo), min(va + len(data), hi))
-        self.mu.mem_write(va, bytes(data))
+            if address < hi and end > lo:
+                self._remember(max(address, lo), min(end, hi))
+        self._raw_write(address, bytes(data))
 
     def _memmove(self, mu):
         dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
@@ -779,6 +785,9 @@ class Machine:
         mu.reg_write(UC_X86_REG_RSP, sp)
         self._stopped = False
         returned_str = None
+        # Unicorn's Python mem_write bypasses both memory hooks and page permissions.
+        # Fakes and import handlers often write through the Uc object they receive.
+        mu.mem_write = self._emulated_write
         try:
             mu.emu_start(va, SENTINEL, count=limit)
             # stopped by the instruction limit: not a result (an endless loop in both runs would pass as equal)
@@ -789,6 +798,8 @@ class Machine:
                 returned_str = _text(mu, ptr) if ptr else None
         except (UcError, _CallFault) as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
+        finally:
+            mu.mem_write = self._raw_write
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
         # whole aligned qwords, so a stored pointer can be recognised (run.py normalize_writes).
         globals_written = {}

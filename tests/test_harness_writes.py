@@ -72,3 +72,28 @@ class Journal(unittest.TestCase):
         self.assertEqual(result[0], 0)
         self.assertEqual(result[2], {})
         self.assertEqual(m.mu.mem_read(DATA, 16), bytes(16))
+
+    def test_raw_callback_writes_are_compared_and_rolled_back(self):
+        m = machine(page(DATA))
+        m.poke(DATA, b"original")
+
+        def direct_write(mu):
+            mu.mem_write(DATA, b"callback")
+
+        result = m.call(CODE, [], fakes={CODE: direct_write})
+        self.assertEqual(b"".join(result[2][a] for a in sorted(result[2])), b"callback")
+        self.assertEqual(m.mu.mem_read(DATA, 8), b"original")
+        m.poke(DATA, b"new base")
+        self.assertEqual(m.call(CODE, [], fakes={CODE: lambda mu: 0})[2], {})
+        self.assertEqual(m.mu.mem_read(DATA, 8), b"new base")
+
+    def test_import_cannot_overwrite_its_own_read_only_stub(self):
+        image = page(DATA)
+        image.iat = {DATA: "sample!memset"}
+        m = machine(image)
+        stub = int.from_bytes(m.mu.mem_read(DATA, 8), "little")
+        initial = m.mu.mem_read(stub, 3)
+        fault = m.call(stub, [stub, 0, 3])[0]
+        self.assertTrue(isinstance(fault, str) and fault.startswith("fault:"), fault)
+        self.assertEqual(m.mu.mem_read(stub, 3), initial)
+        self.assertEqual(m.call(stub, [b"---", 65, 3])[1], [b"AAA"])
