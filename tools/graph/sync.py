@@ -10,12 +10,14 @@ Writes analysis/graph/:
 To load: put the folder in the Graph DB server's import directory as iw6/ and run every manifest entry,
 in order, with the bulk_import_file tool (graph = target.toml `graph`). Every statement is
 MERGE-by-key, so re-running is safe and the graph can be dropped and rebuilt at any time.
+When function keys change, load into a fresh graph. MERGE leaves old INSTANCE_OF edges in place.
+This includes the switch from shared Ghidra labels to build:va keys for unidentified functions.
 
 Schema (the whole of it; change it only here):
   (:Build {id, timestamp, exe_sha256, pdb_guid})
   (:Subsystem {name})                       top-level source folder, or _lib:<name> / _external
   (:SourceFile {path})-[:PART_OF]->(:Subsystem)
-  (:Function {key, name, symbol})           build-independent identity (MAP decorated name when known)
+  (:Function {key, name, symbol})           shared identity when known, otherwise build:va
   (:Function)-[:DEFINED_IN {line}]->(:SourceFile)
   (:FunctionInstance {id, build, va, size, status, type, src, bytes_sha256})
   (:FunctionInstance)-[:INSTANCE_OF]->(:Function)
