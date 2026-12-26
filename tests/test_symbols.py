@@ -42,3 +42,18 @@ class SymbolTests(unittest.TestCase):
                               "target\t140002000\tfunction\tsub_140002000\tsub_140002000\n"
                               "elsewhere\t140002000\tfunction\t?Outer@@YAXXZ\tOuter\n")
         self.assertEqual(symbols.table("target")["?Inner@@YAXXZ"], (0x140002000, "function"))
+
+    def test_foreign_lookup_accepts_any_recorded_alias_and_rejects_conflicts(self):
+        (symbols.ROOT / "target.toml").write_text('[[build]]\nid="ref"\nghidra_language="PowerPC"\n')
+        self.names.write_text(self.header +
+                              "target\t140002000\tfunction\tAliasA\tInner\n"
+                              "target\t140002000\tfunction\tAliasB\tOuter\n"
+                              "target\t140002010\tfunction\tAliasC\tUnrelated\n")
+        # Simulate an ABI difference that disappears on demangling.
+        def demangle(names):
+            return {n: n.split("@", 1)[0] for n in names}
+
+        wanted = ["?Inner@@x64", "?Other@@x64"]
+        with patch.object(symbols, "demangle", demangle):
+            self.assertEqual(symbols.foreign_names("target", wanted),
+                             {"?Inner@@x64": (0x140002000, "function")})
