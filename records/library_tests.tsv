@@ -65,6 +65,7 @@ iw6mp64_MSStore_ship	140696410	zlib	zlib_extra	db_inflate_trees_dynamic	zlib-1.1
 iw6mp64_MSStore_ship	1406965D0	zlib	zlib_extra	db_inflate_trees_fixed	zlib-1.1.4/inftrees.c
 iw6mp64_MSStore_ship	140696600	zlib	output	db_inflate_flush	zlib-1.1.4/infutil.c
 iw6mp64_MSStore_ship	140696930	stb_image	jpeg	build_huffman	stb_image-1.33/stb_image.c
+iw6mp64_MSStore_ship	140696AE0	stb_image	jpeg_io	cleanup_jpeg	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140696B70	stb_image	jpeg_blocks	decode_block	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140696F00	stb_image	jpeg	decode_jpeg_header	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140697A90	stb_image	jpeg	get16	stb_image-1.33/stb_image.c
@@ -75,6 +76,7 @@ iw6mp64_MSStore_ship	1406987B0	stb_image	jpeg_blocks	parse_entropy_coded_data	st
 iw6mp64_MSStore_ship	140698C00	stb_image	jpeg	process_frame_header	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699140	stb_image	jpeg	process_marker	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699540	stb_image	jpeg	process_scan_header	stb_image-1.33/stb_image.c
+iw6mp64_MSStore_ship	140699810	stb_image	jpeg_io	refill_buffer	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699890	stb_image	image	resample_row_1	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	1406998E0	stb_image	image	resample_row_h_2	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	1406999D0	stb_image	image	resample_row_hv_2	stb_image-1.33/stb_image.c

@@ -19,6 +19,7 @@ import deflate
 import flac
 import inflate
 import output
+import jpeg_io
 import zlib_state
 import buffers
 import frames
@@ -149,6 +150,7 @@ SUITES = {
     "frames": Suite("flac", frames.entries, frames.compile_reference, frames.compare, frames.dependencies),
     "buffers": Suite("flac", buffers.entries, buffers.compile_reference, buffers.compare),
     "zlib_state": Suite("zlib", zlib_state.entries, zlib_state.compile_reference, zlib_state.compare, zlib_state.dependencies),
+    "jpeg_io": Suite("stb_image", jpeg_io.entries, jpeg_io.compile_reference, jpeg_io.compare),
     "output": Suite("zlib", output.entries, output.compile_reference, output.compare),
     "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
     "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],
