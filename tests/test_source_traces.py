@@ -403,6 +403,45 @@ class AsyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing XAsyncBegin edge"):
             traces.scan(self.root)
 
+    def test_unnamed_operation_requires_the_caller_api_and_shared_async_target(self):
+        (self.root / "external/lib/api.cpp").write_text(
+            "STDAPI SendMessage() {\n    return queue->Run();\n}\n")
+        (self.root / "external/lib/queue.cpp").write_text(
+            "HRESULT Queue::Run() {\n"
+            "    RETURN_IF_FAILED(XAsyncBegin(async, ctx.get(), (void*)SendMessage, nullptr, Task));\n"
+            "}\nHRESULT CALLBACK Queue::Task() { return S_OK; }\n")
+        table = self.root / "records/library_traces.tsv"
+        table.write_text(table.read_text().replace("identity:2\t-", "identity:2\t2")
+                         + "lib/queue.cpp\t1\tQueue::Run\tforward:2\t-\n"
+                           "lib/queue.cpp\t4\tQueue::Task\tprovider:2\t-\n")
+        for build in traces.BUILDS:
+            folder = self.root / "analysis" / build
+            inventory = folder / "functions.tsv"
+            inventory.write_text(inventory.read_text().replace("140003000\t1", "140003000\t5")
+                                 + "140006000\t27\t5\n140007000\t1\t1\n")
+            asm = folder / "disasm/lib.asm"
+            asm.write_text(asm.read_text().replace("140003000  C3                   RET",
+                                                   "140003000  E8FB2F0000           CALL 0x140006000")
+                           + "; 140006000  queue\n"
+                             "  140006000  488D05F90F0000       LEA RAX,[0x140007000]\n"
+                             "  140006007  4889442420           MOV qword ptr [RSP + 0x20],RAX\n"
+                             "  14000600C  4533C9               XOR R9D,R9D\n"
+                             "  14000600F  4C8D05EACFFFFF       LEA R8,[0x140003000]\n"
+                             "  140006016  E8E5EFFFFF           CALL 0x140005000\n"
+                             "; 140007000  task\n  140007000  C3                   RET\n")
+            graph = folder / "ghidra/callgraph.tsv"
+            graph.write_text(graph.read_text() + "140003000\t140006000\tcall\t140003000\n"
+                             "140006000\t140005000\tcall\t140006016\n")
+        matches = traces.scan(self.root)
+        self.assertEqual(matches[build, "140006000"].name, "Queue::Run")
+        self.assertEqual(matches[build, "140007000"].name, "Queue::Task")
+        original = asm.read_text()
+        for old, new in (("4533C9", "4533C0"), ("E8FB2F", "E8FA2F"), ("EACFFF", "E9CFFF"),
+                         ("E8E5EFFFFF           CALL 0x140005000", "E8E5DFFFFF           CALL 0x140004000")):
+            asm.write_text(original.replace(old, new))
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                traces.scan(self.root)
+
 
 class CrossBuildTests(unittest.TestCase):
     def test_repeated_calls_or_loads_cannot_disappear_from_one_build(self):

@@ -120,6 +120,7 @@ class Anchor:
     calls: tuple[tuple[int, tuple[str, ...]], ...] = ()
     string_types: tuple[str, ...] = ()
     json_keys: tuple[int, ...] = ()
+    forward: tuple[str, str] | None = None
 
     @property
     def library(self):
@@ -167,10 +168,11 @@ def anchor(row, external):
     (1-based), e.g. the suffix after a common request path prefix.
     identity:LINE and provider:LINE refer to a reviewed XAsyncBegin caller.
     callee:LINE requires a reviewed caller in addition to the literal load.
+    forward:LINE passes a known API pointer but no name to XAsyncBegin.
     """
     source, name = row["source"], row["name"]
     definition = int(row["definition"])
-    pointer = re.fullmatch(r"(identity|provider):([1-9][0-9]*)", row["trace"])
+    pointer = re.fullmatch(r"(identity|provider|forward):([1-9][0-9]*)", row["trace"])
     callee = row["trace"].startswith("callee:")
     trace = row["trace"].removeprefix("callee:")
     positions = []
@@ -190,6 +192,8 @@ def anchor(row, external):
     # A few vendored comments are in Windows-1252. The anchors are ASCII.
     lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
     local = (definition,) + locations + call_lines
+    if pointer and pointer[1] == "forward":
+        local += (int(pointer[2]),)
     if not 0 < definition <= min(local) <= max(local) <= len(lines):
         raise ValueError(f"{source}: invalid locations for {name}")
     short = name.removeprefix("xbox::httpclient::detail::").removeprefix("xbox::httpclient::")
@@ -225,6 +229,14 @@ def anchor(row, external):
             string_types.append("unicode" if token.startswith('L"') else "string")
     calls = tuple((line, tuple(t for t in clues[line] if t != "__FUNCTION__" and not t.startswith(QUOTES)))
                   for line in call_lines)
+    if pointer and pointer[1] == "forward":
+        line = int(pointer[2])
+        begin = re.fullmatch(r"\s*RETURN_IF_FAILED\(XAsyncBegin\(\w+, \w+\.get\(\), \(void\*\)(\w+), "
+                             r"nullptr, (\w+)\)\);", lines[line-1])
+        if not begin or "XAsyncBegin" not in clues[line]:
+            raise ValueError(f"{source}:{line}: expected unnamed XAsyncBegin in {name}")
+        return Anchor(source, definition, name, (line,), (), "forward", calls,
+                      forward=(begin[1], name.rsplit("::", 1)[0] + "::" + begin[2]))
     if pointer:
         prefix = "STDAPI " if pointer[1] == "identity" else "HRESULT CALLBACK "
         if not signature.startswith(prefix + short + "(") or not re.match(
@@ -269,7 +281,7 @@ def source_calls(specs):
     for spec in specs:
         for line, candidates in spec.calls:
             targets = [t for name in candidates for t in names[spec.library, name]
-                       if t.source == spec.source or t.method == "callee"]
+                       if t.source == spec.source or t.method in {"callee", "forward"}]
             if len(targets) != 1 or targets[0] == spec:
                 raise ValueError(f"{spec.source}:{line}: expected one other reviewed callee in {spec.name}")
             yield spec, targets[0], line
@@ -469,6 +481,15 @@ def async_arguments(body, ref, identity):
     return api, provider, f"{cursor + len(rcx):09X}"
 
 
+@dataclass(frozen=True)
+class AsyncEvidence:
+    owner: str
+    pointer: str
+    call: str
+    load: str = "-"
+    string: str = "-"
+
+
 def async_targets(root, linked, fns, refs, bodies, direct, pointers):
     """Name function pointers only from independently identified XAsyncBegin callers."""
     evidence = {}
@@ -491,17 +512,79 @@ def async_targets(root, linked, fns, refs, bodies, direct, pointers):
         load = int(ref.site, 16) + (7 if spec.method == "identity" else -12)
         if not target or target in fns or pointers.get((va, f"{load:09X}")) != target or (va, call) not in direct:
             raise ValueError(f"{va}: missing direct call or conflicting {spec.method} target {target}")
-        evidence[target] = (ref, f"{load:09X}", call)
+        evidence[target] = AsyncEvidence(va, f"{load:09X}", call, ref.site, ref.string)
         fns[target] = spec
-    if len({direct[r.function, site] for r, _, site in evidence.values()}) > 1:
+    if len({direct[e.owner, e.call] for e in evidence.values()}) > 1:
         raise ValueError("inconsistent XAsyncBegin destinations")
     return evidence
+
+
+def forwarded_arguments(body, site):
+    """Verify fifth argument, null name, R8 identity and call are contiguous."""
+    # LEA RAX,callback; MOV [RSP+20h],RAX; XOR R9D,R9D; LEA R8,api.
+    if (not body.get(site - 15, b"").startswith(bytes.fromhex("488D05"))
+            or body.get(site - 8) != bytes.fromhex("4889442420")
+            or body.get(site - 3) != bytes.fromhex("4533C9")
+            or not body.get(site, b"").startswith(bytes.fromhex("4C8D05"))):
+        raise ValueError(f"{site:X}: expected callback and null name before API address")
+    cursor = site + 7
+    if body.get(cursor) == bytes.fromhex("488BD7"):  # MOV RDX,RDI; MOV RCX,R14
+        if body.get(cursor + 3) != bytes.fromhex("498BCE"):
+            raise ValueError(f"{site:X}: unexpected instructions before XAsyncBegin")
+        cursor += 6
+    return f"{cursor:09X}"
+
+
+def forwarded_targets(specs, fns, bodies, direct, pointers, evidence):
+    """Check unnamed async operations using both their caller and the API address.
+
+    Resolve only from a proven identity or callback. Each forwarding function
+    must itself call the same XAsyncBegin destination as the named operations.
+    """
+    pending = [s for s in specs if s.forward]
+    if not pending:
+        return
+    begin = {direct[e.owner, e.call] for e in evidence.values()}
+    addresses = {spec.name: va for va, spec in fns.items()}
+    calls = list(source_calls(specs))
+    while pending:
+        for spec in pending:
+            api, provider = spec.forward
+            parents = [c for c, t, _ in calls if t == spec and c.method in {"identity", "provider"}]
+            if len(parents) != 1 or parents[0].name not in addresses:
+                continue
+            caller = addresses[parents[0].name]
+            callback = [s for s in specs if s.method == "provider" and s.source == spec.source
+                        and s.lines == spec.lines and s.name == provider]
+            api_va = addresses.get(api)
+            if not api_va or fns[api_va].method != "identity" or len(callback) != 1:
+                raise ValueError(f"{spec.name}: missing identity or callback definition")
+            callees = {target for (va, _), target in direct.items() if va == caller}
+            uses = [(va, site) for (va, site), target in pointers.items() if va in callees and target == api_va]
+            if len(uses) != 1:
+                raise ValueError(f"{caller}: expected one callee loading {api}")
+            va, site = uses[0]
+            call = forwarded_arguments(bodies[va], int(site, 16))
+            load = f"{int(site, 16) - 15:09X}"
+            target = pointers.get((va, load))
+            if (not target or target == va or va in fns or target in fns or
+                    direct.get((va, call)) not in begin):
+                raise ValueError(f"{va}: missing XAsyncBegin or conflicting callback address")
+            for address, item, pointer in ((va, spec, site), (target, callback[0], load)):
+                fns[address] = item
+                addresses[item.name] = address
+                evidence[address] = AsyncEvidence(va, pointer, call)
+            pending.remove(spec)
+            break
+        else:
+            raise ValueError(f"missing or ambiguous callers of {[s.name for s in pending]}")
 
 
 def scan(root=ROOT, report=None, call_report=None):
     """Resolve both builds, then independently compare function lengths and internal call edges."""
     specs = anchors(root)
-    linked = [s for s in specs if not s.literals]
+    forwards = {(s.source, s.lines) for s in specs if s.forward}
+    linked = [s for s in specs if not s.literals and (s.source, s.lines) not in forwards]
     found = {}
     baseline = None
     if report:
@@ -515,17 +598,23 @@ def scan(root=ROOT, report=None, call_report=None):
         refs = references(folder, direct, pointers)
         fns = identify(refs, [s for s in specs if s.literals and s.method != "callee"])
         identify_callees(specs, refs, fns, direct)
-        bodies = instruction_bytes(folder, fns)
+        wanted = set(fns)
+        if forwards:
+            apis = {pointers.get((r.function, f"{int(r.site, 16)+7:09X}")) for s in linked
+                    if s.method == "identity" for r in refs[s.name] if r.register == "R9"}
+            wanted.update(va for (va, _), target in pointers.items() if target in apis)
+        bodies = instruction_bytes(folder, wanted)
         arguments = load_evidence(bodies, fns, refs)
         evidence = async_targets(root, linked, fns, refs, bodies, direct, pointers)
+        forwarded_targets(specs, fns, bodies, direct, pointers, evidence)
         counts = {fns[r["va"]].name: (int(r["size"]), int(r["instructions"]))
                   for r in read_rows(folder / "functions.tsv") if r["va"] in fns}
         graph = [r for r in read_rows(folder / "ghidra/callgraph.tsv") if r["caller"] in fns]
         if evidence:
             calls = {(r["caller"], r["site"], r["callee"]) for r in graph if r["kind"] == "call"}
-            for ref, _, site in evidence.values():
-                if (ref.function, site, direct[ref.function, site]) not in calls:
-                    raise ValueError(f"{site}: missing XAsyncBegin edge")
+            for e in evidence.values():
+                if (e.owner, e.call, direct[e.owner, e.call]) not in calls:
+                    raise ValueError(f"{e.call}: missing XAsyncBegin edge")
         graph = [r for r in graph if r["callee"] in fns]
         edges = Counter((fns[r["caller"]].name, fns[r["callee"]].name, r["kind"]) for r in graph)
         for caller, callee, lines, sites in call_evidence(fns, graph, direct):
@@ -542,10 +631,10 @@ def scan(root=ROOT, report=None, call_report=None):
         for va, spec in sorted(fns.items()):
             found[build, va] = spec
             if report and va in evidence:
-                ref, pointer, site = evidence[va]
+                e = evidence[va]
                 print(build, va, spec.name, spec.method, spec.source, spec.definition,
-                      spec.lines[0], ref.site, ref.string, ref.function, fns[ref.function].source,
-                      pointer, site, sep="\t", file=report)
+                      spec.lines[0], e.load, e.string, e.owner, fns[e.owner].source,
+                      e.pointer, e.call, sep="\t", file=report)
             elif report:
                 for line, literal in zip(spec.lines, spec.literals, strict=True):
                     for ref in refs[literal]:

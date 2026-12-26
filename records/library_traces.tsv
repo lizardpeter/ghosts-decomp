@@ -7,6 +7,8 @@ libHttpClient/Source/Common/utils.cpp	143	xbox::httpclient::detail::StdException
 libHttpClient/Source/Common/utils.cpp	152	xbox::httpclient::detail::UnknownExceptionToResult	154	-
 libHttpClient/Source/Global/NetworkState.cpp	95	xbox::httpclient::NetworkState::HttpCallPerformAsync	98	-
 libHttpClient/Source/Global/NetworkState.cpp	104	xbox::httpclient::NetworkState::HttpCallPerformAsyncProvider	provider:98	133
+libHttpClient/Source/Global/NetworkState.cpp	233	xbox::httpclient::NetworkState::WebSocketConnectAsync	forward:241	-
+libHttpClient/Source/Global/NetworkState.cpp	247	xbox::httpclient::NetworkState::WebSocketConnectAsyncProvider	provider:241	265
 libHttpClient/Source/Global/NetworkState.cpp	285	xbox::httpclient::NetworkState::WebSocketConnectComplete	318,327	309
 libHttpClient/Source/Global/NetworkState.cpp	360	xbox::httpclient::NetworkState::CleanupAsync	362	-
 libHttpClient/Source/Global/NetworkState.cpp	367	xbox::httpclient::NetworkState::CleanupAsyncProvider	381	378
@@ -80,9 +82,11 @@ libHttpClient/Source/HTTP/httpcall_response.cpp	414	HCHttpCallResponseSetHeaderW
 libHttpClient/Source/Logger/trace.cpp	109	FormatTrace	142	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	17	HC_WEBSOCKET_OBSERVER::~HC_WEBSOCKET_OBSERVER	19	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	136	xbox::httpclient::WebSocket::~WebSocket	138	-
+libHttpClient/Source/WebSocket/hcwebsocket.cpp	190	xbox::httpclient::WebSocket::ConnectAsync	forward:200	-
+libHttpClient/Source/WebSocket/hcwebsocket.cpp	205	xbox::httpclient::WebSocket::ConnectAsyncProvider	provider:200	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	471	xbox::httpclient::WebSocket::BinaryMessageFragmentFunc	496	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	507	xbox::httpclient::WebSocket::CloseFunc	513	-
-libHttpClient/Source/WebSocket/websocket_publics.cpp	82	HCWebSocketConnectAsync	identity:355	-
+libHttpClient/Source/WebSocket/websocket_publics.cpp	82	HCWebSocketConnectAsync	identity:355	95
 libHttpClient/Source/WebSocket/websocket_publics.cpp	99	HCWebSocketSendMessageAsync	identity:374	-
 libHttpClient/Source/WebSocket/websocket_publics.cpp	162	HCWebSocketCloseHandle	169	-
 xbox-live-api/Source/Services/Common/xbox_live_global_api.cpp	67	XblInitialize	75	-
