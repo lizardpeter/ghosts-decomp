@@ -12,6 +12,8 @@ subtract matches or restrict the search to entries with known identities.
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from io import StringIO
+from pathlib import Path
 from typing import NamedTuple
 
 if __package__:
@@ -43,7 +45,7 @@ def predict(mp, sp):
     neighbors = c.neighbors(mp, sp, dict(shapes.keys()))
     by_mp, by_sp = {}, {}
     for t, r in shapes.keys() | neighbors.keys():
-        if r in by_mp or t in by_sp or (t, r) in shapes and (t, r) in neighbors:
+        if r in by_mp or t in by_sp or ((t, r) in shapes and (t, r) in neighbors):
             raise ValueError("nonreciprocal Store predictions")
         methods = "+".join(sorted(shapes.get((t, r), {"neighbors"})))
         pair = Prediction(r, t, methods, neighbors.get((t, r), 0))
@@ -62,16 +64,16 @@ def load_graphs(without_bytes):
     return load(MP), load(SP)
 
 
-def write_predictions(assignment):
+def write_predictions(assignment, stream=None):
     """A complete label-free manifest, including abstentions on either side."""
-    print("mp_va\tsp_va\tmethods\tanchors")
+    print("mp_va\tsp_va\tmethods\tanchors", file=stream)
     for va in sorted(assignment.mp):
         if pair := assignment.by_mp.get(va):
-            print(*pair, sep="\t")
+            print(*pair, sep="\t", file=stream)
         else:
-            print(va, "", "abstain", 0, sep="\t")
+            print(va, "", "abstain", 0, sep="\t", file=stream)
     for va in sorted(assignment.sp - assignment.by_sp.keys()):
-        print("", va, "abstain", 0, sep="\t")
+        print("", va, "abstain", 0, sep="\t", file=stream)
 
 
 class Label(NamedTuple):
@@ -104,8 +106,20 @@ def labels(root):
             yield Label("handler", (r["source"], r["line"], r["api"], r["catch"]), build, r["va"])
 
 
-def pair_labels(rows):
-    """Join on identity alone. Reject duplicate labels and competing address owners."""
+def pair_labels(rows, previous=None):
+    """Join on identity alone. Reject duplicate labels and competing address owners.
+
+    For a prospective check, reserve every name and address in the earlier sample
+    inventory. Switching suites, moving an entry or relabelling it is not a new case.
+    """
+    if previous is not None:
+        old_names, old_addresses = set(), set()
+        for r in previous:
+            if r["build"] in (MP, SP):
+                old_names.add((r["library"], r["name"]))
+                old_addresses.add((r["build"], r["va"]))
+        if not old_addresses:
+            raise ValueError("previous test inventory has no Store rows")
     groups = defaultdict(lambda: {MP: [], SP: []})
     counts = Counter()
     for cohort, key, build, va in rows:
@@ -118,6 +132,12 @@ def pair_labels(rows):
     omitted = defaultdict(Counter)
     pairs = []
     for (cohort, key), sides in sorted(groups.items()):
+        if previous is not None:
+            if cohort != "sample" or (key[0], key[-1]) in old_names:
+                continue
+            if any((b, v) in old_addresses for b, side in sides.items() for v in side):
+                continue
+            cohort = "sample-new"
         if any(len(side) > 1 or any(counts[b, v] > 1 for v in side) for b, side in sides.items()):
             omitted[cohort]["ambiguous"] += 1
         elif not sides[SP]:
@@ -200,7 +220,8 @@ def summary(results, omitted, mode):
     """Coverage includes wrong selections. Precision excludes abstentions."""
     print("mode", "cohort", "direction", "pairs", "correct", "wrong", "abstain", "precision_pct", "coverage_pct",
           "unique", "collision", "none", "missing", "mp_only", "sp_only", "ambiguous", sep="\t")
-    for cohort in sorted(set(omitted) | {r.cohort for r in results}):
+    cohorts = set(omitted) | {r.cohort for r in results}
+    for cohort in sorted(cohorts, key=lambda group: (not group.startswith("sample"), group)):
         rows = [r for r in results if r.cohort == cohort]
         signals = Counter(r.shape_signal for r in rows)
         excluded = omitted.get(cohort, Counter())
@@ -216,24 +237,36 @@ def summary(results, omitted, mode):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--without-bytes", action="store_true", help="control with all body digests removed")
+    parser.add_argument("--check-manifest", type=Path,
+                        help="require exact agreement with an earlier --predictions file before scoring")
+    parser.add_argument("--new-since", type=Path, metavar="PREVIOUS_TESTS",
+                        help="score only new sampled names and endpoints absent from a prior library_tests.tsv")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--predictions", action="store_true", help="emit only the blind prediction manifest")
     output.add_argument("--details", action="store_true", help="one row per held-out pair instead of totals")
     args = parser.parse_args()
     mp, sp = load_graphs(args.without_bytes)
     assignment = predict(mp, sp)
+    if args.check_manifest:
+        current = StringIO()
+        write_predictions(assignment, current)
+        if current.getvalue().encode() != args.check_manifest.read_bytes():
+            parser.error("predictions changed since the supplied manifest, no labels scored")
     if args.predictions:
         write_predictions(assignment)
         return
 
     # Label access starts only after the full, unrestricted search has finished.
-    pairs, omitted = pair_labels(labels(c.validate.ROOT))
+    previous = c.validate.rd(args.new_since) if args.new_since else None
+    pairs, omitted = pair_labels(labels(c.validate.ROOT), previous)
     results = score(assignment, pairs, key_index(mp), key_index(sp))
     if args.details:
         print(*Observation._fields, sep="\t")
         for result in results:
             print(*result, sep="\t")
     else:
+        if args.new_since and not results and not omitted:
+            omitted["sample-new"] = Counter()
         summary(results, omitted, "no-digest" if args.without_bytes else "default")
 
 

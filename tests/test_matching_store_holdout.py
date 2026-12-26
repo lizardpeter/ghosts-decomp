@@ -142,3 +142,40 @@ class ScoringTests(unittest.TestCase):
             with patch("sys.argv", ["store_holdout.py"]):
                 hold.main()
             self.assertEqual(calls, ["predict", "labels"])
+
+
+class ProspectiveTests(unittest.TestCase):
+    def test_prior_name_address_or_suite_change_cannot_supply_a_new_pair(self):
+        prior = [{"library": "lib", "name": "old", "build": hold.MP, "va": "used"}]
+        labels = []
+        for name, va in (("old", "moved"), ("renamed", "used"), ("new", "fresh")):
+            key = ("lib", "suite2", "src", name)
+            labels.extend([hold.Label("sample", key, hold.MP, va), hold.Label("sample", key, hold.SP, name)])
+        labels.append(hold.Label("trace", ("independent",), hold.SP, "alone"))
+        pairs, omitted = hold.pair_labels(labels, prior)
+        self.assertEqual(pairs, [hold.Pair("sample-new", ("lib", "suite2", "src", "new"), "fresh", "new")])
+        self.assertFalse(omitted)
+
+    def test_filtering_old_cases_does_not_make_a_shared_address_unique(self):
+        prior = [{"library": "lib", "name": "old", "build": hold.MP, "va": "moved"}]
+        labels = [hold.Label("sample", ("lib", "suite", "file", n), hold.MP, "fold") for n in ("new", "old")]
+        labels.append(hold.Label("sample", ("lib", "suite", "file", "new"), hold.SP, "other"))
+        pairs, omitted = hold.pair_labels(labels, prior)
+        self.assertFalse(pairs)
+        self.assertEqual(omitted["sample-new"], {"ambiguous": 1})
+
+    def test_empty_prior_inventory_cannot_classify_every_sample_as_new(self):
+        with self.assertRaisesRegex(ValueError, "no Store rows"):
+            hold.pair_labels([], previous=[])
+
+    def test_manifest_mismatch_stops_before_reading_either_inventory(self):
+        from contextlib import redirect_stderr
+
+        argv = ["store_holdout.py", "--check-manifest", "old.tsv", "--new-since", "prior.tsv"]
+        with (patch.object(hold, "load_graphs", return_value=({}, {})),
+              patch.object(hold.Path, "read_bytes", return_value=b"different"),
+              patch.object(hold.c.validate, "rd") as read,
+              patch("sys.argv", argv), redirect_stderr(StringIO()),
+              self.assertRaises(SystemExit)):
+            hold.main()
+        read.assert_not_called()
