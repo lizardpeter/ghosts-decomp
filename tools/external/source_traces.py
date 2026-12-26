@@ -144,3 +144,79 @@ def identify(refs, specs):
             raise ValueError(f"{va}: competing traces for {found[va].name} and {spec.name}")
         found[va] = spec
     return found
+
+
+def scan(root=ROOT, report=None):
+    """Resolve both builds, then independently compare function lengths and internal call edges."""
+    specs = anchors(root)
+    found = {}
+    baseline = None
+    if report:
+        print("build\tva\tname\tmethod\tsource\tdefinition\ttrace\tload\tstring", file=report)
+    for build in BUILDS:
+        folder = root / "analysis" / build
+        refs = references(folder)
+        fns = identify(refs, specs)
+        counts = {fns[r["va"]].name: int(r["instructions"]) for r in read_rows(folder / "functions.tsv")
+                  if r["va"] in fns}
+        edges = {(fns[r["caller"]].name, fns[r["callee"]].name, r["kind"])
+                 for r in read_rows(folder / "ghidra/callgraph.tsv")
+                 if r["caller"] in fns and r["callee"] in fns}
+        if len(counts) != len(specs) or not edges:
+            raise ValueError(f"{build}: duplicate trace names or missing call graph evidence")
+        if baseline is not None and (counts, edges) != baseline:
+            different = sorted(n for n, count in counts.items() if baseline[0].get(n) != count)
+            raise ValueError(f"{build}: review changed instruction counts {different} "
+                             f"or edges {sorted(edges ^ baseline[1])}")
+        baseline = counts, edges
+        for va, spec in sorted(fns.items()):
+            found[build, va] = spec
+            if report:
+                for line, literal in zip(spec.lines, spec.literals, strict=True):
+                    for ref in refs[literal]:
+                        if ref.function == va:
+                            print(build, va, spec.name, spec.method, spec.source, spec.definition,
+                                  line, ref.site, ref.string, sep="\t", file=report)
+    return found
+
+
+def overlay(lines, found):
+    """Add named trace rows to the extent result without changing other libraries."""
+    rows = {}
+    for line in lines[1:]:
+        build, va, lib, how, name, *_ = line.split("\t")
+        key = build, va
+        if key in rows:
+            raise ValueError(f"{key}: duplicate library row")
+        spec = found.get(key)
+        if how == "trace" and not spec:
+            raise ValueError(f"{key}: stale trace identification {name}")
+        if spec and (lib != spec.library or (name and name != spec.name)):
+            raise ValueError(f"{key}: {lib} {name} conflicts with {spec.library} {spec.name}")
+        rows[key] = line
+    for (build, va), spec in found.items():
+        rows[build, va] = f"{build}\t{va}\t{spec.library}\ttrace\t{spec.name}\t{spec.source}\t\tyes"
+    return [lines[0], *[rows[key] for key in sorted(rows)]]
+
+
+def main():
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", action="store_true", help="write evidence TSV to stdout")
+    parser.add_argument("--write", action="store_true", help="merge trace rows into records/library.tsv")
+    args = parser.parse_args()
+    path = ROOT / "records/library.tsv"
+    lines = path.read_text().splitlines()
+    found = scan(report=sys.stdout if args.evidence else None)
+    merged = overlay(lines, found)
+    if args.write:
+        path.write_text("\n".join(merged) + "\n")
+    elif lines != merged:
+        sys.exit("library.tsv is missing trace identifications. Run tools/external/source_traces.py --write")
+    print(f"Verified {len(found)} library functions across {len(BUILDS)} builds.", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

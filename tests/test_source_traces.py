@@ -74,3 +74,16 @@ class SourceTests(unittest.TestCase):
             traces.identify(refs, [a, b])
         with self.assertRaisesRegex(ValueError, "missing or ambiguous"):
             traces.identify({}, [a])
+
+    def test_extent_preserves_existing_names_and_is_idempotent(self):
+        a = self.spec()
+        rows = ["header", "mp\tA\tclient.cpp\titem\t\t\t\tyes",
+                "mp\tB\tother\tcontent\tOther\tFile\t0.99\tyes"]
+        found = {("mp", "A"): a}
+        merged = traces.overlay(rows, found)
+        self.assertEqual(merged[2], rows[2])
+        self.assertEqual(traces.overlay(merged, found), merged)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            traces.overlay(merged, {})
+        with self.assertRaisesRegex(ValueError, "conflicts"):
+            traces.overlay(rows, {("mp", "B"): a})

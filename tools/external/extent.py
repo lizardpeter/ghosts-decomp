@@ -7,6 +7,7 @@ Needs what check.py and identify.py need. Without --write, every named function 
 the record must still be found; the rest may differ, since naming a function of the game changes which gaps can be
 filled. A function counts as a library's when one of these says so, in this order (column how):
 
+- trace: source_traces.py finds a reviewed library trace and checks both Store builds;
 - content, order: tools/external/identify.py names it;
 - item: its code uses a string or table that only this library has;
 - between: it lies between two such functions of one library, not far apart, with nothing of anybody else's in the gap.
@@ -37,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check  # noqa: E402
 import identify  # noqa: E402
 import model  # noqa: E402
+import source_traces  # noqa: E402
 
 RECORD = check.ROOT / "records" / "library.tsv"
 SOURCE_ONLY = ("libHttpClient", "xbox-live-api")  # not compiled here: their strings come from the source text
@@ -169,10 +171,11 @@ def main():
     constants, routines = items(objects)
     lines, there = ["build\tva\tlibrary\thow\tname\tsource\tscore\tupstream"], set()
     all_names = identify.all_names()
+    traces = source_traces.scan()
     for build in check.BUILDS:
         exe, names = Exe(build), all_names[build]
-        (result, seen), count, size = (extent(exe, constants, routines, names, game_functions(exe, build)),
-                                       defaultdict(int), defaultdict(int))
+        result, seen = extent(exe, constants, routines, names, game_functions(exe, build))
+        rows = [lines[0]]
         there |= {(build, f"{exe.functions[i][0]:09X}", name, "") for i, name in seen.items()}
         for i, (name, how) in sorted(result.items()):
             va, n, _ = exe.functions[i]
@@ -180,14 +183,21 @@ def main():
                 _, how, function, source, score = names[va]
                 published = "yes" if identify.upstream(name, function) else "no"
                 there.add((build, f"{va:09X}", name, function))
-                lines.append(f"{build}\t{va:09X}\t{name}\t{how}\t{function}\t{source}\t{score:.2f}\t{published}")
+                rows.append(f"{build}\t{va:09X}\t{name}\t{how}\t{function}\t{source}\t{score:.2f}\t{published}")
             elif name == "ode":
                 continue
             else:
-                published = "yes"
-                lines.append(f"{build}\t{va:09X}\t{name}\t{how}\t\t\t\tyes")
+                rows.append(f"{build}\t{va:09X}\t{name}\t{how}\t\t\t\tyes")
+        extra = {key: spec for key, spec in traces.items() if key[0] == build}
+        combined = source_traces.overlay(rows, extra)[1:]
+        lines.extend(combined)
+        count, size = defaultdict(int), defaultdict(int)
+        sizes = {va: n for va, n, _ in exe.functions}
+        for line in combined:
+            build_id, va, name, *fields, published = line.split("\t")
             if published == "yes":
-                count[name], size[name] = count[name] + 1, size[name] + n
+                count[name] += 1
+                size[name] += sizes[int(va, 16)]
         total = sum(n for _, n, _ in exe.functions)
         print(f"{build}: {sum(count.values()):,} functions, {sum(size.values()) / total:.1%} of the code; " +
               ", ".join(f"{n} {count[n]} ({size[n]:,} bytes)" for n in sorted(count, key=size.get, reverse=True)))
@@ -195,6 +205,8 @@ def main():
         RECORD.write_text("\n".join(lines) + "\n")
         return
     record = RECORD.read_text().splitlines()
+    if source_traces.overlay(record, traces) != record:
+        sys.exit("records/library.tsv: stale source traces, run source_traces.py --write")
     gone = []
     for line in record[1:]:
         build, va, library, how, name, *_ = line.split("\t")
