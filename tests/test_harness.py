@@ -91,6 +91,20 @@ class CallIsolation(unittest.TestCase):
             self.assertEqual(self.machine.call(target, [TLS_BLOCK]), (0, [], {}, []))
             self.assertNotIn(target, self.machine._hooked)
 
+    def test_overlapping_setup_writes_restore_the_original_bytes(self):
+        data = CODE + 128
+        self.machine.poke(data, b"original")
+
+        def setup(w):
+            w.write(data, b"first!!!")
+            w.write(data + 3, b"last")
+            w.write(data + 1, b"in")
+
+        value, _, writes, _ = self.machine.call(CODE + 16, [data], ret="int64", setup=setup)
+        self.assertEqual(value.to_bytes(8, "little"), b"finlast!")
+        self.assertEqual(writes, {})
+        self.assertEqual(self.machine.mu.mem_read(data, 8), b"original")
+
     def test_tls_writes_are_compared_before_rollback(self):
         result = self.machine.call(CODE, [TLS_BLOCK, 123], setup=lambda w: w.u64(TLS_BLOCK, 42))
         self.assertEqual(result[2][TLS_BLOCK], bytes([123]))
