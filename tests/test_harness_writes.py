@@ -1,4 +1,5 @@
 """The write journal must restore every touched image byte, including on faults."""
+import random
 from types import SimpleNamespace
 import unittest
 
@@ -60,6 +61,40 @@ class Journal(unittest.TestCase):
         self.assertEqual(sorted(writes), list(range(DATA + 8, DATA + 16)))
         self.assertEqual(b"".join(writes[a] for a in sorted(writes)), b"89ab!!!!")
         self.assertEqual(m.mu.mem_read(DATA, len(initial)), initial)
+
+    def test_mixed_stores_match_a_bytearray_model_across_repeated_calls(self):
+        # Cross-check the aligned journal against direct byte edits. Store a
+        # qword in x64 code, then let a hook overwrite and undo arbitrary spans.
+        m = machine(page(DATA))
+        m.poke(CODE + 32, b"\x48\x89\x11\x90\xc3")
+        rng = random.Random(1157)
+        for trial in range(64):
+            initial = rng.randbytes(96)
+            expected = bytearray(initial)
+            offset, qword = rng.randrange(len(initial) - 7), rng.randbytes(8)
+            expected[offset:offset + 8] = qword
+            edits = []
+            for _ in range(rng.randrange(1, 12)):
+                start = rng.randrange(len(initial))
+                end = rng.randrange(start, len(initial) + 1)
+                data = rng.randbytes(end - start) if rng.randrange(2) else initial[start:end]
+                expected[start:end] = data
+                edits.append((DATA + start, data))
+
+            def apply_edits(mu):
+                for address, data in edits:
+                    mu.mem_write(address, data)
+
+            args = [DATA + offset, int.from_bytes(qword, "little")]
+            result = m.call(CODE + 32, args, setup=lambda w: w.write(DATA, initial), fakes={CODE + 35: apply_edits})
+            writes = {}
+            for j in range(0, len(initial), 8):
+                if expected[j:j + 8] != initial[j:j + 8]:
+                    for i in range(j, j + 8):
+                        writes[DATA + i] = bytes([expected[i]])
+            self.assertEqual(result[0], 0, trial)
+            self.assertEqual(result[2], writes, trial)
+            self.assertEqual(m.mu.mem_read(DATA, len(initial)), bytes(len(initial)), trial)
 
     def test_instruction_and_import_writes_share_the_first_snapshot(self):
         m = machine(page(DATA))
