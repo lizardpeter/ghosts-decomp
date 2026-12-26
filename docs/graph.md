@@ -1,0 +1,38 @@
+# Function graph
+
+`python3 tools/graph/sync.py` regenerates `analysis/graph/` locally from the function
+tables, records and Ghidra call graphs. The manifest lists the import statements in
+dependency order. No game files or database connection are required to generate it.
+
+## Reading the data
+
+- Look up an instance by `build:va`. Its `name`, original `source` and `line` belong
+  to that build. An empty source or line zero means unknown. The separate `src`
+  field points to the reconstruction.
+- A function's shared key uses the decorated symbol when available. Ghidra
+  labels alone never establish identity across builds, even after a successful
+  differential test. Those functions keep the instance ID as their key.
+- A shared function can have different names in different builds, for example
+  when several symbols refer to a single body. Use the instance name for an
+  exact lookup. Each `DEFINED_IN` edge carries the instance ID and line, so
+  another build of the same source file cannot overwrite the line.
+- `CALLS` represents a unique caller, callee and kind. A pair can have both a
+  `call` and a `tailcall`. Repeated sites of the same kind collapse into one edge.
+  See `analysis/<build>/ghidra/callgraph.tsv` for individual sites.
+
+`ExportAll.java` excludes external functions from the function table but writes
+their offsets in the call graph without an address space. The generator reports
+unresolved targets below 64 KiB separately. This range lies outside the images
+in `target.toml`. An absent caller or a missing target outside this range fails
+generation. Do not use an offset alone to name an external function.
+
+## Updating an existing graph
+
+Use a fresh graph when moving from shared Ghidra labels or the older `DEFINED_IN`
+and `CALLS` keys. Replaying the manifest updates matching keys and leaves obsolete
+relationships in place. The generator never contacts or clears a database.
+
+The optional `tests/test_graph_import.py` exercises the import statements twice
+on a temporary local database with TCP disabled. It uses the `falkordblite` wheel
+(tested with 0.14.0 on Python 3.12). Run it with
+`python3 -m unittest discover -s tests -p test_graph_import.py`.

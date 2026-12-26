@@ -10,16 +10,16 @@ Writes analysis/graph/:
 To load: put the folder in the Graph DB server's import directory as iw6/ and run every manifest entry,
 in order, with the bulk_import_file tool (graph = target.toml `graph`). Every statement is
 MERGE-by-key, so re-running is safe and the graph can be dropped and rebuilt at any time.
-When function keys change, load into a fresh graph. MERGE leaves old INSTANCE_OF edges in place.
-This includes the switch from shared Ghidra labels to build:va keys for unidentified functions.
+When function or relationship keys change, load into a fresh graph. MERGE leaves old edges in place.
+See docs/graph.md for verification and the changes to INSTANCE_OF, DEFINED_IN and CALLS.
 
 Schema (the whole of it; change it only here):
   (:Build {id, timestamp, exe_sha256, pdb_guid})
   (:Subsystem {name})                       top-level source folder, or _lib:<name> / _external
   (:SourceFile {path})-[:PART_OF]->(:Subsystem)
   (:Function {key, name, symbol})           shared identity when known, otherwise build:va
-  (:Function)-[:DEFINED_IN {line}]->(:SourceFile)
-  (:FunctionInstance {id, build, va, size, status, type, src, bytes_sha256})
+  (:Function)-[:DEFINED_IN {instance, line}]->(:SourceFile)
+  (:FunctionInstance {id, build, va, name, source, line, size, status, type, src, bytes_sha256})
   (:FunctionInstance)-[:INSTANCE_OF]->(:Function)
   (:FunctionInstance)-[:IN_BUILD]->(:Build)
   (:FunctionInstance)-[:CALLS {kind}]->(:FunctionInstance)   from Ghidra's call graph, once available
@@ -52,10 +52,12 @@ CYPHER = {
     "functions": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) "
                  "MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol "
                  "MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, "
+                 "fi.name=r.name, fi.source=r.source, fi.line=r.line, "
                  "fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha "
                  "MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) "
                  "WITH fn, r WHERE r.source <> '' "
-                 "MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[d:DEFINED_IN]->(sf) SET d.line=r.line",
+                 "MATCH (sf:SourceFile {path:r.source}) "
+                 "MERGE (fn)-[d:DEFINED_IN {instance:r.id}]->(sf) SET d.line=r.line",
     "calls": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) "
              "MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)",
 }
