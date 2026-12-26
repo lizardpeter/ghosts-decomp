@@ -66,6 +66,25 @@ class CallIsolation(unittest.TestCase):
         self.machine.call(CODE, [], fakes={CODE: change_thread})
         self.assertEqual(self.machine.call(CODE + 32, [], ret="int64")[0], TEB)
 
+    def test_observe_reads_mixed_registers_and_stack_arguments(self):
+        args = [("d", -0.0), 0x101, ("f", 1.0), b"one\0", -1, 1 << 40, 0x102, ("f", -0.0), ("d", 1.0), b"two\0"]
+        result = self.machine.call(CODE, args, observe={CODE: "dbfsiqbfds"}, fakes={CODE: lambda mu: 0})
+        self.assertEqual(result[3], [(CODE, 1 << 63, 1, 0x3F800000, b"one", 0xFFFFFFFF, 1 << 40, 2,
+                                      1 << 31, 0x3FF0000000000000, b"two")])
+
+    def test_observe_catches_a_change_to_only_the_fifth_argument(self):
+        target = CODE + 48
+        self.machine.poke(target, b"\xc3")
+        # inc dword ptr [rsp + 40] / jmp target
+        self.machine.poke(CODE + 32, b"\xff\x44\x24\x28\xeb\x0a")
+        args = [1, 2, 3, 4, 5]
+        observe = {target: "iiiii"}
+        before = self.machine.call(target, args, observe=observe)
+        after = self.machine.call(CODE + 32, args, observe=observe)
+        self.assertEqual(before[:3], after[:3])
+        self.assertEqual(before[3], [(target, 1, 2, 3, 4, 5)])
+        self.assertEqual(after[3], [(target, 1, 2, 3, 4, 6)])
+
     def test_fake_can_transfer_control_to_an_observed_callback(self):
         def redirect(mu):
             mu.reg_write(UC_X86_REG_RIP, CODE + 16)

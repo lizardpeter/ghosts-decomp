@@ -22,7 +22,7 @@ Ported from black-ops-1-decomp's x86-32 harness. What changed for x64 (docs/veri
   sys_counterBase come from it).
 - Inputs can set up state first: an input may be {"args": [...], "setup": fn(writer)}; see Writer.
 - Calls into the original can be observed and faked, for both runs alike: `observe` records the argument
-  registers of every call to the given addresses (to check what a function passes to a callee whose effect is
+  registers and stack arguments of every call to the given addresses (to check what a function passes to a callee whose effect is
   invisible, such as an empty function in this build); `fakes` replaces an original function with Python
   (fn(mu) -> return value) for state the emulator lacks (dvars that were never registered, error state).
 """
@@ -636,16 +636,19 @@ class Machine:
     def _on_hooked(self, mu, address, size, user):
         spec = self._observe.get(address)
         if spec is not None:
-            # spec: one letter per argument: b = bool/char (low byte; the rest of the register is undefined),
-            # i = 32-bit integer, q = 64-bit, f = float, s = C string pointer
+            # One letter per position. Stack arguments follow the four Win64 home slots.
+            # For narrow values the high bits are unspecified, including on the stack.
             got = []
-            for i, kind in enumerate(spec[:4]):
-                if kind == "f":
-                    got.append(mu.reg_read(XMM_REGS[i]) & 0xFFFFFFFF)
-                elif kind == "s":
-                    got.append(self.read_cstr(mu.reg_read(INT_REGS[i])))
+            for i, kind in enumerate(spec):
+                if i >= 4:
+                    value = _stack_arg(mu, i)
                 else:
-                    got.append(mu.reg_read(INT_REGS[i]) & {"q": MASK64, "b": 0xFF}.get(kind, 0xFFFFFFFF))
+                    regs = XMM_REGS if kind in ("f", "d") else INT_REGS
+                    value = mu.reg_read(regs[i])
+                if kind == "s":
+                    got.append(self.read_cstr(value))
+                else:
+                    got.append(value & {"q": MASK64, "d": MASK64, "b": 0xFF}.get(kind, 0xFFFFFFFF))
             self.observed.append((address, *got))
         fn = self._fakes.get(address)
         if fn:

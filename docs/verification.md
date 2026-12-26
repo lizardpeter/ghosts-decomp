@@ -55,7 +55,11 @@ without giving up the bit-exact contract:
 - **rdtsc** returns a counter that restarts with every call (`Sys_Milliseconds` seeds `sys_counterBase` from it).
 - **Observed calls.** A case can list original functions whose calls are recorded with their arguments and
   compared. That covers callees whose effect is invisible in this build (`CL_ExecBinding` is empty in the
-  server); a reconstructed callee is watched at both copies.
+  server). Both copies of a reconstructed callee are watched. Each character of an `observe` signature selects
+  one argument in order, starting with the four register positions and continuing at `[rsp + 0x28]` in eight-byte
+  stack slots. Use `b`, `i` or `q` for the low 8, 32 or 64 bits of an integer, `f` or `d` for the raw bits of a float
+  or double, and `s` for the bytes of a C string. For example, `iiiif` includes the fifth argument, a stack float.
+  An empty signature compares calls and their order without inspecting arguments.
 - **Fakes.** A case can replace an original function with Python for both runs (`Dvar_GetInt` for dvars that
   were never registered, `Com_ErrorEntering`), so the paths behind them are exercised.
 - **Addresses that differ by construction** are normalised before comparing: a pointer the reconstruction stores
