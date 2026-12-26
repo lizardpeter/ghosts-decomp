@@ -1,0 +1,42 @@
+"""Exercise the differential harness with tiny x64 functions and no original images."""
+import unittest
+
+from differential.harness import Machine, TEB, TLS_BLOCK
+
+
+CODE = 0x700000
+
+
+class CallIsolation(unittest.TestCase):
+    def setUp(self):
+        self.machine = Machine()
+        self.machine.mu.mem_map(CODE, 0x1000)
+        self.machine.poke(CODE, b"\x48\x89\x11\xc3")  # mov [rcx], rdx / ret
+        self.machine.poke(CODE + 16, b"\x48\x8b\x01\xc3")  # mov rax, [rcx] / ret
+
+    def test_thread_pointer_survives_success_and_instruction_limit(self):
+        slot = TEB + 0x30  # NT_TIB.Self
+        for limit in (10, 1):
+            with self.subTest(limit=limit):
+                result = self.machine.call(CODE, [slot, 123], limit=limit)
+                if limit == 1:
+                    self.assertIn("instruction limit", result[0])
+                else:
+                    self.assertEqual(result[0], 0)
+                self.assertEqual(self.machine.call(CODE + 16, [slot])[0], TEB)
+
+    def test_thread_pointer_survives_fault(self):
+        self.machine.poke(CODE + 32, b"\x48\x89\x11\x8b\x00")  # mov [rcx], rdx / mov eax, [rax] (null)
+        slot = TEB + 0x30
+        result = self.machine.call(CODE + 32, [slot, 123])
+        self.assertTrue(result[0].startswith("fault:"))
+        self.assertEqual(self.machine.call(CODE + 16, [slot])[0], TEB)
+
+    def test_tls_writes_are_compared_before_rollback(self):
+        result = self.machine.call(CODE, [TLS_BLOCK, 123], setup=lambda w: w.u64(TLS_BLOCK, 42))
+        self.assertEqual(result[2][TLS_BLOCK], bytes([123]))
+        self.assertEqual(self.machine.call(CODE + 16, [TLS_BLOCK])[0], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

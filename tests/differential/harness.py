@@ -715,8 +715,6 @@ class Machine:
             fault = None if rip == SENTINEL or self._stopped else f"fault: instruction limit reached at {rip:#x}"
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
-            # a write that ran off the end of the heap went on through these: the calls after this one need them
-            mu.mem_write(TEB, thread)
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
         # whole aligned qwords, so a stored pointer can be recognised (run.py normalize_writes).
         changed = set()
@@ -733,6 +731,9 @@ class Machine:
             returned_str = self.read_cstr(ptr) if ptr else None  # before rollback: it may point at a written global
         for start, old in _runs(self._journal):
             mu.mem_write(start, old)
+        # A write past the heap can reach the TEB even on a normal return or an instruction limit.
+        # Restore the snapshot after collecting TLS changes and before undoing setup.
+        mu.mem_write(TEB, thread)
         for start, old in _runs(self._setup_journal):
             mu.mem_write(start, old)
         self._journal = {}
