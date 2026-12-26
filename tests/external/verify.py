@@ -19,6 +19,7 @@ import deflate
 import flac
 import inflate
 import output
+import jpeg_blocks
 import jpeg
 import packets
 import modes
@@ -129,6 +130,7 @@ SUITES = {
     "packets": Suite("speex", packets.entries, packets.compile_reference, packets.compare,
                      lambda i: {"1407969B0": "speex", "140796C90": "speex"}),
     "jpeg": Suite("stb_image", jpeg.entries, jpeg.compile_reference, jpeg.compare),
+    "jpeg_blocks": Suite("stb_image", jpeg_blocks.entries, jpeg_blocks.compile_reference, jpeg_blocks.compare, jpeg_blocks.dependencies),
     "output": Suite("zlib", output.entries, output.compile_reference, output.compare),
     "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
     "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],

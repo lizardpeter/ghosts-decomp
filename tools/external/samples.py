@@ -5,6 +5,7 @@ establishes neither an exhaustive equivalence proof nor a reconstruction.
 """
 import re
 from pathlib import Path
+from collections import Counter
 
 if __package__:
     from .source_traces import ROOT, read_rows
@@ -67,6 +68,30 @@ def same_body(key, case, tests, present, root):
     return False
 
 
+def jpeg_block(key, case, tests, present, root):
+    """The MP block decoder is absent from the initial library extent.
+    Require both scan loops to call it and the inverse DCT, and all four
+    refill sites to point at the tested entropy reader.
+    """
+    build, va = key
+    if (case["name"] != "decode_block" or case["library"] != "stb_image"
+            or case["source"] != "stb_image-1.33/stb_image.c"):
+        return False
+    neighbors = {"parse_entropy_coded_data", "idct_block", "grow_buffer_unsafe"}
+    anchors = {r["name"]: v for (b, v), r in tests.items()
+               if b == build and (b, v) in present and r["source"] == case["source"] and r["name"] in neighbors}
+    if anchors.keys() != neighbors:
+        return False
+    scan = anchors["parse_entropy_coded_data"]
+    refill = anchors["grow_buffer_unsafe"]
+    idct = anchors["idct_block"]
+    calls = Counter((r["caller"], r["callee"], r["kind"]) for r in
+                    read_rows(root / "analysis" / build / "ghidra/callgraph.tsv")
+                    if r["caller"] in (va, scan) or r["callee"] == va)
+    return calls == Counter({(scan, va, "call"): 2, (scan, idct, "call"): 2,
+                             (scan, refill, "call"): 2, (va, refill, "call"): 4})
+
+
 # The original content score can conflate nearby functions. Keep this
 # allowlist narrow so future discrepancies continue to stop regeneration.
 CORRECTIONS = {
@@ -95,7 +120,8 @@ def overlay(lines, tests, root=ROOT):
                 row = "\t".join((build, va, library, "sample", case["name"], case["source"], "", upstream))
         output.append(row)
     for key, case in remaining.items():
-        if not same_body(key, case, tests, tests.keys() - remaining.keys(), root):
+        present = tests.keys() - remaining.keys()
+        if not (same_body(key, case, tests, present, root) or jpeg_block(key, case, tests, present, root)):
             raise ValueError(f"missing independent library attribution for {key}")
         output.append("\t".join((*key, case["library"], "sample", case["name"], case["source"], "", "yes")))
     return [output[0], *sorted(output[1:])]

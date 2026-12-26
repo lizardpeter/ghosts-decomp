@@ -241,6 +241,7 @@ iw6mp64_MSStore_ship	140696790	zlib	content	zcalloc	db_zlib/db_zutil.c	0.81	yes
 iw6mp64_MSStore_ship	1406967D0	zlib	callee				yes
 iw6mp64_MSStore_ship	140696930	stb_image	sample	build_huffman	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140696AE0	stb_image	callee				yes
+iw6mp64_MSStore_ship	140696B70	stb_image	sample	decode_block	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140696F00	stb_image	sample	decode_jpeg_header	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140697150	stb_image	item				yes
 iw6mp64_MSStore_ship	140697A90	stb_image	sample	get16	stb_image-1.33/stb_image.c		yes
@@ -248,7 +249,7 @@ iw6mp64_MSStore_ship	140697B30	stb_image	sample	get_marker	stb_image-1.33/stb_im
 iw6mp64_MSStore_ship	140697BE0	stb_image	sample	grow_buffer_unsafe	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140697CC0	stb_image	sample	idct_block	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140698380	stb_image	between				yes
-iw6mp64_MSStore_ship	1406987B0	stb_image	between				yes
+iw6mp64_MSStore_ship	1406987B0	stb_image	sample	parse_entropy_coded_data	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140698C00	stb_image	sample	process_frame_header	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140699140	stb_image	sample	process_marker	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140699540	stb_image	sample	process_scan_header	stb_image-1.33/stb_image.c		yes
