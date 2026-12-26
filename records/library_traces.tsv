@@ -99,6 +99,7 @@ xbox-live-api/Source/Services/Presence/device_presence_change_subscription.cpp	2
 xbox-live-api/Source/Services/Presence/presence_api.cpp	79	XblPresenceSetPresenceAsync	90	-
 xbox-live-api/Source/Services/Presence/presence_api.cpp	182	GetBatchPresenceProvider	189	-
 xbox-live-api/Source/Services/Presence/presence_device_record.cpp	80	xbox::services::presence::DeviceRecord::DeserializeTitleRecord	105,108,110	-
+xbox-live-api/Source/Services/Presence/presence_device_record.cpp	219	xbox::services::presence::DeviceRecord::DeviceTypeAsString	226	-
 xbox-live-api/Source/Services/Presence/presence_service.cpp	289	xbox::services::presence::PresenceService::SetPresence	296,296:2	-
 xbox-live-api/Source/Services/Presence/presence_service.cpp	326	xbox::services::presence::PresenceService::GetPresence	332,332:2	-
 xbox-live-api/Source/Services/Presence/presence_service.cpp	432	xbox::services::presence::PresenceService::HandleRTAResync	436,436:2	506
@@ -138,6 +139,7 @@ xbox-live-api/Source/Services/Social/profile_service.cpp	82	xbox::services::soci
 xbox-live-api/Source/Services/Social/profile_service.cpp	152	xbox::services::social::ProfileService::DeserializeUserProfile	167,186	-
 xbox-live-api/Source/Services/Social/social_relationship_change_subscription.cpp	9	xbox::services::social::SocialRelationshipChangeSubscription::SocialRelationshipChangeSubscription	15,15:2	-
 xbox-live-api/Source/Services/Social/social_relationship_change_subscription.cpp	37	xbox::services::social::SocialRelationshipChangeSubscription::OnEvent	80	-
+xbox-live-api/Source/Services/Stats/title_managed_statistics_service.cpp	9	xbox::services::user_statistics::TitleManagedStatisticsService::TitleManagedStatisticsService	17,17:2	-
 xbox-live-api/Source/Shared/global_state.cpp	165	xbox::services::GlobalState::CleanupAsync	184	-
 xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	96	xbox::services::HttpCall::Perform	122	-
 xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	296	xbox::services::HttpCall::Result	305,316	-

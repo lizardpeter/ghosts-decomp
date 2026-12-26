@@ -139,7 +139,7 @@ def body_clues(lines, definition, locations, fields=None):
                 # Connection's constructor has one braced member initializer per
                 # line before the body, e.g. ': m_user{ std::move(user) },'.
                 prefix = text[text.rfind("\n", 0, match.start()) + 1:match.start()]
-                initializer = bool(re.fullmatch(r"\s*:\s*\w+\s*", prefix) or
+                initializer = bool(re.search(r"\)\s*(?:noexcept\s*)?:\s*\w+\s*$", text[:match.start()]) or
                                    (initializer and re.fullmatch(r"\s*\w+\s*", prefix)))
             depth += 1
         elif token == "}":

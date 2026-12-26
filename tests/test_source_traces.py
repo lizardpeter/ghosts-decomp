@@ -170,6 +170,13 @@ class SourceTests(unittest.TestCase):
             '    if (x) { /* } */\n        log("}");\n    }\n    log(__FUNCTION__);\n}\n')
         self.assertEqual(self.spec("ns::Thing::Thing", trace="6,8").literals, ("}", "ns::Thing::Thing"))
 
+    def test_constructor_initializer_colon_on_signature_line(self):
+        (self.folder / "client.cpp").write_text(
+            'Thing::Thing() noexcept :\n    m_name{ "init" },\n    m_count(0)\n{\n    log("body");\n}\n')
+        self.assertEqual(self.spec("ns::Thing::Thing", trace="5").literals, ("body",))
+        with self.assertRaisesRegex(ValueError, "trace literal"):
+            self.spec("ns::Thing::Thing", trace="2")
+
     def test_mixed_owners_are_rejected(self):
         a, b = self.spec(), self.spec("Failure", 4, "5")
         refs = {a.name: [traces.Reference("F", "A", "X", "RCX")],
