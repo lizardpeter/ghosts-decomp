@@ -7,6 +7,7 @@ from pathlib import Path
 from listings import ROOT, callback_pages
 from differential.harness import HEAP
 from inflate import ALLOC, FREE, Word
+import zlib_extra_blocks as blocks
 
 # MP, SP, MP db_, SP db_. SP shares the first two entry points between copies.
 TREES = {
@@ -23,6 +24,8 @@ MANY = 1440
 
 
 def entries(index):
+    for name, pair in blocks.ROUTINES.items():
+        yield pair[index], name
     for name, group in TREES.items():
         yield group[index], name
         if group[index + 2]:
@@ -30,7 +33,7 @@ def entries(index):
 
 
 def dependencies(index):
-    return {}
+    return blocks.dependencies(index)
 
 
 def compile_reference(out):
@@ -39,13 +42,15 @@ def compile_reference(out):
     here = Path(__file__).parent
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fno-strict-aliasing", "-ffunction-sections",
                     "-fvisibility=hidden", "-Wl,--gc-sections,-z,defs", "-I", src,
-                    "-include", here / "stream_types.h", here / "zlib_extra_reference.c", "-o", path],
+                    "-include", here / "stream_types.h", here / "zlib_extra_reference.c",
+                    here / "zlib_extra_trees.c", "-o", path],
                    check=True)
     ref = ct.CDLL(str(path))
     ref.table_data.argtypes = [ct.c_uint, ct.c_void_p]
     ref.table_data.restype = ct.c_size_t
     ref.build_tables.argtypes = [ct.c_void_p, ct.c_int, ct.c_uint, ct.c_uint, Word, Word, ct.POINTER(Word)]
     ref.build_tables.restype = ct.c_int
+    blocks.configure(ref)
     return ref
 
 
@@ -129,10 +134,14 @@ def compare_table(machine, ref, rng, va, name, i, copy):
 
 def compare(machine, ref, count, rng, index):
     callback_pages(machine, [ALLOC, FREE])
+    blocks.load_constants(machine, ref, index)
     for copy in (index, index + 2):
         load_tables(machine, ref, copy)
     for va, name in entries(index):
         copy = index + (2 if name.startswith("db_") else 0)
         for i in range(count):
-            compare_table(machine, ref, rng, va, name, i, copy)
+            if name in blocks.ROUTINES:
+                check_result(va, name, i, *blocks.compare(machine, ref, rng, va, name, i, index))
+            else:
+                compare_table(machine, ref, rng, va, name, i, copy)
         print(f"{va} {name}: {count} cases", flush=True)
