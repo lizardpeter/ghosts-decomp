@@ -9,6 +9,9 @@ import random
 import struct
 import subprocess
 import tempfile
+from collections import Counter
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 from pathlib import Path
 
 from listings import ROOT, load
@@ -16,10 +19,11 @@ import deflate
 import flac
 import inflate
 import readers
+import refill
 import speex_bits
 import speex_filters
-import words
 import streams
+import words
 from differential.harness import HEAP
 from tools.external.source_traces import BUILDS
 from tools.external import samples
@@ -84,35 +88,56 @@ def images(machine, ref, count, rng):
     print(f"{IDCT} idct_block: {count} cases", flush=True)
 
 
+@dataclass(frozen=True)
+class Suite:
+    library: str
+    entries: Callable[[int], Iterable[tuple[str, str]]]
+    compile: Callable[[Path], object]
+    run: Callable
+    dependencies: Callable[[int], dict[str, str]] | None = None
+
+
+def pairs(routines, index, prefix=""):
+    return [(pair[index], prefix + name) for name, pair in routines.items()]
+
+
+def mp(routines, index, prefix=""):
+    return [] if index else [(va, prefix + name) for va, name in routines.items()]
+
+
+SUITES = {
+    "image": Suite("stb_image", lambda i: mp({**ROWS, IDCT: "idct_block"}, i), compile_reference,
+                   lambda m, ref, n, rng, i: images(m, ref, n, rng)),
+    "bits": Suite("speex", lambda i: mp(speex_bits.FUNCTIONS, i, "speex_bits_"), speex_bits.compile_reference,
+                  lambda m, ref, n, rng, i: speex_bits.compare(m, ref, n, rng, invoke)),
+    "filters": Suite("speex", lambda i: mp(speex_filters.FUNCTIONS, i), speex_bits.compile_reference,
+                     lambda m, ref, n, rng, i: speex_filters.compare(m, ref, n, rng, invoke)),
+    "flac": Suite("flac", lambda i: pairs(flac.ROUTINES, i, "FLAC__"), flac.compile_reference,
+                  lambda m, ref, n, rng, i: flac.compare(m, ref, n, rng, invoke, i)),
+    "zlib": Suite("zlib", lambda i: pairs({**deflate.BLOCKS, "adler32": deflate.ADLER}, i),
+                  deflate.compile_reference, lambda m, ref, n, rng, i: deflate.compare(m, ref, n, rng, invoke, i)),
+    "inflate": Suite("zlib", inflate.entries, inflate.compile_reference, inflate.compare),
+    "readers": Suite("flac", lambda i: [(r[i + 1], "FLAC__" + k) for k, r in readers.ROUTINES.items()],
+                     readers.compile_reference, readers.compare),
+    "words": Suite("flac", lambda i: pairs(words.ROUTINES, i), words.compile_reference,
+                   lambda m, ref, n, rng, i: words.compare(m, ref, n, rng, invoke, i), words.selected),
+    "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
+    "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],
+                    flac.compile_reference, refill.compare),
+}
+
+
 def check_records():
-    """Each upstream test in the record must run at the stated address in the default suite."""
+    """Require a unique test at every recorded address in the stated library and suite."""
     tested = samples.cases()
     expected = {}
-    for va, name in {**ROWS, IDCT: "idct_block"}.items():
-        expected[BUILDS[0], va] = "image", name
-    for va, name in speex_bits.FUNCTIONS.items():
-        expected[BUILDS[0], va] = "bits", "speex_bits_" + name
-    for va, name in speex_filters.FUNCTIONS.items():
-        expected[BUILDS[0], va] = "filters", name
-    for name, pair in flac.ROUTINES.items():
-        for build, va in zip(BUILDS, pair, strict=True):
-            expected[build, va] = "flac", "FLAC__" + name
-    for name, pair in {**deflate.BLOCKS, "adler32": deflate.ADLER}.items():
-        for build, va in zip(BUILDS, pair, strict=True):
-            expected[build, va] = "zlib", name
     for index, build in enumerate(BUILDS):
-        for va, name in inflate.entries(index):
-            expected[build, va] = "inflate", name
-    for name, (_, *pair) in readers.ROUTINES.items():
-        for build, va in zip(BUILDS, pair, strict=True):
-            expected[build, va] = "readers", "FLAC__" + name
-    for name, pair in words.ROUTINES.items():
-        for build, va in zip(BUILDS, pair, strict=True):
-            expected[build, va] = "words", name
-    for index, build in enumerate(BUILDS):
-        for va, name in streams.entries(index):
-            expected[build, va] = "streams", name
-    recorded = {key: (row["suite"], row["name"]) for key, row in tested.items()}
+        for key, suite in SUITES.items():
+            for va, name in suite.entries(index):
+                if (build, va) in expected:
+                    raise ValueError(f"duplicate test for {build} {va}")
+                expected[build, va] = key, suite.library, name
+    recorded = {key: (row["suite"], row["library"], row["name"]) for key, row in tested.items()}
     if expected != recorded:
         raise ValueError(f"test and record disagree: {sorted(expected.items() ^ recorded.items())}")
     lines = (ROOT / "records/library.tsv").read_text().splitlines()
@@ -120,66 +145,57 @@ def check_records():
         raise ValueError("library names are stale. Run tools/external/samples.py --write")
 
 
+def check_calls(suite, entries, calls, count):
+    expected = Counter({va: count for va, _ in entries})
+    if calls != expected:
+        raise ValueError(f"{suite}: missing calls {expected - calls}, unexpected calls {calls - expected}")
+
+
+def run(out, suites, count, seed):
+    results = ["build\tva\tlibrary\tsuite\tname\tcases\tseed"]
+    compiled = {}
+    for index, build in enumerate(BUILDS):
+        active, selected = {}, {}
+        for key, suite in SUITES.items():
+            if key not in suites:
+                continue
+            entries = list(suite.entries(index))
+            if not entries:
+                continue
+            active[key] = entries
+            selected.update({va: suite.library for va, _ in entries})
+            if suite.dependencies:
+                selected.update(suite.dependencies(index))
+        if not selected:
+            continue
+        machine = load(build, selected)
+        for key, entries in active.items():
+            suite = SUITES[key]
+            if suite.compile not in compiled:
+                compiled[suite.compile] = suite.compile(out)
+            machine.calls.clear()
+            suite.run(machine, compiled[suite.compile], count, random.Random(seed), index)
+            check_calls(key, entries, machine.calls, count)
+            for va, name in entries:
+                results.append(f"{build}\t{va}\t{suite.library}\t{key}\t{name}\t{machine.calls[va]}\t{seed}")
+    return "\n".join(results) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=int, default=128)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words", "streams"), action="append",
+    parser.add_argument("--suite", choices=tuple(SUITES), action="append",
                         help="limit the run to one or more suites (default all)")
+    parser.add_argument("--report", type=Path, help="write per-address TSV counts after every comparison passes")
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
     check_records()
-    suites = args.suite or ("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words", "streams")
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp)
-        image = compile_reference(out) if "image" in suites else None
-        speex = speex_bits.compile_reference(out) if {"bits", "filters"}.intersection(suites) else None
-        decoder = flac.compile_reference(out) if "flac" in suites else None
-        zlib = deflate.compile_reference(out) if "zlib" in suites else None
-        inflater = inflate.compile_reference(out) if "inflate" in suites else None
-        reader = readers.compile_reference(out) if "readers" in suites else None
-        word = words.compile_reference(out) if "words" in suites else None
-        stream = streams.compile_reference(out) if "streams" in suites else None
-        for index, build in enumerate(BUILDS):
-            selected = {}
-            if index == 0 and image:
-                selected.update({va: "stb_image" for va in [*ROWS, IDCT]})
-            if index == 0 and speex:
-                selected.update({va: "speex" for va in speex_bits.FUNCTIONS | speex_filters.FUNCTIONS})
-            if decoder:
-                selected.update({pair[index]: "flac" for pair in flac.ROUTINES.values()})
-            if zlib:
-                selected.update({pair[index]: "zlib" for pair in [*deflate.BLOCKS.values(), deflate.ADLER]})
-            if inflater:
-                selected.update({va: "zlib" for va, _ in inflate.entries(index)})
-            if reader:
-                selected.update({row[index + 1]: "flac" for row in readers.ROUTINES.values()})
-            if word:
-                selected.update(words.selected(index))
-            if stream:
-                selected.update(streams.selected(index))
-            if not selected:
-                continue
-            machine = load(build, selected)
-            if index == 0 and image:
-                images(machine, image, args.cases, random.Random(args.seed))
-            if index == 0 and "bits" in suites:
-                speex_bits.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
-            if index == 0 and "filters" in suites:
-                speex_filters.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
-            if decoder:
-                flac.compare(machine, decoder, args.cases, random.Random(args.seed), invoke, index)
-            if zlib:
-                deflate.compare(machine, zlib, args.cases, random.Random(args.seed), invoke, index)
-            if inflater:
-                inflate.compare(machine, inflater, args.cases, random.Random(args.seed), index)
-            if reader:
-                readers.compare(machine, reader, args.cases, random.Random(args.seed), index)
-            if word:
-                words.compare(machine, word, args.cases, random.Random(args.seed), invoke, index)
-            if stream:
-                streams.compare(machine, stream, args.cases, random.Random(args.seed), index)
+        report = run(Path(tmp), args.suite or SUITES, args.cases, args.seed)
+    if args.report:
+        args.report.write_text(report, encoding="utf-8")
 
 
 if __name__ == "__main__":

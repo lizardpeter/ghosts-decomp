@@ -2,7 +2,7 @@
 import hashlib
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
@@ -14,6 +14,18 @@ from differential.harness import Machine  # noqa: E402
 from tools.external.source_traces import HEADER, read_rows  # noqa: E402
 
 INSN = re.compile(r"^  ([0-9A-F]{9})  ([0-9A-F]+) +")
+
+
+class SampleMachine(Machine):
+    """Count top-level comparisons only. A nested call does not cover a separate case."""
+    def __init__(self):
+        super().__init__()
+        self.calls = Counter()
+
+    def call(self, va, *args, **kwargs):
+        result = super().call(va, *args, **kwargs)
+        self.calls[f"{va:09X}"] += 1
+        return result
 
 
 def check_body(va, instructions, entry):
@@ -54,7 +66,7 @@ def load(build, selected):
                     current = HEADER.match(line)[1]
                 elif current in selected and (m := INSN.match(line)):
                     bodies[current].append((int(m[1], 16), bytes.fromhex(m[2])))
-    machine = Machine()
+    machine = SampleMachine()
     mapped = set()
     for va in selected:
         check_body(va, bodies[va], inventory[va])

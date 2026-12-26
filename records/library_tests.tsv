@@ -48,6 +48,7 @@ iw6mp64_MSStore_ship	1406CEF20	flac	flac	FLAC__bitreader_read_utf8_uint64	flac-1
 iw6mp64_MSStore_ship	1406CF090	flac	flac	FLAC__bitreader_reset_read_crc16	flac-1.2.1/src/libFLAC/bitreader.c
 iw6mp64_MSStore_ship	1406CF0A0	flac	flac	FLAC__bitreader_skip_bits_no_crc	flac-1.2.1/src/libFLAC/bitreader.c
 iw6mp64_MSStore_ship	1406CF1C0	flac	flac	FLAC__bitreader_skip_byte_block_aligned_no_crc	flac-1.2.1/src/libFLAC/bitreader.c
+iw6mp64_MSStore_ship	1406CF280	flac	refill	bitreader_read_from_client_	flac-1.2.1/src/libFLAC/bitreader.c
 iw6mp64_MSStore_ship	1406CF3D0	flac	words	crc16_update_word_	flac-1.2.1/src/libFLAC/bitreader.c
 iw6mp64_MSStore_ship	1406CF490	flac	flac	FLAC__bitmath_ilog2	flac-1.2.1/src/libFLAC/bitmath.c
 iw6mp64_MSStore_ship	1406CF4A0	flac	words	FLAC__crc8	flac-1.2.1/src/libFLAC/crc.c
@@ -105,6 +106,7 @@ iw6sp64_MSStore_ship	140655870	flac	flac	FLAC__bitreader_read_utf8_uint64	flac-1
 iw6sp64_MSStore_ship	1406559E0	flac	flac	FLAC__bitreader_reset_read_crc16	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	1406559F0	flac	flac	FLAC__bitreader_skip_bits_no_crc	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	140655B10	flac	flac	FLAC__bitreader_skip_byte_block_aligned_no_crc	flac-1.2.1/src/libFLAC/bitreader.c
+iw6sp64_MSStore_ship	140655BD0	flac	refill	bitreader_read_from_client_	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	140655D20	flac	words	crc16_update_word_	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	140655DE0	flac	flac	FLAC__bitmath_ilog2	flac-1.2.1/src/libFLAC/bitmath.c
 iw6sp64_MSStore_ship	140655DF0	flac	words	FLAC__crc8	flac-1.2.1/src/libFLAC/crc.c
