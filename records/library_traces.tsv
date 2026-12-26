@@ -6,6 +6,7 @@ libHttpClient/Source/Common/utils.cpp	136	xbox::httpclient::detail::StdBadAllocT
 libHttpClient/Source/Common/utils.cpp	143	xbox::httpclient::detail::StdExceptionToResult	145	-
 libHttpClient/Source/Common/utils.cpp	152	xbox::httpclient::detail::UnknownExceptionToResult	154	-
 libHttpClient/Source/Global/NetworkState.cpp	95	xbox::httpclient::NetworkState::HttpCallPerformAsync	98	-
+libHttpClient/Source/Global/NetworkState.cpp	104	xbox::httpclient::NetworkState::HttpCallPerformAsyncProvider	provider:98	133
 libHttpClient/Source/Global/NetworkState.cpp	285	xbox::httpclient::NetworkState::WebSocketConnectComplete	318,327	309
 libHttpClient/Source/Global/NetworkState.cpp	360	xbox::httpclient::NetworkState::CleanupAsync	362	-
 libHttpClient/Source/Global/NetworkState.cpp	367	xbox::httpclient::NetworkState::CleanupAsyncProvider	381	378
@@ -20,6 +21,7 @@ libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	337	xbox::httpclient::CurlEas
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	14	xbox::httpclient::CurlMulti::Initialize	24	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	52	xbox::httpclient::CurlMulti::AddRequest	59	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	72	xbox::httpclient::CurlMulti::CleanupAsync	74	-
+libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	79	xbox::httpclient::CurlMulti::CleanupAsyncProvider	provider:74	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	122	xbox::httpclient::CurlMulti::TaskQueueCallback	131	128
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	141	xbox::httpclient::CurlMulti::Perform	149,169	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	220	xbox::httpclient::CurlMulti::FailAllRequests	231	-
@@ -30,6 +32,7 @@ libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	45	xbox::httpclient::Wi
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	129	xbox::httpclient::flatten_http_headers	150	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	156	xbox::httpclient::WinHttpConnection::Initialize	177,198,214,270	262
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	312	xbox::httpclient::WinHttpConnection::WebSocketConnectAsync	335,355	327
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	365	xbox::httpclient::WinHttpConnection::WebSocketSendMessageAsync	374	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	397	xbox::httpclient::WinHttpConnection::Close	418	446
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	498	xbox::httpclient::WinHttpConnection::read_next_response_chunk	503	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	508	xbox::httpclient::WinHttpConnection::_multiple_segment_write_data	553	-
@@ -42,6 +45,8 @@ libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1327	xbox::httpclient::
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1391	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	1399	1419
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1501	xbox::httpclient::WinHttpConnection::WebSocketReadAsync	1533	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1598	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	1607,1617	1640
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1649	xbox::httpclient::WinHttpConnection::WebSocketConnectProvider	provider:355	1657
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1671	xbox::httpclient::WinHttpConnection::WebSocketSendProvider	provider:374	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_provider.cpp	33	xbox::httpclient::WinHttpProvider::~WinHttpProvider	55	52
 libHttpClient/Source/HTTP/WinHttp/winhttp_provider.cpp	225	xbox::httpclient::WinHttpProvider::CloseAllConnections	286	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_provider.cpp	329	xbox::httpclient::WinHttpProvider::GetHSession	374,386	392
@@ -74,6 +79,8 @@ libHttpClient/Source/WebSocket/hcwebsocket.cpp	17	HC_WEBSOCKET_OBSERVER::~HC_WEB
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	136	xbox::httpclient::WebSocket::~WebSocket	138	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	471	xbox::httpclient::WebSocket::BinaryMessageFragmentFunc	496	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	507	xbox::httpclient::WebSocket::CloseFunc	513	-
+libHttpClient/Source/WebSocket/websocket_publics.cpp	82	HCWebSocketConnectAsync	identity:355	-
+libHttpClient/Source/WebSocket/websocket_publics.cpp	99	HCWebSocketSendMessageAsync	identity:374	-
 libHttpClient/Source/WebSocket/websocket_publics.cpp	162	HCWebSocketCloseHandle	169	-
 xbox-live-api/Source/Services/Common/xbox_live_global_api.cpp	67	XblInitialize	75	-
 xbox-live-api/Source/Services/Common/xbox_live_global_api.cpp	80	XblCleanupAsync	85	-

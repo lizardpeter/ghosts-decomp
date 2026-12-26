@@ -283,6 +283,82 @@ class CallTests(unittest.TestCase):
             list(traces.call_evidence(self.functions(), self.graph, self.direct))
 
 
+class AsyncTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "external/lib").mkdir(parents=True)
+        (self.root / "records").mkdir()
+        self.source = self.root / "external/lib/work.cpp"
+        self.source.write_text(
+            'HRESULT Client::Send() {\n    return XAsyncBegin(async, this, SendMessage, "SendMessage", Client::OnSend);\n}\n'
+            'HRESULT CALLBACK Client::OnSend() { return SendMessage(); }\n')
+        (self.root / "external/lib/api.cpp").write_text("STDAPI SendMessage() { return S_OK; }\n")
+        (self.root / "records/library_traces.tsv").write_text(
+            "source\tdefinition\tname\ttrace\tcalls\n"
+            "lib/work.cpp\t1\tClient::Send\t2\t-\n"
+            "lib/work.cpp\t4\tClient::OnSend\tprovider:2\t-\n"
+            "lib/api.cpp\t1\tSendMessage\tidentity:2\t-\n")
+        for build in traces.BUILDS:
+            folder = self.root / "analysis" / build
+            (folder / "ghidra").mkdir(parents=True)
+            (folder / "disasm").mkdir()
+            (folder / "functions.tsv").write_text(
+                "va\tsize\tinstructions\n140001000\t37\t7\n140002000\t5\t1\n140003000\t1\t1\n140005000\t1\t1\n")
+            (folder / "ghidra/strings.tsv").write_text("va\tvalue\n140004000\tSendMessage\n")
+            self.graph = folder / "ghidra/callgraph.tsv"
+            self.graph.write_text("caller\tcallee\tkind\tsite\n140001000\t140005000\tcall\t140001020\n"
+                                  "140002000\t140003000\tcall\t140002000\n")
+            self.asm = folder / "disasm/lib.asm"
+            self.asm.write_text(
+                "; 140001000  caller\n"
+                "  140001000  488D05F90F0000       LEA RAX,[0x140002000]\n"
+                "  140001007  4889442420           MOV qword ptr [RSP + 0x20],RAX\n"
+                "  14000100C  4C8D0DED2F0000       LEA R9,[0x140004000]\n"
+                "  140001013  4C8D05E61F0000       LEA R8,[0x140003000]\n"
+                "  14000101A  488BD3               MOV RDX,RBX\n"
+                "  14000101D  488BCF               MOV RCX,RDI\n"
+                "  140001020  E8DB3F0000           CALL 0x140005000\n"
+                "; 140002000  callback\n  140002000  E8FB0F0000           CALL 0x140003000\n"
+                "; 140003000  identity\n  140003000  C3                   RET\n"
+                "; 140005000  begin\n  140005000  C3                   RET\n")
+
+    def test_name_owner_and_two_function_pointers_are_distinct(self):
+        import io
+
+        report = io.StringIO()
+        found = traces.scan(self.root, report)
+        self.assertEqual(len(found), 6)
+        for build in traces.BUILDS:
+            self.assertEqual(found[build, "140001000"].name, "Client::Send")
+            self.assertEqual(found[build, "140002000"].name, "Client::OnSend")
+            self.assertEqual(found[build, "140003000"].name, "SendMessage")
+        self.assertIn("140001000\tlib/work.cpp\t140001013\t140001020", report.getvalue())
+        self.assertIn("140001000\tlib/work.cpp\t140001000\t140001020", report.getvalue())
+
+    def test_xasync_source_arguments_must_match_the_definitions(self):
+        original = self.source.read_text()
+        for old, new in (("this, SendMessage", "this, Other"), ("Client::OnSend);", "Other::OnSend);"),
+                         ("XAsyncBegin", "AnotherCall"), ("OnSend() { return SendMessage(); }", "OnSend();")):
+            self.source.write_text(original.replace(old, new))
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                traces.scan(self.root)
+
+    def test_reject_a_clobber_bad_slot_wrong_pointer_or_missing_edge(self):
+        original = self.asm.read_text()
+        for old, new in (("488BD3", "4C8BD3"), ("4889442420", "4889442428"),
+                         ("F90F0000", "FA0F0000"), ("140003000]", "140003001]"),
+                         ("E8DB3F", "E8DA3F"), ("14000101D", "14000101E")):
+            self.asm.write_text(original.replace(old, new))
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                traces.scan(self.root)
+        self.asm.write_text(original)
+        self.graph.write_text(self.graph.read_text().replace("140001020", "140001021"))
+        with self.assertRaisesRegex(ValueError, "missing XAsyncBegin edge"):
+            traces.scan(self.root)
+
+
 class CrossBuildTests(unittest.TestCase):
     def test_repeated_calls_or_loads_cannot_disappear_from_one_build(self):
         from unittest.mock import patch

@@ -37,12 +37,13 @@ class Reference:
     string_type: str = "string"
 
 
-def references(folder, direct=None):
+def references(folder, direct=None, pointers=None):
     """Index direct, byte-checked x64 RIP-relative string loads by literal text.
 
     Ghidra may list a string at multiple addresses. Keep all uses including
     repeated loads by one function, so uniqueness can be checked across the build.
-    Optionally index direct calls whose rel32 bytes agree with the printed target.
+    Optionally index direct calls and function addresses whose rel32 bytes
+    agree with the printed target.
     """
     strings = {r["va"]: (r["value"], r.get("type", "string")) for r in read_rows(folder / "ghidra/strings.tsv")}
     expected = {r["va"]: int(r["instructions"]) for r in read_rows(folder / "functions.tsv")}
@@ -74,7 +75,7 @@ def references(folder, direct=None):
                     continue
                 site, raw, register, address = m.groups()
                 target = address.upper()
-                if target not in strings:
+                if target not in strings and (pointers is None or target not in expected):
                     continue
                 code = bytes.fromhex(raw)
                 if code[0] not in (0x48, 0x4c) or code[1] != 0x8d or code[2] & 0xc7 != 5:
@@ -83,8 +84,11 @@ def references(folder, direct=None):
                 reg = ((code[2] >> 3) & 7) + (8 if code[0] == 0x4c else 0)
                 if not function or register != GPRS[reg] or int(site, 16) + len(code) + displacement != int(target, 16):
                     raise ValueError(f"{path}: inconsistent string reference at {site}")
-                text, string_type = strings[target]
-                refs[text].append(Reference(function, site, target, register, string_type))
+                if pointers is not None and target in expected:
+                    pointers[function, site] = target
+                if target in strings:
+                    text, string_type = strings[target]
+                    refs[text].append(Reference(function, site, target, register, string_type))
     if not expected or seen.keys() != expected.keys():
         raise ValueError(f"{folder}: incomplete disassembly ({len(expected.keys() - seen.keys())} missing, "
                          f"{len(seen.keys() - expected.keys())} unexpected functions)")
@@ -161,11 +165,13 @@ def anchor(row, external):
     messages use a different name, so the definition determines the identity.
     A trace position of LINE:N selects the Nth quoted literal on that line
     (1-based), e.g. the suffix after a common request path prefix.
+    identity:LINE and provider:LINE refer to a reviewed XAsyncBegin caller.
     """
     source, name = row["source"], row["name"]
     definition = int(row["definition"])
+    pointer = re.fullmatch(r"(identity|provider):([1-9][0-9]*)", row["trace"])
     positions = []
-    for position in row["trace"].split(","):
+    for position in (() if pointer else row["trace"].split(",")):
         match = re.fullmatch(r"([1-9][0-9]*)(?::([1-9][0-9]*))?", position)
         if not match:
             raise ValueError(f"{source}: invalid trace position {position!r} for {name}")
@@ -180,7 +186,8 @@ def anchor(row, external):
     path = external / source
     # A few vendored comments are in Windows-1252. The anchors are ASCII.
     lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    if not 0 < definition <= min(locations + call_lines) <= max(locations + call_lines) <= len(lines):
+    local = (definition,) + locations + call_lines
+    if not 0 < definition <= min(local) <= max(local) <= len(lines):
         raise ValueError(f"{source}: invalid locations for {name}")
     short = name.removeprefix("xbox::httpclient::detail::").removeprefix("xbox::httpclient::")
     short = "::".join(short.split("::")[-2:])
@@ -188,7 +195,7 @@ def anchor(row, external):
     if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature.split("//", 1)[0]):
         raise ValueError(f"{source}:{definition}: missing definition of {name}")
     fields = set()
-    clues = body_clues(lines, definition, locations + call_lines, fields)
+    clues = body_clues(lines, definition, local, fields)
     literals, string_types, json_keys = [], [], []
     # Distinguish protocol strings such as request paths and JSON keys from
     # diagnostics in the evidence report. Some trace macros span two lines.
@@ -215,6 +222,12 @@ def anchor(row, external):
             string_types.append("unicode" if token.startswith('L"') else "string")
     calls = tuple((line, tuple(t for t in clues[line] if t != "__FUNCTION__" and not t.startswith(QUOTES)))
                   for line in call_lines)
+    if pointer:
+        prefix = "STDAPI " if pointer[1] == "identity" else "HRESULT CALLBACK "
+        if not signature.startswith(prefix + short + "(") or not re.match(
+                r"[^{};]+\{", "\n".join(lines[definition - 1:definition + 12])):
+            raise ValueError(f"{source}:{definition}: expected {pointer[1]} definition for {name}")
+        return Anchor(source, definition, name, (int(pointer[2]),), (), pointer[1], calls)
     return Anchor(source, definition, name, locations, tuple(literals), method, calls,
                   tuple(string_types), tuple(json_keys))
 
@@ -310,7 +323,23 @@ def key_store(body, site, literal):
     raise ValueError(f"{site:X}: no adjacent key and length stores for {literal!r}")
 
 
-def load_evidence(folder, fns, refs):
+def instruction_bytes(folder, wanted):
+    """Collect instruction encodings for the entries requiring additional checks."""
+    bodies = defaultdict(dict)
+    for path in sorted((folder / "disasm").rglob("*.asm")):
+        va = None
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                if line.startswith("; "):
+                    va = line[2:11]
+                elif va in wanted and (m := INSTRUCTION.match(line)):
+                    if int(m[1], 16) in bodies[va]:
+                        raise ValueError(f"{va}: repeated instruction at {m[1]}")
+                    bodies[va][int(m[1], 16)] = bytes.fromhex(m[2])
+    return bodies
+
+
+def load_evidence(bodies, fns, refs):
     """Require argument-register loads, optionally corroborated by stored JSON keys."""
     arguments = Counter()
     pending = defaultdict(list)
@@ -329,18 +358,6 @@ def load_evidence(folder, fns, refs):
                     raise ValueError(f"{ref.site}: trace outside Win64 argument registers")
         if not has_argument:
             raise ValueError(f"{va}: no argument-register evidence")
-    if not pending:
-        return arguments
-
-    bodies = defaultdict(dict)
-    for path in sorted((folder / "disasm").rglob("*.asm")):
-        va = None
-        with path.open(encoding="utf-8") as stream:
-            for line in stream:
-                if line.startswith("; "):
-                    va = line[2:11]
-                elif va in pending and (m := INSTRUCTION.match(line)):
-                    bodies[va][int(m[1], 16)] = bytes.fromhex(m[2])
     for va, uses in pending.items():
         for site, i, literal in uses:
             layout = key_store(bodies[va], int(site, 16), literal)
@@ -348,30 +365,127 @@ def load_evidence(folder, fns, refs):
     return arguments
 
 
+def async_source(text, owner, literal, spec):
+    """Check the identity (third), name (fourth) and callback (fifth) arguments."""
+    match = re.search(r'\bXAsyncBegin\(\w+, (?:this|\w+\.get\(\)), (\w+), (__FUNCTION__|"\w+"), '
+                      r'((?:\w+::)?\w+)\)', text.split("//", 1)[0])
+    if not match or owner.library != spec.library:
+        raise ValueError(f"{spec.name}: expected XAsyncBegin in {owner.name}")
+    identity, label, callback = match.groups()
+    if label == "__FUNCTION__":
+        if literal != owner.name or identity not in ("__FUNCTION__", "nullptr"):
+            raise ValueError(f"{owner.name}: inconsistent function identity")
+    elif identity != literal or label != f'"{literal}"':
+        raise ValueError(f"{owner.name}: inconsistent API name")
+    scope = owner.name.rsplit("::", 1)[0]
+    prefix, _, method = callback.rpartition("::")
+    if spec.method == "provider":
+        if (owner.source != spec.source or spec.name != f"{scope}::{method}" or
+                (prefix and prefix != scope.rsplit("::", 1)[-1])):
+            raise ValueError(f"{spec.name}: wrong provider for {owner.name}")
+    elif spec.name != identity:
+        raise ValueError(f"{spec.name}: wrong API for {owner.name}")
+    return identity
+
+
+def async_arguments(body, ref, identity):
+    """Recognize contiguous Win64 argument setup around the verified name load."""
+    site = int(ref.site, 16)
+
+    def address(at, opcode):
+        insn = body.get(at, b"")
+        if len(insn) != 7 or not insn.startswith(bytes.fromhex(opcode)):
+            raise ValueError(f"{at:X}: expected RIP-relative LEA")
+        return f"{at + 7 + int.from_bytes(insn[3:], 'little', signed=True):09X}"
+
+    if ref.register != "R9" or address(site, "4C8D0D") != ref.string:
+        raise ValueError(f"{site:X}: expected XAsyncBegin name in R9")
+    # The callback pointer is passed at [RSP+20h], via RAX or RCX.
+    stores = {bytes.fromhex("4889442420"): "488D05", bytes.fromhex("48894C2420"): "488D0D"}
+    register = stores.get(body.get(site - 5))
+    if not register:
+        raise ValueError(f"{site:X}: missing provider argument")
+    provider = address(site - 12, register)
+    if identity == "nullptr":
+        if body.get(site + 7) != bytes.fromhex("4533C0"):  # XOR R8D,R8D
+            raise ValueError(f"{site:X}: expected null identity")
+        api, cursor = None, site + 10
+    else:
+        api, cursor = address(site + 7, "4C8D05"), site + 14
+        if (identity == "__FUNCTION__") != (api == ref.string):
+            raise ValueError(f"{site:X}: wrong identity argument")
+    # Only the observed MOVs setting RDX and RCX may intervene before CALL.
+    rdx = body.get(cursor, b"")
+    cursor += len(rdx)
+    rcx = body.get(cursor, b"")
+    if (rdx.hex() not in {"488bd3", "498bd6", "488b5308"} or
+            rcx.hex() not in {"488bcf", "498bcf", "498bcc", "488bc8"}):
+        raise ValueError(f"{site:X}: unexpected instructions before XAsyncBegin")
+    return api, provider, f"{cursor + len(rcx):09X}"
+
+
+def async_targets(root, linked, fns, refs, bodies, direct, pointers):
+    """Name function pointers only from independently identified XAsyncBegin callers."""
+    evidence = {}
+    for spec in linked:
+        line, = spec.lines
+        matches = [(va, owner, literal) for va, owner in fns.items() if owner.literals
+                   for n, literal in zip(owner.lines, owner.literals, strict=True)
+                   if line == n and (literal == spec.name if spec.method == "identity" else owner.source == spec.source)]
+        if len(matches) != 1:
+            raise ValueError(f"{spec.name}: missing or ambiguous XAsyncBegin caller")
+        va, owner, literal = matches[0]
+        text = (root / "external" / owner.source).read_text(encoding="utf-8-sig", errors="replace")
+        identity = async_source(text.splitlines()[line - 1], owner, literal, spec)
+        loads = [r for r in refs[literal] if r.function == va and r.register == "R9"]
+        if len(loads) != 1:
+            raise ValueError(f"{va}: expected one XAsyncBegin name load")
+        ref = loads[0]
+        api, provider, call = async_arguments(bodies[va], ref, identity)
+        target = api if spec.method == "identity" else provider
+        load = int(ref.site, 16) + (7 if spec.method == "identity" else -12)
+        if not target or target in fns or pointers.get((va, f"{load:09X}")) != target or (va, call) not in direct:
+            raise ValueError(f"{va}: missing direct call or conflicting {spec.method} target {target}")
+        evidence[target] = (ref, f"{load:09X}", call)
+        fns[target] = spec
+    if len({direct[r.function, site] for r, _, site in evidence.values()}) > 1:
+        raise ValueError("inconsistent XAsyncBegin destinations")
+    return evidence
+
+
 def scan(root=ROOT, report=None, call_report=None):
     """Resolve both builds, then independently compare function lengths and internal call edges."""
     specs = anchors(root)
+    linked = [s for s in specs if not s.literals]
     found = {}
     baseline = None
     if report:
-        print("build\tva\tname\tmethod\tsource\tdefinition\ttrace\tload\tstring", file=report)
+        print("build\tva\tname\tmethod\tsource\tdefinition\ttrace\tload\tstring"
+              "\towner\ttrace_source\tpointer_load\tcall_site", file=report)
     if call_report:
         print("build\tcaller\tcallee\tfrom_name\tto_name\tsource\tlines\tsites", file=call_report)
     for build in BUILDS:
         folder = root / "analysis" / build
-        direct = {}
-        refs = references(folder, direct)
-        fns = identify(refs, specs)
+        direct, pointers = {}, {}
+        refs = references(folder, direct, pointers)
+        fns = identify(refs, [s for s in specs if s.literals])
+        bodies = instruction_bytes(folder, fns)
+        arguments = load_evidence(bodies, fns, refs)
+        evidence = async_targets(root, linked, fns, refs, bodies, direct, pointers)
         counts = {fns[r["va"]].name: (int(r["size"]), int(r["instructions"]))
                   for r in read_rows(folder / "functions.tsv") if r["va"] in fns}
-        graph = [r for r in read_rows(folder / "ghidra/callgraph.tsv")
-                 if r["caller"] in fns and r["callee"] in fns]
+        graph = [r for r in read_rows(folder / "ghidra/callgraph.tsv") if r["caller"] in fns]
+        if evidence:
+            calls = {(r["caller"], r["site"], r["callee"]) for r in graph if r["kind"] == "call"}
+            for ref, _, site in evidence.values():
+                if (ref.function, site, direct[ref.function, site]) not in calls:
+                    raise ValueError(f"{site}: missing XAsyncBegin edge")
+        graph = [r for r in graph if r["callee"] in fns]
         edges = Counter((fns[r["caller"]].name, fns[r["callee"]].name, r["kind"]) for r in graph)
         for caller, callee, lines, sites in call_evidence(fns, graph, direct):
             if call_report:
                 print(build, caller, callee, fns[caller].name, fns[callee].name, fns[caller].source,
                       ",".join(map(str, lines)), ",".join(sites), sep="\t", file=call_report)
-        arguments = load_evidence(folder, fns, refs)
         if len(counts) != len(specs) or not edges:
             raise ValueError(f"{build}: duplicate trace names or missing call graph evidence")
         if baseline is not None and (counts, edges, arguments) != baseline:
@@ -381,12 +495,17 @@ def scan(root=ROOT, report=None, call_report=None):
         baseline = counts, edges, arguments
         for va, spec in sorted(fns.items()):
             found[build, va] = spec
-            if report:
+            if report and va in evidence:
+                ref, pointer, site = evidence[va]
+                print(build, va, spec.name, spec.method, spec.source, spec.definition,
+                      spec.lines[0], ref.site, ref.string, ref.function, fns[ref.function].source,
+                      pointer, site, sep="\t", file=report)
+            elif report:
                 for line, literal in zip(spec.lines, spec.literals, strict=True):
                     for ref in refs[literal]:
                         if ref.function == va:
                             print(build, va, spec.name, spec.method, spec.source, spec.definition,
-                                  line, ref.site, ref.string, sep="\t", file=report)
+                                  line, ref.site, ref.string, va, spec.source, "-", "-", sep="\t", file=report)
     return found
 
 
