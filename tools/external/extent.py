@@ -59,7 +59,9 @@ class Exe:
         self.base, self.image = pe.OPTIONAL_HEADER.ImageBase, pe.get_memory_mapped_image()[:end]
         text = pe.sections[0]
         self.lo, self.hi = text.VirtualAddress, text.VirtualAddress + text.Misc_VirtualSize
-        self.functions = sorted((int(va, 16), f.size or 1, f) for va, f in model.load(build).items())
+        # A tested entry within another function may have no range in the listing.
+        # Do not split the enclosing function or invent a one-byte body for it.
+        self.functions = sorted((int(va, 16), f.size, f) for va, f in model.load(build).items() if f.size)
         self.starts = [f[0] for f in self.functions]
         # every place in the code whose next four bytes, as a displacement from their end, reach an address
         raw = np.frombuffer(self.image[self.lo:self.hi + 4], np.uint8).astype(np.int64)
