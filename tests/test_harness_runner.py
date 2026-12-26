@@ -39,6 +39,7 @@ class Verdicts(unittest.TestCase):
         log = io.StringIO()
         images = [image(0x180000000, code), image(0x140000000, original)]
         with patch.object(run, "Image", side_effect=images), patch.object(sys, "argv", ["run.py", *options]), \
+                patch.dict(sys.modules), patch.object(sys, "path", [str(self.root), *sys.path]), \
                 contextlib.redirect_stdout(log), self.assertRaises(SystemExit) as exit:
             run.main()
         results = run.read_tsv(self.root / "test-results.tsv")
@@ -126,6 +127,93 @@ class Verdicts(unittest.TestCase):
         self.assertNotEqual(status, 0, log)
         self.assertEqual(rows[0]["cases"], "0")
         self.assertIn(f"instruction limit on {run.ENDLESS} inputs, none usable", rows[0]["result"])
+
+    def test_multiple_declarations_contribute_to_one_result(self):
+        fixture = 'CASES.extend([{**CASES[0], "inputs": [[1], [2]]}, {**CASES[0], "inputs": [[3]]}])'
+        status, log, rows = self.check([[0]], fixture=fixture)
+        self.assertEqual(status, 0, log)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["cases"], "4")
+        self.assertIn("3 declarations", log)
+
+    def test_later_declaration_cannot_mask_a_failed_return_check(self):
+        fixture = 'CASES.append({**CASES[0], "ret": "void"})'
+        status, log, rows = self.check([[]], code=b"\xb8\x01\x00\x00\x00\xc3", fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("test_example.CASES[0]", rows[0]["result"])
+        self.assertIn("without a passing test", log)
+
+    def test_duplicate_known_failure_is_exempted_only_once(self):
+        fixture = 'CASES.append({**CASES[0], "ret": "void"})'
+        status, log, rows = self.check([[]], code=b"\xb8\x01\x00\x00\x00\xc3", fixture=fixture,
+                                       record="compiles", note="documented mismatch")
+        self.assertEqual(status, 0, log)
+        self.assertIn("0/1 passed, 1 known failure", log)
+        self.assertIn("test_example.CASES[0]", rows[0]["result"])
+
+    def test_later_declaration_has_its_own_instruction_limit_and_threshold(self):
+        fixture = 'CASES.append({**CASES[0], "inputs": [[]], "instruction_limit": 1})'
+        status, log, rows = self.check([[]] * 20, original=b"\x90\xc3", fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("untestable", rows[0]["result"])
+        self.assertIn("test_example.CASES[1]", rows[0]["result"])
+        self.assertEqual(rows[0]["cases"], "20")
+
+    def test_explicitly_inherited_inputs_are_counted_once(self):
+        # The extension moves case-wide fakes onto shallow copies of the original input dicts.
+        (self.root / "test_wrapper.py").write_text(
+            'from test_example import CASES as BASE_CASES\n'
+            'base = BASE_CASES[0]\n'
+            'inputs = [{**inp, "fakes": base["fakes"]} for inp in base["inputs"]]\n'
+            'CASES = [{**base, "fakes": {}, "inputs": inputs + [[b"more"]]}]\n')
+        fixture = 'CASES[0]["fakes"] = {"helper": lambda mu: 0}'
+        args = [{"args": [b"data"]} for _ in range(20)] + [{"args": [0]}]
+        code = b"\x8b\x01\xc3"  # mov eax, [rcx] / ret. The null input faults.
+        status, log, rows = self.check(args, code=code, original=code, fixture=fixture)
+        self.assertEqual(status, 0, log)
+        self.assertEqual(rows[0]["cases"], "21")
+        self.assertIn("21 inherited inputs reused", log)
+
+    def test_selecting_only_a_wrapper_runs_its_full_input_list(self):
+        (self.root / "test_wrapper.py").write_text(
+            'from test_example import CASES as BASE_CASES\n'
+            'base = BASE_CASES[0]\n'
+            'CASES = [{**base, "inputs": base["inputs"] + [[3]]}]\n')
+        status, log, rows = self.check([[1], [2]], options=("--cases", "test_wrapper"))
+        self.assertEqual(status, 0, log)
+        self.assertEqual(rows[0]["cases"], "3")
+
+    def test_extending_a_short_prefix_must_satisfy_the_new_threshold(self):
+        fixture = 'CASES.append({**CASES[0], "inputs": CASES[0]["inputs"] + [[0]]})'
+        code = b"\x8b\x01\xc3"
+        status, log, rows = self.check([[b"data"]], code=code, original=code, fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("test_example.CASES[1]", rows[0]["result"])
+        self.assertIn("original faults on 1/2 inputs", rows[0]["result"])
+        self.assertEqual(rows[0]["cases"], "1")
+
+    def test_setup_and_alias_order_must_match_to_inherit(self):
+        inp = {"args": [], "setup": lambda mu: None}
+        base = {"inputs": [inp], "observe": {"helper": "i", "alias": "ii"}}
+        longer = {**base, "inputs": [inp, []]}
+        self.assertTrue(run.inherits(base, longer))
+        longer["inputs"][0] = {**inp, "setup": lambda mu: None}
+        self.assertFalse(run.inherits(base, longer))
+        longer["inputs"][0] = inp
+        longer["observe"] = {"alias": "ii", "helper": "i"}
+        self.assertFalse(run.inherits(base, longer))
+
+    def test_similar_inputs_with_distinct_settings_are_not_reused(self):
+        fixture = (
+            'base = CASES[0]\n'
+            'longer = {**base, "inputs": base["inputs"] + [[2]]}\n'
+            'CASES.append({**longer, "fakes": {"helper": lambda mu: 3}})\n'
+            'CASES.append({**longer, "observe": {"example": "i"}})\n'
+            'CASES.append({**longer, "inputs": [[1], [2]]})\n')
+        status, log, rows = self.check([[1]], fixture=fixture)
+        self.assertEqual(status, 0, log)
+        self.assertEqual(rows[0]["cases"], "7")
+        self.assertIn("0 inherited inputs reused", log)
 
 
 class CalleeHooks(unittest.TestCase):

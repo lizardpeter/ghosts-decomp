@@ -9,8 +9,8 @@ Without --build, tests run against the reference build (MAP + PDB) with build/re
 that build (the Store build) with build/<id>/recon.dll, addresses from tools/symbols.py. A hand-written case
 applies to every build that has the function unless it says "build": "<id>".
 
-Every function the reconstruction exports is tested. Hand-written CASES in test_*.py are used when a
-function has them; otherwise inputs are generated from the original prototype (auto.py).
+Every function the reconstruction exports is tested. All applicable declarations in test_*.py must pass
+for a symbol. Without a hand-written case, inputs are generated from the original prototype (auto.py).
 
 For each input, the original and the reconstruction are called on identical arguments. Results must
 match exactly: return value (floats bit-exact, NaN == NaN), every pointer buffer, and every byte the
@@ -21,7 +21,8 @@ Writes build/test-results.tsv. With --check-records, fails if records/ claims `m
 for a function without a passing test.
 """
 import csv
-import importlib.util
+import importlib
+from itertools import islice
 import math
 import struct
 import sys
@@ -115,6 +116,52 @@ def matched_elsewhere():
             for name, (va, kind) in symbols.table(build).items() if va in vas}
 
 
+def load_cases(pattern):
+    """Keep all declarations. Use normal imports so a wrapper and its base share the same fixtures."""
+    groups = {}
+    already_loaded = set(sys.modules)
+    for test in sorted(Path(__file__).parent.glob(pattern + ".py")):
+        module = importlib.import_module(test.stem)
+        if Path(module.__file__).resolve() != test.resolve():
+            raise ImportError(f"expected {test}, got {module.__file__}")
+        selected = False
+        for index, case in enumerate(module.CASES):
+            if case.get("build", BUILD) == BUILD:
+                selected = True
+                label = f"{test.stem}.CASES[{index}]"
+                groups.setdefault(case["symbol"], []).append((label, case))
+        # Most Store fixtures do not apply to the reference build. Do not keep
+        # gigabytes of their buffers alive in the import cache for that run.
+        if not selected and test.stem not in already_loaded:
+            sys.modules.pop(test.stem, None)
+    return groups
+
+
+def input_fakes(case, inp):
+    return {**case.get("fakes", {}), **(inp.get("fakes", {}) if isinstance(inp, dict) else {})}
+
+
+def inherits(base, extended):
+    """A wrapper may prepend the base fixtures, moving shared fakes onto each input."""
+    if not 0 < len(base["inputs"]) < len(extended["inputs"]):
+        return False
+    if any(base.get(key) != extended.get(key) for key in ("ret", "instruction_limit")):
+        return False
+    # Mapping order matters when multiple names resolve to the same address.
+    if list(base.get("observe", {}).items()) != list(extended.get("observe", {}).items()):
+        return False
+    for a, b in zip(base["inputs"], extended["inputs"]):
+        # Equal argument values alone do not establish common provenance.
+        if a is not b:
+            if not isinstance(a, dict) or not isinstance(b, dict):
+                return False
+            if a["args"] is not b["args"] or a.get("setup") is not b.get("setup"):
+                return False
+        if list(input_fakes(base, a).items()) != list(input_fakes(extended, b).items()):
+            return False
+    return True
+
+
 class Runner:
     """Compare a case using the symbol resolution and machine for one build."""
 
@@ -123,7 +170,25 @@ class Runner:
         self.recon_to_orig = {va: mapsyms[name] for name, va in recon.exports.items() if name in mapsyms}
         self.skipped_fakes = set()
 
-    def compare(self, sym, case, how):
+    def compare_groups(self, sym, groups):
+        """Each declaration must pass independently. Count reused comparisons only once."""
+        passed = []
+        total = reused = 0
+        for label, case in groups:
+            skip, carried = max(((len(prev["inputs"]), n) for prev, n in passed if inherits(prev, case)),
+                                default=(0, 0))
+            verdict, used = self.compare(sym, case, "explicit", skip, carried)
+            reused += skip
+            total += used - carried
+            if verdict != "pass":
+                if len(groups) > 1:
+                    status, _, detail = verdict.partition(" ")
+                    verdict = f"{status} {label} {detail}"
+                return verdict, total, reused
+            passed.append((case, used))
+        return "pass", total, reused
+
+    def compare(self, sym, case, how, skip=0, used=0):
         m, recon, mapsyms = self.machine, self.recon, self.mapsyms
         va = mapsyms[sym]
         target = recon.exports.get(export_name(sym))
@@ -131,7 +196,7 @@ class Runner:
             return "missing: no export with the original decorated name", 0
         if not case["inputs"]:
             return "untestable: no inputs", 0
-        verdict, used, endless = "pass", 0, 0
+        verdict, endless = "pass", 0
         warned_entry = False
         # an observed function that is also reconstructed is reached at the reconstruction's own copy
         # when the reconstruction calls it: watch both, and report either as the original address
@@ -139,11 +204,11 @@ class Runner:
         observe.update({recon.exports[s]: spec for s, spec in case.get("observe", {}).items()
                         if s in recon.exports})
         limit = case.get("instruction_limit", 2_000_000)
-        for inp in case["inputs"]:
+        for inp in islice(case["inputs"], skip, None):
             args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
             # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
             # reconstruction calls it: fake both
-            wanted = {**case.get("fakes", {}), **(inp.get("fakes", {}) if isinstance(inp, dict) else {})}
+            wanted = input_fakes(case, inp)
             # a case shared between builds may fake a function this build doesn't have as its own (the PS4
             # server inlines some loaders the Store build calls): its original never calls it, so there is
             # nothing to fake; the reconstruction's own copy, if it has one, runs for real
@@ -204,23 +269,20 @@ def main():
     syms.BUILD = BUILD  # test setups look up this build's globals
     runner = Runner(m, recon, mapsyms)
 
-    explicit = {}
-    for test in sorted(Path(__file__).parent.glob(cases + ".py")):
-        spec = importlib.util.spec_from_file_location(test.stem, test)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        for case in mod.CASES:
-            if case.get("build", BUILD) == BUILD:
-                explicit[case["symbol"]] = case
+    explicit = load_cases(cases)
 
     results, failed = [], 0
     for sym in sorted(exported, key=lambda s: mapsyms.get(s, 0)):
         if only and only not in sym or cases != "test_*" and sym not in explicit:
             continue
         va = mapsyms[sym]
-        case = explicit.get(sym)
-        how = "explicit"
-        if case is None:
+        if sym in explicit:
+            groups = explicit[sym]
+            verdict, used, reused = runner.compare_groups(sym, groups)
+            how = "explicit"
+            if len(groups) > 1:
+                how += f", {len(groups)} declarations, {reused} inherited inputs reused"
+        else:
             case, note = auto_case(sym, va)
             how = "auto"
             if case is None:
@@ -228,7 +290,7 @@ def main():
                 failed += 1
                 print(f"UNTESTABLE {va:09X} {sym}: {note}")
                 continue
-        verdict, used = runner.compare(sym, case, how)
+            verdict, used = runner.compare(sym, case, how)
         failed += verdict != "pass"
         results.append([BUILD, f"{va:09X}", sym, used, verdict])
         tag = "ok  " if verdict == "pass" else ("UNTESTABLE" if verdict.startswith("untestable") else "FAIL")

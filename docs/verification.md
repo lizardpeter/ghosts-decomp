@@ -31,6 +31,16 @@ that same input, the comparison fails. A pass needs at least `min(20, number of 
 mismatches. Empty input lists are untestable. Use `[[]]` for one call with no arguments. An automatic case
 stops after five instruction-limit faults if no input has yet been usable.
 
+When a symbol has several applicable declarations, the runner checks them in file and declaration order.
+Each has its own return type, fakes, observations, instruction limit and minimum usable input count. The
+first failure stops that symbol and identifies the file and `CASES` index. The result table has one row per
+symbol. Its `cases` column counts executed comparisons, including a mismatch and excluding original faults.
+
+A wrapper may extend a previous declaration by copying its inputs to the start of a longer list. The runner
+can reuse a passing prefix when the argument and setup objects are shared, the effective fakes agree for
+each input and the other comparison settings are unchanged. Reused comparisons count toward the wrapper's
+minimum without inflating the total. Selecting only the wrapper with `--cases` runs its full list.
+
 The harness (`tests/differential/harness.py`) is ported to x64. What changed from BO1:
 
 - `UC_MODE_64`, a GS-based TEB (`gs:[0x30]` self pointer, `gs:[0x60]` PEB) for code that reads it.
