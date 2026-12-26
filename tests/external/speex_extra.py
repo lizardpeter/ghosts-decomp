@@ -11,6 +11,7 @@ from listings import callback_pages
 from differential.harness import CRT_IMPORTS, HEAP, _page
 from speex_bits import config_header
 from speex_filters import vector
+import speex_extra_modes as modes
 from speex_extra_packets import QUANTIZERS, SPLIT, packet_args, split_args, tables
 
 FILTERS = {
@@ -49,7 +50,8 @@ SET, ACOS = 0x1407AC6DE, 0x1407AC816
 
 
 def entries(index):
-    return [] if index else list((FILTERS | PREDICTION | CODEBOOKS | QUANTIZERS | SPLIT).items())
+    functions = FILTERS | PREDICTION | CODEBOOKS | QUANTIZERS | SPLIT | modes.QUERIES | modes.DESTROY | modes.PITCH
+    return [] if index else list(functions.items())
 
 
 def dependencies(index):
@@ -65,7 +67,7 @@ def compile_reference(out):
                     "-ffp-contract=off", "-I", src / "include", "-I", out,
                     "-I", src / "libspeex", Path(__file__).with_name("speex_extra_reference.c"),
                     *(src / "libspeex" / f"{u}.c" for u in units), "-Wl,-z,defs", "-o", path, "-lm"], check=True)
-    return ct.CDLL(str(path))
+    return ct.CDLL(str(path)), modes.compile_modes(src, out)
 
 
 def constants(machine, ref):
@@ -85,6 +87,8 @@ def constants(machine, ref):
         0x140866B80: struct.pack("<d", 0.1),  # compute_rms bias
         0x140866BA0: struct.pack("<d", 10.0),  # compute_quant_weights numerator
         0x140875CD8: struct.pack("<d", 0.9),  # lpc_to_lsp grid spacing
+        0x1408273F8: struct.pack("<f", 0.99),  # forced_pitch_quant clamped coefficient
+        0x1408D03D0: struct.pack("<d", 0.99),  # forced_pitch_quant threshold
         0x1408D0428: struct.pack("<d", 0.04),  # compute_quant_weights denominator offset
         0x1408D0440: struct.pack("<d", math.pi),  # lsp.c M_PI
         0x1408D04A0: struct.pack("<f", 2.0) * 4,  # lpc_to_lsp SIMD polynomial scaling
@@ -276,20 +280,35 @@ def check(machine, va, name, fn, args, ret, i, backing=(), scratch=()):
 def compare(machine, ref, count, rng, index):
     if index:
         return
+    ref, control = ref
     constants(machine, ref)
     callback_pages(machine, [SET, ACOS])
     for va, name in entries(index):
-        fn = getattr(ref, "sample_" + name if name in LOCAL else name)
-        ret = "float" if name in FLOAT else "int" if name in INT else "void"
-        fn.restype = {"float": ct.c_float, "int": ct.c_int, "void": None}[ret]
-        make = filter_args if va in FILTERS else prediction_args if va in PREDICTION else codebook_args
-        for i in range(count):
-            scratch = ()
-            if va in SPLIT:
-                args, backing, scratch = split_args(name, i, rng)
-            elif va in QUANTIZERS:
-                args, backing = packet_args(name, i, rng, frequencies)
-            else:
-                args, backing = make(name, i, rng), ()
-            check(machine, va, name, fn, args, ret, i, backing, scratch)
+        if va in modes.DESTROY:
+            modes.destroy(machine, control, va, name, count, rng)
+        elif va in modes.PITCH:
+            modes.pitch(machine, control, va, name, count, rng)
+        elif va in modes.QUERIES:
+            fn = getattr(control, "sample_" + name)
+            for i in range(count):
+                args, backing = modes.query_args(name, i, rng)
+                check(machine, va, name, fn, args, "int", i, backing)
+        else:
+            compare_vectors(machine, ref, count, rng, va, name)
         print(f"{va} {name}: {count} cases", flush=True)
+
+
+def compare_vectors(machine, ref, count, rng, va, name):
+    fn = getattr(ref, "sample_" + name if name in LOCAL else name)
+    ret = "float" if name in FLOAT else "int" if name in INT else "void"
+    fn.restype = {"float": ct.c_float, "int": ct.c_int, "void": None}[ret]
+    make = filter_args if va in FILTERS else prediction_args if va in PREDICTION else codebook_args
+    for i in range(count):
+        scratch = ()
+        if va in SPLIT:
+            args, backing, scratch = split_args(name, i, rng)
+        elif va in QUANTIZERS:
+            args, backing = packet_args(name, i, rng, frequencies)
+        else:
+            args, backing = make(name, i, rng), ()
+        check(machine, va, name, fn, args, ret, i, backing, scratch)
