@@ -70,7 +70,7 @@ def prediction(name, fn, i, rng):
     return args, (None, [residual, coeff, dest.raw])
 
 
-def read_word(name, fn, i, rng):
+def read_word(name, fn, i, rng, *, scalar_value=None):
     # Keep the cursor inside a word. Consuming its last bit invokes CRC code
     # that needs a separate lookup table absent from the instruction listings.
     n = 1 + i % 31
@@ -81,7 +81,10 @@ def read_word(name, fn, i, rng):
     if "utf8" in name:
         # Valid one- to three-byte encodings, excluding UTF-16 surrogates.
         lo, hi = [(0, 0x80), (0x80, 0x800), (0x800, 0xd800)][i % 3]
-        word = chr(rng.randrange(lo, hi)).encode().ljust(4, b"\0")
+        codepoint = rng.randrange(lo, hi) if scalar_value is None else scalar_value
+        if not 0 <= codepoint < 0x10000 or 0xd800 <= codepoint < 0xe000:
+            raise ValueError("expected a one- to three-byte UTF-8 scalar")
+        word = chr(codepoint).encode().ljust(4, b"\0")
         block = word[::-1] + block[4:]
         offset = 0
         raw = rng.randbytes(16)
