@@ -59,6 +59,8 @@ def canonical_code(v, m, recon, recon_to_orig):
         return v
     if v in recon_to_orig:
         return recon_to_orig[v]
+    if v + 14 > recon.base + recon.size:
+        return v  # A literal at the end of the image can be shorter than a thunk.
     code = bytes(m.mu.mem_read(v, 14))
     if code[:6] == b"\xff\x25\x00\x00\x00\x00":
         return struct.unpack("<Q", code[6:14])[0]
@@ -74,9 +76,9 @@ def normalize_writes(writes, m, recon, recon_to_orig):
         if a % 8 or any(a + i not in out for i in range(8)) or not isinstance(out[a], bytes):
             continue
         v = struct.unpack("<Q", b"".join(out[a + i] for i in range(8)))[0]
-        if recon.base <= v < recon.base + recon.size and canonical_code(v, m, recon, recon_to_orig) != v:
-            v = canonical_code(v, m, recon, recon_to_orig)
-            for i, byte in enumerate(struct.pack("<Q", v)):
+        code = canonical_code(v, m, recon, recon_to_orig)
+        if code != v:
+            for i, byte in enumerate(struct.pack("<Q", code)):
                 out[a + i] = bytes([byte])
         elif any(lo <= v < hi for img in m.images for lo, hi in img.rdata):
             for i in range(1, 8):

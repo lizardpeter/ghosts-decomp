@@ -1,6 +1,7 @@
 """Run the differential verdict and record checks on two synthetic images."""
 import contextlib
 import io
+import struct
 from pathlib import Path
 import sys
 import tempfile
@@ -214,6 +215,33 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(status, 0, log)
         self.assertEqual(rows[0]["cases"], "7")
         self.assertIn("0 inherited inputs reused", log)
+
+
+class GlobalPointers(unittest.TestCase):
+    def setUp(self):
+        self.orig = image(0x140000000, bytes(4092) + b"end\0")
+        self.recon = image(0x180000000, bytes(4092) + b"end\0")
+        for img in (self.orig, self.recon):
+            img.rdata = [(img.base + 4092, img.base + 4096)]
+        self.machine = run.Machine(self.orig, self.recon)
+
+    @staticmethod
+    def pointer(va):
+        return {i: bytes([v]) for i, v in enumerate(struct.pack("<Q", va))}
+
+    def test_string_at_last_byte_of_image_does_not_require_a_thunk_read(self):
+        for img in (self.orig, self.recon):
+            writes = self.pointer(img.base + 4092)
+            self.assertEqual(run.normalize_writes(writes, self.machine, self.recon, {}),
+                             {0: ("str", b"end")})
+
+    def test_thunk_must_fit_but_an_export_can_be_the_last_byte(self):
+        end = self.recon.base + self.recon.size
+        self.machine.mu.mem_write(end - 14, b"\xff\x25" + bytes(4) + struct.pack("<Q", self.orig.base))
+        self.assertEqual(run.canonical_code(end - 14, self.machine, self.recon, {}), self.orig.base)
+        self.assertEqual(run.canonical_code(end - 13, self.machine, self.recon, {}), end - 13)
+        self.assertEqual(run.canonical_code(end - 1, self.machine, self.recon, {end - 1: self.orig.base}),
+                         self.orig.base)
 
 
 class CalleeHooks(unittest.TestCase):
