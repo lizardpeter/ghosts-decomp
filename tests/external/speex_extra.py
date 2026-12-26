@@ -11,7 +11,7 @@ from listings import callback_pages
 from differential.harness import CRT_IMPORTS, HEAP, _page
 from speex_bits import config_header
 from speex_filters import vector
-from speex_extra_packets import QUANTIZERS, packet_args, tables
+from speex_extra_packets import QUANTIZERS, SPLIT, packet_args, split_args, tables
 
 FILTERS = {
     "1407A7D20": "compute_impulse_response",
@@ -42,14 +42,14 @@ CODEBOOKS = {
     "1407A9FF0": "cheb_poly_eva",
     "1407AA160": "lpc_to_lsp",
 }
-LOCAL = {"cheb_poly_eva", "compute_quant_weights", "lsp_quant", "lsp_weight_quant", "compute_weighted_codebook"}
+LOCAL = {"split_cb_search_shape_sign_N1", "cheb_poly_eva", "compute_quant_weights", "lsp_quant", "lsp_weight_quant", "compute_weighted_codebook"}
 FLOAT = {"compute_rms", "_spx_lpc", "cheb_poly_eva"}
 INT = {"lsp_quant", "lsp_weight_quant", "lpc_to_lsp"}
 SET, ACOS = 0x1407AC6DE, 0x1407AC816
 
 
 def entries(index):
-    return [] if index else list((FILTERS | PREDICTION | CODEBOOKS | QUANTIZERS).items())
+    return [] if index else list((FILTERS | PREDICTION | CODEBOOKS | QUANTIZERS | SPLIT).items())
 
 
 def dependencies(index):
@@ -88,6 +88,7 @@ def constants(machine, ref):
         0x1408D0428: struct.pack("<d", 0.04),  # compute_quant_weights denominator offset
         0x1408D0440: struct.pack("<d", math.pi),  # lsp.c M_PI
         0x1408D04A0: struct.pack("<f", 2.0) * 4,  # lpc_to_lsp SIMD polynomial scaling
+        0x1408D04C0: struct.pack("<d", 0.03125),  # signed shape contribution, cb_search.c
         0x1408D07A8: struct.pack("<d", 0.2),  # lpc_to_lsp grid refinement threshold
         0x1408D1800: struct.pack("<d", 0.003),  # _spx_lpc error regularizer
         # spx_cos in lsp.c evaluates the polynomial with subtracts for the
@@ -218,7 +219,11 @@ def codebook_args(name, i, rng):
     raise ValueError(name)
 
 
-def reference(fn, args, backing):
+def guest_end(args):
+    return HEAP + sum(_page(len(x) + 16) for x in args if isinstance(x, bytes))
+
+
+def reference(fn, args, backing, scratch=()):
     """Attach caller-owned arrays to pointers in a struct for both address spaces."""
     guest = list(args)
     host = [ct.create_string_buffer(x, len(x)) if isinstance(x, bytes)
@@ -227,7 +232,7 @@ def reference(fn, args, backing):
     for slot, offset, data in backing:
         # Extra arguments are unused by the guest function, but their buffers
         # are compared. Use Machine's regular heap alignment and guard space.
-        addr = HEAP + sum(_page(len(x) + 16) for x in guest if isinstance(x, bytes))
+        addr = guest_end(guest)
         payload = ct.create_string_buffer(data, len(data))
         header = bytearray(guest[slot])
         struct.pack_into("<Q", header, offset, addr)
@@ -241,11 +246,21 @@ def reference(fn, args, backing):
         if struct.unpack_from("<Q", host[slot], offset)[0] != ct.addressof(payload):
             raise AssertionError("reference replaced caller-owned storage")
         struct.pack_into("<Q", host[slot], offset, addr)
+    for slot, count in scratch:
+        # The split search stores pointers into its own workspace. Verify each
+        # address then translate it to the corresponding offset in guest RAM.
+        buf = host[slot]
+        addr = guest_end(guest[:slot])
+        for offset in range(0, count * 8, 8):
+            pos = struct.unpack_from("<Q", buf, offset)[0] - ct.addressof(buf)
+            if not 0 <= pos < len(buf):
+                raise AssertionError("reference pointer outside scratch storage")
+            struct.pack_into("<Q", buf, offset, addr + pos)
     return guest, result, [x.raw for x in host if isinstance(x, ct.Array)]
 
 
-def check(machine, va, name, fn, args, ret, i, backing=()):
-    guest, result, buffers = reference(fn, args, backing)
+def check(machine, va, name, fn, args, ret, i, backing=(), scratch=()):
+    guest, result, buffers = reference(fn, args, backing, scratch)
     got = machine.call(int(va, 16), guest, ret, fakes={SET: machine._memset, ACOS: CRT_IMPORTS["acos"]})
     if ret == "float":
         same = isinstance(got[0], float) and struct.pack("<f", got[0]) == struct.pack("<f", result)
@@ -269,9 +284,12 @@ def compare(machine, ref, count, rng, index):
         fn.restype = {"float": ct.c_float, "int": ct.c_int, "void": None}[ret]
         make = filter_args if va in FILTERS else prediction_args if va in PREDICTION else codebook_args
         for i in range(count):
-            if va in QUANTIZERS:
+            scratch = ()
+            if va in SPLIT:
+                args, backing, scratch = split_args(name, i, rng)
+            elif va in QUANTIZERS:
                 args, backing = packet_args(name, i, rng, frequencies)
             else:
                 args, backing = make(name, i, rng), ()
-            check(machine, va, name, fn, args, ret, i, backing)
+            check(machine, va, name, fn, args, ret, i, backing, scratch)
         print(f"{va} {name}: {count} cases", flush=True)

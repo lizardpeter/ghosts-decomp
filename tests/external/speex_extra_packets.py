@@ -3,6 +3,7 @@ import ctypes as ct
 import struct
 
 from speex_bits import CAPACITY, STATE
+from speex_filters import vector
 
 QUANTIZERS = {
     "14079A000": "lsp_quant_high",
@@ -68,3 +69,40 @@ def packet_args(name, i, rng, frequencies):
     if write:
         args.insert(0, frequencies(order, rng))
     return args, [(len(args) - 1, 0, data)]
+
+
+SPLIT = {
+    "14079EF90": "split_cb_shape_sign_unquant",
+    "14079E490": "split_cb_search_shape_sign_N1",
+    "14079CE40": "split_cb_search_shape_sign",
+}
+
+
+def split_args(name, i, rng):
+    width, groups = (3, 4, 5, 8, 10, 16)[i % 6], rng.randint(1, 6)
+    shape_bits = rng.randint(2, 6)
+    signed = (i // 6) % 2
+    n = width * groups
+    book = rng.randbytes(width << shape_bits)
+    # split_cb_params, including the pointer to the signed-byte book.
+    params = struct.pack("<iiQii", width, groups, 0, shape_bits, signed)
+    write = name != "split_cb_shape_sign_unquant"
+    state, data = bitstream(write, groups * (shape_bits + signed), i, rng)
+    exc = vector(rng, n + 4)
+    if not write:
+        args = [exc, params, n, state, rng.randbytes(8 * groups + 16)]
+        return args, [(1, 8, book), (3, 0, data)], ()
+
+    # With two and three candidates the general routine uses the scalar
+    # workspace path. Larger searches depend on a runtime CPU feature flag.
+    choices = 1 if name.endswith("_N1") else 2 + (i // 2) % 2
+    order = rng.randint(2, 10)
+    coeffs = [struct.pack(f"<{order}f", *(rng.uniform(-0.9, 0.9) / order for _ in range(order))) for _ in range(3)]
+    # cb_search.c reserves response and energy arrays, current and prior
+    # targets, 4 pointer arrays and candidate indices, plus filter workspace.
+    words = ((1 << shape_bits) * (width + 1) + (3 + 2 * choices) * n
+             + (1 + 2 * choices) * groups + 12 * choices + max(order, width))
+    stack = rng.randbytes(4 * words + 16)
+    args = [vector(rng, n), *coeffs, params, order, n, exc, vector(rng, n), state, stack, choices, (i // 4) % 2]
+    links = [(10, 4 * choices)] if choices > 1 else []
+    return args, [(4, 8, book), (9, 0, data)], links

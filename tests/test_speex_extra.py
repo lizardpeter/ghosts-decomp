@@ -52,6 +52,16 @@ class SpeexSamples(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "replaced"):
             extra.reference(replace, [bytes(16)], [(0, 0, b"abc")])
 
+    def test_split_search_rebases_only_valid_scratch_pointers(self):
+        def link(buf):
+            struct.pack_into("<QQ", buf, 0, ct.addressof(buf) + 16, ct.addressof(buf) + 24)
+
+        guest, _, buffers = extra.reference(link, [bytes(32)], [], [(0, 2)])
+        self.assertEqual(guest[0], bytes(32))
+        self.assertEqual(struct.unpack_from("<QQ", buffers[0]), (HEAP + 16, HEAP + 24))
+        with self.assertRaisesRegex(AssertionError, "outside scratch"):
+            extra.reference(link, [bytes(24)], [], [(0, 2)])
+
     def test_signed_zero_and_guard_writes_fail_the_comparison(self):
         machine = Machine()
         machine.mu.mem_map(0x700000, 4096)
