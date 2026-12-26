@@ -1,8 +1,9 @@
 """C-string results and CRT imports on synthetic, page-aligned memory."""
+import struct
 from types import SimpleNamespace
 import unittest
 
-from differential.harness import Machine
+from differential.harness import Machine, SCRATCH
 
 
 BASE = 0x700000
@@ -11,7 +12,7 @@ END = BASE + 0x1000
 
 class Strings(unittest.TestCase):
     def setUp(self):
-        imports = ["strncmp", "strncpy", "strncpy_s"]
+        imports = ["strncmp", "strncpy", "strncpy_s", "__stdio_common_vsscanf"]
         slots = {BASE + 128 + i * 8: "api-ms-win-crt-test!" + name for i, name in enumerate(imports)}
         image = SimpleNamespace(base=BASE, size=0x1000, data=b"\x48\x89\xc8\xc3",  # mov rax, rcx / ret
                                 iat=slots, tls=None)
@@ -79,3 +80,41 @@ class Strings(unittest.TestCase):
         result = self.machine.call(stub, [b"----", 0, b"a\0", 1])
         self.assertEqual(result[:2], (22, [b"----", b"a\0"]))
         self.assertEqual(self.machine.call(stub, [0, 0, 0, 0])[0], 0)
+
+    def scan(self, text, fmt, count=-1):
+        def setup(w):
+            w.write(SCRATCH, struct.pack("<QQ", BASE + 256, BASE + 260))
+
+        args = [0, text, count, fmt + b"\0", 0, SCRATCH]
+        status, _, writes, _ = self.machine.call(self.stubs["__stdio_common_vsscanf"], args, setup=setup)
+        values = b"".join(writes.get(BASE + 256 + i, b"\0") for i in range(8))
+        return status, values
+
+    def test_scan_preserves_signed_results_and_detects_integer_base(self):
+        for text, fmt, expected in ((b"-2147483648 -5", b"%d %i", (-2147483648, -5)),
+                                    (b"-0x1f:017", b"%i:%i", (-31, 15)),
+                                    (b"010 010", b"%d %i", (10, 8))):
+            with self.subTest(text=text):
+                status, values = self.scan(text + b"\0", fmt)
+                self.assertEqual(status, 2)
+                self.assertEqual(struct.unpack("<ii", values), expected)
+
+    def test_scan_respects_count_and_reports_end_of_input(self):
+        self.machine.poke(END - 4, b"1234")
+        status, values = self.scan(END - 4, b"%d", count=3)
+        self.assertEqual(status, 1)
+        self.assertEqual(struct.unpack("<ii", values), (123, 0))
+        self.assertEqual(self.scan(b"  \0", b"%i")[0], -1)
+        self.assertEqual(self.scan(b"not a number\0", b"%i")[0], 0)
+        self.assertEqual(self.scan(b"1  \0", b"%i %d")[0], 1)
+
+    def test_scan_literal_percent_and_unmodelled_specifier(self):
+        status, values = self.scan(b"25% 1.5e2\0", b"%i%% %g")
+        self.assertEqual(status, 2)
+        self.assertEqual(struct.unpack("<if", values), (25, 150.0))
+        self.assertIn("fault: unsupported scanf", self.scan(b"123\0", b"%s")[0])
+
+    def test_scan_rounds_large_floats_without_clipping_finite_values(self):
+        status, values = self.scan(b"-3.401e38 1e40\0", b"%f %g")
+        self.assertEqual(status, 2)
+        self.assertEqual(values, struct.pack("<ff", -3.401e38, float("inf")))

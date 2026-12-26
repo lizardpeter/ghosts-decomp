@@ -583,8 +583,10 @@ class Machine:
 
     def _vsscanf(self, mu):
         """__stdio_common_vsscanf(options, buffer, count, format, locale, arglist): %g, %f, %i, %d."""
-        text, fmt, args = _text(mu, mu.reg_read(UC_X86_REG_RDX)), _text(mu, mu.reg_read(UC_X86_REG_R9)), _stack_arg(mu, 5)
+        text = _text(mu, mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8))
+        fmt, args = _text(mu, mu.reg_read(UC_X86_REG_R9)), _stack_arg(mu, 5)
         pos = n = i = 0
+        eof = False
         while i < len(fmt):
             c = fmt[i:i + 1]
             i += 1
@@ -592,24 +594,49 @@ class Machine:
                 while text[pos:pos + 1].isspace():
                     pos += 1
                 continue
-            if c != b"%":
+            if c != b"%" or fmt[i:i + 1] == b"%":
                 if text[pos:pos + 1] != c:
+                    eof = pos == len(text)
                     break
                 pos += 1
+                i += c == b"%"
                 continue
             kind = fmt[i:i + 1]
             i += 1
-            pattern = (rb"\s*([+-]?[0-9]+)" if kind in b"id" else
-                       rb"\s*([+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)")
+            if kind == b"d":
+                pattern = rb"[+-]?[0-9]+"
+            elif kind == b"i":
+                pattern = rb"[+-]?(?:0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)"
+            elif kind in (b"f", b"g"):
+                pattern = rb"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+            else:
+                raise _CallFault(f"unsupported scanf conversion %{kind!r}")
+            while text[pos:pos + 1].isspace():
+                pos += 1
             m = re.compile(pattern).match(text, pos)
             if not m:
+                eof = pos == len(text)
                 break
             pos = m.end()
             to = struct.unpack("<Q", bytes(mu.mem_read(args + 8 * n, 8)))[0]
-            self._emulated_write(to, struct.pack("<i", int(m.group(1)) & 0x7FFFFFFF) if kind in b"id" else
-                                 struct.pack("<f", min(max(float(m.group(1)), -3.4e38), 3.4e38)))
+            token = m.group()
+            if kind in (b"i", b"d"):
+                base = 10
+                if kind == b"i" and token.lstrip(b"+-").startswith(b"0"):
+                    base = 16 if b"x" in token.lower() else 8
+                try:
+                    data = struct.pack("<I", int(token, base) & 0xFFFFFFFF)
+                except ValueError as e:
+                    raise _CallFault("scanf integer exceeds host digit limit") from e
+            else:
+                value = float(token)
+                try:
+                    data = struct.pack("<f", value)
+                except OverflowError:
+                    data = struct.pack("<f", math.copysign(math.inf, value))
+            self._emulated_write(to, data)
             n += 1
-        mu.reg_write(UC_X86_REG_RAX, (n if n or pos < len(text) else -1) & 0xFFFFFFFF)
+        mu.reg_write(UC_X86_REG_RAX, 0xFFFFFFFF if eof and not n else n)
 
     def _strncpy(self, mu):
         dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
