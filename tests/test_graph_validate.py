@@ -109,3 +109,18 @@ class GraphValidationTests(unittest.TestCase):
         self.change("calls-one", lambda rows: rows.pop())
         with self.assertRaisesRegex(ValueError, "calls-one.jsonl:2: missing row"):
             validate.validate(self.out)
+
+    def test_invalid_graph_input_preserves_previous_complete_import(self):
+        before = {p.name: p.read_bytes() for p in self.out.iterdir()}
+        with self.callgraph.open("a") as f:
+            f.write("140001000\t140009000\tcall\t140001005\n")
+        with self.assertRaisesRegex(ValueError, "missing callee"):
+            sync.main()
+        self.assertEqual({p.name: p.read_bytes() for p in self.out.iterdir()}, before)
+
+    def test_regeneration_removes_a_shard_that_no_longer_has_edges(self):
+        self.callgraph.write_text("caller\tcallee\tkind\tsite\n")
+        with redirect_stdout(io.StringIO()):
+            sync.main()
+        self.assertFalse((self.out / "calls-one.jsonl").exists())
+        self.assertEqual(validate.validate(self.out)["builds"][0]["calls"], 0)

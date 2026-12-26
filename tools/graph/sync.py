@@ -30,6 +30,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from model import ROOT, config, load, read_tsv  # noqa: E402
@@ -63,8 +64,8 @@ CYPHER = {
 }
 
 
-def write_jsonl(name, rows):
-    path = OUT / f"{name}.jsonl"
+def write_jsonl(directory, name, rows):
+    path = directory / f"{name}.jsonl"
     with open(path, "w", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
@@ -94,10 +95,7 @@ def call_edges(bid, functions):
     return edges, unresolved
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.jsonl"):
-        old.unlink()
+def generate(directory):
     cfg = config()
     manifest = {"graph": cfg["graph"], "schema": SCHEMA, "imports": []}
     builds, files = [], set()
@@ -110,23 +108,41 @@ def main():
         builds.append({"id": b["id"], "timestamp": b.get("timestamp", ""), "exe_sha256": b["exe"]["sha256"],
                        "pdb_guid": b.get("pdb_guid", "")})
         files |= {(f.source, f.subsystem) for f in fns.values() if f.source}
-    manifest["imports"].append(write_jsonl("builds", builds))
-    manifest["imports"].append(write_jsonl("sourcefiles", [{"path": p, "subsystem": s} for p, s in sorted(files)]))
+    manifest["imports"].append(write_jsonl(directory, "builds", builds))
+    manifest["imports"].append(write_jsonl(directory, "sourcefiles",
+                                          [{"path": p, "subsystem": s} for p, s in sorted(files)]))
     for bid, fns in per_build.items():
         rows = [{"id": f"{bid}:{f.va}", "build": bid, "va": f.va, "size": f.size, "status": f.status,
                  "type": f.type, "src": f.src, "sha": f.extra.get("bytes_sha256", ""), "key": f.key,
                  "name": f.name, "symbol": f.symbol, "source": f.source, "line": f.line}
                 for f in sorted(fns.values(), key=lambda f: f.va)]
-        manifest["imports"].append(write_jsonl(f"functions-{bid}", rows))
+        manifest["imports"].append(write_jsonl(directory, f"functions-{bid}", rows))
     for bid, fns in per_build.items():
         edges, unresolved = call_edges(bid, fns)
         if unresolved:
             print(f"{bid}: omitted {len(unresolved)} edges to {len({c for _, c, _ in unresolved})} "
                   "unresolved external offsets")
         if edges:
-            manifest["imports"].append(write_jsonl(f"calls-{bid}", [
+            manifest["imports"].append(write_jsonl(directory, f"calls-{bid}", [
                 {"caller": f"{bid}:{a}", "callee": f"{bid}:{c}", "kind": k} for a, c, k in sorted(edges)]))
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return manifest
+
+
+def main():
+    # A bad export in the last build must not erase a previous complete import set.
+    OUT.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=OUT) as tmp:
+        directory = Path(tmp)
+        manifest = generate(directory)
+        stale = set(OUT.glob("*.jsonl"))
+        for path in directory.glob("*.jsonl"):
+            target = OUT / path.name
+            path.replace(target)
+            stale.discard(target)
+        (directory / "manifest.json").replace(OUT / "manifest.json")
+        for old in stale:
+            old.unlink()
     for m in manifest["imports"]:
         print(f"{m['rows']:>8}  {m['file']}")
 
