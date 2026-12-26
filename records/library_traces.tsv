@@ -5,6 +5,7 @@ libHttpClient/Source/Common/utils.cpp	152	xbox::httpclient::detail::UnknownExcep
 libHttpClient/Source/Global/NetworkState.cpp	95	xbox::httpclient::NetworkState::HttpCallPerformAsync	98
 libHttpClient/Source/Global/NetworkState.cpp	360	xbox::httpclient::NetworkState::CleanupAsync	362
 libHttpClient/Source/Global/NetworkState.cpp	367	xbox::httpclient::NetworkState::CleanupAsyncProvider	381
+libHttpClient/Source/Global/NetworkState.cpp	453	xbox::httpclient::NetworkState::ScheduleCleanup	462
 libHttpClient/Source/Global/global.cpp	118	xbox::httpclient::http_singleton::cleanup_async	124
 libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	139	xbox::httpclient::CurlEasyRequest::Complete	141,145
 libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	202	xbox::httpclient::CurlEasyRequest::ReadCallback	204,214
@@ -68,10 +69,12 @@ xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	9
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	235	XblMultiplayerActivityDeleteActivityAsync	243
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	265	XblMultiplayerActivitySendInvitesAsync	277
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	422	xbox::services::multiplayer_activity::MultiplayerActivityService::ScheduleRecentPlayersUpdate	447
+xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	451	xbox::services::multiplayer_activity::MultiplayerActivityService::GetLocalPlatform	477
 xbox-live-api/Source/Services/Presence/device_presence_change_subscription.cpp	21	xbox::services::presence::DevicePresenceChangeSubscription::OnSubscribe	27
 xbox-live-api/Source/Services/Presence/presence_api.cpp	79	XblPresenceSetPresenceAsync	90
 xbox-live-api/Source/Services/Presence/presence_api.cpp	182	GetBatchPresenceProvider	189
 xbox-live-api/Source/Services/Presence/title_presence_change_subscription.cpp	25	xbox::services::presence::TitlePresenceChangeSubscription::OnSubscribe	31
+xbox-live-api/Source/Services/Privacy/permission_check_result.cpp	106	xbox::services::privacy::PermissionCheckResult::BatchDeserialize	118,152
 xbox-live-api/Source/Services/Privacy/privacy_api.cpp	11	XblPrivacyGetAvoidListAsync	19
 xbox-live-api/Source/Services/Privacy/privacy_api.cpp	272	XblPrivacyBatchCheckPermissionAsync	290
 xbox-live-api/Source/Services/RealTimeActivityManager/real_time_activity_connection.cpp	86	xbox::services::real_time_activity::Connection::Connection	97
@@ -89,6 +92,11 @@ xbox-live-api/Source/Services/RealTimeActivityManager/real_time_activity_connect
 xbox-live-api/Source/Services/RealTimeActivityManager/real_time_activity_connection.cpp	870	xbox::services::real_time_activity::Connection::InitializeWebsocket	872
 xbox-live-api/Source/Services/RealTimeActivityManager/real_time_activity_manager.cpp	17	xbox::services::real_time_activity::RealTimeActivityManager::~RealTimeActivityManager	19
 xbox-live-api/Source/Services/RealTimeActivityManager/real_time_activity_manager.cpp	155	xbox::services::real_time_activity::RealTimeActivityManager::Deactivate	176
+xbox-live-api/Source/Services/Social/Manager/social_manager.cpp	134	xbox::services::social::manager::SocialManager::DestroyUserGroup	143,151
 xbox-live-api/Source/Services/Social/profile_api.cpp	85	XblProfileGetUserProfilesForSocialGroupAsync	95
 xbox-live-api/Source/Services/Social/social_relationship_change_subscription.cpp	37	xbox::services::social::SocialRelationshipChangeSubscription::OnEvent	80
 xbox-live-api/Source/Shared/global_state.cpp	165	xbox::services::GlobalState::CleanupAsync	184
+xbox-live-api/Source/Shared/user.cpp	56	xbox::services::User::WrapHandle	60,73
+xbox-live-api/Source/Shared/user.cpp	92	xbox::services::User::InitializeUser	97,104,111
+xbox-live-api/Source/Shared/user.cpp	147	xbox::services::User::Copy	151,159
+xbox-live-api/Source/Shared/user.cpp	407	xbox::services::User::GetGamertagComponent	423
