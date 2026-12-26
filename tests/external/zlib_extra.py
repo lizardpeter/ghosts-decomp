@@ -8,6 +8,7 @@ from listings import ROOT, callback_pages
 from differential.harness import HEAP
 from inflate import ALLOC, FREE, Word
 import zlib_extra_blocks as blocks
+import zlib_extra_decode as decoder
 import zlib_extra_deflate as encoder
 
 # MP, SP, MP db_, SP db_. SP shares the first two entry points between copies.
@@ -29,14 +30,14 @@ def entries(index):
         yield pair[index], name
     for name, pair in blocks.ROUTINES.items():
         yield pair[index], name
-    for name, group in TREES.items():
+    for name, group in (TREES | decoder.ROUTINES).items():
         yield group[index], name
         if group[index + 2]:
             yield group[index + 2], "db_" + name
 
 
 def dependencies(index):
-    return blocks.dependencies(index) | encoder.dependencies(index)
+    return blocks.dependencies(index) | encoder.dependencies(index) | decoder.dependencies(index)
 
 
 def compile_reference(out):
@@ -47,7 +48,8 @@ def compile_reference(out):
                     "-fvisibility=hidden", "-Wl,--gc-sections,-z,defs", "-I", src,
                     "-include", here / "stream_types.h", here / "zlib_extra_reference.c",
                     here / "zlib_extra_trees.c", here / "zlib_extra_deflate.c",
-                    src / "adler32.c", src / "zutil.c", "-o", path],
+                    src / "adler32.c", src / "zutil.c", here / "zlib_extra_decode.c",
+                    src / "infutil.c", src / "inffast.c", src / "infcodes.c", "-o", path],
                    check=True)
     ref = ct.CDLL(str(path))
     ref.table_data.argtypes = [ct.c_uint, ct.c_void_p]
@@ -56,6 +58,7 @@ def compile_reference(out):
     ref.build_tables.restype = ct.c_int
     blocks.configure(ref)
     encoder.configure(ref)
+    decoder.configure(ref)
     return ref
 
 
@@ -143,6 +146,7 @@ def compare(machine, ref, count, rng, index):
     encoder.load_constants(machine, ref, index)
     for copy in (index, index + 2):
         load_tables(machine, ref, copy)
+    host_tables = decoder.load_constants(machine, ref, index, FIXED)
     for va, name in entries(index):
         copy = index + (2 if name.startswith("db_") else 0)
         for i in range(count):
@@ -150,6 +154,8 @@ def compare(machine, ref, count, rng, index):
                 check_result(va, name, i, *encoder.compare(machine, ref, rng, va, name, i, index))
             elif name in blocks.ROUTINES:
                 check_result(va, name, i, *blocks.compare(machine, ref, rng, va, name, i, index))
+            elif name.removeprefix("db_") in decoder.ROUTINES:
+                check_result(va, name, i, *decoder.compare(machine, ref, rng, va, name, i, copy, FIXED[copy], host_tables))
             else:
                 compare_table(machine, ref, rng, va, name, i, copy)
         print(f"{va} {name}: {count} cases", flush=True)

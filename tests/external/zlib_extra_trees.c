@@ -117,3 +117,23 @@ EXPORT void block_snapshot(deflate_state *out, deflate_state *s, uintptr_t heap,
         out->bl_desc.stat_desc = s->bl_desc.stat_desc == &static_bl_desc ? (void *)(desc + 64) : NULL;
     }
 }
+
+// Make valid raw Deflate blocks for the decoder comparisons. Force the block
+// format so a change in the encoder's cost heuristic cannot remove coverage.
+EXPORT unsigned encode_payload(deflate_state *s, unsigned type, unsigned n, unsigned size)
+{
+    unsigned blcodes = prepare_block(s, type == DYN_TREES ? HEADER : COMPRESS, n, 6);
+    if (type == STORED_BLOCK) {
+        _tr_stored_block(s, (char *)s + 0x3400, size, 1);
+    } else {
+        send_bits(s, (type << 1) + 1, 3);
+        if (type == STATIC_TREES) {
+            compress_block(s, (ct_data *)static_ltree, (ct_data *)static_dtree);
+        } else {
+            send_all_trees(s, s->l_desc.max_code + 1, s->d_desc.max_code + 1, blcodes);
+            compress_block(s, s->dyn_ltree, s->dyn_dtree);
+        }
+        bi_windup(s);
+    }
+    return s->pending;
+}

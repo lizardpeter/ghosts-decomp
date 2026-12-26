@@ -76,15 +76,20 @@ def tokens(rng, i):
     return distances, symbols, raw
 
 
-def compare(machine, ref, rng, va, name, i, index):
-    op = list(ROUTINES).index(name)
-    init = name == "_tr_init"
+def block_input(rng, i):
     distances, symbols, raw = tokens(rng, i)
     n = len(symbols)
     data = bytearray(rng.randbytes(RAW) + raw + rng.randbytes(16))
     struct.pack_into(f"<{n}H", data, 0x2800, *distances)
     data[0x3000:0x3000 + n] = symbols
     host = ct.create_string_buffer(bytes(data), len(data))
+    return host, n, raw
+
+
+def compare(machine, ref, rng, va, name, i, index):
+    op = list(ROUTINES).index(name)
+    init = name == "_tr_init"
+    host, n, raw = block_input(rng, i)
     blcodes = ref.prepare_block(host, op, n, 0 if i % 8 == 2 else 6)
     if not init:
         valid = i % 17
