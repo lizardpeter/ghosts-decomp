@@ -42,6 +42,20 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "140001007"):
             traces.references(self.folder)
 
+    def test_only_byte_checked_direct_calls_are_indexed(self):
+        lines = self.asm.read_text().splitlines()
+        lines[2] = "  140001007  E8F40F0000           CALL 0x140002000"
+        lines[4] = "  140002000  E8FBEFFFFF           CALL 0x140001000"
+        self.asm.write_text("\n".join(lines) + "\n")
+        direct = {}
+        traces.references(self.folder, direct)
+        self.assertEqual(direct, {("140001000", "140001007"): "140002000",
+                                  ("140002000", "140002000"): "140001000"})
+        self.asm.write_text(self.asm.read_text().replace("E8F4", "E8F5").replace("E8FB", "E9FB"))
+        direct.clear()
+        traces.references(self.folder, direct)
+        self.assertEqual(direct, {})
+
     def test_missing_file_cannot_make_a_string_unique(self):
         self.asm.write_text(self.asm.read_text().split("; 140002000")[0])
         with self.assertRaisesRegex(ValueError, "1 missing"):
@@ -152,6 +166,62 @@ class SourceTests(unittest.TestCase):
             traces.overlay(merged, {})
         with self.assertRaisesRegex(ValueError, "conflicts"):
             traces.overlay(rows, {("mp", "B"): a})
+
+
+class CallTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        self.source = self.folder / "client.cpp"
+        self.source.write_text(
+            'void A::Send() {\n    log("start");\n    CHECK(self->Next());\n'
+            '    if (busy) Next();\n    // Next();\n    log("Next()");\n}\n'
+            'void A::Next() {\n    log("progress");\n    Next();\n}\n')
+        self.graph = [dict(caller="A", callee="B", site=s, kind="call") for s in ("1", "2")]
+        self.direct = {("A", "1"): "B", ("A", "2"): "B"}
+
+    def functions(self, calls="3,4"):
+        sender = dict(source="client.cpp", name="A::Send", definition=1, trace="2", calls=calls)
+        callee = dict(source="client.cpp", name="A::Next", definition=8, trace="9")
+        return {"A": traces.anchor(sender, self.folder), "B": traces.anchor(callee, self.folder)}
+
+    def test_one_row_per_pair_and_order_independent_sites(self):
+        result = list(traces.call_evidence(self.functions(), reversed(self.graph), self.direct))
+        self.assertEqual(result, [("A", "B", [3, 4], ["1", "2"])])
+
+    def test_comment_literal_or_later_function_cannot_supply_call(self):
+        for calls in ("5", "6", "10"):
+            with self.subTest(calls=calls), self.assertRaisesRegex(ValueError, "callee"):
+                list(traces.call_evidence(self.functions(calls), self.graph, self.direct))
+        with self.assertRaisesRegex(ValueError, "duplicate call"):
+            self.functions("3,3")
+        for calls in ("", None, "3,", "0"):
+            with self.subTest(calls=calls), self.assertRaisesRegex(ValueError, "invalid call"):
+                self.functions(calls)
+
+    def test_source_call_must_have_one_reviewed_target_in_same_file(self):
+        from dataclasses import replace
+
+        fns = self.functions()
+        fns["C"] = replace(fns["B"], name="Another::Next")
+        with self.assertRaisesRegex(ValueError, "callee"):
+            list(traces.call_evidence(fns, self.graph, self.direct))
+        del fns["C"]
+        fns["B"] = replace(fns["B"], source="other.cpp")
+        with self.assertRaisesRegex(ValueError, "callee"):
+            list(traces.call_evidence(fns, self.graph, self.direct))
+
+    def test_call_graph_and_listing_must_independently_support_the_calls(self):
+        first, second = self.graph
+        for graph in ([first], [first, first], [first, dict(second, kind="tailcall")]):
+            with self.subTest(graph=graph), self.assertRaisesRegex(ValueError, "distinct direct calls"):
+                list(traces.call_evidence(self.functions(), graph, self.direct))
+        with self.assertRaisesRegex(ValueError, "omitted direct calls"):
+            list(traces.call_evidence(self.functions("3"), [first], self.direct))
+        self.direct["A", "1"] = "C"
+        with self.assertRaisesRegex(ValueError, "no matching direct call"):
+            list(traces.call_evidence(self.functions(), self.graph, self.direct))
 
 
 class CrossBuildTests(unittest.TestCase):

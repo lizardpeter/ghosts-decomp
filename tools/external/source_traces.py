@@ -17,7 +17,9 @@ HEADER = re.compile(r"^; ([0-9A-F]{9})  ")
 INSTRUCTION = re.compile(r"^  ([0-9A-F]{9})  ((?:[0-9A-F]{2}){1,15}) +\S")
 GPRS = ("RAX", "RCX", "RDX", "RBX", "RSP", "RBP", "RSI", "RDI", *(f"R{i}" for i in range(8, 16)))
 LEA = re.compile(r"^  ([0-9A-F]{9})  ([0-9A-F]{14}) +LEA (\w+),\[0x([a-fA-F0-9]+)\]$")
-TOKEN = re.compile(r'''//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b__FUNCTION__\b|[{};]''', re.S)
+CALL = re.compile(r"^  ([0-9A-F]{9})  E8([0-9A-F]{8}) +CALL 0x([a-fA-F0-9]+)$")
+TOKEN = re.compile(r'''//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b__FUNCTION__\b|[{};]'''
+                   r'''|(?P<call>\b\w+)(?=\s*\()''', re.S)
 
 
 def read_rows(path):
@@ -33,11 +35,12 @@ class Reference:
     register: str
 
 
-def references(folder):
+def references(folder, direct=None):
     """Index direct, byte-checked x64 RIP-relative string loads by literal text.
 
     Ghidra may list a string at multiple addresses. Keep all uses including
     repeated loads by one function, so uniqueness can be checked across the build.
+    Optionally index direct calls whose rel32 bytes agree with the printed target.
     """
     strings = {r["va"]: r["value"] for r in read_rows(folder / "ghidra/strings.tsv")}
     expected = {r["va"]: int(r["instructions"]) for r in read_rows(folder / "functions.tsv")}
@@ -59,6 +62,12 @@ def references(folder):
                 if function is None or not INSTRUCTION.match(line):
                     raise ValueError(f"{path}: malformed instruction at {line[2:11]}")
                 seen[function] += 1
+                if direct is not None and "CALL " in line and (m := CALL.match(line)):
+                    site, raw, address = m.groups()
+                    delta = int.from_bytes(bytes.fromhex(raw), "little", signed=True)
+                    if int(site, 16) + 5 + delta == int(address, 16):
+                        direct[function, site] = address.upper()
+                    continue
                 if "LEA " not in line or not (m := LEA.match(line)):
                     continue
                 site, raw, register, address = m.groups()
@@ -101,6 +110,7 @@ class Anchor:
     lines: tuple[int, ...]
     literals: tuple[str, ...]
     method: str
+    calls: tuple[tuple[int, tuple[str, ...]], ...] = ()
 
     @property
     def library(self):
@@ -108,7 +118,7 @@ class Anchor:
 
 
 def body_clues(lines, definition, locations):
-    """Collect literal tokens inside this definition, stopping at its closing brace."""
+    """Collect literals and call names inside this definition, stopping at its closing brace."""
     text = "\n".join(lines[definition - 1:max(locations)])
     clues = defaultdict(list)
     depth = 0
@@ -129,7 +139,7 @@ def body_clues(lines, definition, locations):
                 break
         elif token == ";" and depth == 0:
             break  # declaration, not a definition
-        elif depth and not initializer and (token.startswith('"') or token == "__FUNCTION__"):
+        elif depth and not initializer and (token.startswith('"') or token == "__FUNCTION__" or match["call"]):
             line = definition + text.count("\n", 0, match.start())
             if line in locations:
                 clues[line].append(token)
@@ -153,17 +163,23 @@ def anchor(row, external):
             raise ValueError(f"{source}: invalid trace position {position!r} for {name}")
         positions.append((int(match[1]), int(match[2]) if match[2] else None))
     locations = tuple(line for line, _ in positions)
+    selected = row.get("calls", "-")
+    if not selected or not re.fullmatch(r"-|[1-9][0-9]*(?:,[1-9][0-9]*)*", selected):
+        raise ValueError(f"{source}: invalid call lines for {name}")
+    call_lines = () if selected == "-" else tuple(map(int, selected.split(",")))
+    if len(set(call_lines)) != len(call_lines):
+        raise ValueError(f"{source}: duplicate call line for {name}")
     path = external / source
     # A few vendored comments are in Windows-1252. The anchors are ASCII.
     lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    if not 0 < definition <= min(locations) <= max(locations) <= len(lines):
+    if not 0 < definition <= min(locations + call_lines) <= max(locations + call_lines) <= len(lines):
         raise ValueError(f"{source}: invalid locations for {name}")
     short = name.removeprefix("xbox::httpclient::detail::").removeprefix("xbox::httpclient::")
     short = "::".join(short.split("::")[-2:])
     signature = lines[definition - 1]
     if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature.split("//", 1)[0]):
         raise ValueError(f"{source}:{definition}: missing definition of {name}")
-    clues = body_clues(lines, definition, locations)
+    clues = body_clues(lines, definition, locations + call_lines)
     literals = []
     # Distinguish protocol strings such as request paths and JSON keys from
     # diagnostics in the evidence report. Some trace macros span two lines.
@@ -183,7 +199,9 @@ def anchor(row, external):
             if not literal or re.search(r"\\[^nrt]", literal):
                 raise ValueError(f"{source}:{line}: expected a simple trace literal inside {name}")
             literals.append(re.sub(r"\\[nrt]", " ", literal))
-    return Anchor(source, definition, name, locations, tuple(literals), method)
+    calls = tuple((line, tuple(t for t in clues[line] if t != "__FUNCTION__" and not t.startswith('"')))
+                  for line in call_lines)
+    return Anchor(source, definition, name, locations, tuple(literals), method, calls)
 
 
 def anchors(root=ROOT):
@@ -203,22 +221,68 @@ def identify(refs, specs):
     return found
 
 
-def scan(root=ROOT, report=None):
+def call_evidence(fns, graph, direct):
+    """Validate selected same-file calls in addition to the independent literal matches.
+
+    Each selected line must invoke exactly one reviewed name from its file.
+    Require that many distinct direct CALLs between those two entries in both
+    the listing and the callgraph. Code motion can reorder the sites, so we
+    don't assign individual instructions to individual source lines.
+    """
+    names = defaultdict(list)
+    for va, spec in fns.items():
+        names[spec.source, spec.name.rsplit("::", 1)[-1]].append(va)
+    expected = defaultdict(list)
+    for va, spec in fns.items():
+        for line, candidates in spec.calls:
+            targets = [target for name in candidates for target in names[spec.source, name]]
+            if len(targets) != 1 or targets[0] == va:
+                raise ValueError(f"{spec.source}:{line}: expected one other reviewed callee in {spec.name}")
+            expected[va, targets[0]].append(line)
+    sites = defaultdict(list)
+    listed = defaultdict(set)
+    for (caller, site), callee in direct.items():
+        if (caller, callee) in expected:
+            listed[caller, callee].add(site)
+    for row in graph:
+        pair = row["caller"], row["callee"]
+        if pair in expected and row["kind"] == "call":
+            site = row["site"]
+            if direct.get((pair[0], site)) != pair[1]:
+                raise ValueError(f"{site}: no matching direct call in {pair[0]} to {pair[1]}")
+            sites[pair].append(site)
+    for (caller, callee), lines in sorted(expected.items()):
+        actual = sites[caller, callee]
+        if len(actual) != len(lines) or len(set(actual)) != len(actual):
+            raise ValueError(f"{caller} to {callee}: expected {len(lines)} distinct direct calls, got {actual}")
+        if listed[caller, callee] != set(actual):
+            raise ValueError(f"{caller} to {callee}: callgraph omitted direct calls from the listing")
+        yield caller, callee, lines, sorted(actual)
+
+
+def scan(root=ROOT, report=None, call_report=None):
     """Resolve both builds, then independently compare function lengths and internal call edges."""
     specs = anchors(root)
     found = {}
     baseline = None
     if report:
         print("build\tva\tname\tmethod\tsource\tdefinition\ttrace\tload\tstring", file=report)
+    if call_report:
+        print("build\tcaller\tcallee\tfrom_name\tto_name\tsource\tlines\tsites", file=call_report)
     for build in BUILDS:
         folder = root / "analysis" / build
-        refs = references(folder)
+        direct = {}
+        refs = references(folder, direct)
         fns = identify(refs, specs)
         counts = {fns[r["va"]].name: (int(r["size"]), int(r["instructions"]))
                   for r in read_rows(folder / "functions.tsv") if r["va"] in fns}
-        edges = Counter((fns[r["caller"]].name, fns[r["callee"]].name, r["kind"])
-                        for r in read_rows(folder / "ghidra/callgraph.tsv")
-                        if r["caller"] in fns and r["callee"] in fns)
+        graph = [r for r in read_rows(folder / "ghidra/callgraph.tsv")
+                 if r["caller"] in fns and r["callee"] in fns]
+        edges = Counter((fns[r["caller"]].name, fns[r["callee"]].name, r["kind"]) for r in graph)
+        for caller, callee, lines, sites in call_evidence(fns, graph, direct):
+            if call_report:
+                print(build, caller, callee, fns[caller].name, fns[callee].name, fns[caller].source,
+                      ",".join(map(str, lines)), ",".join(sites), sep="\t", file=call_report)
         arguments = Counter((spec.name, i, ref.register) for va, spec in fns.items()
                             for i, lit in enumerate(spec.literals) for ref in refs[lit] if ref.function == va)
         if any(reg not in {"RCX", "RDX", "R8", "R9"} for _, _, reg in arguments):
@@ -265,12 +329,14 @@ def main():
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--evidence", action="store_true", help="write evidence TSV to stdout")
+    reports = parser.add_mutually_exclusive_group()
+    reports.add_argument("--evidence", action="store_true", help="write literal evidence TSV to stdout")
+    reports.add_argument("--calls", action="store_true", help="write reviewed direct calls TSV to stdout")
     parser.add_argument("--write", action="store_true", help="merge trace rows into records/library.tsv")
     args = parser.parse_args()
     path = ROOT / "records/library.tsv"
     lines = path.read_text().splitlines()
-    found = scan(report=sys.stdout if args.evidence else None)
+    found = scan(report=sys.stdout if args.evidence else None, call_report=sys.stdout if args.calls else None)
     merged = overlay(lines, found)
     if args.write:
         path.write_text("\n".join(merged) + "\n")
