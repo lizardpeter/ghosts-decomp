@@ -62,6 +62,8 @@ iw6mp64_MSStore_ship	1406CF710	flac	flac	FLAC__format_entropy_coding_method_part
 iw6mp64_MSStore_ship	1406CF720	flac	flac	FLAC__lpc_restore_signal	flac-1.2.1/src/libFLAC/lpc.c
 iw6mp64_MSStore_ship	1406CFFF0	flac	flac	FLAC__lpc_restore_signal_wide	flac-1.2.1/src/libFLAC/lpc.c
 iw6mp64_MSStore_ship	1407969B0	speex	bits	speex_bits_advance	speex-1.1.9/libspeex/bits.c
+iw6mp64_MSStore_ship	1407969F0	speex	packets	speex_bits_destroy	speex-1.1.9/libspeex/bits.c
+iw6mp64_MSStore_ship	140796A00	speex	packets	speex_bits_init	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796A40	speex	bits	speex_bits_pack	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796B40	speex	bits	speex_bits_peek	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796B90	speex	bits	speex_bits_read_from	speex-1.1.9/libspeex/bits.c
@@ -77,11 +79,15 @@ iw6mp64_MSStore_ship	140797000	speex	modes	speex_encoder_ctl	speex-1.1.9/libspee
 iw6mp64_MSStore_ship	140797010	speex	modes	speex_encoder_destroy	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	140797020	speex	modes	speex_encoder_init	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	1407970A0	speex	modes	speex_mode_query	speex-1.1.9/libspeex/modes.c
+iw6mp64_MSStore_ship	140797100	speex	packets	speex_memset_bytes	speex-1.1.9/libspeex/misc.c
+iw6mp64_MSStore_ship	140797110	speex	packets	speex_move	speex-1.1.9/libspeex/misc.c
 iw6mp64_MSStore_ship	1407A7510	speex	filters	bw_lpc	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A7D00	speex	filters	comb_filter_mem_init	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A8600	speex	filters	fir_mem2	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A92E0	speex	filters	signal_mul	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A9530	speex	filters	scal_quant	speex-1.1.9/libspeex/vq.c
+iw6mp64_MSStore_ship	1407A9AE0	speex	packets	speex_default_user_handler	speex-1.1.9/libspeex/speex_callbacks.c
+iw6mp64_MSStore_ship	1407A9B10	speex	packets	speex_inband_handler	speex-1.1.9/libspeex/speex_callbacks.c
 iw6sp64_MSStore_ship	1404A31A0	zlib	zlib	adler32	zlib-1.1.4/adler32.c
 iw6sp64_MSStore_ship	1404A41F0	zlib	output	deflateEnd	zlib-1.1.4/deflate.c
 iw6sp64_MSStore_ship	1404A4820	zlib	output	flush_pending	zlib-1.1.4/deflate.c

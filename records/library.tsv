@@ -1487,8 +1487,8 @@ iw6mp64_MSStore_ship	140796590	libtommath	order	mp_reduce_2k_l	<external>/trees/
 iw6mp64_MSStore_ship	140796680	libtommath	content	s_mp_mul_high_digs	<external>/trees/iw6/code_source/libs/libtommath-0.41/bn_s_mp_mul_high_digs.c	0.86	yes
 iw6mp64_MSStore_ship	140796800	libtommath	content	fast_s_mp_mul_high_digs	<external>/trees/iw6/code_source/libs/libtommath-0.41/bn_fast_s_mp_mul_high_digs.c	0.85	yes
 iw6mp64_MSStore_ship	1407969B0	speex	content	speex_bits_advance	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	1.00	yes
-iw6mp64_MSStore_ship	1407969F0	speex	between				yes
-iw6mp64_MSStore_ship	140796A00	speex	between				yes
+iw6mp64_MSStore_ship	1407969F0	speex	sample	speex_bits_destroy	speex-1.1.9/libspeex/bits.c		yes
+iw6mp64_MSStore_ship	140796A00	speex	sample	speex_bits_init	speex-1.1.9/libspeex/bits.c		yes
 iw6mp64_MSStore_ship	140796A40	speex	content	speex_bits_pack	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	0.95	yes
 iw6mp64_MSStore_ship	140796B40	speex	content	speex_bits_peek	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	0.94	yes
 iw6mp64_MSStore_ship	140796B90	speex	sample	speex_bits_read_from	speex-1.1.9/libspeex/bits.c		yes
@@ -1512,8 +1512,8 @@ iw6mp64_MSStore_ship	1407970A0	speex	sample	speex_mode_query	speex-1.1.9/libspee
 iw6mp64_MSStore_ship	1407970B0	speex	between				yes
 iw6mp64_MSStore_ship	1407970C0	speex	content	speex_error	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.75	yes
 iw6mp64_MSStore_ship	1407970F0	speex	between				yes
-iw6mp64_MSStore_ship	140797100	speex	between				yes
-iw6mp64_MSStore_ship	140797110	speex	between				yes
+iw6mp64_MSStore_ship	140797100	speex	sample	speex_memset_bytes	speex-1.1.9/libspeex/misc.c		yes
+iw6mp64_MSStore_ship	140797110	speex	sample	speex_move	speex-1.1.9/libspeex/misc.c		yes
 iw6mp64_MSStore_ship	140797120	speex	content	speex_rand	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	1.00	yes
 iw6mp64_MSStore_ship	140797170	speex	content	speex_rand_vec	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.87	yes
 iw6mp64_MSStore_ship	140797220	speex	between				yes
