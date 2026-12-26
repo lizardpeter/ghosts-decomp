@@ -25,10 +25,10 @@ def selected(index):
     return {pair[index]: "flac" for pair in [*ROUTINES.values(), flac.ROUTINES["bitreader_read_raw_uint32"]]}
 
 
-def compile_reference(out):
+def compile_reference(out, filename="words.so"):
     lib = ROOT / "external/flac-1.2.1"
     src = lib / "src/libFLAC"
-    path = out / "words.so"
+    path = out / filename
     subprocess.run(["cc", "-shared", "-fPIC", "-std=gnu99", "-fgnu89-inline", '-DVERSION="1.2.1"',
                     "-DNDEBUG", "-DFLAC__NO_ASM", "-I", lib / "include", "-I", src / "include", "-I", src,
                     "-O2", "-fwrapv", Path(__file__).with_name("words_reference.c"),
@@ -47,7 +47,7 @@ def tables(machine, ref, index):
     payloads = (ct.string_at(ref.unary_table(), 256),
                 bytes((ct.c_ubyte * 256).in_dll(ref, "FLAC__crc8_table")),
                 bytes((ct.c_uint * 256).in_dll(ref, "FLAC__crc16_table")))
-    mapped = set()
+    mapped = {p for lo, hi, _ in machine.mu.mem_regions() for p in range(lo, hi + 1, 4096)}
     for addr, data in zip(TABLES[index], payloads, strict=True):
         for page in {addr & ~4095, (addr + len(data) - 1) & ~4095} - mapped:
             machine.mu.mem_map(page, 4096, UC_PROT_READ)
