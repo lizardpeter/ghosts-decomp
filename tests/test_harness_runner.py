@@ -9,6 +9,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from unicorn.x86_const import UC_X86_REG_RCX
+
 from differential import run
 
 
@@ -245,6 +247,34 @@ class GlobalPointers(unittest.TestCase):
 
 
 class CalleeHooks(unittest.TestCase):
+    def test_double_bits_are_not_rebased_as_callback_pointers(self):
+        def caller(base):
+            # mov rcx, base / movq xmm0, rcx / jmp helper / ... / ret
+            code = b"\x48\xb9" + struct.pack("<Q", base) + b"\x66\x48\x0f\x6e\xc1\xeb\x0f"
+            result = image(base, code.ljust(32, b"\x90") + b"\xc3")
+            result.exports["helper"] = base + 32
+            return result
+
+        orig, recon = caller(0x140000000), caller(0x180000000)
+        m = run.Machine(orig, recon)
+        runner = run.Runner(m, recon, orig.exports)
+        case = {"inputs": [[]], "ret": "void", "observe": {"helper": "q"}}
+        self.assertEqual(runner.compare("example", case, "explicit"), ("pass", 1))
+        case["observe"]["helper"] = "d"
+        result, _ = runner.compare("example", case, "explicit")
+        self.assertIn("calls_equal=False", result)
+        self.assertIn("0x180000000", result)
+
+        # Fixtures also record untyped callback pointers manually.
+        case["observe"] = {}
+
+        def hook(mu):
+            m.observed.append(("helper", mu.reg_read(UC_X86_REG_RCX)))
+
+        case["fakes"] = {"helper": hook}
+        self.assertEqual(runner.compare("example", case, "explicit"), ("pass", 1))
+
+
     def test_callee_fake_and_observation_apply_to_both_copies(self):
         # The entry jumps to a helper. Without a fake the two helpers return different values.
         orig = image(0x140000000, b"\xeb\x0e" + bytes(14) + b"\xc3")

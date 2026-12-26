@@ -172,6 +172,19 @@ class Runner:
         self.recon_to_orig = {va: mapsyms[name] for name, va in recon.exports.items() if name in mapsyms}
         self.skipped_fakes = set()
 
+    def canonical_call(self, call, observe):
+        # A typed observation is (callee, *arguments). Only the address and
+        # qword arguments can be pointers. Keep raw floating-point bits intact.
+        # Fakes also append untyped tuples with callback addresses anywhere.
+        spec = observe.get(call[0]) if call and isinstance(call[0], int) else None
+        out = list(call)
+        for i, value in enumerate(call):
+            if spec is not None and 0 < i <= len(spec) and spec[i - 1] != "q":
+                continue
+            if isinstance(value, int):
+                out[i] = canonical_code(value, self.machine, self.recon, self.recon_to_orig)
+        return tuple(out)
+
     def compare_groups(self, sym, groups):
         """Each declaration must pass independently. Count reused comparisons only once."""
         passed = []
@@ -239,8 +252,7 @@ class Runner:
                     break  # it waits for something no generated input brings: each more costs millions of steps
                 continue  # the original itself crashes on this input: not a usable case
             got = m.call(target, args, case["ret"], setup, fakes, observe, limit)
-            got = (*got[:3], [tuple(canonical_code(x, m, recon, self.recon_to_orig) if isinstance(x, int) else x
-                                    for x in c) for c in got[3]])
+            got = (*got[:3], [self.canonical_call(c, observe) for c in got[3]])
             used += 1
             # recon globals live at the original's addresses (hybrid link), so writes compare 1:1
             want_w = normalize_writes(want[2], m, recon, self.recon_to_orig)
