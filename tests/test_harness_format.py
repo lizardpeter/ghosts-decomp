@@ -74,3 +74,11 @@ class Formatting(unittest.TestCase):
                 status, data = self.render(fmt, *values)
                 self.assertTrue(isinstance(status, str) and status.startswith("fault:"), status)
                 self.assertIsNone(data)
+
+    def test_integer_precision_takes_precedence_over_field_zero_padding(self):
+        status, data = self.render(b"%05.4d %08.4d %#08x", 2, -1, 42)
+        self.assertEqual(data[:status + 1], b" 0002    -0001 0x00002a\0")
+
+    def test_zero_with_zero_precision_and_alternate_forms(self):
+        status, data = self.render(b"[%.0d][%+.0i][%#.0o][%#X][%#o]", 0, 0, 0, 0, 8)
+        self.assertEqual(data[:status + 1], b"[][+][0][0][010]\0")

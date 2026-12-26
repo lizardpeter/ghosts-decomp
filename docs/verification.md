@@ -110,7 +110,13 @@ unless the setup journal restored it.
 
 The built-in CRT stubs cover the cases this harness models. For instance, `strncpy_s` assumes the invalid
 parameter handler returns. The default scanner supports `%i`, `%d`, `%g`, `%f` and `%%` without length or width
-modifiers. An unsupported conversion faults the emulated call. A test can install its own import model.
+modifiers. An unsupported scanner conversion faults the emulated call. A test can install its own import model.
+
+The default narrow formatter supports `s`, `c`, `d`, `i`, `u`, `o`, `x`, `X`, `p`, `e`, `f`, `g`, their uppercase
+floating-point variants and `%%`. Each `*` width or precision consumes one Win64 argument slot. A string
+precision limits how many bytes are read. Integer precision pads the digits before the field is aligned.
+The formatter limits fields and total output to the 1 MiB test heap size. Pointers use sixteen uppercase
+hex digits. Locale-specific and wide-character formatting need a fixture model.
 
 Each new case is mutation-checked: a deliberate change in the reconstruction (a constant, a comparison, a
 dropped call) must make it fail. A function whose tests survive a mutation gets better inputs, not a pass.

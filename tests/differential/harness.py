@@ -224,6 +224,29 @@ def _stack_arg(mu, i):
 _PRINTF = re.compile(rb"%([-+ #0]*)(\*|[1-9][0-9]*)?(?:\.(\*|[0-9]*))?(hh|h|ll|l|I64|I32|z)?([a-zA-Z%])")
 
 
+def _format_integer(value, conv, flags, width, precision):
+    # In printf, precision pads the digits alone and disables zero field padding.
+    prefix = b""
+    if conv in "di":
+        if value < 0:
+            prefix = b"-"
+        elif b"+" in flags:
+            prefix = b"+"
+        elif b" " in flags:
+            prefix = b" "
+    elif conv in "xX" and b"#" in flags and value:
+        prefix = b"0" + conv.encode()
+    digits = b"" if precision == 0 and not value else (b"%" + conv.encode()) % abs(value)
+    digits = digits.rjust(precision or 0, b"0")
+    if conv == "o" and b"#" in flags and not digits.startswith(b"0"):
+        digits = b"0" + digits
+    if b"-" in flags:
+        return (prefix + digits).ljust(width)
+    if b"0" in flags and precision is None:
+        return prefix + digits.rjust(width - len(prefix), b"0")
+    return (prefix + digits).rjust(width)
+
+
 def _format(mu, fmt, args):
     """Format a narrow CRT string using a Win64 va_list (one eight-byte slot per value)."""
     def field(token):
@@ -234,8 +257,6 @@ def _format(mu, fmt, args):
         else:
             digits = token.lstrip(b"0") or b"0"
             value = int(digits) if len(digits) <= 7 else HEAP_SIZE + 1
-        if abs(value) > HEAP_SIZE:
-            raise _CallFault("printf field exceeds test heap")
         return value
 
     def render(m):
@@ -246,15 +267,15 @@ def _format(mu, fmt, args):
             return b"%"
         if conv not in "scdiuoxXpeEfFgG":
             raise _CallFault(f"unsupported printf conversion %{conv}")
-        if width:
-            n = field(width)
-            flags += (b"-" if n < 0 else b"") + (b"%d" % abs(n) if n else b"")
-        limit = None
-        if precision is not None:
-            n = field(precision)
-            if n >= 0:  # negative precision from * is treated as omitted
-                limit = n
-                flags += b".%d" % n
+        width = field(width) if width else 0
+        if width < 0:
+            flags += b"-"
+            width = -width
+        limit = field(precision) if precision is not None else -1
+        if width > HEAP_SIZE or limit > HEAP_SIZE:
+            raise _CallFault("printf field exceeds test heap")
+        if limit < 0:
+            limit = None  # negative precision from * is treated as omitted
         raw = bytes(mu.mem_read(args, 8))
         args += 8
         if conv == "p":
@@ -269,6 +290,11 @@ def _format(mu, fmt, args):
         else:
             size = {b"hh": 1, b"h": 2, b"ll": 8, b"I64": 8, b"z": 8}.get(length, 4)
             value = int.from_bytes(raw[:size], "little", signed=conv in "di")
+            return _format_integer(value, conv, flags, width, limit)
+        if width:
+            flags += b"%d" % width
+        if limit is not None:
+            flags += b".%d" % limit
         return (b"%" + flags + conversion) % value
 
     out = bytearray()
