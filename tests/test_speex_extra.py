@@ -1,12 +1,14 @@
 """Self-contained checks on the Speex sample comparator and its synthetic inputs."""
+import ctypes as ct
 import random
+import struct
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "external"))
 import speex_extra as extra  # noqa: E402
-from differential.harness import Machine  # noqa: E402
+from differential.harness import HEAP, Machine  # noqa: E402
 
 
 class SpeexSamples(unittest.TestCase):
@@ -28,6 +30,27 @@ class SpeexSamples(unittest.TestCase):
                 self.assertGreaterEqual(len(delay), 4 * taps + 16)
                 self.assertGreaterEqual(len(scratch), 4 * (n + 2 * taps - 1) + 16)
                 self.assertEqual(len(args[0]), (2 if name == "fir_mem_up" else 4) * n)
+
+    def test_attached_packet_is_mutable_and_uses_guest_page_alignment(self):
+        def change(header):
+            pointer = struct.unpack_from("<Q", header, 8)[0]
+            ct.c_char.from_address(pointer).value = b"x"
+            return 3
+
+        # The guard bytes after the header move the payload to the next page.
+        args = [bytes(4096)]
+        guest, value, buffers = extra.reference(change, args, [(0, 8, b"test")])
+        self.assertEqual(struct.unpack_from("<Q", guest[0], 8)[0], HEAP + 8192)
+        self.assertEqual(value, 3)
+        self.assertEqual(guest[1], b"test")
+        self.assertEqual(buffers, [guest[0], b"xest"])
+
+    def test_the_reference_cannot_replace_attached_storage(self):
+        def replace(header):
+            struct.pack_into("<Q", header, 0, 0)
+
+        with self.assertRaisesRegex(AssertionError, "replaced"):
+            extra.reference(replace, [bytes(16)], [(0, 0, b"abc")])
 
     def test_signed_zero_and_guard_writes_fail_the_comparison(self):
         machine = Machine()

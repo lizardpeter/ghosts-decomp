@@ -8,9 +8,10 @@ from pathlib import Path
 from unicorn import UC_PROT_READ
 
 from listings import callback_pages
-from differential.harness import CRT_IMPORTS
+from differential.harness import CRT_IMPORTS, HEAP, _page
 from speex_bits import config_header
 from speex_filters import vector
+from speex_extra_packets import QUANTIZERS, packet_args, tables
 
 FILTERS = {
     "1407A7D20": "compute_impulse_response",
@@ -48,11 +49,12 @@ SET, ACOS = 0x1407AC6DE, 0x1407AC816
 
 
 def entries(index):
-    return [] if index else list((FILTERS | PREDICTION | CODEBOOKS).items())
+    return [] if index else list((FILTERS | PREDICTION | CODEBOOKS | QUANTIZERS).items())
 
 
 def dependencies(index):
-    return {} if index else {"1407A8600": "speex"}  # fir_mem2, called by residue_percep_zero
+    # fir_mem2, speex_bits_pack and speex_bits_unpack_unsigned are covered separately.
+    return {} if index else {va: "speex" for va in ("1407A8600", "140796A40", "140796C90")}
 
 
 def compile_reference(out):
@@ -66,7 +68,7 @@ def compile_reference(out):
     return ct.CDLL(str(path))
 
 
-def constants(machine):
+def constants(machine, ref):
     # The listings contain no data pages. Supply upstream constants only at
     # their RIP-relative operands. NEG32 is sign-bit XOR in floating-point mode.
     inputs = {
@@ -93,12 +95,13 @@ def constants(machine):
         0x1408D1808: struct.pack("<4f", 0.0012712095, 0.0414877472, 0.4999124376, 0.9999932946),
         0x1408D1818: struct.pack("<d", 1.5707963268),  # SPX_PI_2
     }
+    inputs.update(tables(ref))
     mapped = set()
     for addr, data in inputs.items():
-        page = addr & ~4095
-        if page not in mapped:
-            machine.mu.mem_map(page, 4096, UC_PROT_READ)
-            mapped.add(page)
+        for page in range(addr & ~4095, addr + len(data), 4096):
+            if page not in mapped:
+                machine.mu.mem_map(page, 4096, UC_PROT_READ)
+                mapped.add(page)
         machine.poke(addr, data)
 
 
@@ -215,12 +218,35 @@ def codebook_args(name, i, rng):
     raise ValueError(name)
 
 
-def check(machine, va, name, fn, args, ret, i):
+def reference(fn, args, backing):
+    """Attach caller-owned arrays to pointers in a struct for both address spaces."""
+    guest = list(args)
     host = [ct.create_string_buffer(x, len(x)) if isinstance(x, bytes)
             else ct.c_float(x[1]) if isinstance(x, tuple) else ct.c_int(x) for x in args]
-    result = fn(*host)
-    buffers = [x.raw for x in host if isinstance(x, ct.Array)]
-    got = machine.call(int(va, 16), args, ret, fakes={SET: machine._memset, ACOS: CRT_IMPORTS["acos"]})
+    links = []
+    for slot, offset, data in backing:
+        # Extra arguments are unused by the guest function, but their buffers
+        # are compared. Use Machine's regular heap alignment and guard space.
+        addr = HEAP + sum(_page(len(x) + 16) for x in guest if isinstance(x, bytes))
+        payload = ct.create_string_buffer(data, len(data))
+        header = bytearray(guest[slot])
+        struct.pack_into("<Q", header, offset, addr)
+        guest[slot] = bytes(header)
+        struct.pack_into("<Q", host[slot], offset, ct.addressof(payload))
+        guest.append(data)
+        host.append(payload)
+        links.append((slot, offset, payload, addr))
+    result = fn(*host[:len(args)])
+    for slot, offset, payload, addr in links:
+        if struct.unpack_from("<Q", host[slot], offset)[0] != ct.addressof(payload):
+            raise AssertionError("reference replaced caller-owned storage")
+        struct.pack_into("<Q", host[slot], offset, addr)
+    return guest, result, [x.raw for x in host if isinstance(x, ct.Array)]
+
+
+def check(machine, va, name, fn, args, ret, i, backing=()):
+    guest, result, buffers = reference(fn, args, backing)
+    got = machine.call(int(va, 16), guest, ret, fakes={SET: machine._memset, ACOS: CRT_IMPORTS["acos"]})
     if ret == "float":
         same = isinstance(got[0], float) and struct.pack("<f", got[0]) == struct.pack("<f", result)
     else:
@@ -235,7 +261,7 @@ def check(machine, va, name, fn, args, ret, i):
 def compare(machine, ref, count, rng, index):
     if index:
         return
-    constants(machine)
+    constants(machine, ref)
     callback_pages(machine, [SET, ACOS])
     for va, name in entries(index):
         fn = getattr(ref, "sample_" + name if name in LOCAL else name)
@@ -243,5 +269,9 @@ def compare(machine, ref, count, rng, index):
         fn.restype = {"float": ct.c_float, "int": ct.c_int, "void": None}[ret]
         make = filter_args if va in FILTERS else prediction_args if va in PREDICTION else codebook_args
         for i in range(count):
-            check(machine, va, name, fn, make(name, i, rng), ret, i)
+            if va in QUANTIZERS:
+                args, backing = packet_args(name, i, rng, frequencies)
+            else:
+                args, backing = make(name, i, rng), ()
+            check(machine, va, name, fn, args, ret, i, backing)
         print(f"{va} {name}: {count} cases", flush=True)
