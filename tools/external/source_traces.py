@@ -7,7 +7,7 @@ so this does not turn arbitrary occurrences of names into symbol definitions.
 """
 import csv
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -199,21 +199,21 @@ def scan(root=ROOT, report=None):
         folder = root / "analysis" / build
         refs = references(folder)
         fns = identify(refs, specs)
-        counts = {fns[r["va"]].name: int(r["instructions"]) for r in read_rows(folder / "functions.tsv")
-                  if r["va"] in fns}
-        edges = {(fns[r["caller"]].name, fns[r["callee"]].name, r["kind"])
-                 for r in read_rows(folder / "ghidra/callgraph.tsv")
-                 if r["caller"] in fns and r["callee"] in fns}
-        arguments = {(spec.name, i, ref.register) for va, spec in fns.items()
-                     for i, lit in enumerate(spec.literals) for ref in refs[lit] if ref.function == va}
+        counts = {fns[r["va"]].name: (int(r["size"]), int(r["instructions"]))
+                  for r in read_rows(folder / "functions.tsv") if r["va"] in fns}
+        edges = Counter((fns[r["caller"]].name, fns[r["callee"]].name, r["kind"])
+                        for r in read_rows(folder / "ghidra/callgraph.tsv")
+                        if r["caller"] in fns and r["callee"] in fns)
+        arguments = Counter((spec.name, i, ref.register) for va, spec in fns.items()
+                            for i, lit in enumerate(spec.literals) for ref in refs[lit] if ref.function == va)
         if any(reg not in {"RCX", "RDX", "R8", "R9"} for _, _, reg in arguments):
             raise ValueError(f"{build}: trace outside Win64 argument registers")
         if len(counts) != len(specs) or not edges:
             raise ValueError(f"{build}: duplicate trace names or missing call graph evidence")
         if baseline is not None and (counts, edges, arguments) != baseline:
             different = sorted(n for n, count in counts.items() if baseline[0].get(n) != count)
-            raise ValueError(f"{build}: review changed instruction counts {different} "
-                             f"edges {sorted(edges ^ baseline[1])} or arguments {sorted(arguments ^ baseline[2])}")
+            raise ValueError(f"{build}: review changed sizes or instruction counts {different} "
+                             f"edges {sorted(edges.items() ^ baseline[1].items())} or arguments {sorted(arguments.items() ^ baseline[2].items())}")
         baseline = counts, edges, arguments
         for va, spec in sorted(fns.items()):
             found[build, va] = spec

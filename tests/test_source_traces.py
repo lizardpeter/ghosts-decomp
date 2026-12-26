@@ -128,3 +128,35 @@ class SourceTests(unittest.TestCase):
             traces.overlay(merged, {})
         with self.assertRaisesRegex(ValueError, "conflicts"):
             traces.overlay(rows, {("mp", "B"): a})
+
+
+class CrossBuildTests(unittest.TestCase):
+    def test_repeated_calls_or_loads_cannot_disappear_from_one_build(self):
+        from unittest.mock import patch
+
+        spec = traces.Anchor("lib/file.cpp", 1, "Use", (2,), ("Use",), "log")
+        ref = traces.Reference("140001000", "140001000", "140002000", "RCX")
+        edge = "140001000\t140001000\tcall\n"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(traces, "anchors", return_value=[spec]):
+            root = Path(tmp)
+            for build in traces.BUILDS:
+                directory = root / "analysis" / build
+                (directory / "ghidra").mkdir(parents=True)
+                functions = directory / "functions.tsv"
+                functions.write_text("va\tsize\tinstructions\n140001000\t42\t10\n")
+                calls = directory / "ghidra/callgraph.tsv"
+                calls.write_text("caller\tcallee\tkind\n" + edge * 2)
+            with patch.object(traces, "references", return_value={"Use": [ref]}):
+                self.assertEqual(len(traces.scan(root)), 2)
+                original = calls.read_text()
+                calls.write_text("caller\tcallee\tkind\n" + edge)
+                with self.assertRaisesRegex(ValueError, "edges"):
+                    traces.scan(root)
+                calls.write_text(original)
+                functions.write_text("va\tsize\tinstructions\n140001000\t45\t10\n")
+                with self.assertRaisesRegex(ValueError, "sizes"):
+                    traces.scan(root)
+                functions.write_text("va\tsize\tinstructions\n140001000\t42\t10\n")
+            with patch.object(traces, "references", side_effect=[{"Use": [ref, ref]}, {"Use": [ref]}]):
+                with self.assertRaisesRegex(ValueError, "arguments"):
+                    traces.scan(root)
