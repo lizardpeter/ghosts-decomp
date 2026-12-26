@@ -1,0 +1,58 @@
+"""C-string results and CRT imports on synthetic, page-aligned memory."""
+from types import SimpleNamespace
+import unittest
+
+from differential.harness import Machine
+
+
+BASE = 0x700000
+END = BASE + 0x1000
+
+
+class Strings(unittest.TestCase):
+    def setUp(self):
+        imports = ["strncmp", "strncpy"]
+        slots = {BASE + 128 + i * 8: "api-ms-win-crt-test!" + name for i, name in enumerate(imports)}
+        image = SimpleNamespace(base=BASE, size=0x1000, data=b"\x48\x89\xc8\xc3",  # mov rax, rcx / ret
+                                iat=slots, tls=None)
+        self.machine = Machine(image)
+        self.stubs = {name: int.from_bytes(self.machine.mu.mem_read(slot, 8), "little")
+                      for name, slot in zip(imports, slots)}
+
+    def test_nul_at_end_of_mapping(self):
+        self.machine.poke(END - 4, b"end\0")
+        self.assertEqual(self.machine.read_cstr(END - 4), b"end")
+        self.assertEqual(self.machine.read_cstr(END - 4, limit=2), b"en")
+        self.assertEqual(self.machine.call(BASE, [END - 4], ret="cstr")[0], b"end")
+
+    def test_return_and_observation_compare_bytes_past_512(self):
+        for suffix in (b"a", b"b"):
+            text = b"x" * 512 + suffix
+            result = self.machine.call(BASE, [text + b"\0"], ret="cstr", observe={BASE: "s"})
+            self.assertEqual(result[0], text)
+            self.assertEqual(result[3], [(BASE, text)])
+
+    def test_invalid_return_does_not_match_an_unreadable_placeholder(self):
+        self.assertIsNone(self.machine.call(BASE, [0], ret="cstr")[0])
+        result = self.machine.call(BASE, [END], ret="cstr")
+        self.assertTrue(result[0].startswith("fault:"), result[0])
+
+    def test_strncmp_stops_at_count_even_without_a_terminator(self):
+        self.machine.poke(END - 3, b"abc")
+        for other, count, expected in ((b"abcde", 3, 0), (b"abcde", 2, 0), (b"abb", 3, 1), (b"abd", 3, -1)):
+            self.assertEqual(self.machine.call(self.stubs["strncmp"], [END - 3, other, count])[0], expected)
+        self.assertEqual(self.machine.call(self.stubs["strncmp"], [END, END, 0])[0], 0)
+
+    def test_strncpy_does_not_require_a_terminator_within_count(self):
+        self.machine.poke(END - 3, b"abc")
+        result = self.machine.call(self.stubs["strncpy"], [b"----", END - 3, 3])
+        self.assertEqual(result[1], [b"abc-"])
+        result = self.machine.call(self.stubs["strncpy"], [b"----", b"a\0", 3])
+        self.assertEqual(result[1][0], b"a\0\0-")
+
+    def test_unterminated_large_prefix_is_not_a_matching_result(self):
+        text = b"x" * (1 << 16)
+        self.assertIn("fault: no string terminator", self.machine.call(BASE, [text], ret="cstr")[0])
+        observed = self.machine.call(BASE, [text], observe={BASE: "s"})
+        self.assertIn("fault: no string terminator", observed[0])
+        self.assertEqual(self.machine.call(self.stubs["strncmp"], [text, text, len(text)])[0], 0)

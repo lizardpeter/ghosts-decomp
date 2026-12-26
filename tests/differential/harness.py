@@ -247,24 +247,31 @@ def _format(mu, fmt, args):
     return re.sub(rb"%([-+ #0-9.*]*(?:hh|h|ll|l|I64|z)?)([a-zA-Z%])", one, fmt)
 
 
-def _text(mu, va, most=1 << 16):
-    out = b""
-    while len(out) < most:
-        chunk = bytes(mu.mem_read(va, 256 - va % 256))
+def _text(mu, va, most=None):
+    """Read through the first NUL, stopping at an optional byte count without crossing it."""
+    limit = 1 << 16  # never report a matching prefix when an unbounded string reaches this ceiling
+    n = limit if most is None else min(limit, most)
+    out = bytearray()
+    while len(out) < n:
+        # A valid terminator can be the last byte of a mapped page.
+        chunk = mu.mem_read(va, min(n - len(out), 256 - va % 256))
         end = chunk.find(b"\0")
         if end >= 0:
-            return out + chunk[:end]
-        out, va = out + chunk, va + len(chunk)
-    return out[:most]
+            out.extend(chunk[:end])
+            return bytes(out)
+        out.extend(chunk)
+        va += len(chunk)
+    if most is None or most > limit:
+        raise _CallFault(f"no string terminator within {limit} bytes")
+    return bytes(out)
 
 
 def _compare(limited, fold):
     """strcmp, strncmp, _stricmp: -1, 0 or 1, as the CRT answers."""
     def run(mu):
-        a, b = _text(mu, mu.reg_read(UC_X86_REG_RCX)), _text(mu, mu.reg_read(UC_X86_REG_RDX))
-        if limited:
-            n = mu.reg_read(UC_X86_REG_R8)
-            a, b = a[:n], b[:n]
+        n = mu.reg_read(UC_X86_REG_R8) if limited else None
+        a = _text(mu, mu.reg_read(UC_X86_REG_RCX), n)
+        b = _text(mu, mu.reg_read(UC_X86_REG_RDX), n)
         if fold:
             a, b = a.lower(), b.lower()
         mu.reg_write(UC_X86_REG_RAX, ((a > b) - (a < b)) & 0xFFFFFFFF)
@@ -595,7 +602,7 @@ class Machine:
     def _strncpy(self, mu):
         dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
         if n:
-            self._emulated_write(dst, _text(mu, src)[:n].ljust(n, b"\0"))
+            self._emulated_write(dst, _text(mu, src, n).ljust(n, b"\0"))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
     def _setup_write(self, va, data):
@@ -604,12 +611,12 @@ class Machine:
         self._setup_journal.append((va, bytes(self.mu.mem_read(va, len(data)))))
         self.mu.mem_write(va, data)
 
-    def read_cstr(self, va, limit=512):
+    def read_cstr(self, va, limit=None):
+        """For logging and fixtures. Returned and observed strings use the strict reader."""
         try:
-            data = bytes(self.mu.mem_read(va, limit))
-        except UcError:
+            return _text(self.mu, va, limit)
+        except (UcError, _CallFault):
             return f"<unreadable {va:#x}>"
-        return data.split(b"\0", 1)[0]
 
     def on_import(self, name, fn):
         """fn(mu) runs when the original calls import `name` ("user32.dll!GetCursorPos"); it may set RAX and
@@ -646,7 +653,7 @@ class Machine:
                     regs = XMM_REGS if kind in ("f", "d") else INT_REGS
                     value = mu.reg_read(regs[i])
                 if kind == "s":
-                    got.append(self.read_cstr(value))
+                    got.append(_text(mu, value) if value else None)
                 else:
                     got.append(value & {"q": MASK64, "d": MASK64, "b": 0xFF}.get(kind, 0xFFFFFFFF))
             self.observed.append((address, *got))
@@ -738,11 +745,15 @@ class Machine:
             mu.reg_write(INT_REGS[i], v)
         mu.reg_write(UC_X86_REG_RSP, sp)
         self._stopped = False
+        returned_str = None
         try:
             mu.emu_start(va, SENTINEL, count=limit)
             # stopped by the instruction limit: not a result (an endless loop in both runs would pass as equal)
             rip = mu.reg_read(UC_X86_REG_RIP)
             fault = None if rip == SENTINEL or self._stopped else f"fault: instruction limit reached at {rip:#x}"
+            if ret == "cstr" and not fault:
+                ptr = mu.reg_read(UC_X86_REG_RAX)
+                returned_str = _text(mu, ptr) if ptr else None
         except (UcError, _CallFault) as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
@@ -768,6 +779,6 @@ class Machine:
             "float": struct.unpack("<f", struct.pack("<I", xmm0 & 0xFFFFFFFF))[0],
             "double": struct.unpack("<d", struct.pack("<Q", xmm0 & MASK64))[0],
             "void": None,
-            "cstr": self.read_cstr(rax) if ret == "cstr" and rax else None,
+            "cstr": returned_str,
         }[ret]
         return value, [bytes(mu.mem_read(a, n)) for a, n in bufs], globals_written, self.observed
