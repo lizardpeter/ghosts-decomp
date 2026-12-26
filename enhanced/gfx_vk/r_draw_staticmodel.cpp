@@ -358,9 +358,6 @@ struct GfxStaticModelDrawStream
 static_assert(__builtin_offsetof(GfxStaticModelDrawStream, reflectionProbeTexture) == 0x28, "GfxStaticModelDrawStream");
 static_assert(__builtin_offsetof(GfxStaticModelDrawStream, smodelList) == 0x58, "GfxStaticModelDrawStream");
 
-void R_SetModelLightingCoords(unsigned int handle, float *out);  // gfx_d3d/r_model_lighting.cpp
-
-#define SMODEL_LIGHTING_HANDLE(inst) (*(const unsigned short *)((const char *)(inst) + 0x9C))
 
 // Draws the stream's models as instances of its surface: each instance's world matrix in
 // dx.smodelWorldMatrixConstantBuffer and, for the lit (1) and ambient (3) forms, its lighting coordinates or ground
@@ -374,7 +371,6 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 	unsigned int triCount;
 	ID3D11DeviceContext *device;
 	const GfxStaticModelDrawInst *smodelDrawInsts;
-	const GfxStaticModelDrawInst *smodelDrawInst;
 	unsigned int smodelCount;
 	const unsigned short *smodelList;
 	const GfxTexture *reflectionProbeTexture;
@@ -399,9 +395,11 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 	useReflectionProbe = drawStream->customSamplerFlags & 1;
 	for (;;)
 	{
+		unsigned int probe = SMODEL_ANY_PROBE;
 		if (N == 1 && useReflectionProbe)
 		{
-			texture = &g_worldDraw->reflectionProbeTextures[SMODEL_REFLECTION_PROBE_INDEX(&smodelDrawInsts[*smodelList])];
+			probe = smodelDrawInsts[*smodelList].reflectionProbeIndex;
+			texture = &g_worldDraw->reflectionProbeTextures[probe];
 			if (reflectionProbeTexture != texture)
 			{
 				reflectionProbeTexture = texture;
@@ -412,24 +410,8 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 		if (N != 2)
 			VkMap(device, (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer, 0u, D3D11_MAP_WRITE_DISCARD, &lighting);
 		const unsigned int batch = R_StaticInstanceBatch(smodelCount);
-		if (N == 1)
-		{
-			for (instanceCount = 0; instanceCount < batch; ++instanceCount)
-			{
-				smodelDrawInst = &smodelDrawInsts[smodelList[instanceCount]];
-				if (useReflectionProbe && reflectionProbeTexture !=
-				    &g_worldDraw->reflectionProbeTextures[smodelDrawInst->reflectionProbeIndex])
-					break;
-				R_GetStaticModelWorldMat(smodelDrawInst, (__m128 *)worldMatrices.pData + 4 * instanceCount);
-				R_SetModelLightingCoords(smodelDrawInst->lightingHandle, (float *)lighting.pData + 4 * instanceCount);
-			}
-		}
-		else
-		{
-			instanceCount = batch;
-			R_FillStaticInstances<N == 3>(smodelDrawInsts, smodelList, batch, (float *)worldMatrices.pData,
-			                              N == 3 ? (float *)lighting.pData : nullptr);
-		}
+		instanceCount = R_FillStaticInstances<N>(smodelDrawInsts, smodelList, batch, (float *)worldMatrices.pData,
+		                                         N == 2 ? nullptr : (float *)lighting.pData, probe);
 		VkUnmap(device, (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer, 0u);
 		if (N != 2)
 			VkUnmap(device, (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer, 0u);

@@ -18,9 +18,9 @@ static Output ref, got;
 __attribute__((noinline)) static void run(Output &o, int first, int n, int mode, int path)
 {
 	if (!mode)
-		SkinRange<false>(base, pose, bits, first, n, o.m + first, o.q + first, path != 0, path == 2);
+		SkinRange<false>(base, pose, bits, first, n, o.m + first, o.q + first, path != 0, path >= 2, path == 3);
 	else
-		SkinRange<true>(base, pose, bits, first, n, mode == 1 ? nullptr : o.m, o.q, path != 0, path == 2);
+		SkinRange<true>(base, pose, bits, first, n, mode == 1 ? nullptr : o.m, o.q, path != 0, path >= 2, path == 3);
 }
 
 // Independent single-bone walk. A shared indexing bug in both vector paths
@@ -73,7 +73,7 @@ int main()
 		{
 			memset(&ref, 0xcd, sizeof ref);
 			reference(ref, first, n, mode);
-			for (int path = 0; path < 3; ++path)
+			for (int path = 0; path < 4; ++path)
 			{
 				memset(&got, 0xcd, sizeof got);
 				run(got, first, n, mode, path);
@@ -85,23 +85,23 @@ int main()
 			}
 		}
 	}
-	puts("36000 comparisons passed");
+	puts("48000 comparisons passed");
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif
-	for (int mask : {-1, (int)0xcccc3333u, 0x55555555, (int)0xfff0fff0u, 0})
+	for (int mask : {-1, (int)0xcccc3333u, 0x55555555, 0x11111111, 0x10101010, (int)0xfff0fff0u, 0})
 	for (int mode = 0; mode < 3; ++mode)
 	{
 		for (int &x : bits) x = mask;
-		double times[3][9];
-		for (int i = 0; i < 27; ++i)
+		double times[4][9];
+		for (int i = 0; i < 36; ++i)
 		{
-			int path = (i+i/3)%3;
+			int path = (i+i/4)%4;
 			auto start = std::chrono::steady_clock::now();
 			for (int j = 0; j < 3000; ++j) run(got, 0, 128, mode, path && IW6_HasAVX2() ? path : 0);
-			times[path][i/3] = std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/3000;
+			times[path][i/4] = std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/3000;
 		}
 		for (auto &t : times) std::sort(t,t+9);
-		printf("%08x mode %d SSE %.0f pairs %.0f batch %.0f ns\n",(unsigned)mask,mode,times[0][4],times[1][4],times[2][4]);
+		printf("%08x mode %d SSE %.0f pairs %.0f batch %.0f sparse %.0f ns\n",(unsigned)mask,mode,times[0][4],times[1][4],times[2][4],times[3][4]);
 	}
 }

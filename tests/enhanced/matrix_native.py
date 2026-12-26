@@ -18,7 +18,7 @@ def main():
                 f.write(source[start:end].replace(name, "Original" + name) + "\n")
         exe = directory / "matrix"
         subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
-                        "-Iinclude", "-Ienhanced/include", "-I" + tmp, *sys.argv[1:],
+                        "-Ienhanced/include", "-Iinclude", "-I" + tmp, *sys.argv[1:],
                         "tests/enhanced/matrix_native.cpp", "-o", exe], cwd=root, check=True)
         return subprocess.run([exe]).returncode
 

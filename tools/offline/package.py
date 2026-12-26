@@ -168,6 +168,15 @@ ENHANCED = {
     0x140640610: '?R_MultiplySkelMat@@YAXPEBUDObjSkelMat@@0PEAU1@@Z',
     0x1406408A0: '?R_SkinXModelCmd@@YAXPEAX@Z',
     0x14063FB50: '?sub_14063FB50@@YA_NPEAUGfxSkinBuffer@@PEAXHPEBUDObjAnimMat@@PEBHGG@Z',
+    # P0125-P0127, P0129-P0130: verified Store lighting, instances, matrix math and water.
+    # The Vulkan build exports its own device implementations under the same names.
+    0x1405316F0: '?MatrixMultiply44@@YAXQEAY03$$CBM0QEAY03M@Z',
+    0x140531BD0: '?MatrixTranspose44@@YAXQEBMQEAM@Z',
+    0x1406175F0: '??$R_DrawStaticModelArray_Instanced@$00@@YAXPEIAUGfxStaticModelDrawStream@@PEIAUGfxCmdBufPrimState@@@Z',
+    0x1406178B0: '??$R_DrawStaticModelArray_Instanced@$01@@YAXPEIAUGfxStaticModelDrawStream@@PEIAUGfxCmdBufPrimState@@@Z',
+    0x140617D10: '??$R_DrawStaticModelArray_Instanced@$02@@YAXPEIAUGfxStaticModelDrawStream@@PEIAUGfxCmdBufPrimState@@@Z',
+    0x14063DCB0: '?sub_14063DCB0@@YAXPEBUGfxModelLightingUpdate@@I@Z',
+    0x14066ABE0: '?R_UploadWaterTextureInternal@@YAXPEAX@Z',
     # P0070, P0071: the settings' ranges, defaults and what is saved
     0x14053D490: '?Dvar_RegisterBool@@YAPEBUdvar_t@@PEBD_NI0@Z',
     0x14053D570: '?Dvar_RegisterColor@@YAPEBUdvar_t@@PEBDMMMMI0@Z',

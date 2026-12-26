@@ -93,28 +93,79 @@ static __forceinline void R_SkinBone(const DObjAnimMat *base, const DObjAnimMat 
 }
 #undef SHUFFLE
 
+// Isolated active bones can still share an eight-lane conversion. Gather only
+// selected inputs, then scatter the outputs so masked slots stay untouched.
+template<bool gpu>
+static __attribute__((target("avx2"))) int SkinSparseEight(const DObjAnimMat *base, const DObjAnimMat *pose,
+                                                          unsigned active, DObjSkelMat *mats, DObjSkelDQ *dq)
+{
+	int lanes[8];
+	DObjAnimMat bases[8], poses[8];
+	DObjSkelMat matrices[8];
+	DObjSkelDQ dual[8];
+	for (int j = 0; j < 8; ++j)
+	{
+		const int k = __builtin_clz(active);
+		active ^= 0x80000000u >> k;
+		lanes[j] = k;
+		bases[j] = base[k];
+		poses[j] = pose[k];
+	}
+	SkinEight(bases, poses, matrices, dual);
+	for (int j = 0; j < 8; ++j)
+	{
+		if (!gpu || mats)
+			mats[lanes[j]] = matrices[j];
+		dq[lanes[j]] = dual[j];
+	}
+	return lanes[7];
+}
+
 // P0123. The GPU path reuses scratch matrices unless the hair simulation needs them.
 template<bool gpu>
 static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, const int *bits,
-                           int first, int count, DObjSkelMat *mats, DObjSkelDQ *dq, bool pairs, bool batch = true)
+                           int first, int count, DObjSkelMat *mats, DObjSkelDQ *dq, bool pairs, bool batch = true, bool sparse = true)
 {
 	DObjSkelMat scratch[8];
+	int nextSparse = first;
 	for (int i = 0; i < count; ++i)
 	{
 		const int bone = first + i;
-		if (!(bits[bone >> 5] & (0x80000000u >> (bone & 31))))
+		unsigned active = (unsigned)bits[bone >> 5] << (bone & 31);
+		if (!active)
+		{
+			i += 31 - (bone & 31);
 			continue;
+		}
+		if (!(active & 0x80000000u))
+		{
+			i += __builtin_clz(active) - 1;
+			continue;
+		}
 		DObjSkelMat *out = gpu ? scratch : mats + i;
-		if (pairs && batch && i + 8 <= count && (bone & 31) <= 24 &&
-		    ((unsigned int)bits[bone >> 5] << (bone & 31) >> 24) == 255)
+		if (pairs && batch && i + 8 <= count && (active >> 24) == 255)
 		{
 			SkinEight(base + i, pose + bone, out, dq + i);
 			if (gpu && mats)
 				for (int j = 0; j < 8; ++j)
 					mats[i + j] = out[j];
 			i += 7;
+			continue;
 		}
-		else if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))))
+		else if (sparse && batch && pairs && bone >= nextSparse && i + 8 <= count && (bone & 31) <= 24)
+		{
+			// Ignore active bits past the model's last bone. If fewer than eight
+			// remain, do not repeat the population count for the same word.
+			if (count - i < 32)
+				active &= ~0u << (32 - (count - i));
+			if (__builtin_popcount(active) >= 8)
+			{
+				i += SkinSparseEight<gpu>(base + i, pose + bone, active, mats ? mats + i : nullptr, dq + i);
+				continue;
+			}
+			nextSparse = (bone | 31) + 1;
+		}
+		if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))))
 		{
 			SkinPair(base + i, pose + bone, out);
 			SkinFinish(out, dq + i);

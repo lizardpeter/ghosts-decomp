@@ -175,6 +175,7 @@ OPTIMIZE = ["-O2", "-fno-strict-aliasing", "-fwrapv"]
 # The faithful build and the rest of the differential test objects stay unchanged.
 SIMD_UNITS = {
     "gfx_d3d/r_model_skin.cpp",
+    "gfx_d3d/r_water.cpp",
     "gfx_d3d/r_model_lighting.cpp",
     "gfx_d3d/r_draw_staticmodel.cpp",
     "universal/com_matrix.cpp",

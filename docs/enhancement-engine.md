@@ -101,6 +101,31 @@ Run `python3 tests/test_simd_native.py -v` for native comparisons on Linux x86-6
 also time their loops. The enhanced emulator checks skinning with the CPU cache set for SSE because Unicorn
 cannot execute the wide path. The native tests check dispatch against the compiler's CPU feature detection.
 
+P0128 also groups eight active bones from the same mask word when their slots are separated.
+Only selected inputs are gathered and only the corresponding outputs are written. Short tails keep
+the pair and SSE paths. The native test compares four paths, including the contiguous-only version.
+
+P0129 extends the same AVX2 fill to lit instance lists. It considers AVX2 when at least 16 instances remain
+in a batch and the first two share a probe or the pass ignores probes. Every probe change still ends the draw.
+The lighting call follows each individual matrix write before any subsequent matrix is written.
+
+The native test exercises 13,312 streams including probe index 255, short runs, mixed probe lists and multiple
+128-instance batches. Its benchmark reports CPU time per instance for lit, unlit and ambient fills (modes 1,
+2 and 3). Lit timings use one shared probe and a stand-in lighting callback. They exclude mapping, GPU
+work and visibility determination.
+
+P0130 uses eight phase indices per gather and packs 16 water pixels at a time. The cosine offset stays
+at 255. Both renderer workers check scratch capacity before multiplying dimensions and validate the
+staging copy. The worker test substitutes an identity transform for the FFT and mocks image mapping.
+The benchmark covers spectrum and pixel conversion only.
+
+The Store package selects the enhanced lighting, instance, matrix and water entries in addition to the
+existing skinning entries. The Vulkan build resolves the renderer entries to its own exports.
+
+The item-list experiment in `tests/enhanced/item_filter_native.py` compares predicted pickup candidates
+on fixed and rotating snapshots. The results varied by item density, so it stays outside the game build.
+The Store frustum test, brush trace and lighting sample writer still need verified implementations.
+
 ## Voice
 
 | BO2 | What it fixed | Ghosts' functions | State |

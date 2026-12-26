@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/r_water.cpp: gfx_d3d/r_water.cpp's device-layer functions for the Vulkan renderer (docs/vulkan.md,
 // "The Vulkan build"). Each is the faithful function (src/gfx_d3d/r_water.cpp, with its notes) with what it asked of
-// Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
+// Direct3D done through the renderer instead (vk_engine.h); P0130 accelerates the spectrum and pixels. Vulkan build only.
 #if defined(IW6_VULKAN)
 #include <emmintrin.h>
 #include <string.h>
@@ -59,35 +59,7 @@ extern const __m128 g_negativeZero;
 // Store 14066B1E0: the inverse FFT of the rows, a transpose, the columns, and transposes back (FFT, TransposeArray)
 void WaterAmplitudesFromFrequencies(float *__restrict HX, float *__restrict HY, const water_t *__restrict water);
 
-// PS4 1402FFF40 (inlined in the Store build): each sample's magnitude, sqrt(x^2 + FLT_MIN + y^2), over the sample
-// count, clamped to [0, 1] and scaled to a byte, sixteen at a time
-static inline void WaterPixelsFromAmplitudes(unsigned char *__restrict pixels, const float *__restrict HX,
-                                             const float *__restrict HY, const water_t *__restrict water)
-{
-	const __m128 byteScale = _mm_set1_ps(255.999f);
-	unsigned int count = water->N * water->M;
-	__m128 invCount = _mm_set1_ps(1.0f / (float)count);
-
-	for (unsigned int i = 0; i < count; i += 16)
-	{
-		__m128i words[2];
-		for (int half = 0; half < 2; ++half)
-		{
-			__m128i ints[2];
-			for (int quarter = 0; quarter < 2; ++quarter)
-			{
-				unsigned int at = i + half * 8 + quarter * 4;
-				__m128 x = _mm_loadu_ps(&HX[at]);
-				__m128 y = _mm_loadu_ps(&HY[at]);
-				__m128 magnitude = _mm_sqrt_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(x, x), g_fltMin), _mm_mul_ps(y, y)));
-				__m128 value = _mm_min_ps(g_one, _mm_mul_ps(_mm_add_ps(magnitude, g_negativeZero), invCount));
-				ints[quarter] = _mm_cvttps_epi32(_mm_max_ps(_mm_mul_ps(value, byteScale), _mm_setzero_ps()));
-			}
-			words[half] = _mm_packs_epi32(ints[0], ints[1]);
-		}
-		_mm_storeu_si128((__m128i *)&pixels[i], _mm_packus_epi16(words[0], words[1]));
-	}
-}
+#include "gfx_d3d/r_water_samples.h"
 
 // Store 14066ABE0 (PS4 1402FF740, r_water.cpp:482): the water's spectrum at its time (H0 times the cosine and sine of
 // wTerm * time, through the sine table; zero where wTerm is 0), to heights, to pixels; then, holding the immediate
@@ -96,43 +68,45 @@ static inline void WaterPixelsFromAmplitudes(unsigned char *__restrict pixels, c
 void R_UploadWaterTextureInternal(void *data)
 {
 	water_t *water = ((WaterWorkerCmd *)data)->water;
+	// B0105: both the SSE and AVX2 workers use the same fixed-size scratch.
+	if (water->N <= 0 || water->M <= 0 || water->M > WATER_MAX_SAMPLES / water->N)
+		return;
 	float scaledTime = water->writable.floatTime * WATER_SIN_TABLE_SCALE;
-	const float *wTerm = water->wTerm;
-	const float *H0X = water->H0X;
-	const float *H0Y = water->H0Y;
-	int count = water->N * water->M;
-
-	for (long long i = 0; i < count; ++i)
-	{
-		float y;
-		if (*wTerm == 0.0f)
-		{
-			waterGlob.HX[i] = 0.0f;
-			y = 0.0f;
-		}
-		else
-		{
-			unsigned long long index = (unsigned int)(scaledTime * *wTerm) & (WATER_SIN_TABLE_SIZE - 1);
-			waterGlob.HX[i] =
-			    waterGlobStatic.sinTable[(index + WATER_COS_OFFSET) & (WATER_SIN_TABLE_SIZE - 1)] * *H0X;
-			y = waterGlobStatic.sinTable[index] * *H0Y;
-		}
-		waterGlob.HY[i] = y;
-		++wTerm;
-		++H0X;
-		++H0Y;
-	}
+	const int count = water->N * water->M;
+	const bool wide = count >= 16 && !(count & 15) && IW6_HasAVX2();
+	if (wide)
+		WaterSpectrumAVX2(waterGlob.HX, waterGlob.HY, water, waterGlobStatic.sinTable, scaledTime, count);
+	else
+		WaterSpectrumScalar(waterGlob.HX, waterGlob.HY, water, waterGlobStatic.sinTable, scaledTime, count);
 	WaterAmplitudesFromFrequencies(waterGlob.HX, waterGlob.HY, water);
-	WaterPixelsFromAmplitudes(waterGlob.pixels, waterGlob.HX, waterGlob.HY, water);
+	if (wide)
+		WaterPixelsAVX2(waterGlob.pixels, waterGlob.HX, waterGlob.HY, count);
+	else
+		WaterPixelsFromAmplitudes(waterGlob.pixels, waterGlob.HX, waterGlob.HY, water);
 
 	R_LockImmediateContext();
 	ID3D11Texture1D *staging = water->stagingImage->texture.basemap.linemap;
 	unsigned int width = water->stagingImage->width;
 	unsigned int height = water->stagingImage->height;
-	D3D11_MAPPED_SUBRESOURCE mapped;
-	VkMap(dx.immediateContext, (ID3D11Resource *)staging, 0u, D3D11_MAP_WRITE, &mapped);
+	if (!width || !height || width > (unsigned)count / height)
+	{
+		R_UnlockImmediateContext();
+		return;
+	}
+	D3D11_MAPPED_SUBRESOURCE mapped = {};
+	if (VkMap(dx.immediateContext, (ID3D11Resource *)staging, 0u, D3D11_MAP_WRITE, &mapped) < 0)
+	{
+		R_UnlockImmediateContext();
+		return;
+	}
+	if (!mapped.pData || mapped.RowPitch < width)
+	{
+		VkUnmap(dx.immediateContext, (ID3D11Resource *)staging, 0u);
+		R_UnlockImmediateContext();
+		return;
+	}
 	for (unsigned int row = 0; row < height; ++row)
-		memcpy((unsigned char *)mapped.pData + mapped.RowPitch * row, &waterGlob.pixels[row * width], width);
+		memcpy((unsigned char *)mapped.pData + (unsigned long long)mapped.RowPitch * row, &waterGlob.pixels[row * width], width);
 	VkUnmap(dx.immediateContext, (ID3D11Resource *)staging, 0u);
 	ID3D11Resource *texture;
 	VkViewGetResource(water->image->texture.shaderView, (void **)(&texture));

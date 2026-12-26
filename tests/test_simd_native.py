@@ -27,6 +27,9 @@ class NativeSIMD(unittest.TestCase):
     def test_lighting(self):
         self.check_program([sys.executable, "tests/enhanced/lighting_native.py", "-DIW6_VERIFY_ONLY"])
 
+    def test_water(self):
+        self.check_program([sys.executable, "tests/enhanced/water_native.py", "-DIW6_VERIFY_ONLY"])
+
     def test_matrix(self):
         self.check_program([sys.executable, "tests/enhanced/matrix_native.py", "-DIW6_VERIFY_ONLY"])
 

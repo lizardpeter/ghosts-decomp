@@ -1,8 +1,8 @@
-// P0126 / B0088. From the repo root on x86-64 Linux:
+// P0126, P0129 / B0088. From the repo root on x86-64 Linux:
 // g++ -std=c++17 -O2 -ffp-contract=off -fno-strict-aliasing -Ienhanced/include -Iinclude tests/enhanced/smodel_native.cpp -o /tmp/smodel && /tmp/smodel
 #include <algorithm>
 #include <cassert>
-#include <chrono>
+#include <ctime>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -15,15 +15,36 @@ void *unk_14A34B558 = &world;
 GfxWorldDraw *g_worldDraw = &world.draw;
 const __m128 g_keepXYZ = _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, -1));
 static GfxStaticModelDrawInst models[4096];
-static GfxTexture probes[5];
+static GfxTexture probes[256];
 static unsigned short ids[513];
 static unsigned mode, remaining, cursor, draws;
 static bool useProbe;
 static const GfxTexture *active;
 alignas(32) static float matrices[128 * 16 + 2], lights[128 * 4 + 2];
 
+static unsigned callbacks;
+static bool checking = true;
+
+// Keep an out-of-line call in the lit benchmark, as in the renderer.
+#if defined(__GNUC__) && !defined(__clang__)
+__attribute__((noipa))
+#else
+__attribute__((noinline))
+#endif
 void R_SetModelLightingCoords(unsigned int handle, float *out)
 {
+	if (checking)
+	{
+		assert(mode == 1 && callbacks < remaining && callbacks < 128);
+		const auto &m = models[ids[cursor + callbacks]];
+		assert(handle == m.lightingHandle && out == lights + 1 + 4 * callbacks);
+		__m128 ref[4];
+		R_GetStaticModelWorldMat(&m, ref);
+		const float *row = matrices + 1 + 16 * callbacks;
+		const unsigned sentinel = 0xabababab;
+		assert(!memcmp(ref, row, 64) && !memcmp(row + 16, &sentinel, 4));
+		++callbacks;
+	}
 	for (unsigned i = 0; i < 4; ++i) out[i] = float(handle + i);
 }
 
@@ -59,7 +80,8 @@ static void draw(const void *, unsigned indices, unsigned n, unsigned, int, unsi
 		for (unsigned i = 1; i < want; ++i)
 			if (active != probes + models[ids[cursor + i]].reflectionProbeIndex) want = i;
 	}
-	assert(n == want);
+	assert(n == want && callbacks == (mode == 1 ? n : 0));
+	callbacks = 0;
 	for (unsigned i = 0; i < n; ++i)
 	{
 		const auto &m = models[ids[cursor + i]];
@@ -67,7 +89,7 @@ static void draw(const void *, unsigned indices, unsigned n, unsigned, int, unsi
 		R_GetStaticModelWorldMat(&m, ref);
 		assert(!memcmp(ref, matrices + 1 + 16 * i, 64));
 		float row[4];
-		R_SetModelLightingCoords(m.lightingHandle, row);
+		for (unsigned j = 0; j < 4; ++j) row[j] = float(m.lightingHandle + j);
 		if (mode != 2) assert(!memcmp(mode == 1 ? row : m.groundLighting, lights + 1 + 4 * i, 16));
 	}
 	const unsigned sentinel = 0xabababab;
@@ -78,35 +100,37 @@ static void draw(const void *, unsigned indices, unsigned n, unsigned, int, unsi
 	++draws;
 }
 
-template<bool ambient>
-static void reference(const GfxStaticModelDrawInst *src, const unsigned short *list, unsigned count,
-                      float *dst, float *light)
+template<int N>
+static unsigned reference(const GfxStaticModelDrawInst *src, const unsigned short *list, unsigned count,
+                          float *dst, float *light, unsigned probe)
 {
 	for (unsigned i = 0; i < count; ++i)
 	{
 		const auto &m = src[list[i]];
+		if (N == 1 && &probes[m.reflectionProbeIndex] != &probes[probe]) return i;
 		R_GetStaticModelWorldMat(&m, (__m128 *)(dst + i * 16));
-		if (ambient) memcpy(light + i * 4, m.groundLighting, 16);
+		if (N == 3) memcpy(light + i * 4, m.groundLighting, 16);
+		if (N == 1) R_SetModelLightingCoords(m.lightingHandle, light + 4 * i);
 	}
+	return count;
 }
 
-template<bool ambient>
+template<int N>
 static void benchmark(unsigned count)
 {
 	double times[2][9];
 	for (unsigned trial = 0; trial < 18; ++trial)
 	{
 		const unsigned fast = (trial ^ (trial >> 1)) & 1;
-		auto fn = fast ? R_FillStaticInstances<ambient> : reference<ambient>;
-		const auto t = std::chrono::steady_clock::now();
+		auto fn = fast ? R_FillStaticInstances<N> : reference<N>;
+		const auto t = std::clock();
 		const unsigned loops = 500000 / count;
 		for (unsigned j = 0; j < loops; ++j)
-			fn(models, ids, count, matrices, lights);
-		times[fast][trial / 2] = std::chrono::duration<double, std::nano>(
-		    std::chrono::steady_clock::now() - t).count() / loops / count;
+			fn(models, ids, count, matrices, lights, 2);
+		times[fast][trial / 2] = double(std::clock() - t) * 1e9 / CLOCKS_PER_SEC / loops / count;
 	}
 	for (auto &t : times) std::sort(t, t + 9);
-	printf("ambient=%d n=%u SSE %.3f dispatched %.3f ns/instance\n", ambient, count, times[0][4], times[1][4]);
+	printf("mode=%d n=%u SSE %.3f dispatched %.3f ns/instance\n", N, count, times[0][4], times[1][4]);
 }
 
 int main()
@@ -133,13 +157,13 @@ int main()
 			for (float &v : m.placement) v = (int)rand() * 0x1p-24f;
 			for (float &v : m.groundLighting) v = (int)rand() * 0x1p-20f;
 			m.lightingHandle = rand();
-			m.reflectionProbeIndex = pass % 2 ? rand() % 5 : 2;
+			m.reflectionProbeIndex = pass % 2 ? rand() % 5 : 255;
 			const float special[] = {0.0f, -0.0f, INFINITY, -INFINITY, NAN, 0x1p-149f};
 			if (pass % 4 == 0) m.placement[rand() % 13] = special[rand() % 6];
 		}
 		for (auto &id : ids) id = rand() % 4096;
 		ids[0] = ids[1] = 4095;
-		for (unsigned n : {0, 1, 7, 8, 9, 127, 128, 129, 256, 513})
+		for (unsigned n : {0, 1, 7, 8, 9, 15, 16, 17, 127, 128, 129, 256, 513})
 		for (unsigned variant : {1, 2, 3, 4})
 		{
 			GfxStaticModelDrawStream stream = {};
@@ -157,13 +181,16 @@ int main()
 			assert(cursor == n && !remaining && draws && active == stream.reflectionProbeTexture);
 		}
 	}
-	printf("10240 streams passed, AVX2=%d\n", IW6_HasAVX2());
+	printf("13312 streams passed, AVX2=%d\n", IW6_HasAVX2());
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif
+	checking = false;
+	for (auto &m : models) m.reflectionProbeIndex = 2;
 	for (unsigned n : {8, 16, 64, 128})
 	{
-		benchmark<false>(n);
-		benchmark<true>(n);
+		benchmark<1>(n);
+		benchmark<2>(n);
+		benchmark<3>(n);
 	}
 }
