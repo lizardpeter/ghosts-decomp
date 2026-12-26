@@ -1520,7 +1520,7 @@ iw6mp64_MSStore_ship	140797170	speex	content	speex_rand_vec	<external>/trees/iw6
 iw6mp64_MSStore_ship	140797220	speex	between				yes
 iw6mp64_MSStore_ship	140797230	speex	content	speex_warning	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.71	yes
 iw6mp64_MSStore_ship	140797260	speex	content	speex_warning_int	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.71	yes
-iw6mp64_MSStore_ship	1407972A0	speex	between				yes
+iw6mp64_MSStore_ship	1407972A0	speex	sample	forced_pitch_quant	speex-1.1.9/libspeex/ltp.c		yes
 iw6mp64_MSStore_ship	140797490	speex	between				yes
 iw6mp64_MSStore_ship	140797F80	speex	between				yes
 iw6mp64_MSStore_ship	140798DB0	speex	between				yes
@@ -1555,7 +1555,7 @@ iw6mp64_MSStore_ship	1407A3BA0	speex	between				yes
 iw6mp64_MSStore_ship	1407A3D50	speex	content	sb_decode	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	0.82	yes
 iw6mp64_MSStore_ship	1407A4770	speex	content	sb_decode_lost	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	0.74	yes
 iw6mp64_MSStore_ship	1407A4AA0	speex	between				yes
-iw6mp64_MSStore_ship	1407A5000	speex	between				yes
+iw6mp64_MSStore_ship	1407A5000	speex	sample	sb_decoder_destroy	speex-1.1.9/libspeex/sb_celp.c		yes
 iw6mp64_MSStore_ship	1407A5020	speex	content	sb_decoder_init	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	1.00	yes
 iw6mp64_MSStore_ship	1407A51D0	speex	content	sb_encode	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	0.93	yes
 iw6mp64_MSStore_ship	1407A64A0	speex	content	sb_encoder_ctl	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	0.54	yes

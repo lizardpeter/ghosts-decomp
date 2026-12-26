@@ -122,6 +122,7 @@ iw6mp64_MSStore_ship	140796C50	speex	bits	speex_bits_remaining	speex-1.1.9/libsp
 iw6mp64_MSStore_ship	140796C70	speex	bits	speex_bits_reset	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796C90	speex	bits	speex_bits_unpack_unsigned	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796D20	speex	bits	speex_bits_write	speex-1.1.9/libspeex/bits.c
+iw6mp64_MSStore_ship	140796DE0	speex	speex_extra	nb_mode_query	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	140796E70	speex	modes	speex_decoder_ctl	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	140796E80	speex	modes	speex_decoder_destroy	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	140796E90	speex	modes	speex_decoder_init	speex-1.1.9/libspeex/speex.c
@@ -129,9 +130,11 @@ iw6mp64_MSStore_ship	140796EA0	speex	modes	speex_encode_int	speex-1.1.9/libspeex
 iw6mp64_MSStore_ship	140797000	speex	modes	speex_encoder_ctl	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	140797010	speex	modes	speex_encoder_destroy	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	140797020	speex	modes	speex_encoder_init	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140797030	speex	speex_extra	wb_mode_query	speex-1.1.9/libspeex/speex.c
 iw6mp64_MSStore_ship	1407970A0	speex	modes	speex_mode_query	speex-1.1.9/libspeex/modes.c
 iw6mp64_MSStore_ship	140797100	speex	packets	speex_memset_bytes	speex-1.1.9/libspeex/misc.c
 iw6mp64_MSStore_ship	140797110	speex	packets	speex_move	speex-1.1.9/libspeex/misc.c
+iw6mp64_MSStore_ship	1407972A0	speex	speex_extra	forced_pitch_quant	speex-1.1.9/libspeex/ltp.c
 iw6mp64_MSStore_ship	140799B40	speex	speex_extra	compute_quant_weights	speex-1.1.9/libspeex/quant_lsp.c
 iw6mp64_MSStore_ship	140799DB0	speex	speex_extra	lsp_quant	speex-1.1.9/libspeex/quant_lsp.c
 iw6mp64_MSStore_ship	14079A000	speex	speex_extra	lsp_quant_high	speex-1.1.9/libspeex/quant_lsp.c
@@ -143,6 +146,12 @@ iw6mp64_MSStore_ship	14079BFE0	speex	speex_extra	lsp_unquant_nb	speex-1.1.9/libs
 iw6mp64_MSStore_ship	14079C680	speex	speex_extra	lsp_weight_quant	speex-1.1.9/libspeex/quant_lsp.c
 iw6mp64_MSStore_ship	14079C910	speex	speex_extra	compute_weighted_codebook	speex-1.1.9/libspeex/cb_search.c
 iw6mp64_MSStore_ship	14079CC50	speex	speex_extra	noise_codebook_quant	speex-1.1.9/libspeex/cb_search.c
+iw6mp64_MSStore_ship	14079CE40	speex	speex_extra	split_cb_search_shape_sign	speex-1.1.9/libspeex/cb_search.c
+iw6mp64_MSStore_ship	14079E490	speex	speex_extra	split_cb_search_shape_sign_N1	speex-1.1.9/libspeex/cb_search.c
+iw6mp64_MSStore_ship	14079EF90	speex	speex_extra	split_cb_shape_sign_unquant	speex-1.1.9/libspeex/cb_search.c
+iw6mp64_MSStore_ship	1407A3530	speex	speex_extra	nb_encoder_destroy	speex-1.1.9/libspeex/nb_celp.c
+iw6mp64_MSStore_ship	1407A5000	speex	speex_extra	sb_decoder_destroy	speex-1.1.9/libspeex/sb_celp.c
+iw6mp64_MSStore_ship	1407A6FA0	speex	speex_extra	sb_encoder_destroy	speex-1.1.9/libspeex/sb_celp.c
 iw6mp64_MSStore_ship	1407A7510	speex	filters	bw_lpc	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A7D00	speex	filters	comb_filter_mem_init	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A7D20	speex	speex_extra	compute_impulse_response	speex-1.1.9/libspeex/filters.c
