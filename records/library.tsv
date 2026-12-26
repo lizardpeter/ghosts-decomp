@@ -423,7 +423,7 @@ iw6mp64_MSStore_ship	1406E8860	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406E8940	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406E89C0	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	1406E8F90	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	1406E9350	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406E9350	xbox-live-api	trace	xbox::services::social::ProfileService::GetUserProfilesForSocialGroup	xbox-live-api/Source/Services/Social/profile_service.cpp		yes
 iw6mp64_MSStore_ship	1406E9B00	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406E9BC0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406E9BE0	xbox-live-api	between				yes
@@ -514,13 +514,13 @@ iw6mp64_MSStore_ship	1406EF4B0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406EF530	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406EF5B0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406EF640	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	1406EFC20	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406EFC20	xbox-live-api	trace	xbox::services::presence::PresenceService::GetPresence	xbox-live-api/Source/Services/Presence/presence_service.cpp		yes
 iw6mp64_MSStore_ship	1406F0390	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F0520	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406F0520	xbox-live-api	trace	xbox::services::presence::PresenceService::HandleRTAResync	xbox-live-api/Source/Services/Presence/presence_service.cpp		yes
 iw6mp64_MSStore_ship	1406F0BE0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F0D70	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F0EF0	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F10E0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406F10E0	xbox-live-api	trace	xbox::services::presence::PresenceService::SetPresence	xbox-live-api/Source/Services/Presence/presence_service.cpp		yes
 iw6mp64_MSStore_ship	1406F1A20	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F1CB0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F25B0	xbox-live-api	between				yes
@@ -583,14 +583,14 @@ iw6mp64_MSStore_ship	1406F5E50	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F5E90	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F5FC0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F60F0	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F64F0	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	1406F6850	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406F64F0	xbox-live-api	trace	xbox::services::User::Copy	xbox-live-api/Source/Shared/user.cpp		yes
+iw6mp64_MSStore_ship	1406F6850	xbox-live-api	trace	xbox::services::User::GetGamertagComponent	xbox-live-api/Source/Shared/user.cpp		yes
 iw6mp64_MSStore_ship	1406F6B00	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	1406F6FB0	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F6FC0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406F6FC0	xbox-live-api	trace	xbox::services::User::InitializeUser	xbox-live-api/Source/Shared/user.cpp		yes
 iw6mp64_MSStore_ship	1406F7810	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F7880	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F7900	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406F7900	xbox-live-api	trace	xbox::services::User::WrapHandle	xbox-live-api/Source/Shared/user.cpp		yes
 iw6mp64_MSStore_ship	1406F7E30	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F7E40	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F7E50	xbox-live-api	between				yes
@@ -608,13 +608,13 @@ iw6mp64_MSStore_ship	1406F8B00	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F8DB0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F8E30	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F8EC0	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F8F40	xbox-live-api	between				yes
+iw6mp64_MSStore_ship	1406F8F40	xbox-live-api	trace	xbox::services::social::manager::SocialManager::AddLocalUser	xbox-live-api/Source/Services/Social/Manager/social_manager.cpp		yes
 iw6mp64_MSStore_ship	1406F9320	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	1406F9700	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406F9700	xbox-live-api	trace	xbox::services::social::manager::SocialManager::DestroyUserGroup	xbox-live-api/Source/Services/Social/Manager/social_manager.cpp		yes
 iw6mp64_MSStore_ship	1406F9C90	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F9DB0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406F9EB0	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406F9EC0	xbox-live-api	between				yes
+iw6mp64_MSStore_ship	1406F9EC0	xbox-live-api	trace	xbox::services::social::manager::SocialManager::RemoveLocalUser	xbox-live-api/Source/Services/Social/Manager/social_manager.cpp		yes
 iw6mp64_MSStore_ship	1406FA500	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	1406FA7A0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406FA870	xbox-live-api	between				yes
@@ -737,14 +737,14 @@ iw6mp64_MSStore_ship	140700F10	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140700FE0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140701070	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	1407019B0	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	140702400	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	140702EE0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	140702400	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::GetActivity	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
+iw6mp64_MSStore_ship	140702EE0	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::GetLocalPlatform	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
 iw6mp64_MSStore_ship	140703080	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1407033D0	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	1407038D0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140703940	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140703AD0	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::ScheduleRecentPlayersUpdate	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
-iw6mp64_MSStore_ship	140703D80	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	140703D80	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::SendInvites	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
 iw6mp64_MSStore_ship	140704D30	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	140705CF0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140705DC0	xbox-live-api	between				yes
@@ -764,7 +764,7 @@ iw6mp64_MSStore_ship	140706E20	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140706EE0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140706F10	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140707020	xbox-live-api	item				yes
-iw6mp64_MSStore_ship	1407072D0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1407072D0	xbox-live-api	trace	xbox::services::privacy::PermissionCheckResult::BatchDeserialize	xbox-live-api/Source/Services/Privacy/permission_check_result.cpp		yes
 iw6mp64_MSStore_ship	1407081B0	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	140708220	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	1407082D0	xbox-live-api	callee				yes
@@ -786,7 +786,7 @@ iw6mp64_MSStore_ship	140708CC0	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	140708D40	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	140708E10	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	140708FB0	xbox-live-api	callee				yes
-iw6mp64_MSStore_ship	1407093D0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1407093D0	xbox-live-api	trace	xbox::services::privacy::PrivacyService::BatchCheckPermission	xbox-live-api/Source/Services/Privacy/privacy_service.cpp		yes
 iw6mp64_MSStore_ship	14070A530	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	14070A5F0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	14070A6D0	xbox-live-api	between				yes
@@ -1738,7 +1738,7 @@ iw6mp64_MSStore_ship	1407B5820	libHttpClient	item				yes
 iw6mp64_MSStore_ship	1407B59D0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407B5A00	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407B5A70	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407B5B70	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407B5B70	libHttpClient	trace	xbox::httpclient::NetworkState::ScheduleCleanup	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6mp64_MSStore_ship	1407B5BE0	libHttpClient	item				yes
 iw6mp64_MSStore_ship	1407B5CC0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407B5E20	libHttpClient	between				yes
@@ -2010,7 +2010,7 @@ iw6mp64_MSStore_ship	1407C8450	libHttpClient	trace	xbox::httpclient::WinHttpConn
 iw6mp64_MSStore_ship	1407C8720	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C89D0	libHttpClient	item				yes
 iw6mp64_MSStore_ship	1407C8A60	libHttpClient	trace	xbox::httpclient::WinHttpConnection::completion_callback	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6mp64_MSStore_ship	1407C92E0	libHttpClient	between				yes
+iw6mp64_MSStore_ship	1407C92E0	libHttpClient	trace	xbox::httpclient::flatten_http_headers	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9600	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C9690	libHttpClient	trace	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9760	libHttpClient	between				yes
@@ -2681,7 +2681,7 @@ iw6sp64_MSStore_ship	1406081D0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406082B0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140608330	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	140608900	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	140608CC0	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140608CC0	xbox-live-api	trace	xbox::services::social::ProfileService::GetUserProfilesForSocialGroup	xbox-live-api/Source/Services/Social/profile_service.cpp		yes
 iw6sp64_MSStore_ship	140609470	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140609530	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140609540	xbox-live-api	between				yes
@@ -2749,13 +2749,13 @@ iw6sp64_MSStore_ship	14060E4F0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14060E570	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14060E5F0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14060E680	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	14060EC60	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	14060EC60	xbox-live-api	trace	xbox::services::presence::PresenceService::GetPresence	xbox-live-api/Source/Services/Presence/presence_service.cpp		yes
 iw6sp64_MSStore_ship	14060F3D0	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	14060F560	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	14060F560	xbox-live-api	trace	xbox::services::presence::PresenceService::HandleRTAResync	xbox-live-api/Source/Services/Presence/presence_service.cpp		yes
 iw6sp64_MSStore_ship	14060FC20	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14060FDB0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14060FF30	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	140610120	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140610120	xbox-live-api	trace	xbox::services::presence::PresenceService::SetPresence	xbox-live-api/Source/Services/Presence/presence_service.cpp		yes
 iw6sp64_MSStore_ship	140610A60	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140610CF0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406115F0	xbox-live-api	between				yes
@@ -2779,13 +2779,13 @@ iw6sp64_MSStore_ship	140612E50	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140612EB0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140612EF0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140613020	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	140613420	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	140613780	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140613420	xbox-live-api	trace	xbox::services::User::Copy	xbox-live-api/Source/Shared/user.cpp		yes
+iw6sp64_MSStore_ship	140613780	xbox-live-api	trace	xbox::services::User::GetGamertagComponent	xbox-live-api/Source/Shared/user.cpp		yes
 iw6sp64_MSStore_ship	140613A30	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	140613EE0	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140613EE0	xbox-live-api	trace	xbox::services::User::InitializeUser	xbox-live-api/Source/Shared/user.cpp		yes
 iw6sp64_MSStore_ship	140614730	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406147A0	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	140614820	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140614820	xbox-live-api	trace	xbox::services::User::WrapHandle	xbox-live-api/Source/Shared/user.cpp		yes
 iw6sp64_MSStore_ship	140614D50	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140614D60	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140614E10	xbox-live-api	between				yes
@@ -2793,13 +2793,13 @@ iw6sp64_MSStore_ship	140614E90	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406151B0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406154D0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140615740	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	1406157D0	xbox-live-api	between				yes
+iw6sp64_MSStore_ship	1406157D0	xbox-live-api	trace	xbox::services::social::manager::SocialManager::AddLocalUser	xbox-live-api/Source/Services/Social/Manager/social_manager.cpp		yes
 iw6sp64_MSStore_ship	140615BB0	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	140615F90	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140615F90	xbox-live-api	trace	xbox::services::social::manager::SocialManager::DestroyUserGroup	xbox-live-api/Source/Services/Social/Manager/social_manager.cpp		yes
 iw6sp64_MSStore_ship	140616520	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140616640	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140616740	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	140616750	xbox-live-api	between				yes
+iw6sp64_MSStore_ship	140616750	xbox-live-api	trace	xbox::services::social::manager::SocialManager::RemoveLocalUser	xbox-live-api/Source/Services/Social/Manager/social_manager.cpp		yes
 iw6sp64_MSStore_ship	140616D90	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	140617220	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	1406172E0	xbox-live-api	callee				yes
@@ -2859,14 +2859,14 @@ iw6sp64_MSStore_ship	14061C1C0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061C290	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061C320	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	14061CC60	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	14061D6B0	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	14061E190	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	14061D6B0	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::GetActivity	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
+iw6sp64_MSStore_ship	14061E190	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::GetLocalPlatform	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
 iw6sp64_MSStore_ship	14061E330	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061E680	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	14061EB80	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061EBF0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061ED80	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::ScheduleRecentPlayersUpdate	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
-iw6sp64_MSStore_ship	14061F030	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	14061F030	xbox-live-api	trace	xbox::services::multiplayer_activity::MultiplayerActivityService::SendInvites	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp		yes
 iw6sp64_MSStore_ship	14061FFE0	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	140620FA0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140621070	xbox-live-api	between				yes
@@ -2881,7 +2881,7 @@ iw6sp64_MSStore_ship	140621B00	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140621BC0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140621BF0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140621D00	xbox-live-api	item				yes
-iw6sp64_MSStore_ship	140621FB0	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140621FB0	xbox-live-api	trace	xbox::services::privacy::PermissionCheckResult::BatchDeserialize	xbox-live-api/Source/Services/Privacy/permission_check_result.cpp		yes
 iw6sp64_MSStore_ship	140622A20	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	140622E50	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140622E90	xbox-live-api	between				yes
@@ -2902,7 +2902,7 @@ iw6sp64_MSStore_ship	140623AA0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140623AE0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140623C50	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140623DC0	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	140623E50	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140623E50	xbox-live-api	trace	xbox::services::privacy::PrivacyService::BatchCheckPermission	xbox-live-api/Source/Services/Privacy/privacy_service.cpp		yes
 iw6sp64_MSStore_ship	140624FB0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140625070	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140625150	xbox-live-api	between				yes
@@ -3695,7 +3695,7 @@ iw6sp64_MSStore_ship	1406AF320	libHttpClient	item				yes
 iw6sp64_MSStore_ship	1406AF4D0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406AF500	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406AF570	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406AF670	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406AF670	libHttpClient	trace	xbox::httpclient::NetworkState::ScheduleCleanup	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6sp64_MSStore_ship	1406AF6E0	libHttpClient	item				yes
 iw6sp64_MSStore_ship	1406AF7C0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406AF920	libHttpClient	between				yes
@@ -3908,7 +3908,7 @@ iw6sp64_MSStore_ship	1406BF1E0	libHttpClient	trace	xbox::httpclient::WinHttpConn
 iw6sp64_MSStore_ship	1406BF4B0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BF760	libHttpClient	item				yes
 iw6sp64_MSStore_ship	1406BF7F0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::completion_callback	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6sp64_MSStore_ship	1406C0070	libHttpClient	between				yes
+iw6sp64_MSStore_ship	1406C0070	libHttpClient	trace	xbox::httpclient::flatten_http_headers	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0390	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406C0420	libHttpClient	trace	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C04F0	libHttpClient	between				yes
