@@ -115,6 +115,81 @@ def matched_elsewhere():
             for name, (va, kind) in symbols.table(build).items() if va in vas}
 
 
+class Runner:
+    """Compare a case using the symbol resolution and machine for one build."""
+
+    def __init__(self, machine, recon, mapsyms):
+        self.machine, self.recon, self.mapsyms = machine, recon, mapsyms
+        self.recon_to_orig = {va: mapsyms[name] for name, va in recon.exports.items() if name in mapsyms}
+        self.skipped_fakes = set()
+
+    def compare(self, sym, case, how):
+        m, recon, mapsyms = self.machine, self.recon, self.mapsyms
+        va = mapsyms[sym]
+        target = recon.exports.get(export_name(sym))
+        if target is None:
+            return "missing: no export with the original decorated name", 0
+        if not case["inputs"]:
+            return "untestable: no inputs", 0
+        verdict, used, endless = "pass", 0, 0
+        warned_entry = False
+        # an observed function that is also reconstructed is reached at the reconstruction's own copy
+        # when the reconstruction calls it: watch both, and report either as the original address
+        observe = {mapsyms[s]: spec for s, spec in case.get("observe", {}).items()}
+        observe.update({recon.exports[s]: spec for s, spec in case.get("observe", {}).items()
+                        if s in recon.exports})
+        limit = case.get("instruction_limit", 2_000_000)
+        for inp in case["inputs"]:
+            args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
+            # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
+            # reconstruction calls it: fake both
+            wanted = {**case.get("fakes", {}), **(inp.get("fakes", {}) if isinstance(inp, dict) else {})}
+            # a case shared between builds may fake a function this build doesn't have as its own (the PS4
+            # server inlines some loaders the Store build calls): its original never calls it, so there is
+            # nothing to fake; the reconstruction's own copy, if it has one, runs for real
+            for s in sorted(s for s in wanted if s not in mapsyms and s not in self.skipped_fakes):
+                self.skipped_fakes.add(s)
+                print(f"note: {BUILD} has no {s}; its fake is not used")
+            fakes = {}
+            for name, fn in wanted.items():
+                if name not in mapsyms:
+                    continue
+                original, copy = mapsyms[name], recon.exports.get(name)
+                # Shared fixtures can include the entry itself, even under a folded alias.
+                # Replacing it would compare the fake to itself and hide a broken export.
+                if original == va or copy == target:
+                    if not warned_entry:
+                        print(f"note: ignoring entry-point fake {name} while testing {sym}")
+                        warned_entry = True
+                    continue
+                fakes[original] = fn
+                if copy is not None:
+                    fakes[copy] = fn
+            want = m.call(va, args, case["ret"], setup, fakes, observe, limit)
+            if isinstance(want[0], str) and want[0].startswith("fault"):
+                endless += "instruction limit" in want[0]
+                if how == "auto" and not used and endless == ENDLESS:
+                    break  # it waits for something no generated input brings: each more costs millions of steps
+                continue  # the original itself crashes on this input: not a usable case
+            got = m.call(target, args, case["ret"], setup, fakes, observe, limit)
+            got = (*got[:3], [tuple(canonical_code(x, m, recon, self.recon_to_orig) if isinstance(x, int) else x
+                                    for x in c) for c in got[3]])
+            used += 1
+            # recon globals live at the original's addresses (hybrid link), so writes compare 1:1
+            want_w = normalize_writes(want[2], m, recon, self.recon_to_orig)
+            got_w = normalize_writes(got[2], m, recon, self.recon_to_orig)
+            if not (same(want[0], got[0]) and want[1] == got[1] and want_w == got_w and want[3] == got[3]):
+                verdict = (f"FAIL args={args!r}\n       original={want[0]!r} bufs_equal={want[1] == got[1]} "
+                           f"globals_equal={want_w == got_w} calls_equal={want[3] == got[3]}"
+                           + ("" if want[3] == got[3] else first_call_difference(want[3], got[3])) + f"\n       recon   ={got[0]!r}")
+                break
+        if verdict == "pass" and used < min(MIN_USABLE, len(case["inputs"])):
+            verdict = (f"untestable: original runs into the instruction limit on {ENDLESS} inputs, none usable"
+                       if endless == ENDLESS and not used and how == "auto" else
+                       f"untestable: original faults on {len(case['inputs']) - used}/{len(case['inputs'])} inputs")
+        return verdict, used
+
+
 def main():
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
     cases = sys.argv[sys.argv.index("--cases") + 1] if "--cases" in sys.argv else "test_*"
@@ -127,7 +202,7 @@ def main():
     m = Machine(Image(original_exe(BUILD)), recon)
 
     syms.BUILD = BUILD  # test setups look up this build's globals
-    recon_to_orig = {va: mapsyms[name] for name, va in recon.exports.items() if name in mapsyms}
+    runner = Runner(m, recon, mapsyms)
 
     explicit = {}
     for test in sorted(Path(__file__).parent.glob(cases + ".py")):
@@ -139,7 +214,6 @@ def main():
                 explicit[case["symbol"]] = case
 
     results, failed = [], 0
-    skipped_fakes = set()
     for sym in sorted(exported, key=lambda s: mapsyms.get(s, 0)):
         if only and only not in sym or cases != "test_*" and sym not in explicit:
             continue
@@ -154,68 +228,7 @@ def main():
                 failed += 1
                 print(f"UNTESTABLE {va:09X} {sym}: {note}")
                 continue
-        target = recon.exports.get(export_name(sym))
-        if target is None:
-            verdict, used = "missing: no export with the original decorated name", 0
-        elif not case["inputs"]:
-            verdict, used = "untestable: no inputs", 0
-        else:
-            verdict, used, endless = "pass", 0, 0
-            warned_entry = False
-            for inp in case["inputs"]:
-                args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
-                # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
-                # reconstruction calls it: fake both
-                wanted = {**case.get("fakes", {}), **(inp.get("fakes", {}) if isinstance(inp, dict) else {})}
-                # a case shared between builds may fake a function this build doesn't have as its own (the PS4
-                # server inlines some loaders the Store build calls): its original never calls it, so there is
-                # nothing to fake; the reconstruction's own copy, if it has one, runs for real
-                for s in sorted(s for s in wanted if s not in mapsyms and s not in skipped_fakes):
-                    skipped_fakes.add(s)
-                    print(f"note: {BUILD} has no {s}; its fake is not used")
-                fakes = {}
-                for name, fn in wanted.items():
-                    if name not in mapsyms:
-                        continue
-                    original, copy = mapsyms[name], recon.exports.get(name)
-                    # Shared fixtures can include the entry itself, even under a folded alias.
-                    # Replacing it would compare the fake to itself and hide a broken export.
-                    if original == va or copy == target:
-                        if not warned_entry:
-                            print(f"note: ignoring entry-point fake {name} while testing {sym}")
-                            warned_entry = True
-                        continue
-                    fakes[original] = fn
-                    if copy is not None:
-                        fakes[copy] = fn
-                # an observed function that is also reconstructed is reached at the reconstruction's own copy
-                # when the reconstruction calls it: watch both, and report either as the original address
-                observe = {mapsyms[s]: spec for s, spec in case.get("observe", {}).items()}
-                observe.update({recon.exports[s]: spec for s, spec in case.get("observe", {}).items()
-                                if s in recon.exports})
-                limit = case.get("instruction_limit", 2_000_000)
-                want = m.call(va, args, case["ret"], setup, fakes, observe, limit)
-                if isinstance(want[0], str) and want[0].startswith("fault"):
-                    endless += "instruction limit" in want[0]
-                    if how == "auto" and not used and endless == ENDLESS:
-                        break  # it waits for something no generated input brings: each more costs millions of steps
-                    continue  # the original itself crashes on this input: not a usable case
-                got = m.call(target, args, case["ret"], setup, fakes, observe, limit)
-                got = (*got[:3], [tuple(canonical_code(x, m, recon, recon_to_orig) if isinstance(x, int) else x
-                                        for x in c) for c in got[3]])
-                used += 1
-                # recon globals live at the original's addresses (hybrid link), so writes compare 1:1
-                want_w = normalize_writes(want[2], m, recon, recon_to_orig)
-                got_w = normalize_writes(got[2], m, recon, recon_to_orig)
-                if not (same(want[0], got[0]) and want[1] == got[1] and want_w == got_w and want[3] == got[3]):
-                    verdict = (f"FAIL args={args!r}\n       original={want[0]!r} bufs_equal={want[1] == got[1]} "
-                               f"globals_equal={want_w == got_w} calls_equal={want[3] == got[3]}"
-                               + ("" if want[3] == got[3] else first_call_difference(want[3], got[3])) + f"\n       recon   ={got[0]!r}")
-                    break
-            if verdict == "pass" and used < min(MIN_USABLE, len(case["inputs"])):
-                verdict = (f"untestable: original runs into the instruction limit on {ENDLESS} inputs, none usable"
-                           if endless == ENDLESS and not used and how == "auto" else
-                           f"untestable: original faults on {len(case['inputs']) - used}/{len(case['inputs'])} inputs")
+        verdict, used = runner.compare(sym, case, how)
         failed += verdict != "pass"
         results.append([BUILD, f"{va:09X}", sym, used, verdict])
         tag = "ok  " if verdict == "pass" else ("UNTESTABLE" if verdict.startswith("untestable") else "FAIL")

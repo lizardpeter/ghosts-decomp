@@ -126,3 +126,22 @@ class Verdicts(unittest.TestCase):
         self.assertNotEqual(status, 0, log)
         self.assertEqual(rows[0]["cases"], "0")
         self.assertIn(f"instruction limit on {run.ENDLESS} inputs, none usable", rows[0]["result"])
+
+
+class CalleeHooks(unittest.TestCase):
+    def test_callee_fake_and_observation_apply_to_both_copies(self):
+        # The entry jumps to a helper. Without a fake the two helpers return different values.
+        orig = image(0x140000000, b"\xeb\x0e" + bytes(14) + b"\xc3")
+        recon = image(0x180000000, b"\xeb\x0e" + bytes(14) + b"\xb8\x01\x00\x00\x00\xc3")
+        recon.exports["helper"] = recon.base + 16
+        symbols = {"example": orig.base, "helper": orig.base + 16}
+        runner = run.Runner(run.Machine(orig, recon), recon, symbols)
+        called = []
+        case = {"inputs": [[42]], "ret": "int", "observe": {"helper": "i"},
+                "fakes": {"helper": lambda mu: called.append(1) or 73}}
+        self.assertEqual(runner.compare("example", case, "explicit"), ("pass", 1))
+        self.assertEqual(called, [1, 1])
+        case["fakes"] = {}
+        result, used = runner.compare("example", case, "explicit")
+        self.assertTrue(result.startswith("FAIL"))
+        self.assertEqual(used, 1)
