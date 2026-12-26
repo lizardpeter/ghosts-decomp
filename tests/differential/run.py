@@ -67,24 +67,34 @@ def canonical_code(v, m, recon, recon_to_orig):
     return v
 
 
-def normalize_writes(writes, m, recon, recon_to_orig):
-    """Make global writes comparable across the two images. A pointer the reconstruction stores to one of its
-    own functions is replaced by the original function's address, and a pointer into either image's .rdata
-    (a string literal) by the string it points to: literals have different addresses in the two builds."""
-    out = dict(writes)
-    for a in sorted(writes):
-        if a % 8 or any(a + i not in out for i in range(8)) or not isinstance(out[a], bytes):
-            continue
-        v = struct.unpack("<Q", b"".join(out[a + i] for i in range(8)))[0]
+def same_writes(want, got, m, recon, recon_to_orig):
+    """Compare bytes directly. Only differing aligned qwords need pointer normalization."""
+    if want == got:
+        return True
+    if len(want) != len(got):
+        return False
+
+    def word(writes, start):
+        v = struct.unpack("<Q", b"".join(writes[start + i] for i in range(8)))[0]
         code = canonical_code(v, m, recon, recon_to_orig)
-        if code != v:
-            for i, byte in enumerate(struct.pack("<Q", code)):
-                out[a + i] = bytes([byte])
-        elif any(lo <= v < hi for img in m.images for lo, hi in img.rdata):
-            for i in range(1, 8):
-                del out[a + i]
-            out[a] = ("str", m.read_cstr(v))
-    return out
+        if code == v and any(lo <= v < hi for img in m.images for lo, hi in img.rdata):
+            return ("str", m.read_cstr(v))
+        return code
+
+    checked = set()
+    for address, byte in want.items():
+        if got.get(address) == byte:
+            continue
+        start = address & ~7
+        if start in checked:
+            continue
+        try:
+            if word(want, start) != word(got, start):
+                return False
+        except KeyError:
+            return False  # A partial or missing word cannot be a rebased pointer.
+        checked.add(start)
+    return True
 
 
 def first_call_difference(want, got):
@@ -255,11 +265,10 @@ class Runner:
             got = (*got[:3], [self.canonical_call(c, observe) for c in got[3]])
             used += 1
             # recon globals live at the original's addresses (hybrid link), so writes compare 1:1
-            want_w = normalize_writes(want[2], m, recon, self.recon_to_orig)
-            got_w = normalize_writes(got[2], m, recon, self.recon_to_orig)
-            if not (same(want[0], got[0]) and want[1] == got[1] and want_w == got_w and want[3] == got[3]):
+            globals_equal = same_writes(want[2], got[2], m, recon, self.recon_to_orig)
+            if not (same(want[0], got[0]) and want[1] == got[1] and globals_equal and want[3] == got[3]):
                 verdict = (f"FAIL args={args!r}\n       original={want[0]!r} bufs_equal={want[1] == got[1]} "
-                           f"globals_equal={want_w == got_w} calls_equal={want[3] == got[3]}"
+                           f"globals_equal={globals_equal} calls_equal={want[3] == got[3]}"
                            + ("" if want[3] == got[3] else first_call_difference(want[3], got[3])) + f"\n       recon   ={got[0]!r}")
                 break
         if verdict == "pass" and used < min(MIN_USABLE, len(case["inputs"])):

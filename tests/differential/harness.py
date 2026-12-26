@@ -823,7 +823,7 @@ class Machine:
         finally:
             mu.mem_write = self._raw_write
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
-        # whole aligned qwords, so a stored pointer can be recognised (run.py normalize_writes).
+        # whole aligned qwords, so a stored pointer can be recognised (run.py same_writes).
         globals_written = {}
         for start, old in _runs(self._journal):
             now = bytes(mu.mem_read(start, len(old)))

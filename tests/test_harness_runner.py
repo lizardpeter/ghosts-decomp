@@ -232,10 +232,25 @@ class GlobalPointers(unittest.TestCase):
         return {i: bytes([v]) for i, v in enumerate(struct.pack("<Q", va))}
 
     def test_string_at_last_byte_of_image_does_not_require_a_thunk_read(self):
-        for img in (self.orig, self.recon):
-            writes = self.pointer(img.base + 4092)
-            self.assertEqual(run.normalize_writes(writes, self.machine, self.recon, {}),
-                             {0: ("str", b"end")})
+        want = self.pointer(self.orig.base + 4092)
+        got = self.pointer(self.recon.base + 4092)
+        self.assertTrue(run.same_writes(want, got, self.machine, self.recon, {}))
+        self.machine.mu.mem_write(self.recon.base + 4092, b"new")
+        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, {}))
+
+    def test_rebased_pointer_cannot_hide_missing_bytes_or_other_changes(self):
+        want = self.pointer(self.orig.base)
+        got = self.pointer(self.recon.base)
+        mapping = {self.recon.base: self.orig.base}
+        self.assertTrue(run.same_writes(want, got, self.machine, self.recon, mapping))
+        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, {}))
+        want[8] = b"a"
+        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, mapping))
+        got[8] = b"b"
+        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, mapping))
+        got[8] = b"a"
+        del want[7], got[7]
+        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, mapping))
 
     def test_thunk_must_fit_but_an_export_can_be_the_last_byte(self):
         end = self.recon.base + self.recon.size
