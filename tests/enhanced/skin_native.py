@@ -17,7 +17,7 @@ def main():
         (directory / "axis.inl").write_text(source[start:end] + "\n")
         exe = directory / "skin"
         subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
-                        "-Iinclude", "-Ienhanced/gfx_d3d", "-I" + tmp, *sys.argv[1:],
+                        "-Iinclude", "-Ienhanced/include", "-Ienhanced/gfx_d3d", "-I" + tmp, *sys.argv[1:],
                         "tests/enhanced/skin_native.cpp", "-o", exe], cwd=root, check=True)
         return subprocess.run([exe]).returncode
 

@@ -1,0 +1,28 @@
+#pragma once
+
+// Freestanding DLL: no CRT feature initializer. Concurrent first calls may
+// repeat the probe. No other data depends on the cache becoming visible.
+static inline bool IW6_ProbeAVX2()
+{
+	unsigned a, b, c, d;
+	__asm__ volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "0"(0u), "2"(0u));
+	if (a < 7) return false;
+	__asm__ volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "0"(1u), "2"(0u));
+	if ((c & 0x1c000000u) != 0x1c000000u) return false; // XSAVE, OSXSAVE, AVX
+	__asm__ volatile("xgetbv" : "=a"(a), "=d"(d) : "c"(0u));
+	if ((a & 6) != 6) return false; // XMM and YMM state
+	__asm__ volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "0"(7u), "2"(0u));
+	return (b & 32) != 0;
+}
+
+static inline bool IW6_HasAVX2()
+{
+	static int state;
+	int value = __atomic_load_n(&state, __ATOMIC_RELAXED);
+	if (!value)
+	{
+		value = IW6_ProbeAVX2() ? 1 : -1;
+		__atomic_store_n(&state, value, __ATOMIC_RELAXED);
+	}
+	return value > 0;
+}

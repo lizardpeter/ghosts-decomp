@@ -15,18 +15,32 @@ static DObjAnimMat base[256], pose[256];
 static int bits[8];
 static Output ref, got;
 
-__attribute__((noinline)) static void run(Output &o, int first, int n, int mode, bool wide)
+__attribute__((noinline)) static void run(Output &o, int first, int n, int mode, int path)
 {
 	if (!mode)
-		SkinRange<false>(base, pose, bits, first, n, o.m + first, o.q + first, wide);
+		SkinRange<false>(base, pose, bits, first, n, o.m + first, o.q + first, path != 0, path == 2);
 	else
-		SkinRange<true>(base, pose, bits, first, n, mode == 1 ? nullptr : o.m, o.q, wide);
+		SkinRange<true>(base, pose, bits, first, n, mode == 1 ? nullptr : o.m, o.q, path != 0, path == 2);
+}
+
+// Independent single-bone walk. A shared indexing bug in both vector paths
+// must not be able to make a comparison pass.
+static void reference(Output &o, int first, int count, int mode)
+{
+	for (int i = 0; i < count; ++i)
+	{
+		int index = first + i;
+		if (!(bits[index / 32] & (0x80000000u >> (index % 32)))) continue;
+		DObjSkelMat scratch;
+		R_SkinBone(&base[i], &pose[index], mode == 1 ? &scratch : &o.m[mode ? i : index],
+		           &o.q[mode ? i : index]);
+	}
 }
 
 int main()
 {
-	if (SkinHasAVX2() != !!__builtin_cpu_supports("avx2")) return 2;
-	if (!SkinHasAVX2()) return 77;
+	if (IW6_HasAVX2() != !!__builtin_cpu_supports("avx2")) return 2;
+	if (!IW6_HasAVX2()) return 77;
 	std::mt19937 rng(96);
 	for (int k = 0; k < 4000; ++k)
 	{
@@ -41,29 +55,50 @@ int main()
 			}
 		for (int &x : bits) x = k%3 == 0 ? -1 : k%3 == 1 ? (int)rng() : 0x55555555;
 		int first = rng()%254, n = rng()%(255-first);
+		if (k < 256)
+		{
+			// Force all four Axis4ToQuat choices in the same batch, including
+			// signed zero and a final batch ending exactly at the mask boundary.
+			for (int &x : bits) x = -1;
+			first = k % 32;
+			n = 256 - first;
+			for (int j = 0; j < n; ++j)
+			{
+				base[j] = {{0,0,0,1},{0,0,0},2};
+				pose[first+j] = {{0,-0.0f,0,0},{1,2,3},2};
+				pose[first+j].quat[j%4] = 1;
+			}
+		}
 		for (int mode = 0; mode < 3; ++mode)
 		{
 			memset(&ref, 0xcd, sizeof ref);
-			memcpy(&got, &ref, sizeof ref);
-			run(ref, first, n, mode, false);
-			run(got, first, n, mode, true);
-			if (memcmp(&ref, &got, sizeof got)) { printf("failure %d %d\n",k,mode); return 1; }
+			reference(ref, first, n, mode);
+			for (int path = 0; path < 3; ++path)
+			{
+				memset(&got, 0xcd, sizeof got);
+				run(got, first, n, mode, path);
+				if (memcmp(&ref, &got, sizeof got))
+				{
+					printf("failure case %d mode %d path %d\n",k,mode,path);
+					return 1;
+				}
+			}
 		}
 	}
-	puts("12000 comparisons passed");
-	for (int mask : {-1, (int)0xcccc3333u, 0x55555555})
+	puts("36000 comparisons passed");
+	for (int mask : {-1, (int)0xcccc3333u, 0x55555555, (int)0xfff0fff0u, 0})
 	for (int mode = 0; mode < 3; ++mode)
 	{
 		for (int &x : bits) x = mask;
-		double times[2][9];
-		for (int i = 0; i < 18; ++i)
+		double times[3][9];
+		for (int i = 0; i < 27; ++i)
 		{
-			int wide = (i ^ (i>>1)) & 1;
+			int path = (i+i/3)%3;
 			auto start = std::chrono::steady_clock::now();
-			for (int j = 0; j < 3000; ++j) run(got, 0, 128, mode, wide && SkinHasAVX2());
-			times[wide][i/2] = std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/3000;
+			for (int j = 0; j < 3000; ++j) run(got, 0, 128, mode, path && IW6_HasAVX2() ? path : 0);
+			times[path][i/3] = std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/3000;
 		}
 		for (auto &t : times) std::sort(t,t+9);
-		printf("%08x mode %d SSE %.0f AVX2 %.0f ns\n",(unsigned)mask,mode,times[0][4],times[1][4]);
+		printf("%08x mode %d SSE %.0f pairs %.0f batch %.0f ns\n",(unsigned)mask,mode,times[0][4],times[1][4],times[2][4]);
 	}
 }

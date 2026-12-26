@@ -1,5 +1,5 @@
 #pragma once
-#include "r_skin_pair.h"
+#include "r_skin_batch.h"
 
 #define SHUFFLE(v, x, y, z, w) _mm_shuffle_ps(v, v, _MM_SHUFFLE(w, z, y, x))
 
@@ -93,19 +93,28 @@ static __forceinline void R_SkinBone(const DObjAnimMat *base, const DObjAnimMat 
 }
 #undef SHUFFLE
 
-// P0123. The GPU path reuses two matrices unless the hair simulation needs them.
+// P0123. The GPU path reuses scratch matrices unless the hair simulation needs them.
 template<bool gpu>
 static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, const int *bits,
-                           int first, int count, DObjSkelMat *mats, DObjSkelDQ *dq, bool pairs)
+                           int first, int count, DObjSkelMat *mats, DObjSkelDQ *dq, bool pairs, bool batch = true)
 {
-	DObjSkelMat scratch[2];
+	DObjSkelMat scratch[8];
 	for (int i = 0; i < count; ++i)
 	{
 		const int bone = first + i;
 		if (!(bits[bone >> 5] & (0x80000000u >> (bone & 31))))
 			continue;
 		DObjSkelMat *out = gpu ? scratch : mats + i;
-		if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))))
+		if (pairs && batch && i + 8 <= count && (bone & 31) <= 24 &&
+		    ((unsigned int)bits[bone >> 5] << (bone & 31) >> 24) == 255)
+		{
+			SkinEight(base + i, pose + bone, out, dq + i);
+			if (gpu && mats)
+				for (int j = 0; j < 8; ++j)
+					mats[i + j] = out[j];
+			i += 7;
+		}
+		else if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))))
 		{
 			SkinPair(base + i, pose + bone, out);
 			SkinFinish(out, dq + i);

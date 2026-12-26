@@ -171,6 +171,13 @@ def import_slots(build, required=True):
 OPTIMIZE = ["-O2", "-fno-strict-aliasing", "-fwrapv"]
 
 
+# Keep the enhanced vector kernels optimised even in the default DLL.
+# The faithful build and the rest of the differential test objects stay unchanged.
+SIMD_UNITS = {
+    "gfx_d3d/r_model_skin.cpp",
+}
+
+
 def compile_replaceable(src, obj, flags):
     """Compiles <src> optimised, with every function another object can see left replaceable.
 
@@ -255,7 +262,7 @@ def main():
             obj = BUILD / "obj" / "enhanced" / rel.with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
             flags = [f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS, *(["-DIW6_VULKAN"] if vulkan else []), *unwind]
-            if optimize and rel.parts[0] != "gfx_vk":  # gfx_vk/ replaces functions of the rest of enhanced/ too
+            if (optimize or rel.as_posix() in SIMD_UNITS) and rel.parts[0] != "gfx_vk":  # gfx_vk/ replaces functions of the rest of enhanced/ too
                 compile_replaceable(src, obj, flags)
             else:
                 run("clang++", "-std=c++17", *flags, *(OPTIMIZE if optimize else []), "-c", src, "-o", obj)

@@ -65,7 +65,7 @@ void R_SkinXModelCmd(void *data)
 		{
 			firstBone = modelSurf->base.modelBoneIndex;
 			SkinRange<false>(modelSurf->base.modelBasePoseMat, cmd->mat, cmd->surfacePartBits, firstBone,
-			                 modelSurf->base.modelBoneCount, skelMat + firstBone, skelDQ + firstBone, SkinHasAVX2());
+			                 modelSurf->base.modelBoneCount, skelMat + firstBone, skelDQ + firstBone, IW6_HasAVX2());
 		}
 		surfPos += 0x38;
 		if (skinnedCachedOffset <= -4)
@@ -102,7 +102,7 @@ bool sub_14063FB50(GfxSkinBuffer *buffer, void *modelSurfs, int, const DObjAnimM
 				return false;
 			DObjSkelMat *const hairMats = sub_1401AAE60() ? sub_1401AFA60(gfxEntIndex) : nullptr;
 			SkinRange<true>(modelSurf->base.modelBasePoseMat, mat, surfacePartBits, firstBone, boneCount,
-			                hairMats, skelDQ, SkinHasAVX2());
+			                hairMats, skelDQ, IW6_HasAVX2());
 			if (sub_1401AAE60())
 				sub_1401AF310(gfxEntIndex, boneCount);
 		}

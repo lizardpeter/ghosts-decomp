@@ -68,8 +68,14 @@ each YMM register compute separate matrices. The SSE path handles isolated bones
 without OS support for YMM state or AVX2. Both paths use the same Axis4ToQuat and dual quaternion calculation.
 The compiler may select AVX instructions for the floating-point operations within the AVX2 target.
 
+P0124 converts eight consecutive active bones within a mask word together. Each lane selects the first
+passing Axis4ToQuat candidate in the original order. Normalization uses square root and division with
+contraction disabled. Pairs and single bones handle shorter runs and word boundaries. Only enhanced units
+listed in SIMD_UNITS receive optimization by default in the Direct3D build. The feature probe checks CPU
+and operating system support before calling AVX2 code.
+
 Run `python3 tests/enhanced/skin_native.py` on x86-64 Linux with GCC (exit 77 if unsupported). It compares
-all output bytes including unused slots for 4,000 inputs in each of three modes, then reports median ns per
+SSE, pairs and batches against an independent SSE walk for 4,000 inputs in each of three modes, then reports median ns per
 128-slot range. Modes 0, 1 and 2 mean CPU, GPU preparation and GPU preparation with hair matrices.
 Masks cover dense, grouped and isolated active bones. Timings include quaternion conversion and exclude
 surface traversal, vertex processing and rendering. They do not predict frame rate.
