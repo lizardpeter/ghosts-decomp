@@ -194,11 +194,15 @@ def _case(first, shift):
 
 def _atoi(mu):
     """atoi in the C locale: spaces, a sign, digits; the value held to a long's range, as Windows' does."""
-    s, p = b"", mu.reg_read(UC_X86_REG_RCX)
-    while len(s) < 512 and (c := bytes(mu.mem_read(p, 1))) != b"\0":
-        s, p = s + c, p + 1
-    m = re.match(rb"[ \t\n\v\f\r]*([+-]?[0-9]+)", s)
-    v = max(-2**31, min(2**31 - 1, int(m.group(1)))) if m else 0
+    text = _text(mu, mu.reg_read(UC_X86_REG_RCX))
+    m = re.match(rb"[ \t\n\v\f\r]*([+-]?)([0-9]+)", text)
+    v = 0
+    if m:
+        # Windows long has at most ten decimal digits. Saturate longer values
+        # without asking Python to convert thousands of digits to an integer.
+        digits = m.group(2).lstrip(b"0") or b"0"
+        magnitude = int(digits) if len(digits) <= 10 else 2**31
+        v = -min(magnitude, 2**31) if m.group(1) == b"-" else min(magnitude, 2**31 - 1)
     mu.reg_write(UC_X86_REG_RAX, v & 0xFFFFFFFF)
 
 

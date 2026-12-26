@@ -12,7 +12,7 @@ END = BASE + 0x1000
 
 class Strings(unittest.TestCase):
     def setUp(self):
-        imports = ["strncmp", "strncpy", "strncpy_s", "__stdio_common_vsscanf"]
+        imports = ["strncmp", "strncpy", "strncpy_s", "__stdio_common_vsscanf", "atoi"]
         slots = {BASE + 128 + i * 8: "api-ms-win-crt-test!" + name for i, name in enumerate(imports)}
         image = SimpleNamespace(base=BASE, size=0x1000, data=b"\x48\x89\xc8\xc3",  # mov rax, rcx / ret
                                 iat=slots, tls=None)
@@ -37,6 +37,15 @@ class Strings(unittest.TestCase):
         self.assertIsNone(self.machine.call(BASE, [0], ret="cstr")[0])
         result = self.machine.call(BASE, [END], ret="cstr")
         self.assertTrue(result[0].startswith("fault:"), result[0])
+
+    def test_atoi_reads_past_long_prefixes_and_saturates_without_host_digit_limits(self):
+        for text, expected in ((b" " * 512 + b"+42suffix", 42),
+                               (b"\t-" + b"0" * 5000 + b"123", -123),
+                               (b"+2147483648", 2147483647), (b"-2147483648", -2147483648),
+                               (b"-" + b"9" * 5000, -2147483648), (b"9" * 5000, 2147483647),
+                               (b"  +", 0), (b"0x42", 0), (b"0000", 0)):
+            with self.subTest(prefix=text[:10], expected=expected):
+                self.assertEqual(self.machine.call(self.stubs["atoi"], [text + b"\0"])[0], expected)
 
     def test_strncmp_stops_at_count_even_without_a_terminator(self):
         self.machine.poke(END - 3, b"abc")
