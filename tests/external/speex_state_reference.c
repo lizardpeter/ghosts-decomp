@@ -25,3 +25,6 @@ static int sample_next(void)
 #define RAND_MAX 0x7fff
 #define rand sample_next
 #include "misc.c"
+
+#include "vbr.h"
+_Static_assert(sizeof(VBRState) == 64 && VBR_MEMORY_SIZE == 5, "VBR fixture layout");

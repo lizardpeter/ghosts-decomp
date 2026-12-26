@@ -1,23 +1,26 @@
 """Compare Speex stateful routines with deterministic, caller-supplied inputs."""
 import ctypes as ct
+import math
 import struct
 import subprocess
 from pathlib import Path
 
 from unicorn import UC_PROT_READ
-from unicorn.x86_const import UC_X86_REG_RAX
+from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_XMM1
 
 from listings import callback_pages
+from differential.harness import MASK64, _ret_double, _xmm_double
 from speex_bits import config_header
 from speex_extra import reference
 from speex_filters import vector
 
 RANDOM = {"140797120": "speex_rand", "140797170": "speex_rand_vec"}
-RAND = 0x1407AC798
+VBR = {"14079FAB0": "vbr_init", "14079F2A0": "vbr_analysis"}
+RAND, POW, LOG = 0x1407AC798, 0x1407AC7F2, 0x1407AC84C
 
 
 def entries(index):
-    return [] if index else list(RANDOM.items())
+    return [] if index else list((RANDOM | VBR).items())
 
 
 def compile_reference(out):
@@ -25,7 +28,8 @@ def compile_reference(out):
     path = out / "speex_state.so"
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
                     "-ffp-contract=off", "-I", src / "include", "-I", out, "-I", src / "libspeex",
-                    Path(__file__).with_name("speex_state_reference.c"), "-Wl,-z,defs", "-o", path, "-lm"],
+                    Path(__file__).with_name("speex_state_reference.c"), src / "libspeex/vbr.c",
+                    "-Wl,-z,defs", "-o", path, "-lm"],
                    check=True)
     ref = ct.CDLL(str(path))
     ref.sample_random_input.argtypes = [ct.POINTER(ct.c_int), ct.c_uint]
@@ -33,6 +37,8 @@ def compile_reference(out):
     ref.sample_random_count.restype = ct.c_uint
     ref.speex_rand.restype = ct.c_float
     ref.speex_rand_vec.restype = None
+    ref.vbr_analysis.restype = ct.c_float
+    ref.vbr_init.restype = None
     return ref
 
 
@@ -45,6 +51,23 @@ def constants(machine):
         0x14081BF90: ("d", 0.5),
         0x1408736B0: ("d", 3.0),
     }
+    # vbr.c initialization, energy thresholds, pitch smoothing, noise
+    # tracking and quality bounds. The first two 0.7 decrements in the
+    # low-energy branch are folded with a float rounding after each step.
+    values.update({
+        0x140806C84: ("f", 0.05), 0x140806CA4: ("f", 1.0), 0x140806CE4: ("f", -1.0),
+        0x140806D80: ("f", 10.0), 0x14080875C: ("f", 4.0), 0x140808768: ("f", 30 * 5),
+        0x14080D3F8: ("f", 2.0), 0x14080D3FC: ("f", 5.0), 0x140816490: ("Q", (1 << 63) - 1),
+        0x14082322C: ("f", 7.0), 0x140826268: ("f", 10000), 0x14082A20C: ("f", 3000),
+        0x140833FB0: ("f", -5.0), 0x1408546B4: ("f", 6000), 0x140866B90: ("d", 0.7),
+        0x140877730: ("f", 60000), 0x1408D03C0: ("d", 0.4), 0x1408D03C8: ("d", 0.95),
+        0x1408D0798: ("d", 0.05), 0x1408D07A0: ("d", 0.06), 0x1408D07A8: ("d", 0.2),
+        0x1408D07B0: ("d", 0.3), 0x1408D07B8: ("d", 0.6), 0x1408D07C0: ("d", 1.2),
+        0x1408D07C8: ("d", 1.5), 0x1408D07D0: ("d", 1.6), 0x1408D07D8: ("d", 2.2),
+        0x1408D07E0: ("d", 7.0), 0x1408D07E8: ("f", ct.c_float(7.0 - 0.7).value - 0.7),
+        0x1408D07F0: ("d", 6000), 0x1408D07F8: ("f", 7.0 - 0.7),
+        0x1408D0800: ("d", 60000), 0x1408D0808: ("f", 30000),
+    })
     for page in {address & ~4095 for address in values}:
         machine.mu.mem_map(page, 4096, UC_PROT_READ)
     for address, (fmt, value) in values.items():
@@ -94,11 +117,45 @@ def noise(machine, ref, va, name, count, rng):
             raise AssertionError(f"{name} case {i}: expected {n} rand() draws on each side")
 
 
+def power(mu):
+    exponent = struct.unpack("<d", struct.pack("<Q", mu.reg_read(UC_X86_REG_XMM1) & MASK64))[0]
+    _ret_double(mu, math.pow(_xmm_double(mu), exponent))
+
+
+def logarithm(mu):
+    x = _xmm_double(mu)
+    # Silence produces log(0), which C returns as negative infinity.
+    _ret_double(mu, -math.inf if x == 0 else math.log(x))
+
+
+def rate(machine, ref, va, name, count, rng):
+    callbacks = {POW: power, LOG: logarithm}
+    for i in range(count):
+        if name == "vbr_init":
+            check(machine, va, name, i, ref.vbr_init, [rng.randbytes(64 + 16)], "void", callbacks)
+            continue
+
+        # Reuse the checked output for 32-frame sequences. Include quiet
+        # stretches, transients, changes of voicing and odd half-frame splits.
+        frame = i % 32
+        if not frame:
+            host = ct.create_string_buffer(rng.randbytes(80), 80)
+            ref.vbr_init(host)
+            state = host.raw
+        n = 160 if frame < 16 else rng.randint(1, 320)
+        amplitude = 0 if frame < 5 else rng.choice((1, 6, 15, 24, 40, 1000, 30000))
+        signal = struct.pack(f"<{n}f", *(rng.uniform(-amplitude, amplitude) for _ in range(n)))
+        pitch = 0.0 if frame < 5 else rng.random()
+        args = [state, signal, n, rng.randint(17, 144), ("f", pitch)]
+        state = check(machine, va, name, i, ref.vbr_analysis, args, "float", callbacks)[0]
+
+
 def compare(machine, ref, count, rng, index):
     if index:
         return
     constants(machine)
-    callback_pages(machine, [RAND])
+    callback_pages(machine, [RAND, POW, LOG])
     for va, name in entries(index):
-        noise(machine, ref, va, name, count, rng)
+        run = noise if va in RANDOM else rate
+        run(machine, ref, va, name, count, rng)
         print(f"{va} {name}: {count} cases", flush=True)
