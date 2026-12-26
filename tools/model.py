@@ -41,8 +41,12 @@ class Fn:
 
     @property
     def key(self) -> str:
-        """Build-independent identity of the function."""
-        return self.symbol or (f"{self.source}::{self.name}" if self.source else self.name) or f"{self.build}:{self.va}"
+        """Share an identity across builds only when the function has been identified."""
+        if self.symbol:
+            return self.symbol
+        if not self.name or self.status == "located" or self.extra.get("label_only"):
+            return f"{self.build}:{self.va}"
+        return f"{self.source}::{self.name}" if self.source else self.name
 
     @property
     def subsystem(self) -> str:
@@ -104,6 +108,9 @@ def load(build: str) -> dict[str, Fn]:
             continue
         f = fns[r["va"]]
         if LADDER.index(r["status"]) > LADDER.index(f.status):
+            # Even a tested reconstruction may still have only a Ghidra label.
+            if f.status == "located":
+                f.extra["label_only"] = True
             f.status = r["status"]
         f.src, f.note = r.get("src", ""), r.get("note", "")
     return fns
