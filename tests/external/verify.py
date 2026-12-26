@@ -13,6 +13,7 @@ from pathlib import Path
 
 from listings import ROOT, load
 import speex_bits
+import speex_filters
 from differential.harness import HEAP
 from tools.external.source_traces import BUILDS
 
@@ -84,12 +85,14 @@ def main():
     if args.cases < 1:
         parser.error("--cases must be positive")
     selected = {va: "stb_image" for va in [*ROWS, IDCT]}
-    selected.update({va: "speex" for va in speex_bits.FUNCTIONS})
+    selected.update({va: "speex" for va in speex_bits.FUNCTIONS | speex_filters.FUNCTIONS})
     machine = load(BUILDS[0], selected)
     with tempfile.TemporaryDirectory() as tmp:
         ref = compile_reference(Path(tmp))
         images(machine, ref, args.cases, random.Random(args.seed))
-        speex_bits.compare(machine, speex_bits.compile_reference(Path(tmp)), args.cases, random.Random(args.seed), invoke)
+        speex = speex_bits.compile_reference(Path(tmp))
+        for suite in (speex_bits, speex_filters):
+            suite.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
 
 
 if __name__ == "__main__":

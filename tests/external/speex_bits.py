@@ -24,8 +24,9 @@ def compile_reference(out):
     config.write_text(source.replace("@SIZE16@", "short").replace("@SIZE32@", "int"))
     path = out / "bits.so"
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
-                    "-I", speex / "include", "-I", out, speex / "libspeex/bits.c",
-                    speex / "libspeex/misc.c", "-o", path, "-lm"], check=True)
+                    "-I", speex / "include", "-I", out, "-ffp-contract=off",
+                    *(speex / "libspeex" / f"{unit}.c" for unit in ("bits", "misc", "filters", "vq")),
+                    "-o", path, "-lm"], check=True)
     return ct.CDLL(str(path))
 
 
