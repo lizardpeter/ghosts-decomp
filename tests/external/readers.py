@@ -4,9 +4,7 @@ import struct
 import subprocess
 from pathlib import Path
 
-from unicorn import UC_PROT_EXEC, UC_PROT_READ
-
-from listings import ROOT
+from listings import ROOT, callback_pages
 from differential.harness import HEAP
 
 ROUTINES = {
@@ -40,9 +38,7 @@ def compile_reference(out):
 def compare(machine, ref, count, rng, index):
     malloc, calloc, free = IMPORTS[index]
     observe = {malloc: "q", calloc: "qq", free: "q"}
-    page = malloc & ~4095
-    machine.mu.mem_map(page, 4096, UC_PROT_READ | UC_PROT_EXEC)
-    machine.poke(page, b"\xcc" * 4096)
+    callback_pages(machine, observe)
     for name, row in ROUTINES.items():
         op, va = row[0], row[index + 1]
         for i in range(count):

@@ -4,9 +4,7 @@ import struct
 import subprocess
 from pathlib import Path
 
-from unicorn import UC_PROT_EXEC, UC_PROT_READ
-
-from listings import ROOT
+from listings import ROOT, callback_pages
 from differential.harness import HEAP
 from inflate import ALLOC, FREE, Word
 
@@ -48,13 +46,7 @@ def compile_reference(out):
 def compare(machine, ref, count, rng, index):
     # These callback fakes are scoped to this call. The database build
     # has no listing for its initial checksum callback.
-    pages = {p for start, end, _ in machine.mu.mem_regions() for p in range(start, end + 1, 4096)}
-    for target in (ALLOC, CHECK[index], *([CHECK[2]] if index == 0 else [])):
-        page = target & ~4095
-        if page not in pages:
-            machine.mu.mem_map(page, 4096, UC_PROT_READ | UC_PROT_EXEC)
-            machine.poke(page, b"\xcc" * 4096)
-            pages.add(page)
+    callback_pages(machine, [ALLOC, FREE, CHECK[index], *([CHECK[2]] if index == 0 else [])])
     for va, name in entries(index):
         op = {"inflateInit_": 0, "inflateInit2_": 1, "inflateEnd": 2}[name.removeprefix("db_")]
         checksum = CHECK[2 if name.startswith("db_") else index]

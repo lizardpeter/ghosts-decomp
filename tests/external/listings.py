@@ -27,6 +27,15 @@ def check_body(va, instructions, entry):
         raise ValueError(f"{va}: overlapping or out-of-order instructions")
 
 
+def callback_pages(machine, targets):
+    """Make only missing callback pages executable. A second suite can share an import page."""
+    mapped = list(machine.mu.mem_regions())
+    for page in sorted({target & ~4095 for target in targets}):
+        if not any(lo <= page <= hi for lo, hi, _ in mapped):
+            machine.mu.mem_map(page, 4096, UC_PROT_READ | UC_PROT_EXEC)
+            machine.poke(page, b"\xcc" * 4096)
+
+
 def load(build, selected):
     """selected is {hex address: library}. Map pages read/execute with holes filled by INT3."""
     folder = ROOT / "analysis" / build

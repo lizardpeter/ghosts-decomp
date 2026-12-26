@@ -4,9 +4,7 @@ import struct
 import subprocess
 from pathlib import Path
 
-from unicorn import UC_PROT_EXEC, UC_PROT_READ
-
-from listings import ROOT
+from listings import ROOT, callback_pages
 from differential.harness import HEAP
 
 # MP, SP, MP db_ (separate on Windows, folded together in the PS4 symbols).
@@ -55,8 +53,7 @@ def trace(log):
 
 
 def compare(machine, ref, count, rng, index):
-    machine.mu.mem_map(ALLOC, 4096, UC_PROT_READ | UC_PROT_EXEC)
-    machine.poke(ALLOC, b"\xcc" * 4096)
+    callback_pages(machine, OBSERVE)
     for va, name in entries(index):
         op = {"inflate_blocks_free": 0, "inflate_blocks_new": 1, "inflate_blocks_reset": 2,
               "inflate_codes_free": 3, "inflate_codes_new": 4}[name.removeprefix("db_")]
