@@ -348,7 +348,7 @@ class Writer:
 
 
 def _runs(journal):
-    """A journal {address: one byte} as (start, bytes) runs of consecutive addresses."""
+    """Merge adjacent saved qwords for bulk reads and rollback."""
     start, run = None, bytearray()
     for a in sorted(journal):
         if start is not None and a == start + len(run):
@@ -359,20 +359,6 @@ def _runs(journal):
         start, run = a, bytearray(journal[a])
     if start is not None:
         yield start, bytes(run)
-
-
-def _spans(starts, size):
-    """Sorted block starts of `size` bytes as (start, length) spans of adjacent blocks."""
-    begin = end = None
-    for a in starts:
-        if begin is not None and a == end:
-            end += size
-            continue
-        if begin is not None:
-            yield begin, end - begin
-        begin, end = a, a + size
-    if begin is not None:
-        yield begin, end - begin
 
 
 class _CallFault(Exception):
@@ -477,12 +463,19 @@ class Machine:
         return 1  # skip the real instruction
 
     def _remember(self, start, end):
-        old = None
-        for a in range(start, end):
-            if a not in self._journal:
-                if old is None:
-                    old = bytes(self.mu.mem_read(start, end - start))
-                self._journal[a] = old[a - start:a - start + 1]
+        # Images are page-aligned and comparison already uses whole qwords. Keep just
+        # the first snapshot of each touched qword, including either partial end.
+        if start >= end:
+            return
+        start &= ~7
+        end = (end + 7) & ~7
+        if end == start + 8:
+            if start not in self._journal:
+                self._journal[start] = bytes(self.mu.mem_read(start, 8))
+            return
+        old = bytes(self.mu.mem_read(start, end - start))
+        for i in range(0, len(old), 8):
+            self._journal.setdefault(start + i, old[i:i + 8])
 
     def _on_write(self, mu, access, address, size, value, bounds):
         # A store that faults on the next page can still modify the bytes on this page.
@@ -798,14 +791,15 @@ class Machine:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
         # whole aligned qwords, so a stored pointer can be recognised (run.py normalize_writes).
-        changed = set()
+        globals_written = {}
         for start, old in _runs(self._journal):
             now = bytes(mu.mem_read(start, len(old)))
-            changed.update((start + i) & ~7 for i in range(len(old)) if now[i] != old[i])
-        globals_written = {}
-        for start, n in _spans(sorted(changed), 8):
-            now = bytes(mu.mem_read(start, n))
-            globals_written.update((start + i, now[i:i + 1]) for i in range(n))
+            if now == old:
+                continue
+            for i in range(0, len(now), 8):
+                if now[i:i + 8] != old[i:i + 8]:
+                    for j in range(i, i + 8):
+                        globals_written[start + j] = now[j:j + 1]
         if fault:
             return fault, [], globals_written, self.observed
         rax = mu.reg_read(UC_X86_REG_RAX)

@@ -43,3 +43,32 @@ class Journal(unittest.TestCase):
         self.assertEqual(result[0], 0)
         self.assertEqual(sorted(result[2]), list(range(END - 8, END + 8)))
         self.assertEqual(m.mu.mem_read(END - 8, 16), bytes(16))
+
+    def test_overlaps_and_no_op_writes_report_only_net_changed_qwords(self):
+        m = machine(page(DATA))
+        initial = b"0123456789abcdefABCDEFGH"
+        m.poke(DATA, initial)
+
+        def stores(mu):
+            m._emulated_write(DATA + 4, b"!" * 14)
+            m._emulated_write(DATA + 4, initial[4:12])
+            m._emulated_write(DATA + 16, initial[16:])
+            m._emulated_write(DATA + 20, b"")
+
+        result = m.call(CODE, [], fakes={CODE: stores})
+        writes = result[2]
+        self.assertEqual(sorted(writes), list(range(DATA + 8, DATA + 16)))
+        self.assertEqual(b"".join(writes[a] for a in sorted(writes)), b"89ab!!!!")
+        self.assertEqual(m.mu.mem_read(DATA, len(initial)), initial)
+
+    def test_instruction_and_import_writes_share_the_first_snapshot(self):
+        m = machine(page(DATA))
+
+        def restore(mu):
+            m._emulated_write(DATA + 1, b"\0" * 8)
+
+        m.poke(CODE + 32, b"\x48\x89\x11\x90\xc3")  # store / nop / ret
+        result = m.call(CODE + 32, [DATA + 1, -1], fakes={CODE + 35: restore})
+        self.assertEqual(result[0], 0)
+        self.assertEqual(result[2], {})
+        self.assertEqual(m.mu.mem_read(DATA, 16), bytes(16))
