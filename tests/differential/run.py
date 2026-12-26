@@ -169,7 +169,7 @@ def main():
                 # a case shared between builds may fake a function this build doesn't have as its own (the PS4
                 # server inlines some loaders the Store build calls): its original never calls it, so there is
                 # nothing to fake; the reconstruction's own copy, if it has one, runs for real
-                for s in sorted(set(wanted) - set(mapsyms) - skipped_fakes):
+                for s in sorted(s for s in wanted if s not in mapsyms and s not in skipped_fakes):
                     skipped_fakes.add(s)
                     print(f"note: {BUILD} has no {s}; its fake is not used")
                 wanted = {s: fn for s, fn in wanted.items() if s in mapsyms}

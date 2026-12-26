@@ -77,3 +77,10 @@ class Verdicts(unittest.TestCase):
         self.assertIn("140000010 without a passing test", log)
         self.assertEqual(rows[0]["result"], "pass")
         self.assertTrue(log.splitlines()[-1].startswith("1/1 passed"), log)
+
+    def test_missing_fake_is_skipped_and_reported_only_once(self):
+        inp = {"args": [], "fakes": {"missing": None}}
+        status, log, rows = self.check([inp, inp])
+        self.assertEqual(status, 0, log)
+        self.assertEqual(log.count("has no missing"), 1)
+        self.assertEqual(rows[0]["cases"], "2")
