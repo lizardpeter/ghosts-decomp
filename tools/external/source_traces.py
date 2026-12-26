@@ -16,6 +16,7 @@ BUILDS = ("iw6mp64_MSStore_ship", "iw6sp64_MSStore_ship")
 HEADER = re.compile(r"^; ([0-9A-F]{9})  ")
 GPRS = ("RAX", "RCX", "RDX", "RBX", "RSP", "RBP", "RSI", "RDI", *(f"R{i}" for i in range(8, 16)))
 LEA = re.compile(r"^  ([0-9A-F]{9})  ([0-9A-F]{14}) +LEA (\w+),\[0x([a-fA-F0-9]+)\]$")
+TOKEN = re.compile(r'''//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b__FUNCTION__\b|[{};]''', re.S)
 
 
 def read_rows(path):
@@ -96,6 +97,35 @@ class Anchor:
         return self.source.split("/")[0]
 
 
+def body_clues(lines, definition, locations):
+    """Collect literal tokens inside this definition, stopping at its closing brace."""
+    text = "\n".join(lines[definition - 1:max(locations)])
+    clues = defaultdict(list)
+    depth = 0
+    initializer = False
+    for match in TOKEN.finditer(text):
+        token = match[0]
+        if token == "{":
+            if depth == 0:
+                # Connection's constructor has one braced member initializer per
+                # line before the body, e.g. ': m_user{ std::move(user) },'.
+                prefix = text[text.rfind("\n", 0, match.start()) + 1:match.start()]
+                initializer = bool(re.fullmatch(r"\s*:\s*\w+\s*", prefix) or
+                                   (initializer and re.fullmatch(r"\s*\w+\s*", prefix)))
+            depth += 1
+        elif token == "}":
+            depth -= 1
+            if depth < 0 or (depth == 0 and not initializer):
+                break
+        elif token == ";" and depth == 0:
+            break  # declaration, not a definition
+        elif depth and not initializer and (token.startswith('"') or token == "__FUNCTION__"):
+            line = definition + text.count("\n", 0, match.start())
+            if line in locations:
+                clues[line].append(token)
+    return clues
+
+
 def anchor(row, external):
     """Resolve reviewed source coordinates against the exact upstream copy.
 
@@ -113,21 +143,21 @@ def anchor(row, external):
     short = name.removeprefix("xbox::httpclient::detail::")
     short = "::".join(short.split("::")[-2:])
     signature = lines[definition - 1]
-    if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature):
+    if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature.split("//", 1)[0]):
         raise ValueError(f"{source}:{definition}: missing definition of {name}")
+    clues = body_clues(lines, definition, locations)
     literals = []
     method = "message"
     for line in locations:
-        text = lines[line - 1]
-        if "__FUNCTION__" in text:
+        if "__FUNCTION__" in clues[line]:
             method = "function"
             literals.append(name)
         else:
             # ExportAll replaces control whitespace with spaces and doubles backslashes.
-            match = re.search(r'"((?:[^"\\]|\\.)+)"', text)
-            if not match or re.search(r"\\[^nrt]", match[1]):
-                raise ValueError(f"{source}:{line}: expected a simple trace literal")
-            literals.append(re.sub(r"\\[nrt]", " ", match[1]))
+            literal = clues[line][0][1:-1] if clues[line] else ""
+            if not literal or re.search(r"\\[^nrt]", literal):
+                raise ValueError(f"{source}:{line}: expected a simple trace literal inside {name}")
+            literals.append(re.sub(r"\\[nrt]", " ", literal))
     return Anchor(source, definition, name, locations, tuple(literals), method)
 
 

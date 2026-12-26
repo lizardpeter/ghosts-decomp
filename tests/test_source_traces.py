@@ -71,6 +71,27 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "trace literal"):
             self.spec(trace="3")
 
+    def test_trace_cannot_come_from_the_next_function_or_a_comment(self):
+        with self.assertRaisesRegex(ValueError, "inside ns::Thing::Perform"):
+            self.spec(trace="2,5")
+        (self.folder / "client.cpp").write_text(
+            'void Thing::Perform() {\n    // log(__FUNCTION__);\n    /* log("Comment"); */\n}\n')
+        for line in ("2", "3"):
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, "trace literal"):
+                self.spec(trace=line)
+
+    def test_declaration_without_body_cannot_claim_following_trace(self):
+        (self.folder / "client.cpp").write_text(
+            'void Thing::Perform();\nvoid Other() {\n    log("Different");\n}\n')
+        with self.assertRaisesRegex(ValueError, "trace literal"):
+            self.spec(trace="3")
+
+    def test_constructor_initializers_nested_blocks_and_quoted_braces(self):
+        (self.folder / "client.cpp").write_text(
+            'Thing::Thing(int x)\n    : m_value{ x },\n    m_next{ nullptr }\n{\n'
+            '    if (x) { /* } */\n        log("}");\n    }\n    log(__FUNCTION__);\n}\n')
+        self.assertEqual(self.spec("ns::Thing::Thing", trace="6,8").literals, ("}", "ns::Thing::Thing"))
+
     def test_mixed_owners_are_rejected(self):
         a, b = self.spec(), self.spec("Failure", 4, "5")
         refs = {a.name: [traces.Reference("F", "A", "X", "RCX")],
