@@ -19,6 +19,7 @@ import deflate
 import flac
 import inflate
 import output
+import subframes
 import zlib_extra
 import residual
 import speex_extra
@@ -139,6 +140,7 @@ SUITES = {
     "speex_extra": Suite("speex", speex_extra.entries, speex_extra.compile_reference, speex_extra.compare, speex_extra.dependencies),
     "residual": Suite("flac", residual.entries, residual.compile_reference, residual.compare, residual.dependencies),
     "zlib_extra": Suite("zlib", zlib_extra.entries, zlib_extra.compile_reference, zlib_extra.compare, zlib_extra.dependencies),
+    "subframes": Suite("flac", subframes.entries, subframes.compile_reference, subframes.compare, subframes.dependencies),
     "output": Suite("zlib", output.entries, output.compile_reference, output.compare),
     "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
     "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],

@@ -271,9 +271,9 @@ iw6mp64_MSStore_ship	1406CCE20	flac	sample	read_metadata_picture_	flac-1.2.1/src
 iw6mp64_MSStore_ship	1406CD050	flac	sample	read_metadata_streaminfo_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6mp64_MSStore_ship	1406CD270	flac	sample	read_metadata_vorbiscomment_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6mp64_MSStore_ship	1406CD410	flac	sample	read_residual_partitioned_rice_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
-iw6mp64_MSStore_ship	1406CD6B0	flac	between				yes
-iw6mp64_MSStore_ship	1406CDA10	flac	between				yes
-iw6mp64_MSStore_ship	1406CDC40	flac	between				yes
+iw6mp64_MSStore_ship	1406CD6B0	flac	sample	read_subframe_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6mp64_MSStore_ship	1406CDA10	flac	sample	read_subframe_fixed_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6mp64_MSStore_ship	1406CDC40	flac	sample	read_subframe_lpc_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6mp64_MSStore_ship	1406CE030	flac	between				yes
 iw6mp64_MSStore_ship	1406CE260	flac	sample	FLAC__cpu_info	flac-1.2.1/src/libFLAC/cpu.c		yes
 iw6mp64_MSStore_ship	1406CE270	flac	content	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c	0.86	yes
@@ -3337,9 +3337,9 @@ iw6sp64_MSStore_ship	140653770	flac	sample	read_metadata_picture_	flac-1.2.1/src
 iw6sp64_MSStore_ship	1406539A0	flac	sample	read_metadata_streaminfo_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6sp64_MSStore_ship	140653BC0	flac	sample	read_metadata_vorbiscomment_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6sp64_MSStore_ship	140653D60	flac	sample	read_residual_partitioned_rice_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
-iw6sp64_MSStore_ship	140654000	flac	between				yes
-iw6sp64_MSStore_ship	140654360	flac	between				yes
-iw6sp64_MSStore_ship	140654590	flac	between				yes
+iw6sp64_MSStore_ship	140654000	flac	sample	read_subframe_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6sp64_MSStore_ship	140654360	flac	sample	read_subframe_fixed_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6sp64_MSStore_ship	140654590	flac	sample	read_subframe_lpc_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6sp64_MSStore_ship	140654980	flac	between				yes
 iw6sp64_MSStore_ship	140654BB0	flac	sample	FLAC__cpu_info	flac-1.2.1/src/libFLAC/cpu.c		yes
 iw6sp64_MSStore_ship	140654BC0	flac	content	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c	1.00	yes

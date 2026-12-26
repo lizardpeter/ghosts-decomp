@@ -35,17 +35,20 @@ def compile_reference(out):
                     "-std=gnu99", "-fgnu89-inline", '-DVERSION="1.2.1"', "-DNDEBUG", "-DFLAC__NO_ASM",
                     "-I", lib / "include", "-I", src / "include", "-I", src,
                     Path(__file__).with_name("residual_reference.c"),
-                    *(src / f"{u}.c" for u in ("bitreader", "crc", "bitmath", "format")), "-lm", "-o", path], check=True)
+                    *(src / f"{u}.c" for u in ("bitreader", "crc", "bitmath", "format", "fixed", "lpc")), "-lm", "-o", path], check=True)
     fn = ct.CDLL(str(path)).residual_reference
     fn.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint, ct.c_uint, ct.c_int, ct.c_uint]
     fn.restype = ct.c_int
-    return fn, words.compile_reference(out, "residual_tables.so")
+    subframe = ct.CDLL(str(path)).subframe_reference
+    subframe.argtypes = [ct.c_void_p, ct.c_uint64] + [ct.c_uint] * 5
+    subframe.restype = ct.c_int
+    return fn, words.compile_reference(out, "residual_tables.so"), subframe
 
 
-def encode(rng, size, prediction, partition, extended):
+def encode(rng, size, prediction, partition, extended, prefix=""):
     """Return a word-aligned FLAC bitstream and the original signed samples."""
     width = 4 + extended
-    fields, values = [], []
+    fields, values = [prefix], []
     for part in range(1 << partition):
         count = (size >> partition) - (prediction if part == 0 else 0)
         if rng.randrange(3) == 0:
@@ -63,14 +66,17 @@ def encode(rng, size, prediction, partition, extended):
                 if bits:
                     fields.append(f"{code & ((1 << bits) - 1):0{bits}b}")
                 values.append((code >> 1) ^ -(code & 1))
-    stream = "".join(fields)
+    return pack("".join(fields)), values
+
+
+def pack(stream):
     stream += "0" * (-len(stream) % 32)
     raw = b"".join(int(stream[k:k+32], 2).to_bytes(4, "little") for k in range(0, len(stream), 32))
-    return raw, values
+    return raw
 
 
 def compare(machine, refs, count, rng, index):
-    fn, tables = refs
+    fn, tables, _ = refs
     words.tables(machine, tables, index)
     addr = LENGTHS[index]
     if not any(lo <= addr <= hi for lo, hi, _ in machine.mu.mem_regions()):

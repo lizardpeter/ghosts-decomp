@@ -28,3 +28,58 @@ int residual_reference(unsigned char *data, uintptr_t guest, unsigned prediction
     memcpy(data + 4608, &addr, 8);
     return value;
 }
+
+__attribute__((visibility("default")))
+int subframe_reference(unsigned char *data, uintptr_t guest, unsigned mode,
+                       unsigned order, unsigned bps, unsigned blocksize, int full)
+{
+    FLAC__StreamDecoder decoder = {0};
+    FLAC__StreamDecoderPrivate priv = {0};
+    FLAC__StreamDecoderProtected prot = {0};
+    decoder.protected_ = &prot;
+    decoder.private_ = &priv;
+    priv.frame.header.blocksize = blocksize;
+    priv.input = (void *)(data + 4608);
+    priv.local_bitreader_read_rice_signed_block = FLAC__bitreader_read_rice_signed_block;
+    priv.local_lpc_restore_signal = FLAC__lpc_restore_signal;
+    priv.local_lpc_restore_signal_16bit = FLAC__lpc_restore_signal;
+    priv.local_lpc_restore_signal_16bit_order8 = FLAC__lpc_restore_signal;
+    priv.local_lpc_restore_signal_64bit = FLAC__lpc_restore_signal_wide;
+    priv.output[0] = (int *)(data + 7296);
+    priv.residual[0] = (int *)(data + 6656);
+    priv.partitioned_rice_contents[0].parameters = (unsigned *)(data + 6144);
+    priv.partitioned_rice_contents[0].raw_bits = (unsigned *)(data + 6400);
+    priv.partitioned_rice_contents[0].capacity_by_order = 6;
+    unsigned char *words = data + 4864;
+    memcpy(data + 4608, &words, 8);
+    int result;
+    if(mode == 0)
+        result = read_subframe_fixed_(&decoder, 0, bps, order, full);
+    else if(mode == 1)
+        result = read_subframe_lpc_(&decoder, 0, bps, order, full);
+    else
+        result = read_subframe_(&decoder, 0, bps, full);
+    uintptr_t addr = guest + 4864;
+    memcpy(data + 4608, &addr, 8);
+    /* Translate only the two pointer fields for the active union member. */
+    FLAC__Subframe *sf = &priv.frame.subframes[0];
+    if(sizeof(*sf) != 0x140) return -1;
+    int *residual = (int *)(guest + 6656);
+    void *rice = (void *)(guest + 128 + 0x100);
+    switch(sf->type) {
+    case FLAC__SUBFRAME_TYPE_VERBATIM:
+        sf->data.verbatim.data = residual;
+        break;
+    case FLAC__SUBFRAME_TYPE_FIXED:
+        sf->data.fixed.residual = residual;
+        sf->data.fixed.entropy_coding_method.data.partitioned_rice.contents = rice;
+        break;
+    case FLAC__SUBFRAME_TYPE_LPC:
+        sf->data.lpc.residual = residual;
+        sf->data.lpc.entropy_coding_method.data.partitioned_rice.contents = rice;
+        break;
+    default: break;
+    }
+    memcpy(data + 128 + 0x580, sf, sizeof(*sf));
+    return result;
+}
