@@ -29,12 +29,13 @@ class Verdicts(unittest.TestCase):
         self.enterContext(patch.object(run.syms, "BUILD", None))
         self.enterContext(patch.object(run.symbols, "table", return_value={}))
 
-    def check(self, inputs, code=b"\xc3", record="matches", extra_records="", options=("--check-records",)):
+    def check(self, inputs, code=b"\xc3", record="matches", extra_records="", options=("--check-records",),
+              fixture=""):
         (self.root / "records/functions.tsv").write_text(
             "build\tva\tstatus\tsrc\tnote\n"
             f"sample\t140000000\t{record}\tsrc/example.cpp\t\n" + extra_records)
         case = {"symbol": "example", "inputs": inputs, "ret": "int"}
-        (self.root / "test_example.py").write_text(f"CASES = {[case]!r}\n")
+        (self.root / "test_example.py").write_text(f"CASES = {[case]!r}\n" + fixture)
         log = io.StringIO()
         images = [image(0x180000000, code), image(0x140000000, b"\xc3")]
         with patch.object(run, "Image", side_effect=images), patch.object(sys, "argv", ["run.py", *options]), \
@@ -84,3 +85,17 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(status, 0, log)
         self.assertEqual(log.count("has no missing"), 1)
         self.assertEqual(rows[0]["cases"], "2")
+
+    def test_self_fake_cannot_hide_a_mutated_return(self):
+        fixture = 'CASES[0]["fakes"] = {"example": lambda mu: 7}'
+        status, log, rows = self.check([[]], code=b"\xb8\x01\x00\x00\x00\xc3", fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("original=0", rows[0]["result"])
+        self.assertIn("recon   =1", rows[0]["result"])
+
+    def test_input_fake_cannot_replace_the_entry_through_an_alias(self):
+        fixture = 'CASES[0]["inputs"][0]["fakes"] = {"alias": lambda mu: 1}'
+        with patch.object(run.symbols, "table", return_value={"alias": (0x140000000, "function")}):
+            status, log, rows = self.check([{"args": []}], code=b"\xb8\x01\x00\x00\x00\xc3", fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertTrue(rows[0]["result"].startswith("FAIL"))

@@ -161,6 +161,7 @@ def main():
             verdict, used = "untestable: no inputs", 0
         else:
             verdict, used, endless = "pass", 0, 0
+            warned_entry = False
             for inp in case["inputs"]:
                 args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
                 # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
@@ -172,9 +173,21 @@ def main():
                 for s in sorted(s for s in wanted if s not in mapsyms and s not in skipped_fakes):
                     skipped_fakes.add(s)
                     print(f"note: {BUILD} has no {s}; its fake is not used")
-                wanted = {s: fn for s, fn in wanted.items() if s in mapsyms}
-                fakes = {mapsyms[s]: fn for s, fn in wanted.items()}
-                fakes.update({recon.exports[s]: fn for s, fn in wanted.items() if s in recon.exports})
+                fakes = {}
+                for name, fn in wanted.items():
+                    if name not in mapsyms:
+                        continue
+                    original, copy = mapsyms[name], recon.exports.get(name)
+                    # Shared fixtures can include the entry itself, even under a folded alias.
+                    # Replacing it would compare the fake to itself and hide a broken export.
+                    if original == va or copy == target:
+                        if not warned_entry:
+                            print(f"note: ignoring entry-point fake {name} while testing {sym}")
+                            warned_entry = True
+                        continue
+                    fakes[original] = fn
+                    if copy is not None:
+                        fakes[copy] = fn
                 # an observed function that is also reconstructed is reached at the reconstruction's own copy
                 # when the reconstruction calls it: watch both, and report either as the original address
                 observe = {mapsyms[s]: spec for s, spec in case.get("observe", {}).items()}
