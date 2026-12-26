@@ -30,14 +30,14 @@ class Verdicts(unittest.TestCase):
         self.enterContext(patch.object(run.symbols, "table", return_value={}))
 
     def check(self, inputs, code=b"\xc3", record="matches", extra_records="", options=("--check-records",),
-              fixture=""):
+              fixture="", note="", original=b"\xc3"):
+        claim = f"sample\t140000000\t{record}\tsrc/example.cpp\t{note}\n" if record else ""
         (self.root / "records/functions.tsv").write_text(
-            "build\tva\tstatus\tsrc\tnote\n"
-            f"sample\t140000000\t{record}\tsrc/example.cpp\t\n" + extra_records)
+            "build\tva\tstatus\tsrc\tnote\n" + claim + extra_records)
         case = {"symbol": "example", "inputs": inputs, "ret": "int"}
         (self.root / "test_example.py").write_text(f"CASES = {[case]!r}\n" + fixture)
         log = io.StringIO()
-        images = [image(0x180000000, code), image(0x140000000, b"\xc3")]
+        images = [image(0x180000000, code), image(0x140000000, original)]
         with patch.object(run, "Image", side_effect=images), patch.object(sys, "argv", ["run.py", *options]), \
                 contextlib.redirect_stdout(log), self.assertRaises(SystemExit) as exit:
             run.main()
@@ -99,3 +99,30 @@ class Verdicts(unittest.TestCase):
             status, log, rows = self.check([{"args": []}], code=b"\xb8\x01\x00\x00\x00\xc3", fixture=fixture)
         self.assertNotEqual(status, 0, log)
         self.assertTrue(rows[0]["result"].startswith("FAIL"))
+
+    def test_documented_failure_is_neither_fatal_nor_a_pass(self):
+        status, log, rows = self.check([[]], code=b"\x0f\x0b", record="compiles", note="stubbed in this build")
+        self.assertEqual(status, 0, log)
+        self.assertIn("0/1 passed, 1 known failure", log)
+        self.assertTrue(rows[0]["result"].startswith("FAIL"))
+
+    def test_reference_failure_claimed_only_for_another_build(self):
+        claim = "other\t140000080\tmatches\tsrc/example.cpp\t\n"
+        with patch.object(run.symbols, "table", return_value={"example": (0x140000080, "function")}):
+            status, log, _ = self.check([[]], code=b"\x0f\x0b", record=None, extra_records=claim)
+        self.assertEqual(status, 0, log)
+        self.assertIn("0/1 passed, 1 claimed for and tested against another build only", log)
+
+    def test_unclaimed_nonreference_failure_is_reported(self):
+        with patch.object(run, "reference_build", return_value="reference"):
+            status, log, _ = self.check([[]], code=b"\x0f\x0b", record=None)
+        self.assertEqual(status, 0, log)
+        self.assertIn("0/1 passed, 1 failing but not claimed for sample", log)
+
+    def test_endless_automatic_inputs_are_untestable(self):
+        case = {"inputs": [[]] * 30, "ret": "int", "instruction_limit": 4}
+        with patch.object(run, "auto_case", return_value=(case, "generated")):
+            status, log, rows = self.check([], original=b"\xeb\xfe", fixture="CASES = []")
+        self.assertNotEqual(status, 0, log)
+        self.assertEqual(rows[0]["cases"], "0")
+        self.assertIn(f"instruction limit on {run.ENDLESS} inputs, none usable", rows[0]["result"])
