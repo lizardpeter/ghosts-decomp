@@ -16,19 +16,19 @@
     },
     {
       "file": "iw6/sourcefiles.jsonl",
-      "sha256": "24cd503205d53f3aea6d74f4557b9702428c4081884d5a77cfe747b9480df036",
-      "rows": 2653,
+      "sha256": "571e70261fd2b625056dcc8b5d1478f747f4754be5902d1c60706e879d96ecd8",
+      "rows": 2658,
       "cypher": "UNWIND {{ROWS}} AS r MERGE (s:Subsystem {name:r.subsystem}) MERGE (f:SourceFile {path:r.path}) MERGE (f)-[:PART_OF]->(s)"
     },
     {
       "file": "iw6/functions-iw6mp64_MSStore_ship.jsonl",
-      "sha256": "fd96f9d72ca0229b9da77deb098b0a74014cb87b0871b35eff3e832701ad1dd4",
+      "sha256": "ef6055597367a96dedd4028ccf87ff58183be8558413e1ff575fc6a5392470f3",
       "rows": 23604,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.name=r.name, fi.source=r.source, fi.line=r.line, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[d:DEFINED_IN {instance:r.id}]->(sf) SET d.line=r.line"
     },
     {
       "file": "iw6/functions-iw6sp64_MSStore_ship.jsonl",
-      "sha256": "d731cfc382bf4d49b508bfbd160728cfa25f50b5f46e96bc1ef834fe4e48020f",
+      "sha256": "e95a53bcf0cc87d8fbe1ef81ef148867e19e08abb16fa15259b305461f98f087",
       "rows": 19095,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.name=r.name, fi.source=r.source, fi.line=r.line, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[d:DEFINED_IN {instance:r.id}]->(sf) SET d.line=r.line"
     },
