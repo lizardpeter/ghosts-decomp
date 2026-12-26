@@ -140,6 +140,13 @@ The runner reports successful test rows separately from claims missing evidence.
 with a filter selecting no exports fails even without `--check-records`. A documented failure for a lower status
 appears in the summary as a known failure and contributes no passes.
 
+### Translation cache size
+
+Long runs that repeatedly exercise a few functions can save memory by setting `IW6_UNICORN_CACHE_MIB=64`.
+This sets the translated-code cache for each new machine, in MiB from 1 to 1024. It leaves mapped memory,
+fixture buffers and instruction limits unchanged. Small caches can slow down runs that visit many distinct
+functions because the emulator must translate code again. Leave the variable unset for Unicorn's default.
+
 ### Checking the harness without game files
 
 With Python 3.11 or later, `pefile` and `unicorn==2.1.4`, run the following from the repository root.

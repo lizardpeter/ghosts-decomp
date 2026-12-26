@@ -448,6 +448,12 @@ def _check_large_span(mu, va, size, permission):
 class Machine:
     def __init__(self, *images: Image):
         self.mu = Uc(UC_ARCH_X86, UC_MODE_64)
+        # Set the translation cache before Unicorn initializes the CPU on first use.
+        # Leave its default alone for runs that visit many distinct functions.
+        if cache := os.environ.get("IW6_UNICORN_CACHE_MIB"):
+            if not cache.isdecimal() or not 1 <= int(cache) <= 1024:
+                raise ValueError("IW6_UNICORN_CACHE_MIB must be an integer from 1 to 1024")
+            self.mu.ctl_set_tcg_buffer_size(int(cache) << 20)
         for img in images:
             self.mu.mem_map(img.base, img.size)
             self.mu.mem_write(img.base, img.data[:img.size])

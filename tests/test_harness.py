@@ -1,7 +1,9 @@
 """Exercise the differential harness with tiny x64 functions and no original images."""
+import os
 import struct
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RIP
 
@@ -9,6 +11,21 @@ from differential.harness import HEAP, Machine, STACK, STACK_SIZE, STUBS, TEB, T
 
 
 CODE = 0x700000
+
+
+class TranslationCache(unittest.TestCase):
+    def test_optional_cache_limit_is_applied_before_mapping_images(self):
+        image = SimpleNamespace(base=CODE, size=0x1000, data=b"\xb8\x07\0\0\0\xc3", iat={}, tls=None)
+        with patch.dict(os.environ, IW6_UNICORN_CACHE_MIB="8"):
+            machine = Machine(image)
+        self.assertEqual(machine.mu.ctl_get_tcg_buffer_size(), 8 << 20)
+        self.assertEqual(machine.call(CODE, [])[0], 7)
+
+    def test_invalid_cache_limit_reports_the_setting(self):
+        for value in ("-1", "0", "1025", "small"):
+            with self.subTest(value=value), patch.dict(os.environ, IW6_UNICORN_CACHE_MIB=value):
+                with self.assertRaisesRegex(ValueError, "IW6_UNICORN_CACHE_MIB"):
+                    Machine()
 
 
 class CallIsolation(unittest.TestCase):
