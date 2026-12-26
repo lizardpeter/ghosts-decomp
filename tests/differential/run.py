@@ -67,12 +67,10 @@ def canonical_code(v, m, recon, recon_to_orig):
     return v
 
 
-def same_writes(want, got, m, recon, recon_to_orig):
-    """Compare bytes directly. Only differing aligned qwords need pointer normalization."""
+def write_difference(want, got, m, recon, recon_to_orig):
+    """Return a differing aligned qword address or None, after normalizing stored pointers."""
     if want == got:
-        return True
-    if len(want) != len(got):
-        return False
+        return None
 
     def word(writes, start):
         v = struct.unpack("<Q", b"".join(writes[start + i] for i in range(8)))[0]
@@ -90,11 +88,19 @@ def same_writes(want, got, m, recon, recon_to_orig):
             continue
         try:
             if word(want, start) != word(got, start):
-                return False
+                return start
         except KeyError:
-            return False  # A partial or missing word cannot be a rebased pointer.
+            return start  # A partial or missing word cannot be a rebased pointer.
         checked.add(start)
-    return True
+    if len(got) > len(want):
+        return next(a & ~7 for a in got if a not in want)
+    return None
+
+
+def word_preview(writes, start):
+    # An absent qword means there was no net change. Its original bytes are unknown here.
+    data = [writes.get(start + i) for i in range(8)]
+    return " ".join(b.hex() if b else ".." for b in data) if any(data) else "unchanged"
 
 
 def preview(value):
@@ -124,9 +130,9 @@ def fmt_call(c):
     return "(" + ", ".join(f"{x:#x}" if isinstance(x, int) and x > 0xFFFF else preview(x) for x in c) + ")"
 
 
-def mismatch(index, args, want, got, globals_equal):
+def mismatch(index, args, want, got, changed):
     details = [f"FAIL inputs[{index}] bufs_equal={want[1] == got[1]} "
-               f"globals_equal={globals_equal} calls_equal={want[3] == got[3]}",
+               f"globals_equal={changed is None} calls_equal={want[3] == got[3]}",
                f"original={preview(want[0])}", f"recon   ={preview(got[0])}"]
     if isinstance(want[0], bytes) and isinstance(got[0], bytes) and want[0] != got[0]:
         details.append("return " + byte_difference(want[0], got[0]))
@@ -134,6 +140,9 @@ def mismatch(index, args, want, got, globals_equal):
         if a != b:
             details.append(f"buffer {i} {byte_difference(a, b)}")
             break
+    if changed is not None:
+        details.append(f"global {changed:09X} original={word_preview(want[2], changed)} "
+                       f"recon={word_preview(got[2], changed)}")
     if want[3] != got[3]:
         details.append(first_call_difference(want[3], got[3]))
     details.append("args=[" + ", ".join(map(preview, args)) + "]")
@@ -306,9 +315,9 @@ class Runner:
             got = (*got[:3], [self.canonical_call(c, observe) for c in got[3]])
             used += 1
             # recon globals live at the original's addresses (hybrid link), so writes compare 1:1
-            globals_equal = same_writes(want[2], got[2], m, recon, self.recon_to_orig)
-            if not (same(want[0], got[0]) and want[1] == got[1] and globals_equal and want[3] == got[3]):
-                verdict = mismatch(index, args, want, got, globals_equal)
+            changed = write_difference(want[2], got[2], m, recon, self.recon_to_orig)
+            if not (same(want[0], got[0]) and want[1] == got[1] and changed is None and want[3] == got[3]):
+                verdict = mismatch(index, args, want, got, changed)
                 break
         if verdict == "pass" and used < min(MIN_USABLE, len(case["inputs"])):
             verdict = (f"untestable: original runs into the instruction limit on {ENDLESS} inputs, none usable"

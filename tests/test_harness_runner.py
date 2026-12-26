@@ -100,10 +100,26 @@ class Verdicts(unittest.TestCase):
         right = left + b"!"
         want = left, [], {}, [("custom", left)]
         got = right, [], {}, [("custom", right)]
-        report = run.mismatch(4, [], want, got, True)
+        report = run.mismatch(4, [], want, got, None)
         self.assertIn("return byte 1024", report)
         self.assertIn("call 0 field 1 byte 1024", report)
         self.assertLess(len(report), 600)
+
+    def test_global_change_after_a_rebased_pointer_reports_the_affected_word(self):
+        def stores(base, value):
+            # Store the address of this function, then one byte in the following word.
+            return (b"\x48\xb9" + struct.pack("<Q", 0x140000100)
+                    + b"\x48\xb8" + struct.pack("<Q", base)
+                    + b"\x48\x89\x01\xc6\x41\x08" + bytes([value]) + b"\x31\xc0\xc3")
+
+        for a, b in ((1, 2), (0, 2), (1, 0)):
+            with self.subTest(original=a, copy=b):
+                status, log, rows = self.check([[]], original=stores(0x140000000, a), code=stores(0x180000000, b))
+                self.assertNotEqual(status, 0, log)
+                self.assertIn("globals_equal=False", log)
+                self.assertIn("global 140000108", rows[0]["result"])
+                self.assertIn("original=01 00" if a else "original=unchanged", log)
+                self.assertIn("recon=02 00" if b else "recon=unchanged", log)
 
     def test_missing_claim_fails_verification_without_subtracting_a_real_pass(self):
         status, log, rows = self.check([[]], extra_records="sample\t140000010\tmatches\tsrc/other.cpp\t\n")
@@ -304,23 +320,23 @@ class GlobalPointers(unittest.TestCase):
     def test_string_at_last_byte_of_image_does_not_require_a_thunk_read(self):
         want = self.pointer(self.orig.base + 4092)
         got = self.pointer(self.recon.base + 4092)
-        self.assertTrue(run.same_writes(want, got, self.machine, self.recon, {}))
+        self.assertIsNone(run.write_difference(want, got, self.machine, self.recon, {}))
         self.machine.mu.mem_write(self.recon.base + 4092, b"new")
-        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, {}))
+        self.assertIsNotNone(run.write_difference(want, got, self.machine, self.recon, {}))
 
     def test_rebased_pointer_cannot_hide_missing_bytes_or_other_changes(self):
         want = self.pointer(self.orig.base)
         got = self.pointer(self.recon.base)
         mapping = {self.recon.base: self.orig.base}
-        self.assertTrue(run.same_writes(want, got, self.machine, self.recon, mapping))
-        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, {}))
+        self.assertIsNone(run.write_difference(want, got, self.machine, self.recon, mapping))
+        self.assertIsNotNone(run.write_difference(want, got, self.machine, self.recon, {}))
         want[8] = b"a"
-        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, mapping))
+        self.assertIsNotNone(run.write_difference(want, got, self.machine, self.recon, mapping))
         got[8] = b"b"
-        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, mapping))
+        self.assertIsNotNone(run.write_difference(want, got, self.machine, self.recon, mapping))
         got[8] = b"a"
         del want[7], got[7]
-        self.assertFalse(run.same_writes(want, got, self.machine, self.recon, mapping))
+        self.assertIsNotNone(run.write_difference(want, got, self.machine, self.recon, mapping))
 
     def test_thunk_must_fit_but_an_export_can_be_the_last_byte(self):
         end = self.recon.base + self.recon.size

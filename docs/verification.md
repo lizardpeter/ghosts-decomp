@@ -38,7 +38,9 @@ first failure stops that symbol and identifies the file and `CASES` index. The r
 symbol. Its `cases` column counts executed comparisons, including a mismatch and excluding original faults.
 Mismatches include a zero-based `inputs` index in the failing declaration, even after skipped faults or reused
 inputs. The report abbreviates long buffers and gives the first differing byte offset. Buffer numbers are
-zero-based among pointer arguments, and observed field zero is the callee or fixture label.
+zero-based among pointer arguments, and observed field zero is the callee or fixture label. A global mismatch
+shows an aligned eight-byte word after excluding equivalent pointers. Bytes appear in memory order.
+`unchanged` means that side had no net change to the word.
 
 A wrapper may extend a previous declaration by copying its inputs to the start of a longer list. The runner
 can reuse a passing prefix when the argument and setup objects are shared, the effective fakes agree for
