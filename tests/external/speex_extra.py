@@ -3,10 +3,12 @@ import ctypes as ct
 import math
 import struct
 import subprocess
+from pathlib import Path
 
 from unicorn import UC_PROT_READ
 
 from listings import callback_pages
+from differential.harness import CRT_IMPORTS
 from speex_bits import config_header
 from speex_filters import vector
 
@@ -30,11 +32,23 @@ PREDICTION = {
     "1407AA9E0": "lsp_interpolate",
     "1407AAC30": "lsp_to_lpc",
 }
-SET = 0x1407AC6DE
+CODEBOOKS = {
+    "140799B40": "compute_quant_weights",
+    "140799DB0": "lsp_quant",
+    "14079C680": "lsp_weight_quant",
+    "14079C910": "compute_weighted_codebook",
+    "14079CC50": "noise_codebook_quant",
+    "1407A9FF0": "cheb_poly_eva",
+    "1407AA160": "lpc_to_lsp",
+}
+LOCAL = {"cheb_poly_eva", "compute_quant_weights", "lsp_quant", "lsp_weight_quant", "compute_weighted_codebook"}
+FLOAT = {"compute_rms", "_spx_lpc", "cheb_poly_eva"}
+INT = {"lsp_quant", "lsp_weight_quant", "lpc_to_lsp"}
+SET, ACOS = 0x1407AC6DE, 0x1407AC816
 
 
 def entries(index):
-    return [] if index else list((FILTERS | PREDICTION).items())
+    return [] if index else list((FILTERS | PREDICTION | CODEBOOKS).items())
 
 
 def dependencies(index):
@@ -44,9 +58,11 @@ def dependencies(index):
 def compile_reference(out):
     src = config_header(out)
     path = out / "speex_extra.so"
+    units = ("misc", "filters", "vq", "lpc", "bits", "lsp_tables_nb", "high_lsp_tables")
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
                     "-ffp-contract=off", "-I", src / "include", "-I", out,
-                    *(src / "libspeex" / f"{u}.c" for u in ("misc", "filters", "vq", "lpc", "lsp")), "-o", path, "-lm"], check=True)
+                    "-I", src / "libspeex", Path(__file__).with_name("speex_extra_reference.c"),
+                    *(src / "libspeex" / f"{u}.c" for u in units), "-Wl,-z,defs", "-o", path, "-lm"], check=True)
     return ct.CDLL(str(path))
 
 
@@ -56,12 +72,21 @@ def constants(machine):
     inputs = {
         0x140806C98: struct.pack("<f", 0.5),  # vq_nbest energy multiplier
         0x140806CA4: struct.pack("<f", 1.0),  # signal_div numerator
+        0x140806CE4: struct.pack("<f", -1.0),  # lpc_to_lsp lower frequency bound
         0x140806D00: struct.pack("<f", -0.0),  # arch.h NEG32
         0x140806D80: struct.pack("<f", 10.0),  # _spx_autocorr zero-lag bias
+        0x14080CB48: struct.pack("<f", 0.03125),  # compute_weighted_codebook
         0x14080CCA0: struct.pack("<f", 1.0) * 4,  # lsp_interpolate SIMD complement
+        0x140816490: struct.pack("<Q", (1 << 63) - 1),  # lpc_to_lsp fabs
         0x14081BF90: struct.pack("<d", 0.5),  # lsp_enforce_margin
+        0x1408203C0: struct.pack("<d", 1.0),  # lpc_to_lsp grid spacing
         0x140866B80: struct.pack("<d", 0.1),  # compute_rms bias
+        0x140866BA0: struct.pack("<d", 10.0),  # compute_quant_weights numerator
+        0x140875CD8: struct.pack("<d", 0.9),  # lpc_to_lsp grid spacing
+        0x1408D0428: struct.pack("<d", 0.04),  # compute_quant_weights denominator offset
         0x1408D0440: struct.pack("<d", math.pi),  # lsp.c M_PI
+        0x1408D04A0: struct.pack("<f", 2.0) * 4,  # lpc_to_lsp SIMD polynomial scaling
+        0x1408D07A8: struct.pack("<d", 0.2),  # lpc_to_lsp grid refinement threshold
         0x1408D1800: struct.pack("<d", 0.003),  # _spx_lpc error regularizer
         # spx_cos in lsp.c evaluates the polynomial with subtracts for the
         # two negative terms, so the operands are -C4, C3, -C2, C1.
@@ -156,12 +181,46 @@ def prediction_args(name, i, rng):
     raise ValueError(name)
 
 
+def codebook_args(name, i, rng):
+    order = 2 * (i % 16 + 1)
+    if name == "compute_quant_weights":
+        return [frequencies(order, rng), rng.randbytes(4 * order + 16), order]
+    if name == "cheb_poly_eva":
+        width = order // 2 + 1
+        x = rng.choice((-1.0, 1.0, rng.uniform(-1, 1)))
+        return [vector(rng, width), ("f", x), order, rng.randbytes(4 * width + 16)]
+    if name == "lpc_to_lsp":
+        coefficients = struct.pack(f"<{order}f", *(rng.uniform(-1, 1) / order for _ in range(order)))
+        # Q, P and the Chebyshev workspace each have order/2 + 1 elements.
+        return [coefficients, order, rng.randbytes(4 * order + 16), i % 6,
+                ("f", rng.uniform(0.01, 0.05)), rng.randbytes(12 * (order // 2 + 1) + 16)]
+    if name == "noise_codebook_quant":
+        signal, ak, awk1, awk2, _, n, p, scratch = filter_args("residue_percep_zero", i, rng)
+        return [signal, ak, awk1, awk2, 0, p, n, vector(rng, n + 4), 0, 0,
+                rng.randbytes(4 * n) + scratch, rng.randint(1, 10), i % 2]
+    n, length = rng.randint(1, 64), i % 20 + 1
+    book = rng.randbytes(n * length)
+    if i % 13 == 12:
+        book = book[:length] * n  # equal-distance choices
+    if name == "compute_weighted_codebook":
+        size = 4 * n * length + 16
+        return [book, vector(rng, length), rng.randbytes(size), rng.randbytes(size),
+                rng.randbytes(4 * n + 16), n, length, rng.randbytes(4 * length + 16)]
+    signal = vector(rng, length + 4)
+    if name == "lsp_quant":
+        return [signal, book, n, length]
+    if name == "lsp_weight_quant":
+        weights = struct.pack(f"<{length}f", *(rng.uniform(0.1, 10) for _ in range(length)))
+        return [signal, weights, book, n, length]
+    raise ValueError(name)
+
+
 def check(machine, va, name, fn, args, ret, i):
     host = [ct.create_string_buffer(x, len(x)) if isinstance(x, bytes)
             else ct.c_float(x[1]) if isinstance(x, tuple) else ct.c_int(x) for x in args]
     result = fn(*host)
     buffers = [x.raw for x in host if isinstance(x, ct.Array)]
-    got = machine.call(int(va, 16), args, ret, fakes={SET: machine._memset})
+    got = machine.call(int(va, 16), args, ret, fakes={SET: machine._memset, ACOS: CRT_IMPORTS["acos"]})
     if ret == "float":
         same = isinstance(got[0], float) and struct.pack("<f", got[0]) == struct.pack("<f", result)
     else:
@@ -177,12 +236,12 @@ def compare(machine, ref, count, rng, index):
     if index:
         return
     constants(machine)
-    callback_pages(machine, [SET])
+    callback_pages(machine, [SET, ACOS])
     for va, name in entries(index):
-        fn = getattr(ref, name)
-        ret = "float" if name in ("compute_rms", "_spx_lpc") else "void"
-        fn.restype = ct.c_float if ret == "float" else None
-        make = filter_args if va in FILTERS else prediction_args
+        fn = getattr(ref, "sample_" + name if name in LOCAL else name)
+        ret = "float" if name in FLOAT else "int" if name in INT else "void"
+        fn.restype = {"float": ct.c_float, "int": ct.c_int, "void": None}[ret]
+        make = filter_args if va in FILTERS else prediction_args if va in PREDICTION else codebook_args
         for i in range(count):
             check(machine, va, name, fn, make(name, i, rng), ret, i)
         print(f"{va} {name}: {count} cases", flush=True)
