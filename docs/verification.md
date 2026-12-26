@@ -26,6 +26,11 @@ Same contract as BO1: the original and the reconstruction run in one Unicorn add
 inputs; return value, every pointer buffer and every global write must match exactly; inputs on which the
 original faults are skipped; too few usable inputs means untestable, never passed.
 
+An input is usable when the original returns or a fake deliberately stops it. If the reconstruction faults on
+that same input, the comparison fails. A pass needs at least `min(20, number of inputs)` usable inputs and no
+mismatches. Empty input lists are untestable. Use `[[]]` for one call with no arguments. An automatic case
+stops after five instruction-limit faults if no input has yet been usable.
+
 The harness (`tests/differential/harness.py`) is ported to x64. What changed from BO1:
 
 - `UC_MODE_64`, a GS-based TEB (`gs:[0x30]` self pointer, `gs:[0x60]` PEB) for code that reads it.
@@ -51,7 +56,8 @@ without giving up the bit-exact contract:
   each original TLS variable (`dvar_modifiedFlags`) has its original offset. TLS writes are compared too.
 - **Imports.** Every import address table slot of the original points at a stub returning 0 (deterministic
   `timeGetTime`, `EnterCriticalSection` and so on). `Machine.on_import` gives a stub behaviour when a test needs
-  one.
+  one. A handler installed on the machine before a call is a persistent default. A handler installed during
+  setup or execution overrides it for that call only. A saved `setjmp` continuation also belongs to one call.
 - **rdtsc** returns a counter that restarts with every call (`Sys_Milliseconds` seeds `sys_counterBase` from it).
 - **Observed calls.** A case can list original functions whose calls are recorded with their arguments and
   compared. That covers callees whose effect is invisible in this build (`CL_ExecBinding` is empty in the
@@ -61,11 +67,34 @@ without giving up the bit-exact contract:
   or double, and `s` for the bytes of a C string. For example, `iiiif` includes the fifth argument, a stack float.
   An empty signature compares calls and their order without inspecting arguments.
 - **Fakes.** A case can replace an original function with Python for both runs (`Dvar_GetInt` for dvars that
-  were never registered, `Com_ErrorEntering`), so the paths behind them are exercised.
+  were never registered, `Com_ErrorEntering`), so the paths behind them are exercised. The runner ignores
+  a fake that would replace the entry under test, including one registered under an alias at the same address.
+  Direct calls to `Machine.call` can still fake an entry, for example to test a callback dispatcher.
 - **Addresses that differ by construction** are normalised before comparing: a pointer the reconstruction stores
   to one of its own functions counts as the original function's address, a pointer into either image's
   `.rdata` counts as the string it points at, and a returned `const char *` is compared as a string (`ret:
-  "cstr"`).
+  "cstr"`). Returned and observed strings compare through the first NUL. A null pointer is `None`. An unreadable
+  pointer or no terminator within 64 KiB faults the call. `Machine.read_cstr` is the tolerant helper for fixtures,
+  returning a diagnostic string for unreadable addresses. Its optional limit allows a bounded prefix.
+
+### Call isolation and output buffers
+
+The machine clears stack, heap and scratch, runs setup, restores its initial CPU context and supplies the Win64
+arguments. To seed a reproducible state, use
+`Writer.write`, `u32` and `u64`. These writes unwind in reverse order, including overlaps. Byte-array arguments
+occupy a shared 1 MiB heap, each starting on a page boundary with at least 16 bytes reserved after it before the
+next page-aligned argument. A fixture that exceeds the heap raises an error.
+
+During execution, instructions and Python hooks using `mu.mem_write` contribute to the same journal for images
+and TLS. The harness reports net changes by aligned eight-byte word, with one dictionary entry per byte. It
+collects buffer results before rollback. Faults, instruction limits and Python exceptions all restore the journal,
+setup writes and thread memory. A Python fixture exception still propagates. Unjournaled model allocations outside
+the images and TLS remain the fixture's responsibility. Scratch storage can be read after a call until the next
+call starts, unless the setup journal restored it.
+
+The built-in CRT stubs cover the cases this harness models. For instance, `strncpy_s` assumes the invalid
+parameter handler returns. The default scanner supports `%i`, `%d`, `%g`, `%f` and `%%` without length or width
+modifiers. An unsupported conversion faults the emulated call. A test can install its own import model.
 
 Each new case is mutation-checked: a deliberate change in the reconstruction (a constant, a comparison, a
 dropped call) must make it fail. A function whose tests survive a mutation gets better inputs, not a pass.
@@ -81,9 +110,25 @@ build must pass; a failure elsewhere is reported but doesn't fail the run (share
 build, or that needs inputs and identifications nobody has written yet). The CRT is imported there, so the import
 stubs implement floor, ceil and sqrt exactly.
 
-Other harness rules that came up with the Store build: every call starts with all registers zeroed; global writes
-are compared as net changes (whole qwords, so stored pointers can be normalised); a fake or an observation on a
-function applies to its reconstructed copy too; struct padding is left out of compared structs.
+The runner applies a callee fake or observation to both copies when the callee has been reconstructed. Fixtures
+comparing struct fields should leave padding out of their observations.
+
+The runner reports successful test rows separately from claims missing evidence. `--check-records` fails if a
+`matches` or `integrated` record for the build has no passing row, including when a filter omitted it. Running
+with a filter selecting no exports fails even without `--check-records`. A documented failure for a lower status
+appears in the summary as a known failure and contributes no passes.
+
+### Checking the harness without game files
+
+With Python 3.11 or later, `pefile` and `unicorn==2.1.4`, run the following from the repository root.
+
+```sh
+python3 -m unittest discover -s tests -p 'test_harness*.py'
+```
+
+These tests use synthetic x64 code and images, including the existing COM and display callback fixtures.
+They check the harness and verdict rules. Only differential tests against a pinned original can establish a
+function's `matches` status.
 
 ## Open: differential suite red against the PS4 server
 
