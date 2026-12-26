@@ -1,7 +1,10 @@
 """Run with python3 -m unittest discover -s tests -p test_matching_candidates.py."""
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.match import candidates
 
@@ -62,3 +65,83 @@ class DiscoveryTests(unittest.TestCase):
         for changed in ([], [(31, "call", "child")], [(30, "tailcall", "child")]):
             b["b"].calls = [(10, "call", "child"), *changed]
             self.assertEqual(candidates.discover(a, b), {})
+
+
+class EvaluationTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.enterContext(patch.object(candidates.validate, "ROOT", self.root))
+        self.ref = self.root / "analysis" / "ref"
+        self.tgt = self.root / "analysis" / "tgt"
+        self.match = self.tgt / "match"
+        self.rec = self.root / "records"
+        self.ref.mkdir(parents=True)
+        self.match.mkdir(parents=True)
+        self.rec.mkdir()
+        self.header = "va\tmap_name\tpdb_name\tsource\n"
+        self.columns = "target_va\tref_build\tref_va\tref_name\n"
+        (self.ref / "functions.tsv").write_text(
+            self.header + "".join(f"R{i}\t?F{i}\tF{i}\titem.cpp\n" for i in range(10)))
+        (self.tgt / "functions.tsv").write_text(self.header + "".join(f"T{i}\t\t\t\n" for i in range(10)))
+        (self.rec / "names.tsv").write_text(
+            "build\tva\tkind\tmethod\tname\tsymbol\n"
+            "tgt\tT4\tfunction\tunnamed\tF4\t\n"
+            "tgt\tT5\tfunction\ttest\tOther\t?F5\n"
+            "tgt\tT6\tfunction\ttest\tSomethingElse\t\n"
+            "tgt\tT9\tdata\ttest\tF9\t\n")
+        (self.rec / "functions.tsv").write_text("build\tva\tstatus\ntgt\tT5\tmatches\ntgt\tT7\tcompiles\n")
+        (self.rec / "library.tsv").write_text("build\tva\ntgt\tT8\nref\tT9\n")
+
+    def test_reservations_do_not_inflate_the_review_queue(self):
+        (self.match / "ref.tsv").write_text(
+            self.columns + "T0\tref\tR0\tF0\nT1\tref\tRX\tX\nTX\tref\tR2\tF2\n")
+        (self.match / "functions.tsv").write_text(self.columns + "T3\tother\tRY\tY\n")
+        queue, groups = candidates.evaluate("ref", "tgt", [(f"T{i}", f"R{i}") for i in range(10)])
+        self.assertEqual(queue, {("T9", "R9"): ("F9", "item.cpp")})
+        self.assertEqual(groups["all"], {"agree": 1, "disagree": 1, "unknown": 8})
+        self.assertEqual(groups["tested subset"], {"agree": 1})
+        self.assertEqual(groups["already matched"].total(), 1)
+        self.assertEqual(groups["endpoint conflict"].total(), 2)
+        self.assertEqual(groups["other reference"].total(), 1)
+        self.assertEqual(groups["authored"].total(), 4)
+        self.assertEqual(groups["library"].total(), 1)
+
+    def test_suppress_taken_alias_and_distinguish_nonunique_agreement(self):
+        (self.match / "functions.tsv").write_text(self.columns + "TX\tother\tRY\t?F0\n")
+        (self.ref / "functions.tsv").write_text(
+            self.header + "R0\t?F0\tF0\titem.cpp\nR1\t?A\tCommon\titem.cpp\nR2\t?B\tCommon\titem.cpp\n")
+        (self.tgt / "functions.tsv").write_text(
+            self.header + "T0\t?F0\tF0\titem.cpp\nT1\t?Z\tCommon\titem.cpp\n")
+        queue, groups = candidates.evaluate("ref", "tgt", [("T0", "R0"), ("T1", "R1")])
+        self.assertEqual(queue, {("T1", "R1"): ("?A", "item.cpp")})
+        self.assertEqual(groups["name unavailable"], {"agree": 1})
+        self.assertEqual(groups["candidates"], {"ambiguous": 1})
+
+    def test_refuse_inconsistent_baseline(self):
+        (self.match / "functions.tsv").write_text(self.columns + "T0\tref\tR0\tF0\n")
+        with self.assertRaisesRegex(ValueError, "missing pairs"):
+            candidates.existing("ref", "tgt")
+
+    def test_read_only_report_separates_summary_and_candidates(self):
+        for build, va in ((self.ref, "R9"), (self.tgt, "T9")):
+            path = build / "ghidra"
+            path.mkdir()
+            (path / "functions.tsv").write_text(f"va\tsize\tinstructions\tbytes_sha256\tthunk\n{va}\t50\t12\tbody\t\n")
+            (path / "callgraph.tsv").write_text("caller\tcallee\tkind\tsite\n")
+
+        def snapshot():
+            return {f: f.read_bytes() for f in self.root.rglob("*") if f.is_file()}
+
+        before = snapshot()
+        for summary_only in (False, True):
+            out, err = StringIO(), StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                candidates.report("ref", "tgt", summary_only)
+            self.assertIn("candidates", err.getvalue())
+            if summary_only:
+                self.assertEqual(out.getvalue(), "")
+            else:
+                self.assertIn("T9\tref\tR9\tF9\titem.cpp\tbytes\tlow\t", out.getvalue())
+            self.assertEqual(snapshot(), before)
