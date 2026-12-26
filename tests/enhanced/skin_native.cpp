@@ -86,6 +86,9 @@ int main()
 		}
 	}
 	puts("36000 comparisons passed");
+#ifdef IW6_VERIFY_ONLY
+	return 0;
+#endif
 	for (int mask : {-1, (int)0xcccc3333u, 0x55555555, (int)0xfff0fff0u, 0})
 	for (int mode = 0; mode < 3; ++mode)
 	{

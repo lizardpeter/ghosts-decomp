@@ -15,14 +15,15 @@ static inline bool IW6_ProbeAVX2()
 	return (b & 32) != 0;
 }
 
+inline int iw6Avx2State = 0;
+
 static inline bool IW6_HasAVX2()
 {
-	static int state;
-	int value = __atomic_load_n(&state, __ATOMIC_RELAXED);
+	int value = __atomic_load_n(&iw6Avx2State, __ATOMIC_RELAXED);
 	if (!value)
 	{
 		value = IW6_ProbeAVX2() ? 1 : -1;
-		__atomic_store_n(&state, value, __ATOMIC_RELAXED);
+		__atomic_store_n(&iw6Avx2State, value, __ATOMIC_RELAXED);
 	}
 	return value > 0;
 }

@@ -1,8 +1,8 @@
 """P0096, P0097, P0098 (B0180): CPU skinning's bone matrices with SSE give the original's bits.
 
 The matrix product takes 12 multiplications instead of 36, and leaves alone the registers its callers go on using; the
-two skinning functions take less than half of the original's. (Multiplications, not instructions: the tests' build is not
-optimised.)"""
+two skinning functions take less than half of the original's. (Multiplications, not instructions: this test runs the SSE fallback.
+The native suite checks the AVX2 path separately.)"""
 import random
 
 from unicorn import UC_HOOK_CODE
@@ -63,12 +63,18 @@ def _skin(env, address, case, ret):
         code = code.replace(b"\x44", b"").replace(b"\x41", b"").replace(b"\x45", b"")
         count[0] += code.startswith((MULPS, MULSS))
     fakes = {a: fn for s, fn in case["fakes"].items() for a in (env.table.get(s), env.dll.exports.get(s)) if a}
+    def setup(w):
+        case["setup"](w)
+        # Unicorn doesn't execute the AVX2 kernel. Start with the feature
+        # cache populated, so any subsequent global write remains a failure.
+        w.u32(env.data("iw6Avx2State"), -1)
+
     hook = mu.hook_add(UC_HOOK_CODE, step)
     try:
-        value, _, written, calls = env.machine.call(address, case["args"], ret, case["setup"], fakes)
+        value, _, written, calls = env.machine.call(address, case["args"], ret, setup, fakes)
     finally:
         mu.hook_del(hook)
-    assert not written and not isinstance(value, str), value
+    assert not written and not isinstance(value, str), (value, written)
     return (calls, value), count[0]
 
 

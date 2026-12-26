@@ -1,0 +1,43 @@
+"""Check the enhanced CPU kernels on a native host. No game executable required."""
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+CXX = os.environ.get("CXX", "g++")
+
+
+@unittest.skipUnless(sys.platform == "linux" and platform.machine() == "x86_64" and shutil.which(CXX),
+                     "requires a native x86-64 Linux compiler")
+class NativeSIMD(unittest.TestCase):
+    def check_program(self, command):
+        result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if result.returncode == 77:
+            self.skipTest("host lacks AVX2")
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_skinning(self):
+        self.check_program([sys.executable, "tests/enhanced/skin_native.py", "-DIW6_VERIFY_ONLY"])
+
+    def test_lighting(self):
+        self.check_program([sys.executable, "tests/enhanced/lighting_native.py", "-DIW6_VERIFY_ONLY"])
+
+    def test_matrix(self):
+        self.check_program([sys.executable, "tests/enhanced/matrix_native.py", "-DIW6_VERIFY_ONLY"])
+
+    def test_instances(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "smodel"
+            subprocess.run([CXX, "-std=c++17", "-O2", "-ffp-contract=off", "-fno-strict-aliasing",
+                            "-Ienhanced/include", "-Iinclude", "-DIW6_VERIFY_ONLY",
+                            "tests/enhanced/smodel_native.cpp", "-o", exe], check=True, cwd=ROOT)
+            self.check_program([exe])
+
+
+if __name__ == "__main__":
+    unittest.main()

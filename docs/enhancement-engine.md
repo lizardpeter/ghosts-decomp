@@ -80,6 +80,27 @@ SSE, pairs and batches against an independent SSE walk for 4,000 inputs in each 
 Masks cover dense, grouped and isolated active bones. Timings include quaternion conversion and exclude
 surface traversal, vertex processing and rendering. They do not predict frame rate.
 
+P0125 scans model lighting update headers in groups of 32 and calls the existing writer for each active
+record in submission order. It uses AVX2 gathers from 3,072 records up when the first block has 13 to 19
+transitions. The threshold is a heuristic for mixed inputs. Predictable lists and smaller updates use the
+scalar loop. The tests use a stand-in writer, so they measure header scanning separately from sample generation.
+
+P0126 speeds up the preparation of **already visible static instances** in both renderers. Unlit and ambient
+draws use AVX2 for at least eight instances, with SSE for shorter runs, other processors and nonstandard XYZ
+masks. The two 256-bit stores write the same four columns in order. Lit draws keep the individual lighting
+calls and reflection-probe boundaries. Each draw fits in the mapped buffers (128 matrices and 128 lighting rows).
+
+Build and run `tests/enhanced/smodel_native.cpp` with the command in its header. The mock Direct3D device checks
+matrix and lighting bytes, probe changes and draw boundaries through 513 instances. Its separate timing loop
+measures matrix and optional ambient fills only. It excludes visibility determination, mapping and GPU work.
+
+P0127 covers general 4-by-4 matrix arithmetic, including the view-projection transforms used by TXAA.
+It leaves the brush trace path unchanged. Both inputs are read before stores so overlapping matrices work.
+
+Run `python3 tests/test_simd_native.py -v` for native comparisons on Linux x86-64. The standalone drivers
+also time their loops. The enhanced emulator checks skinning with the CPU cache set for SSE because Unicorn
+cannot execute the wide path. The native tests check dispatch against the compiler's CPU feature detection.
+
 ## Voice
 
 | BO2 | What it fixed | Ghosts' functions | State |

@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/r_draw_staticmodel.cpp: gfx_d3d/r_draw_staticmodel.cpp's device-layer functions for the Vulkan renderer (docs/vulkan.md,
 // "The Vulkan build"). Each is the faithful function (src/gfx_d3d/r_draw_staticmodel.cpp, with its notes) with what it asked of
-// Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
+// Direct3D done through the renderer instead (vk_engine.h); P0126 shares static instance batching with the enhanced Direct3D path. Vulkan build only.
 #if defined(IW6_VULKAN)
 #include "vk_engine.h"
 #include <xmmintrin.h>
@@ -9,7 +9,7 @@
 #include "gfx_d3d/r_buffers.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_gfx_world.h"
-#include "gfx_d3d/r_smodel_matrix.h"
+#include "gfx_d3d/r_smodel_instances.h"
 #include "gfx_d3d/r_state.h"
 #include "gfx_d3d/r_xsurface.h"
 
@@ -365,8 +365,7 @@ void R_SetModelLightingCoords(unsigned int handle, float *out);  // gfx_d3d/r_mo
 // Draws the stream's models as instances of its surface: each instance's world matrix in
 // dx.smodelWorldMatrixConstantBuffer and, for the lit (1) and ambient (3) forms, its lighting coordinates or ground
 // lighting in dx.smodelLightingOrAmbientConstantBuffer; the unlit form (2) has only the matrices. The lit form starts
-// a new draw wherever the next model has another reflection probe. Nothing bounds the instance count by the constant
-// buffers' size (bug B0088)
+// a new draw wherever the next model has another reflection probe. Each map holds at most 128 instances (B0088).
 template <int N>
 void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawStream,
                                       GfxCmdBufPrimState *__restrict primState)
@@ -384,7 +383,6 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 	D3D11_MAPPED_SUBRESOURCE worldMatrices;
 	D3D11_MAPPED_SUBRESOURCE lighting;
 	unsigned int instanceCount;
-	float *ambient;
 
 	indexBuffer = drawStream->localSurf->indexBuffer;
 	triCount = drawStream->localSurf->triCount;
@@ -413,25 +411,24 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 		VkMap(device, (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer, 0u, D3D11_MAP_WRITE_DISCARD, &worldMatrices);
 		if (N != 2)
 			VkMap(device, (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer, 0u, D3D11_MAP_WRITE_DISCARD, &lighting);
-		for (instanceCount = 0; instanceCount < smodelCount; ++instanceCount)
+		const unsigned int batch = R_StaticInstanceBatch(smodelCount);
+		if (N == 1)
 		{
-			smodelDrawInst = &smodelDrawInsts[smodelList[instanceCount]];
-			if (N == 1 && useReflectionProbe
-			    && reflectionProbeTexture
-			           != &g_worldDraw->reflectionProbeTextures[SMODEL_REFLECTION_PROBE_INDEX(smodelDrawInst)])
-				break;
-			R_GetStaticModelWorldMat(smodelDrawInst, (__m128 *)worldMatrices.pData + 4 * instanceCount);
-			if (N == 1)
-				R_SetModelLightingCoords(SMODEL_LIGHTING_HANDLE(smodelDrawInst),
-				                         (float *)((__m128 *)lighting.pData + instanceCount));
-			if (N == 3)
+			for (instanceCount = 0; instanceCount < batch; ++instanceCount)
 			{
-				ambient = (float *)((__m128 *)lighting.pData + instanceCount);
-				ambient[0] = smodelDrawInst->groundLighting[0];
-				ambient[1] = smodelDrawInst->groundLighting[1];
-				ambient[2] = smodelDrawInst->groundLighting[2];
-				ambient[3] = smodelDrawInst->groundLighting[3];
+				smodelDrawInst = &smodelDrawInsts[smodelList[instanceCount]];
+				if (useReflectionProbe && reflectionProbeTexture !=
+				    &g_worldDraw->reflectionProbeTextures[smodelDrawInst->reflectionProbeIndex])
+					break;
+				R_GetStaticModelWorldMat(smodelDrawInst, (__m128 *)worldMatrices.pData + 4 * instanceCount);
+				R_SetModelLightingCoords(smodelDrawInst->lightingHandle, (float *)lighting.pData + 4 * instanceCount);
 			}
+		}
+		else
+		{
+			instanceCount = batch;
+			R_FillStaticInstances<N == 3>(smodelDrawInsts, smodelList, batch, (float *)worldMatrices.pData,
+			                              N == 3 ? (float *)lighting.pData : nullptr);
 		}
 		VkUnmap(device, (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer, 0u);
 		if (N != 2)

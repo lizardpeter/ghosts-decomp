@@ -1,6 +1,6 @@
 // enhanced/gfx_vk/r_model_lighting.cpp: gfx_d3d/r_model_lighting.cpp's device-layer functions for the Vulkan renderer (docs/vulkan.md,
 // "The Vulkan build"). Each is the faithful function (src/gfx_d3d/r_model_lighting.cpp, with its notes) with what it asked of
-// Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
+// Direct3D done through the renderer instead (vk_engine.h); the model lighting update scan uses P0125. Vulkan build only.
 #if defined(IW6_VULKAN)
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_buffers.h"
@@ -139,20 +139,11 @@ bool R_AllocStaticModelLighting(GfxStaticModelDrawInst *smodelDrawInst, unsigned
 	return true;
 }
 
-// One model's lighting to write this frame (s_backEndData +0x5CD080, 0x78 bytes each; Store layout, the name is this
-// project's): its lighting handle's texel and whether it has anything to write
-struct GfxModelLightingUpdate
-{
-	unsigned short lightingTexel;
-	unsigned char kind;  // 0: nothing to write
-	unsigned char rest[0x75];
-};
-static_assert(sizeof(GfxModelLightingUpdate) == 0x78, "GfxModelLightingUpdate");
+#include "gfx_d3d/r_lighting_updates.h"
 
 extern "C" void *memcpy(void *dst, const void *src, unsigned long long n);
 
 void sub_140685880(int rowPitch, int depthPitch);  // the pitches sub_140680790 writes with
-void sub_140680790(const GfxModelLightingUpdate *update, unsigned char *texels);  // one model's texel block
 
 // Store 14063DCB0 (name unknown; called from the back end's frame end with the frame's updates): writes the frame's
 // model lighting into the CPU copy of the lighting image (4 slices, 0x20 bytes a model in a row of 128), then Maps the
@@ -161,8 +152,6 @@ void sub_140680790(const GfxModelLightingUpdate *update, unsigned char *texels);
 void sub_14063DCB0(const GfxModelLightingUpdate *updates, unsigned int updateCount)
 {
 	GfxImage *image;
-	unsigned int remaining;
-	int row;
 	int rowStart;
 	int rowEnd;
 	int other;
@@ -179,21 +168,7 @@ void sub_14063DCB0(const GfxModelLightingUpdate *updates, unsigned int updateCou
 	sub_140685880(modelLightGlob.lockedBox.RowPitch, modelLightGlob.lockedBox.DepthPitch);
 	rowEnd = -1;
 	rowStart = modelLightGlob.imageHeight;
-	for (remaining = updateCount; remaining; --remaining)
-	{
-		row = (updates->lightingTexel >> 5) & 0x7FFFFFC;
-		if (updates->kind)
-		{
-			sub_140680790(updates, modelLightGlob.updateBuffer
-			                           + (unsigned int)(modelLightGlob.lockedBox.RowPitch * row
-			                                            + 0x20 * (updates->lightingTexel & 0x7F)));
-			if (row > rowEnd)
-				rowEnd = row;
-			if (row < rowStart)
-				rowStart = row;
-		}
-		++updates;
-	}
+	R_WriteLights(updates, updateCount, modelLightGlob.updateBuffer, modelLightGlob.lockedBox.RowPitch, rowStart, rowEnd);
 	modelLightGlob.updateRowStart[modelLightGlob.currentImage] = rowStart;
 	modelLightGlob.updateRowEnd[modelLightGlob.currentImage] = rowEnd;
 	other = modelLightGlob.currentImage ^ 1;
