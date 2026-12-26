@@ -368,6 +368,10 @@ def _spans(starts, size):
         yield begin, end - begin
 
 
+class _CallFault(Exception):
+    """An emulated call cannot complete with the current input."""
+
+
 class Machine:
     def __init__(self, *images: Image):
         self.mu = Uc(UC_ARCH_X86, UC_MODE_64)
@@ -493,12 +497,14 @@ class Machine:
     def _setjmp(self, mu):
         """The registers a callee keeps, by the buffer's address (the buffer itself isn't written)."""
         sp = mu.reg_read(UC_X86_REG_RSP)
-        self._jumps = getattr(self, "_jumps", {})
         self._jumps[mu.reg_read(UC_X86_REG_RCX)] = (
             sp, bytes(mu.mem_read(sp, 8)), [(r, mu.reg_read(r)) for r in KEPT_REGS])
 
     def _longjmp(self, mu):
-        sp, back, regs = self._jumps[mu.reg_read(UC_X86_REG_RCX)]
+        buffer = mu.reg_read(UC_X86_REG_RCX)
+        if buffer not in self._jumps:
+            raise _CallFault(f"longjmp without a live setjmp at {buffer:#x}")
+        sp, back, regs = self._jumps[buffer]
         value = mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF
         for r, v in regs:
             mu.reg_write(r, v)
@@ -668,6 +674,7 @@ class Machine:
         thread = bytes(self.mu.mem_read(TEB, STUBS - TEB))
         defaults = self._import_fns
         self._import_fns = defaults.copy()
+        self._jumps = {}
         self._journal = {}
         self._setup_journal = []
         try:
@@ -733,7 +740,7 @@ class Machine:
             # stopped by the instruction limit: not a result (an endless loop in both runs would pass as equal)
             rip = mu.reg_read(UC_X86_REG_RIP)
             fault = None if rip == SENTINEL or self._stopped else f"fault: instruction limit reached at {rip:#x}"
-        except UcError as e:
+        except (UcError, _CallFault) as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"
         # Net changes only (storing the value a byte already had is not a behavioural difference), reported as
         # whole aligned qwords, so a stored pointer can be recognised (run.py normalize_writes).

@@ -1,4 +1,5 @@
 """Exercise the differential harness with tiny x64 functions and no original images."""
+import struct
 from types import SimpleNamespace
 import unittest
 
@@ -139,6 +140,20 @@ class ImportIsolation(unittest.TestCase):
     def setUp(self):
         imports = {CODE: "sample!Counter", CODE + 8: "sample!__intrinsic_setjmp", CODE + 16: "sample!longjmp"}
         self.machine = Machine(SimpleNamespace(base=CODE, size=0x1000, data=b"", iat=imports, tls=None))
+
+    def test_longjmp_cannot_resume_an_earlier_call(self):
+        entry = CODE + 0x100
+        # Save a continuation, then jump back into it once. The two import calls
+        # use RIP-relative addressing into the image's import table.
+        self.machine.poke(entry, b"\x48\x83\xec\x28"  # sub rsp, 40
+                          + b"\xff\x15" + struct.pack("<i", CODE + 8 - (entry + 10))  # call setjmp
+                          + b"\x85\xc0\x75\x06"  # test eax, eax / jnz done
+                          + b"\xff\x15" + struct.pack("<i", CODE + 16 - (entry + 20))  # call longjmp
+                          + b"\x48\x83\xc4\x28\xc3")  # done: add rsp, 40 / ret
+        self.assertEqual(self.machine.call(entry, [HEAP, 42])[0], 42)
+        self.assertEqual(self.machine.call(entry, [HEAP, 0])[0], 1)
+        stale = self.machine.call(STUBS + 32, [HEAP, 7])[0]
+        self.assertTrue(isinstance(stale, str) and stale.startswith("fault: longjmp"), stale)
 
     def test_setup_override_does_not_replace_machine_default(self):
         self.machine.on_import("sample!Counter", lambda mu: mu.reg_write(UC_X86_REG_RAX, 17))
