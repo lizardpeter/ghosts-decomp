@@ -4,11 +4,24 @@ The cases in tests/external/verify.py use these exact addresses. A record here
 establishes neither an exhaustive equivalence proof nor a reconstruction.
 """
 import re
+from pathlib import Path
 
 if __package__:
     from .source_traces import ROOT, read_rows
 else:
     from source_traces import ROOT, read_rows
+
+
+def database_pair(symbols, modules, name, source):
+    """A folded alias or two separate implementations in corresponding zlib modules."""
+    plain = name.removeprefix("db_")
+    if symbols.get(name, set()) & symbols.get(plain, set()):
+        return True
+    filename = Path(source).name
+    return (source == f"zlib-1.1.4/{filename}"
+            and len(symbols.get(name, ())) == len(symbols.get(plain, ())) == 1
+            and modules.get(name) == {f"db_zlib/db_{filename}"}
+            and modules.get(plain) == {f"zlib/{filename}"})
 
 
 def cases(root=ROOT):
@@ -22,12 +35,13 @@ def cases(root=ROOT):
         name = r["name"]
         if r["library"] == "zlib" and name.startswith("db_"):
             if symbols is None:
-                symbols = {}
+                symbols, modules = {}, {}
                 for symbol in read_rows(root / "analysis/iw6_ds_ps4/pdb/functions.tsv"):
                     symbols.setdefault(symbol["name"], set()).add(symbol["va"])
+                    modules.setdefault(symbol["name"], set()).add(symbol.get("module_source"))
             plain = name.removeprefix("db_")
-            if not (symbols.get(name, set()) & symbols.get(plain, set())):
-                raise ValueError(f"{key}: no folded reference alias for {name}")
+            if not database_pair(symbols, modules, name, r["source"]):
+                raise ValueError(f"{key}: no folded reference alias or matching database module for {name}")
             name = plain
         if not re.search(r'\b' + re.escape(name) + r'\s*\(', text):
             raise ValueError(f"{key}: {r['name']} absent from {r['source']}")

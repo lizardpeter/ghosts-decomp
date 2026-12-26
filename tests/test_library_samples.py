@@ -114,3 +114,13 @@ class LibrarySampleTests(unittest.TestCase):
         for value in (-1, 0xd800, 0xdfff, 0x10000):
             with self.assertRaisesRegex(ValueError, "scalar"):
                 flac.read_word("bitreader_read_utf8_uint32", None, 0, random.Random(0), scalar_value=value)
+
+    def test_distinct_database_implementations_need_unique_symbols_and_paired_modules(self):
+        symbols = {"inflate": {"A"}, "db_inflate": {"B"}}
+        modules = {"inflate": {"zlib/inflate.c"}, "db_inflate": {"db_zlib/db_inflate.c"}}
+        source = "zlib-1.1.4/inflate.c"
+        self.assertTrue(samples.database_pair(symbols, modules, "db_inflate", source))
+        self.assertFalse(samples.database_pair(symbols, modules, "db_inflate", "zlib-1.1.4/trees.c"))
+        self.assertFalse(samples.database_pair(symbols, {}, "db_inflate", source))
+        symbols["db_inflate"].add("C")
+        self.assertFalse(samples.database_pair(symbols, modules, "db_inflate", source))
