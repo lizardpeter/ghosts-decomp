@@ -108,8 +108,8 @@ the images and TLS remain the fixture's responsibility. The return page above th
 pages are read-only during execution. Scratch storage can be read after a call until the next call starts,
 unless the setup journal restored it.
 
-The built-in CRT stubs cover the cases this harness models. For instance, `strncpy_s` assumes the invalid
-parameter handler returns. The default scanner supports `%i`, `%d`, `%g`, `%f` and `%%` without length or width
+The built-in CRT stubs cover the cases this harness models. Both `strncpy_s` and `_vsnprintf_s` assume
+the invalid parameter handler returns. The default scanner supports `%i`, `%d`, `%g`, `%f` and `%%` without length or width
 modifiers. An unsupported scanner conversion faults the emulated call. A test can install its own import model.
 
 The default narrow formatter supports `s`, `c`, `d`, `i`, `u`, `o`, `x`, `X`, `p`, `e`, `f`, `g`, their uppercase

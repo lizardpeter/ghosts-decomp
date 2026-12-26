@@ -82,3 +82,34 @@ class Formatting(unittest.TestCase):
     def test_zero_with_zero_precision_and_alternate_forms(self):
         status, data = self.render(b"[%.0d][%+.0i][%#.0o][%#X][%#o]", 0, 0, 0, 0, 8)
         self.assertEqual(data[:status + 1], b"[][+][0][0][010]\0")
+
+    def test_secure_zero_size_cannot_modify_the_destination(self):
+        status, data = self.render(b"longer", size=0, most=-1)
+        self.assertEqual(status, -1)
+        self.assertEqual(data, b"!" * 64)
+        self.assertEqual(self.machine.call(self.secure, [0, 0, 0, 0, b"ok\0", 0, 0])[0], 0)
+        self.assertEqual(self.machine.call(self.secure, [0, 0, 8, 8, b"ok\0", 0, 0])[0], -1)
+
+    def test_secure_count_limit_truncation_and_insufficient_space(self):
+        for size, most, status, expected in ((4, -1, -1, b"abc\0!"),
+                                             (4, 2, -1, b"ab\0!!"),
+                                             (4, 3, -1, b"abc\0!"),
+                                             (4, 4, -1, b"\0!!!!"),
+                                             (4, 8, -1, b"\0!!!!"),
+                                             (5, 4, 4, b"abcd\0"),
+                                             (5, -1, 4, b"abcd\0")):
+            with self.subTest(size=size, most=most):
+                result, data = self.render(b"abcd", size=size, most=most)
+                self.assertEqual(result, status)
+                self.assertEqual(data[:5], expected)
+
+    def test_normal_count_options_preserve_legacy_and_standard_truncation(self):
+        for options, size, status, expected in ((1, 4, 4, b"abcd!"),
+                                                (1, 3, -1, b"abc!!"),
+                                                (2, 3, 4, b"ab\0!!"),
+                                                (0, 3, -1, b"ab\0!!"),
+                                                (0, 5, 4, b"abcd\0")):
+            with self.subTest(options=options, size=size):
+                result, data = self.render(b"abcd", options=options, size=size)
+                self.assertEqual(result, status)
+                self.assertEqual(data[:5], expected)

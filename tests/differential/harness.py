@@ -631,8 +631,15 @@ class Machine:
     def _vsnprintf_s(self, mu):
         """__stdio_common_vsnprintf_s(options, buffer, size, most, format, locale, arglist)"""
         buf, size, most = (mu.reg_read(r) for r in (UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
+        if not buf or not size:
+            mu.reg_write(UC_X86_REG_RAX, 0 if not (buf or size or most) else 0xFFFFFFFF)
+            return
         out = _format(mu, _text(mu, _stack_arg(mu, 4)), _stack_arg(mu, 6))
         room = min(size - 1, most)
+        if len(out) >= size and size <= most < MASK64:
+            # The caller allowed more than fits without requesting _TRUNCATE.
+            # Model the returning invalid-parameter handler, as for strncpy_s.
+            room = 0
         self._emulated_write(buf, out[:room] + b"\0")
         mu.reg_write(UC_X86_REG_RAX, (len(out) if len(out) <= room else -1) & 0xFFFFFFFF)
 
