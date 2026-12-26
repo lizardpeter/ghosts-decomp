@@ -89,3 +89,28 @@ class LibrarySampleTests(unittest.TestCase):
                 samples.cases(root)
             symbols.write_text("va\tname\n1\tdb_entry\n1\tentry\n")
             self.assertEqual(samples.cases(root)["mp", "A"]["name"], "db_entry")
+
+    def test_review_counts_new_names_separately_from_new_attributions(self):
+        from tools.external import review, source_traces
+
+        header = "build\tva\tlibrary\thow\tname\tsource\tscore\tupstream"
+        before = [header, "mp\tA\tflac\tbetween\t\t\t\tyes", "mp\tB\tflac\titem\t\t\t\tyes"]
+        current = [header, "mp\tA\tflac\tsample\tdecoder\tflac/read.c\t\tyes", before[-1],
+                   "mp\tC\tclient\ttrace\topen\tclient/api.cpp\t\tyes"]
+        samples_by_va = {("mp", "A"): dict(name="decoder", library="flac", source="flac/read.c", suite="reader")}
+        traces = {("mp", "C"): source_traces.Anchor("client/api.cpp", 3, "open", (4,), ("open",), "log")}
+        rows = review.changes(before, current, traces, samples_by_va)
+        self.assertEqual([r[3] for r in rows], ["new name", "new attribution"])
+        self.assertEqual((rows[0][7], rows[1][9]), ("reader", 3))
+        self.assertEqual(review.changes(current, current, traces, samples_by_va), [])
+        with self.assertRaisesRegex(ValueError, "outside the supplied evidence"):
+            review.changes(before, [*current[:2], current[3]], traces, samples_by_va)
+        with self.assertRaisesRegex(ValueError, "duplicate library address"):
+            review.changes(before, [*current, current[-1]], traces, samples_by_va)
+
+    def test_utf8_sweep_is_limited_to_scalars_shorter_than_one_word(self):
+        import random
+        import flac
+        for value in (-1, 0xd800, 0xdfff, 0x10000):
+            with self.assertRaisesRegex(ValueError, "scalar"):
+                flac.read_word("bitreader_read_utf8_uint32", None, 0, random.Random(0), scalar_value=value)
