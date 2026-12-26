@@ -176,6 +176,7 @@ def main():
     lines, there = ["build\tva\tlibrary\thow\tname\tsource\tscore\tupstream"], set()
     all_names = identify.all_names()
     traces = source_traces.scan()
+    by_build = {}
     for build in check.BUILDS:
         exe, names = Exe(build), all_names[build]
         result, seen = extent(exe, constants, routines, names, game_functions(exe, build))
@@ -195,18 +196,21 @@ def main():
         extra = {key: spec for key, spec in traces.items() if key[0] == build}
         combined = source_traces.overlay(rows, extra)[1:]
         lines.extend(combined)
-        count, size = defaultdict(int), defaultdict(int)
-        sizes = {va: n for va, n, _ in exe.functions}
-        for line in combined:
-            build_id, va, name, *fields, published = line.split("\t")
-            if published == "yes":
-                count[name] += 1
-                size[name] += sizes[int(va, 16)]
-        total = sum(n for _, n, _ in exe.functions)
-        print(f"{build}: {sum(count.values()):,} functions, {sum(size.values()) / total:.1%} of the code; " +
-              ", ".join(f"{n} {count[n]} ({size[n]:,} bytes)" for n in sorted(count, key=size.get, reverse=True)))
+        by_build[build] = {va: n for va, n, _ in exe.functions}
     tested = samples.cases()
     lines = samples.overlay(lines, tested)
+    # An independently tested second copy can sit outside the original cluster.
+    # Base all coverage totals on the exact rows --write would emit.
+    for build, sizes in by_build.items():
+        count, size = defaultdict(int), defaultdict(int)
+        for line in lines[1:]:
+            build_id, va, name, *fields, published = line.split("\t")
+            if build_id == build and published == "yes":
+                count[name] += 1
+                size[name] += sizes[int(va, 16)]
+        total = sum(sizes.values())
+        print(f"{build}: {sum(count.values()):,} functions, {sum(size.values()) / total:.1%} of the code; " +
+              ", ".join(f"{n} {count[n]} ({size[n]:,} bytes)" for n in sorted(count, key=size.get, reverse=True)))
     if "--write" in sys.argv:
         RECORD.write_text("\n".join(lines) + "\n")
         return
