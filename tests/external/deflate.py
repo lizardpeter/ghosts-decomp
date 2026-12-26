@@ -30,8 +30,32 @@ def compile_reference(out):
     return ref
 
 
+OPERATIONS = {"bi_flush": 0, "bi_windup": 1, "_tr_stored_block": 2, "init_block": 3, "set_data_type": 4}
+
+
+def block_case(machine, ref, invoke, va, name, i, state, pending, valid, bits, src, length, final, out):
+    op = OPERATIONS[name]
+    stored = name == "_tr_stored_block"
+    # The state occupies two pages. Only the stored-block case has
+    # another input buffer before the backing pending buffer.
+    struct.pack_into("<Q", state, 0x10, HEAP + (3 if stored else 2) * 4096)
+    struct.pack_into("<I", state, 0x28, pending)
+    struct.pack_into("<H", state, 0x1708, bits)
+    struct.pack_into("<I", state, 0x170c, valid)
+    if name == "set_data_type" and i % 2:
+        state[0xb4:0x4b4] = bytes(1024)
+        struct.pack_into("<H", state, 0xb4 + 4 * 65, 400)
+        struct.pack_into("<H", state, 0xb4, 99 + i % 3)
+    host = ct.create_string_buffer(bytes(state), len(state))
+    buf = ct.create_string_buffer(out, len(out))
+    ref.block_reference(op, host, buf, src, length, final)
+    args = [state, src, length, final, out] if stored else [state, out]
+    expected = [host.raw, src, buf.raw] if stored else [host.raw, buf.raw]
+    invoke(machine, va, args, "void", (None, expected), f"{name} case {i}")
+
+
 def compare(machine, ref, count, rng, invoke, build_index):
-    for op, (name, pair) in enumerate(BLOCKS.items()):
+    for name, pair in BLOCKS.items():
         va = pair[build_index]
         for i in range(count):
             state = bytearray(rng.randbytes(0x1720))
@@ -41,23 +65,8 @@ def compare(machine, ref, count, rng, invoke, build_index):
             final = (i // 3) % 2
             src = rng.randbytes(length + 16)
             out = rng.randbytes(320)
-            stored = name == "_tr_stored_block"
-            # The state occupies two pages. Only the stored-block case has
-            # another input buffer before the backing pending buffer.
-            struct.pack_into("<Q", state, 0x10, HEAP + (3 if stored else 2) * 4096)
-            struct.pack_into("<I", state, 0x28, pending)
-            struct.pack_into("<H", state, 0x1708, rng.getrandbits(valid))
-            struct.pack_into("<I", state, 0x170c, valid)
-            if name == "set_data_type" and i % 2:
-                state[0xb4:0x4b4] = bytes(1024)
-                struct.pack_into("<H", state, 0xb4 + 4 * 65, 400)
-                struct.pack_into("<H", state, 0xb4, 99 + i % 3)
-            host = ct.create_string_buffer(bytes(state), len(state))
-            buf = ct.create_string_buffer(out, len(out))
-            ref.block_reference(op, host, buf, src, length, final)
-            args = [state, src, length, final, out] if stored else [state, out]
-            expected = [host.raw, src, buf.raw] if stored else [host.raw, buf.raw]
-            invoke(machine, va, args, "void", (None, expected), f"{name} case {i}")
+            block_case(machine, ref, invoke, va, name, i, state, pending, valid,
+                       rng.getrandbits(valid), src, length, final, out)
         print(f"{va} {name}: {count} cases", flush=True)
     va = ADLER[build_index]
     for i in range(count):
