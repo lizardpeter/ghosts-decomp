@@ -179,3 +179,39 @@ class ProspectiveTests(unittest.TestCase):
               self.assertRaises(SystemExit)):
             hold.main()
         read.assert_not_called()
+
+
+class UniquenessTests(unittest.TestCase):
+    def test_duplicate_occurrences_and_distinct_owners_are_different(self):
+        keys = [(("caller-site", "same"), "a"), (("caller-site", "same"), "a"),
+                (("caller-site", "same"), "b")]
+        with patch.object(hold.c, "fingerprints", return_value=keys):
+            _, hits, owners = hold.key_index({})
+        self.assertEqual(hits["caller-site", "same"], 3)
+        self.assertEqual(owners["caller-site", "same"], 2)
+
+    def test_unique_key_does_not_override_conflicting_evidence(self):
+        def function(digest=""):
+            return hold.c.Function(40, 10, digest)
+
+        mp = {"R": function("same"), "child": function()}
+        sp = {"T": function("same"), "other": function(), "child": function()}
+        for f in (mp["R"], sp["other"]):
+            f.calls = [(5, "call", "child"), (15, "tailcall", "child")]
+        pair = hold.Pair("sample", ("conflict",), "R", "T")
+        row, = hold.score(hold.predict(mp, sp), [pair], hold.key_index(mp), hold.key_index(sp))
+        self.assertEqual((row.unique_keys, row.shape_signal), (1, "contested"))
+        self.assertEqual((row.mp_to_sp, row.sp_to_mp), ("abstain", "abstain"))
+
+    def test_graph_match_can_succeed_without_a_shared_shape_key(self):
+        mp = {"R": hold.c.Function(40, 10, "")}
+        sp = {"T": hold.c.Function(44, 11, "")}
+        for i in range(3):
+            mp[f"R{i}"] = hold.c.Function(65, 12, str(i))
+            sp[f"T{i}"] = hold.c.Function(65, 12, str(i))
+            mp["R"].calls.append((2 + 8 * i, "call", f"R{i}"))
+            sp["T"].calls.append((4 + 8 * i, "call", f"T{i}"))
+        pair = hold.Pair("sample", ("graph",), "R", "T")
+        row, = hold.score(hold.predict(mp, sp), [pair], hold.key_index(mp), hold.key_index(sp))
+        self.assertEqual((row.mp_methods, row.sp_methods), ("neighbors", "neighbors"))
+        self.assertEqual((row.mp_to_sp, row.shape_signal), ("correct", "none"))

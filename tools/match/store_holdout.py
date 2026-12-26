@@ -165,6 +165,8 @@ class Observation(NamedTuple):
     unique_keys: int
     best_mp_hits: int
     best_sp_hits: int
+    best_mp_owners: int
+    best_sp_owners: int
 
 
 def key_index(graph):
@@ -174,7 +176,8 @@ def key_index(graph):
     for key, va in c.fingerprints(graph):
         keys[va].add(key)
         hits[key] += 1
-    return keys, hits
+    owners = Counter(key for owned in keys.values() for key in owned)
+    return keys, hits, owners
 
 
 def outcome(found, expected):
@@ -185,8 +188,8 @@ def outcome(found, expected):
 
 def score(assignment, pairs, mp_index, sp_index):
     """Diagnostics only. Never rerank, fill a missing selection or choose between ties."""
-    mp_keys, mp_hits = mp_index
-    sp_keys, sp_hits = sp_index
+    mp_keys, mp_hits, mp_owners = mp_index
+    sp_keys, sp_hits, sp_owners = sp_index
     results = []
     for cohort, label, r, t in pairs:
         forward = assignment.by_mp.get(r)
@@ -194,13 +197,14 @@ def score(assignment, pairs, mp_index, sp_index):
         predicted_sp = forward.sp if forward else ""
         predicted_mp = reverse.mp if reverse else ""
         shared = mp_keys.get(r, set()) & sp_keys.get(t, set())
-        sizes = [(mp_hits[k] * sp_hits[k], mp_hits[k], sp_hits[k]) for k in shared]
-        unique = sum(area == 1 for area, _, _ in sizes)
-        _, m, s = min(sizes, default=(0, 0, 0))
+        sizes = [(mp_hits[k] * sp_hits[k], mp_hits[k], sp_hits[k], mp_owners[k], sp_owners[k]) for k in shared]
+        unique = sum(size[0] == 1 for size in sizes)
+        _, m, s, mo, so = min(sizes, default=(0, 0, 0, 0, 0))
         if r not in assignment.mp or t not in assignment.sp:
             signal = "missing"
         elif unique:
-            signal = "unique"
+            # A unique key can still lose to a competing vote on either endpoint.
+            signal = "unique" if forward and forward.sp == t and forward.methods != "neighbors" else "contested"
         elif shared:
             signal = "collision"
         else:
@@ -208,7 +212,7 @@ def score(assignment, pairs, mp_index, sp_index):
         results.append(Observation(cohort, " | ".join(label), r, t, predicted_sp, predicted_mp,
                                    outcome(predicted_sp, t), outcome(predicted_mp, r),
                                    forward.methods if forward else "", reverse.methods if reverse else "",
-                                   signal, len(shared), unique, m, s))
+                                   signal, len(shared), unique, m, s, mo, so))
     return results
 
 
@@ -219,18 +223,21 @@ def percent(n, total):
 def summary(results, omitted, mode):
     """Coverage includes wrong selections. Precision excludes abstentions."""
     print("mode", "cohort", "direction", "pairs", "correct", "wrong", "abstain", "precision_pct", "coverage_pct",
-          "unique", "collision", "none", "missing", "mp_only", "sp_only", "ambiguous", sep="\t")
+          "shape_picks", "graph_picks", "unique", "contested", "collision", "none", "missing",
+          "mp_only", "sp_only", "ambiguous", sep="\t")
     cohorts = set(omitted) | {r.cohort for r in results}
     for cohort in sorted(cohorts, key=lambda group: (not group.startswith("sample"), group)):
         rows = [r for r in results if r.cohort == cohort]
         signals = Counter(r.shape_signal for r in rows)
         excluded = omitted.get(cohort, Counter())
-        for direction in ("mp_to_sp", "sp_to_mp"):
+        for direction, methods in (("mp_to_sp", "mp_methods"), ("sp_to_mp", "sp_methods")):
+            graph_picks = sum(getattr(r, methods) == "neighbors" for r in rows)
             counts = Counter(getattr(r, direction) for r in rows)
             picked = counts["correct"] + counts["wrong"]
             print(mode, cohort, direction, len(rows), counts["correct"], counts["wrong"], counts["abstain"],
                   percent(counts["correct"], picked), percent(picked, len(rows)),
-                  signals["unique"], signals["collision"], signals["none"], signals["missing"],
+                  picked - graph_picks, graph_picks, signals["unique"], signals["contested"],
+                  signals["collision"], signals["none"], signals["missing"],
                   excluded["MP only"], excluded["SP only"], excluded["ambiguous"], sep="\t")
 
 
