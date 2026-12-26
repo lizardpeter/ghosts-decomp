@@ -9,19 +9,25 @@ from unicorn import UC_PROT_READ
 from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_XMM1
 
 from listings import callback_pages
-from differential.harness import MASK64, _ret_double, _xmm_double
+from differential.harness import CRT_IMPORTS, MASK64, _ret_double, _xmm_double
 from speex_bits import config_header
-from speex_extra import reference
+from speex_extra import guest_end, reference
 from speex_filters import vector
 
 RANDOM = {"140797120": "speex_rand", "140797170": "speex_rand_vec"}
 VBR = {"14079FAB0": "vbr_init", "14079F2A0": "vbr_analysis"}
-SIGNAL = {"1407A3BA0": "mix_and_saturate"}
+SIGNAL = {"1407A3BA0": "mix_and_saturate", "1407A75D0": "comb_filter", "140797490": "open_loop_nbest_pitch"}
+SQRT = 0x1407AC83A
 RAND, POW, LOG = 0x1407AC798, 0x1407AC7F2, 0x1407AC84C
 
 
 def entries(index):
     return [] if index else list((RANDOM | VBR | SIGNAL).items())
+
+
+def dependencies(index):
+    # comb_filter computes the RMS of both input and output.
+    return {} if index else {"1407A81D0": "speex"}
 
 
 def compile_reference(out):
@@ -35,7 +41,8 @@ def compile_reference(out):
     subprocess.run([*flags, "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", "-c",
                     Path(__file__).with_name("speex_state_signal.c"), "-o", obj], check=True)
     subprocess.run([*flags, "-shared", obj, Path(__file__).with_name("speex_state_reference.c"),
-                    src / "libspeex/vbr.c", "-Wl,--gc-sections,-z,defs", "-o", path, "-lm"], check=True)
+                    *(src / "libspeex" / f"{name}.c" for name in ("vbr", "filters", "ltp", "bits")),
+                    "-Wl,--gc-sections,-z,defs", "-o", path, "-lm"], check=True)
     ref = ct.CDLL(str(path))
     ref.sample_random_input.argtypes = [ct.POINTER(ct.c_int), ct.c_uint]
     ref.sample_random_input.restype = None
@@ -45,6 +52,8 @@ def compile_reference(out):
     ref.vbr_analysis.restype = ct.c_float
     ref.vbr_init.restype = None
     ref.sample_mix_and_saturate.restype = None
+    ref.sample_comb_filter.restype = None
+    ref.sample_open_loop_nbest_pitch.restype = None
     return ref
 
 
@@ -80,14 +89,34 @@ def constants(machine):
         for lane in range(4):
             values[addr + 4 * lane] = ("f", value)
     values[0x1408D09F8] = ("f", -32767)
+    # filters.c comb gains, clipping limits and compute_rms bias. The
+    # sign bit and -0.5 implement gain_3tap_to_1tap in ltp.h.
+    values.update({
+        0x140806C98: ("f", 0.5), 0x140806D00: ("f", -0.0), 0x1408203C0: ("d", 1.0),
+        0x140866B80: ("d", 0.1), 0x1408D03E0: ("d", -0.5), 0x1408D0428: ("d", 0.04),
+        0x1408D0C70: ("d", 0.96), 0x1408D0C78: ("d", 1.3),
+    })
+    # ltp.c scores use a unit energy offset and clamp gains to +/-16.
+    for addr, value in ((0x14080CCA0, 1), (0x1408D0400, -16), (0x1408B2290, 16)):
+        for lane in range(4):
+            values[addr + 4 * lane] = ("f", value)
+    values[0x140826278] = ("f", -16)
+    values[0x140807968] = ("f", 16)
     for page in {address & ~4095 for address in values}:
         machine.mu.mem_map(page, 4096, UC_PROT_READ)
     for address, (fmt, value) in values.items():
         machine.poke(address, struct.pack("<" + fmt, value))
 
 
-def check(machine, va, name, i, fn, args, ret, fakes):
+def check(machine, va, name, i, fn, args, ret, fakes, history=0):
     guest, value, buffers = reference(fn, args, ())
+    if history:
+        # The host shim advances into the first buffer. Pass this interior
+        # address to the guest and observe the full buffer as a trailing arg.
+        data = guest[0]
+        guest[0] = guest_end(guest[1:]) + history * 4
+        guest.append(data)
+        buffers.append(buffers.pop(0))
     got = machine.call(int(va, 16), guest, ret, fakes=fakes)
     if ret == "float":
         same = isinstance(got[0], float) and struct.pack("<f", got[0]) == struct.pack("<f", value)
@@ -175,12 +204,47 @@ def mix(machine, ref, va, name, count, rng):
         check(machine, va, name, i, ref.sample_mix_and_saturate, args, "void", {})
 
 
+def comb_filter(machine, ref, va, name, count, rng):
+    for i in range(count):
+        n, order = 1 + (i * 37) % 160, 1 + i % 16
+        pitch, previous = rng.randint(17, 144), rng.randint(17, 144)
+        history = max(pitch, previous) + 1
+        # Vary the current and previous three-tap gains across both branches
+        # of the unvoiced and high-pitch gain correction.
+        scale = (0.1, 0.5, 1.0, 2.0)[i % 4]
+        gains = [rng.uniform(-scale, scale) for _ in range(6)]
+        state = struct.pack("<i4f", previous, *gains[:3], rng.random()) + rng.randbytes(16)
+        signal = bytes((history + n + 4) * 4) if i % 13 == 0 else vector(rng, history + n + 4)
+        args = [signal, rng.randbytes(4 * n + 16), vector(rng, order), order, n, pitch,
+                struct.pack("<3f", *gains[3:]), ("f", rng.random()), state]
+        check(machine, va, name, i, ref.sample_comb_filter, args, "void", {}, history)
+
+
+def open_loop(machine, ref, va, name, count, rng):
+    for i in range(count):
+        # inner_prod accumulates groups of four samples. The rolling energy
+        # update reads sw[-end-1], including on the final candidate.
+        length = 4 * (1 + i % 40)
+        start = rng.randint(17, 96)
+        candidates = rng.randint(1, 145 - start)
+        end = start + candidates - 1
+        keep = rng.randint(1, min(candidates, 10))
+        history = end + 1
+        signal = bytes(4 * (length + history)) if i % 11 == 0 else vector(rng, length + history)
+        stack = rng.randbytes(4 * (keep + 3 * candidates + 1) + 16)
+        gain = rng.randbytes(4 * keep + 16) if i % 3 else 0
+        args = [signal, start, end, length, rng.randbytes(4 * keep + 16), gain, keep, stack]
+        check(machine, va, name, i, ref.sample_open_loop_nbest_pitch, args, "void",
+              {SQRT: CRT_IMPORTS["sqrt"]}, history)
+
+
 def compare(machine, ref, count, rng, index):
     if index:
         return
     constants(machine)
-    callback_pages(machine, [RAND, POW, LOG])
+    callback_pages(machine, [RAND, POW, LOG, SQRT])
+    signal = {"mix_and_saturate": mix, "comb_filter": comb_filter, "open_loop_nbest_pitch": open_loop}
     for va, name in entries(index):
-        run = noise if va in RANDOM else rate if va in VBR else mix
+        run = noise if va in RANDOM else rate if va in VBR else signal[name]
         run(machine, ref, va, name, count, rng)
         print(f"{va} {name}: {count} cases", flush=True)
