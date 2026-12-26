@@ -389,7 +389,9 @@ class Machine:
             self.mu.mem_write(img.base, img.data[:img.size])
         self.mu.mem_map(STACK, STACK_SIZE)
         self.mu.mem_map(HEAP, HEAP_SIZE)
-        self.mu.mem_map(SENTINEL, 0x1000)
+        # This return page sits immediately above the stack. Writes past the
+        # stack must fault instead of leaving bytes for the next input.
+        self.mu.mem_map(SENTINEL, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
         self.mu.mem_map(TEB, 0x10000)
         self.mu.mem_write(TEB + 0x08, struct.pack("<Q", STACK + STACK_SIZE))  # NT_TIB.StackBase
         self.mu.mem_write(TEB + 0x10, struct.pack("<Q", STACK))               # NT_TIB.StackLimit
@@ -504,6 +506,8 @@ class Machine:
         if not data:
             return
         end = address + len(data)
+        if address < SENTINEL + 0x1000 and end > SENTINEL:
+            raise _CallFault("write to read-only return page")
         if address < STUBS + STUBS_SIZE and end > STUBS:
             raise _CallFault("write to read-only import stubs")
         for lo, hi in self._ranges:

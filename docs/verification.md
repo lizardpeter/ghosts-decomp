@@ -104,8 +104,9 @@ During execution, instructions and Python hooks using `mu.mem_write` contribute 
 and TLS. The harness reports net changes by aligned eight-byte word, with one dictionary entry per byte. It
 collects buffer results before rollback. Faults, instruction limits and Python exceptions all restore the journal,
 setup writes and thread memory. A Python fixture exception still propagates. Unjournaled model allocations outside
-the images and TLS remain the fixture's responsibility. Scratch storage can be read after a call until the next
-call starts, unless the setup journal restored it.
+the images and TLS remain the fixture's responsibility. The return page above the stack and the import stub
+pages are read-only during execution. Scratch storage can be read after a call until the next call starts,
+unless the setup journal restored it.
 
 The built-in CRT stubs cover the cases this harness models. For instance, `strncpy_s` assumes the invalid
 parameter handler returns. The default scanner supports `%i`, `%d`, `%g`, `%f` and `%%` without length or width

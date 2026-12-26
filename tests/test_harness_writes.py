@@ -2,7 +2,7 @@
 from types import SimpleNamespace
 import unittest
 
-from differential.harness import HEAP_SIZE, Machine
+from differential.harness import HEAP_SIZE, Machine, SENTINEL
 
 
 CODE = 0x700000
@@ -86,6 +86,17 @@ class Journal(unittest.TestCase):
         m.poke(DATA, b"new base")
         self.assertEqual(m.call(CODE, [], fakes={CODE: lambda mu: 0})[2], {})
         self.assertEqual(m.mu.mem_read(DATA, 8), b"new base")
+
+    def test_store_past_the_stack_cannot_persist_in_the_return_page(self):
+        m = machine()
+        for address in (SENTINEL - 4, SENTINEL, SENTINEL + 0xff8):
+            for direct in (False, True):
+                with self.subTest(address=address, direct=direct):
+                    hooks = {CODE: lambda mu: mu.mem_write(address, b"!" * 8)} if direct else {}
+                    result = m.call(CODE, [address, -1], fakes=hooks)
+                    self.assertEqual(m.mu.mem_read(SENTINEL, 4096), bytes(4096))
+                    self.assertTrue(isinstance(result[0], str) and result[0].startswith("fault:"), result)
+        self.assertEqual(m.call(CODE, [], fakes={CODE: lambda mu: 7})[0], 7)
 
     def test_import_cannot_overwrite_its_own_read_only_stub(self):
         image = page(DATA)
