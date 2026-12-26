@@ -145,3 +145,55 @@ class EvaluationTests(unittest.TestCase):
             else:
                 self.assertIn("T9\tref\tR9\tF9\titem.cpp\tbytes\tlow\t", out.getvalue())
             self.assertEqual(snapshot(), before)
+
+
+class NeighborhoodTests(unittest.TestCase):
+    def setUp(self):
+        self.anchors = {"ta": "ra", "tb": "rb", "tc": "rc"}
+        self.ref = {"r": function()}
+        self.tgt = {"t": function()}
+        self.ref["r"].calls = [(10, "call", "ra"), (20, "call", "ra"), (30, "tailcall", "rb")]
+        self.tgt["t"].calls = [(11, "tailcall", "tb"), (32, "call", "ta"), (42, "call", "ta")]
+        self.ref["r"].callers = [(16, "call", "rc")]
+        self.tgt["t"].callers = [(8, "call", "tc")]
+
+    def predict(self):
+        return candidates.neighbors(self.ref, self.tgt, self.anchors)
+
+    def test_reordering_and_different_offsets_are_allowed(self):
+        self.assertEqual(self.predict(), {("t", "r"): 3})
+
+    def test_preserve_edge_kind_direction_and_multiplicity(self):
+        f = self.tgt["t"]
+        old = f.calls[0]
+        f.calls[0] = (11, "call", "tb")
+        self.assertEqual(self.predict(), {})
+        f.calls[0] = old
+        f.callers.append(f.calls.pop())
+        self.assertEqual(self.predict(), {})
+        f.callers.pop()
+        self.assertEqual(self.predict(), {})
+
+    def test_unanchored_callers_and_large_shape_changes_still_matter(self):
+        self.tgt["t"].callers.append((18, "call", "unknown"))
+        self.assertEqual(self.predict(), {})
+        self.tgt["t"].callers.pop()
+        self.tgt["t"].size *= 2
+        self.assertEqual(self.predict(), {})
+
+    def test_unique_in_each_whole_build_including_anchors(self):
+        self.ref["ra"] = self.ref["r"]
+        self.assertEqual(self.predict(), {})
+        self.anchors["duplicate"] = "ra"
+        with self.assertRaisesRegex(ValueError, "one-to-one"):
+            self.predict()
+
+    def test_two_anchors_require_both_directions_and_equal_shape(self):
+        self.ref["r"].callers.clear()
+        self.tgt["t"].callers.clear()
+        self.assertEqual(self.predict(), {})
+        self.ref["r"].callers.append((55, "call", "ra"))
+        self.tgt["t"].callers.append((56, "call", "ta"))
+        self.assertEqual(self.predict(), {("t", "r"): 2})
+        self.tgt["t"].instructions += 1
+        self.assertEqual(self.predict(), {})

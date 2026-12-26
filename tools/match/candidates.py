@@ -98,6 +98,49 @@ def discover(reference, target):
     return {(t, r): methods for (t, r), methods in votes.items() if targets[t] == refs[r] == 1}
 
 
+def neighborhood_index(functions, anchors):
+    """Index full multisets of anchored edges, preserving direction, kind and repetitions."""
+    index = {}
+    for va, f in functions.items():
+        edges = []
+        for direction, sites in (("in", f.callers), ("out", f.calls)):
+            edges.extend((direction, kind, anchors[w]) for _, kind, w in sites if w in anchors)
+        if len(edges) < 2:
+            continue
+        # Include all incoming sites in the count. Inlining can change the number
+        # of outgoing calls to functions we have no way to compare.
+        key = (len(f.callers), tuple(sorted(edges)))
+        index[key] = None if key in index else va
+    return index
+
+
+def neighbors(reference, target, anchors, *, cross_arch=False):
+    """One round only. Never let a new graph prediction support another prediction."""
+    ref_anchors = {r: r for r in anchors.values()}
+    if len(ref_anchors) != len(anchors):
+        raise ValueError("expected one-to-one anchors")
+    ref = neighborhood_index(reference, ref_anchors)
+    found = {}
+    for key, t in neighborhood_index(target, anchors).items():
+        r = ref.get(key)
+        if not t or not r or t in anchors or r in ref_anchors:
+            continue
+        edges = key[1]
+        support = len({w for direction, kind, w in edges})
+        left, right = target[t], reference[r]
+        if support < 3:
+            # With just two neighbors insist on a caller AND a callee, and
+            # preserve the full function shape and number of outgoing sites.
+            if (support != 2 or cross_arch or len({d for d, _, _ in edges}) != 2 or
+                    left.shape != right.shape or len(left.calls) != len(right.calls)):
+                continue
+        limit = 2.5 if cross_arch else 1.25
+        if any(max(x, y) > limit * min(x, y) for x, y in zip(left.shape, right.shape)):
+            continue
+        found[t, r] = support
+    return found
+
+
 def unique_names(names):
     counts = Counter(name for aliases in names.values() for name in aliases)
     return {name for name, n in counts.items() if n == 1}
@@ -190,11 +233,16 @@ def evaluate(ref_id, tgt_id, pairs):
     return candidates, groups
 
 
-def report(ref_id, tgt_id, summary_only):
+def report(ref_id, tgt_id, summary_only, *, use_neighbors=False):
     analysis = validate.ROOT / "analysis"
     ref = graph(analysis / ref_id / "ghidra")
     target = graph(analysis / tgt_id / "ghidra")
     pairs = discover(ref, target)
+    if use_neighbors:
+        anchors = dict(pairs.keys())
+        print(f"Using {len(anchors):,} fixed shape anchors", file=sys.stderr)
+        support = neighbors(ref, target, anchors)
+        pairs = {pair: {"neighbors"} for pair in support}
     queue, groups = evaluate(ref_id, tgt_id, pairs)
     print(f"{tgt_id} <- {ref_id}: {len(target):,} eligible targets", file=sys.stderr)
     print(f"{'group':18} {'pairs':>7} {'agree':>7} {'ambiguous':>10} {'disagree':>9} {'unknown':>8}", file=sys.stderr)
@@ -212,6 +260,8 @@ def report(ref_id, tgt_id, summary_only):
             f = target[t]
             evidence = (f"{f.size} bytes, {f.instructions} instructions, {len(f.calls)} outgoing and "
                         f"{len(f.callers)} incoming call sites")
+            if use_neighbors:
+                evidence += f", {support[t, r]} distinct anchored neighbors"
             confidence = "medium" if len(methods) > 1 else "low"
             print(t, ref_id, r, name, source, "+".join(sorted(methods)), confidence, evidence, sep="\t")
 
@@ -223,12 +273,14 @@ def main():
     parser.add_argument("reference", choices=[b for b in builds if builds[b]["kind"] == "reference"])
     parser.add_argument("target", choices=builds)
     parser.add_argument("--summary-only", action="store_true", help="suppress the candidate TSV")
+    parser.add_argument("--neighbors", action="store_true",
+                        help="show only additional candidates supported by anchored call edges")
     args = parser.parse_args()
     if args.reference == args.target:
         parser.error("choose two different builds")
     if builds[args.reference].get("ghidra_language") != builds[args.target].get("ghidra_language"):
         parser.error("shape comparison requires the same instruction set")
-    report(args.reference, args.target, args.summary_only)
+    report(args.reference, args.target, args.summary_only, use_neighbors=args.neighbors)
 
 
 if __name__ == "__main__":
