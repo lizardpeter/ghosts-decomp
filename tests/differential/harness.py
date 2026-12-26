@@ -461,7 +461,9 @@ class Machine:
         self._journal = {}
         self._setup_journal = []
         for lo, hi in self._ranges:  # only these: a call into Python for every other write is most of a long run's time
-            self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write, begin=lo, end=hi - 1)
+            # Unicorn selects hooks by the store's starting address. Include the lead-in
+            # for an unaligned x86 store (up to a 64-byte vector) crossing into this image.
+            self.mu.hook_add(UC_HOOK_MEM_WRITE, self._on_write, (lo, hi), begin=max(0, lo - 63), end=hi - 1)
         self.tsc = 0
         self._hooked, self._fakes, self._observe, self.observed = {}, {}, {}, []
         self._rdtsc_cb = uccallback(self.mu, HOOK_INSN_CPUID_CFUNC)(self._on_rdtsc)
@@ -474,25 +476,24 @@ class Machine:
         mu.reg_write(UC_X86_REG_RDX, self.tsc >> 32)
         return 1  # skip the real instruction
 
-    def _on_write(self, mu, access, address, size, value, user):
-        for lo, hi in self._ranges:
-            if lo <= address < hi:
-                old = None
-                for a in range(address, address + size):
-                    if a not in self._journal:
-                        if old is None:
-                            old = bytes(mu.mem_read(address, size))
-                        self._journal[a] = old[a - address:a - address + 1]
-                return
+    def _remember(self, start, end):
+        old = None
+        for a in range(start, end):
+            if a not in self._journal:
+                if old is None:
+                    old = bytes(self.mu.mem_read(start, end - start))
+                self._journal[a] = old[a - start:a - start + 1]
+
+    def _on_write(self, mu, access, address, size, value, bounds):
+        # A store that faults on the next page can still modify the bytes on this page.
+        lo, hi = bounds
+        self._remember(max(address, lo), min(address + size, hi))
 
     def _emulated_write(self, va, data):
         """A write made for the program by Python (an import such as memcpy): journaled as _on_write does."""
         for lo, hi in self._ranges:
-            a0, a1 = max(va, lo), min(va + len(data), hi)
-            if a0 < a1:
-                old = bytes(self.mu.mem_read(a0, a1 - a0))
-                for i in range(a1 - a0):
-                    self._journal.setdefault(a0 + i, old[i:i + 1])
+            if va < hi and va + len(data) > lo:
+                self._remember(max(va, lo), min(va + len(data), hi))
         self.mu.mem_write(va, bytes(data))
 
     def _memmove(self, mu):
