@@ -51,6 +51,8 @@ TEB = 0x00400000
 TLS_BLOCK = 0x00410000
 STUBS, STUBS_SIZE = 0x00420000, 0x00010000
 SCRATCH, SCRATCH_SIZE = 0x00500000, 0x00100000
+# Reuse the same zero-filled buffers across the many calls for each test.
+_EMPTY_STACK, _EMPTY_HEAP, _EMPTY_SCRATCH = bytes(STACK_SIZE), bytes(HEAP_SIZE), bytes(SCRATCH_SIZE)
 LOCALE = SCRATCH + SCRATCH_SIZE - 0x200  # localeconv's result
 INT_REGS = (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9)
 KEPT_REGS = [getattr(x86_const, f"UC_X86_REG_{n}") for n in (
@@ -663,8 +665,9 @@ class Machine:
         Image writes are rolled back afterwards, so calls never see each other's state.
         A crash returns ("fault: ...", [], writes)."""
         mu = self.mu
-        mu.mem_write(HEAP, b"\0" * HEAP_SIZE)
-        mu.mem_write(SCRATCH, b"\0" * SCRATCH_SIZE)
+        mu.mem_write(STACK, _EMPTY_STACK)
+        mu.mem_write(HEAP, _EMPTY_HEAP)
+        mu.mem_write(SCRATCH, _EMPTY_SCRATCH)
         self._setup_journal = {}
         self.imports_called = []
         self.tsc = 0x100000000

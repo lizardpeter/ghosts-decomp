@@ -3,7 +3,7 @@ import unittest
 
 from unicorn.x86_const import UC_X86_REG_RIP
 
-from differential.harness import Machine, TEB, TLS_BLOCK
+from differential.harness import Machine, STACK, STACK_SIZE, TEB, TLS_BLOCK
 
 
 CODE = 0x700000
@@ -41,6 +41,19 @@ class CallIsolation(unittest.TestCase):
         self.assertTrue(result[0].startswith("fault:"))
         flags = self.machine.call(CODE + 48, [])[0]
         self.assertEqual(flags & (1 << 10), 0)  # direction flag
+
+    def test_stack_starts_clear_before_each_setup(self):
+        # One call writes a home slot. Its counterpart reads the same slot without initializing it.
+        self.machine.poke(CODE + 32, b"\x48\x89\x4c\x24\x08\xc3")  # mov [rsp + 8], rcx / ret
+        self.machine.poke(CODE + 48, b"\x48\x8b\x44\x24\x08\xc3")  # mov rax, [rsp + 8] / ret
+
+        def seed(w):
+            w.m.mu.mem_write(STACK + STACK_SIZE - 512, b"\x11" * 512)
+
+        self.machine.call(CODE + 32, [123])
+        self.assertEqual(self.machine.call(CODE + 48, [])[0], 0)
+        self.assertEqual(self.machine.call(CODE + 48, [], setup=seed)[0], 0x11111111)
+        self.assertEqual(self.machine.call(CODE + 48, [])[0], 0)
 
     def test_cpu_context_restores_the_thread_base(self):
         def change_thread(mu):
