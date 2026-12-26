@@ -51,3 +51,9 @@ class GraphCallTests(unittest.TestCase):
         ]:
             with self.subTest(row=row), self.assertRaisesRegex(ValueError, f"callgraph.tsv:2: {problem}"):
                 self.edges(row + "\t140001010\n")
+
+    def test_missing_export_differs_from_corrupt_header(self):
+        self.assertEqual(sync.call_edges("target", self.functions), (set(), set()))
+        self.path.write_text("caller\tcallee\tsite\n")
+        with self.assertRaisesRegex(ValueError, "missing callgraph columns"):
+            sync.call_edges("target", self.functions)

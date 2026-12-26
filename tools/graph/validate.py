@@ -95,6 +95,7 @@ def validate(directory):
         counts.append({"build": bid, "instances": len(fns), "calls": len(edges),
                        "both_kinds": sum(k == "call" and (a, c, "tailcall") in edges for a, c, k in edges),
                        "omitted": len(external), "offsets": len({c for _, c, _ in external})})
+        del fns, edges
 
     check_rows(directory, imports, "builds", builds)
     check_rows(directory, imports, "sourcefiles",

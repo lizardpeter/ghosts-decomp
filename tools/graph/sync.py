@@ -25,6 +25,7 @@ Schema (the whole of it; change it only here):
   (:FunctionInstance)-[:CALLS {kind}]->(:FunctionInstance)   from Ghidra's call graph, once available
 No code text is ever stored in the graph.
 """
+import csv
 import hashlib
 import json
 import re
@@ -33,7 +34,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model import ROOT, config, load, read_tsv  # noqa: E402
+from model import ROOT, config, load  # noqa: E402
 
 OUT = ROOT / "analysis" / "graph"
 
@@ -66,18 +67,30 @@ CYPHER = {
 
 def write_jsonl(directory, name, rows):
     path = directory / f"{name}.jsonl"
-    with open(path, "w", newline="\n") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-    return {"file": f"iw6/{path.name}", "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "rows": len(rows), "cypher": CYPHER[name.split("-")[0]]}
+    digest, count = hashlib.sha256(), 0
+    with path.open("wb") as f:
+        for count, row in enumerate(rows, 1):
+            data = (json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+            f.write(data)
+            digest.update(data)
+    return {"file": f"iw6/{path.name}", "sha256": digest.hexdigest(),
+            "rows": count, "cypher": CYPHER[name.split("-")[0]]}
+
+
+def call_sites(path):
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            rows = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+            if not {"caller", "callee", "kind"}.issubset(rows.fieldnames or ()):
+                raise ValueError(f"{path}: missing callgraph columns")
+            yield from rows
 
 
 def call_edges(bid, functions):
     """Collapse repeated sites of each kind, separating Ghidra's external offsets."""
     edges, unresolved = set(), set()
     path = ROOT / "analysis" / bid / "ghidra" / "callgraph.tsv"
-    for line, e in enumerate(read_tsv(path), 2):
+    for line, e in enumerate(call_sites(path), 2):
         caller, callee, kind = e["caller"], e["callee"], e["kind"]
         if kind not in ("call", "tailcall"):
             raise ValueError(f"{path}:{line}: unknown call kind {kind!r}")
@@ -97,34 +110,34 @@ def call_edges(bid, functions):
 
 def generate(directory):
     cfg = config()
-    manifest = {"graph": cfg["graph"], "schema": SCHEMA, "imports": []}
     builds, files = [], set()
-    per_build = {}
+    functions, calls = [], []
     for b in cfg["build"]:
-        fns = load(b["id"])
+        bid = b["id"]
+        fns = load(bid)
         if not fns:
             continue
-        per_build[b["id"]] = fns
-        builds.append({"id": b["id"], "timestamp": b.get("timestamp", ""), "exe_sha256": b["exe"]["sha256"],
+        builds.append({"id": bid, "timestamp": b.get("timestamp", ""), "exe_sha256": b["exe"]["sha256"],
                        "pdb_guid": b.get("pdb_guid", "")})
-        files |= {(f.source, f.subsystem) for f in fns.values() if f.source}
-    manifest["imports"].append(write_jsonl(directory, "builds", builds))
-    manifest["imports"].append(write_jsonl(directory, "sourcefiles",
-                                          [{"path": p, "subsystem": s} for p, s in sorted(files)]))
-    for bid, fns in per_build.items():
-        rows = [{"id": f"{bid}:{f.va}", "build": bid, "va": f.va, "size": f.size, "status": f.status,
+        files.update((f.source, f.subsystem) for f in fns.values() if f.source)
+        rows = ({"id": f"{bid}:{f.va}", "build": bid, "va": f.va, "size": f.size, "status": f.status,
                  "type": f.type, "src": f.src, "sha": f.extra.get("bytes_sha256", ""), "key": f.key,
                  "name": f.name, "symbol": f.symbol, "source": f.source, "line": f.line}
-                for f in sorted(fns.values(), key=lambda f: f.va)]
-        manifest["imports"].append(write_jsonl(directory, f"functions-{bid}", rows))
-    for bid, fns in per_build.items():
+                for f in sorted(fns.values(), key=lambda f: f.va))
+        functions.append(write_jsonl(directory, f"functions-{bid}", rows))
         edges, unresolved = call_edges(bid, fns)
         if unresolved:
             print(f"{bid}: omitted {len(unresolved)} edges to {len({c for _, c, _ in unresolved})} "
                   "unresolved external offsets")
         if edges:
-            manifest["imports"].append(write_jsonl(directory, f"calls-{bid}", [
-                {"caller": f"{bid}:{a}", "callee": f"{bid}:{c}", "kind": k} for a, c, k in sorted(edges)]))
+            calls.append(write_jsonl(directory, f"calls-{bid}", (
+                {"caller": f"{bid}:{a}", "callee": f"{bid}:{c}", "kind": k} for a, c, k in sorted(edges))))
+        del fns, edges  # release the previous build before loading the next PDB
+    # Process one build at a time, but import nodes before relationships.
+    sources = ({"path": p, "subsystem": s} for p, s in sorted(files))
+    imports = [write_jsonl(directory, "builds", builds), write_jsonl(directory, "sourcefiles", sources),
+               *functions, *calls]
+    manifest = {"graph": cfg["graph"], "schema": SCHEMA, "imports": imports}
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     return manifest
 
