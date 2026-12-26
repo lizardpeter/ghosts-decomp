@@ -37,7 +37,7 @@ iw6mp64_MSStore_ship	14056D9A0	zlib	content	huft_build	zlib/inftrees.c	0.91	yes
 iw6mp64_MSStore_ship	14056DE40	zlib	content	inflate_trees_bits	zlib/inftrees.c	1.00	yes
 iw6mp64_MSStore_ship	14056DF20	zlib	content	inflate_trees_dynamic	zlib/inftrees.c	1.00	yes
 iw6mp64_MSStore_ship	14056E0E0	zlib	content	inflate_trees_fixed	zlib/inftrees.c	1.00	yes
-iw6mp64_MSStore_ship	14056E110	zlib	between				yes
+iw6mp64_MSStore_ship	14056E110	zlib	sample	inflate_flush	zlib-1.1.4/infutil.c		yes
 iw6mp64_MSStore_ship	14056E250	zlib	content	_tr_align	zlib/trees.c	0.64	yes
 iw6mp64_MSStore_ship	14056E460	zlib	content	_tr_flush_block	zlib/trees.c	0.49	yes
 iw6mp64_MSStore_ship	14056E850	zlib	content	_tr_init	zlib/trees.c	0.62	yes
@@ -234,7 +234,7 @@ iw6mp64_MSStore_ship	140695E90	zlib	between				yes
 iw6mp64_MSStore_ship	140696330	zlib	item				yes
 iw6mp64_MSStore_ship	140696410	zlib	content	db_inflate_trees_dynamic	db_zlib/db_inftrees.c	1.00	yes
 iw6mp64_MSStore_ship	1406965D0	zlib	content	db_inflate_trees_fixed	db_zlib/db_inftrees.c	1.00	yes
-iw6mp64_MSStore_ship	140696600	zlib	between				yes
+iw6mp64_MSStore_ship	140696600	zlib	sample	db_inflate_flush	zlib-1.1.4/infutil.c		yes
 iw6mp64_MSStore_ship	140696740	zlib	content	DB_Zip_InitThreadMemory	db_zlib/db_zutil.c	1.00	no
 iw6mp64_MSStore_ship	140696780	zlib	content	DB_Zip_ShutdownThreadMemory	db_zlib/db_zutil.c	1.00	no
 iw6mp64_MSStore_ship	140696790	zlib	content	zcalloc	db_zlib/db_zutil.c	0.81	yes
@@ -2562,7 +2562,7 @@ iw6sp64_MSStore_ship	1404A6620	zlib	content	huft_build	zlib/inftrees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A6AC0	zlib	content	inflate_trees_bits	zlib/inftrees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A6BA0	zlib	content	inflate_trees_dynamic	zlib/inftrees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A6D60	zlib	content	inflate_trees_fixed	zlib/inftrees.c	1.00	yes
-iw6sp64_MSStore_ship	1404A6D90	zlib	between				yes
+iw6sp64_MSStore_ship	1404A6D90	zlib	sample	inflate_flush	zlib-1.1.4/infutil.c		yes
 iw6sp64_MSStore_ship	1404A6ED0	zlib	content	_tr_align	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A70E0	zlib	content	_tr_flush_block	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A74D0	zlib	content	_tr_init	zlib/trees.c	0.61	yes

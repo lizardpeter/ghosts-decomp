@@ -18,6 +18,7 @@ from listings import ROOT, load
 import deflate
 import flac
 import inflate
+import output
 import readers
 import refill
 import speex_bits
@@ -121,6 +122,7 @@ SUITES = {
                      readers.compile_reference, readers.compare),
     "words": Suite("flac", lambda i: pairs(words.ROUTINES, i), words.compile_reference,
                    lambda m, ref, n, rng, i: words.compare(m, ref, n, rng, invoke, i), words.selected),
+    "output": Suite("zlib", output.entries, output.compile_reference, output.compare),
     "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
     "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],
                     flac.compile_reference, refill.compare),

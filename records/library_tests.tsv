@@ -1,5 +1,7 @@
 build	va	library	suite	name	source
 iw6mp64_MSStore_ship	14056A400	zlib	zlib	adler32	zlib-1.1.4/adler32.c
+iw6mp64_MSStore_ship	14056B570	zlib	output	deflateEnd	zlib-1.1.4/deflate.c
+iw6mp64_MSStore_ship	14056BBA0	zlib	output	flush_pending	zlib-1.1.4/deflate.c
 iw6mp64_MSStore_ship	14056C6E0	zlib	inflate	inflate_blocks_free	zlib-1.1.4/infblock.c
 iw6mp64_MSStore_ship	14056C780	zlib	inflate	inflate_blocks_new	zlib-1.1.4/infblock.c
 iw6mp64_MSStore_ship	14056C860	zlib	inflate	inflate_blocks_reset	zlib-1.1.4/infblock.c
@@ -8,6 +10,7 @@ iw6mp64_MSStore_ship	14056CED0	zlib	inflate	inflate_codes_new	zlib-1.1.4/infcode
 iw6mp64_MSStore_ship	14056D770	zlib	streams	inflateEnd	zlib-1.1.4/inflate.c
 iw6mp64_MSStore_ship	14056D7D0	zlib	streams	inflateInit2_	zlib-1.1.4/inflate.c
 iw6mp64_MSStore_ship	14056D990	zlib	streams	inflateInit_	zlib-1.1.4/inflate.c
+iw6mp64_MSStore_ship	14056E110	zlib	output	inflate_flush	zlib-1.1.4/infutil.c
 iw6mp64_MSStore_ship	14056E8D0	zlib	zlib	_tr_stored_block	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	14056EA20	zlib	zlib	bi_flush	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	14056EAB0	zlib	zlib	bi_windup	zlib-1.1.4/trees.c
@@ -21,6 +24,7 @@ iw6mp64_MSStore_ship	1406953C0	zlib	inflate	db_inflate_codes_new	zlib-1.1.4/infc
 iw6mp64_MSStore_ship	140695C60	zlib	streams	db_inflateEnd	zlib-1.1.4/inflate.c
 iw6mp64_MSStore_ship	140695CC0	zlib	streams	db_inflateInit2_	zlib-1.1.4/inflate.c
 iw6mp64_MSStore_ship	140695E80	zlib	streams	db_inflateInit_	zlib-1.1.4/inflate.c
+iw6mp64_MSStore_ship	140696600	zlib	output	db_inflate_flush	zlib-1.1.4/infutil.c
 iw6mp64_MSStore_ship	140697CC0	stb_image	image	idct_block	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699890	stb_image	image	resample_row_1	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	1406998E0	stb_image	image	resample_row_h_2	stb_image-1.33/stb_image.c
@@ -71,6 +75,8 @@ iw6mp64_MSStore_ship	1407A8600	speex	filters	fir_mem2	speex-1.1.9/libspeex/filte
 iw6mp64_MSStore_ship	1407A92E0	speex	filters	signal_mul	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A9530	speex	filters	scal_quant	speex-1.1.9/libspeex/vq.c
 iw6sp64_MSStore_ship	1404A31A0	zlib	zlib	adler32	zlib-1.1.4/adler32.c
+iw6sp64_MSStore_ship	1404A41F0	zlib	output	deflateEnd	zlib-1.1.4/deflate.c
+iw6sp64_MSStore_ship	1404A4820	zlib	output	flush_pending	zlib-1.1.4/deflate.c
 iw6sp64_MSStore_ship	1404A5360	zlib	inflate	inflate_blocks_free	zlib-1.1.4/infblock.c
 iw6sp64_MSStore_ship	1404A5400	zlib	inflate	inflate_blocks_new	zlib-1.1.4/infblock.c
 iw6sp64_MSStore_ship	1404A54E0	zlib	inflate	inflate_blocks_reset	zlib-1.1.4/infblock.c
@@ -79,6 +85,7 @@ iw6sp64_MSStore_ship	1404A5B50	zlib	inflate	inflate_codes_new	zlib-1.1.4/infcode
 iw6sp64_MSStore_ship	1404A63F0	zlib	streams	inflateEnd	zlib-1.1.4/inflate.c
 iw6sp64_MSStore_ship	1404A6450	zlib	streams	inflateInit2_	zlib-1.1.4/inflate.c
 iw6sp64_MSStore_ship	1404A6610	zlib	streams	inflateInit_	zlib-1.1.4/inflate.c
+iw6sp64_MSStore_ship	1404A6D90	zlib	output	inflate_flush	zlib-1.1.4/infutil.c
 iw6sp64_MSStore_ship	1404A7550	zlib	zlib	_tr_stored_block	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A76A0	zlib	zlib	bi_flush	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A7730	zlib	zlib	bi_windup	zlib-1.1.4/trees.c
