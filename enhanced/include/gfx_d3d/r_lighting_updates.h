@@ -35,26 +35,6 @@ static void R_WriteLightTail(const GfxModelLightingUpdate *u, unsigned count, un
 	end = hi;
 }
 
-// For very large lists, prefetch the first 64 bytes and the next cache line while
-// walking 24 updates behind it. Keep both hints inside the list.
-static void R_StreamLights(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
-                          unsigned pitch, int &start, int &end)
-{
-	int lo = start, hi = end;
-	for (unsigned i = 0; i < count; ++i)
-	{
-		if (count - i > 24)
-		{
-			__builtin_prefetch(u + i + 24);
-			__builtin_prefetch(u[i + 24].rest + 61);
-		}
-		if (u[i].kind)
-			R_WriteActiveLight(u + i, buffer, pitch, lo, hi);
-	}
-	start = lo;
-	end = hi;
-}
-
 // P0131. Load only the kind bytes. Hardware gathers fetch four bytes per
 // update and can serialize the unrelated cache misses of this 120-byte stride.
 __attribute__((target("avx2")))
@@ -75,33 +55,66 @@ static inline unsigned R_LightMask32(const GfxModelLightingUpdate *u)
 }
 
 __attribute__((target("avx2")))
-static void R_WriteLightsAVX2(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
-                               unsigned pitch, int &start, int &end)
+static void R_WriteLightMasks(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
+                              unsigned pitch, int &start, int &end, unsigned mask)
 {
-	const GfxModelLightingUpdate *first = u;
+	// Collect the next complete block before calling the writer. Immutable
+	// headers can be read ahead, but writes must stay in submission order.
 	int lo = start, hi = end;
 	for (; count >= 32; u += 32, count -= 32)
 	{
-		unsigned mask = R_LightMask32(u);
-		if (u == first)
-		{
-			// A predictable or dense first block favors the scalar loop.
-			const unsigned changes = IW6_CountBits((mask ^ (mask >> 1)) & 0x7fffffffu);
-			if (changes < 13 || changes > 19)
-				return R_WriteLightTail(u, count, buffer, pitch, start, end);
-			if (count >= 6144)
-				return R_StreamLights(u, count, buffer, pitch, start, end);
-		}
+		const unsigned next = count >= 64 ? R_LightMask32(u + 32) : 0;
 		while (mask)
 		{
 			const unsigned index = __builtin_ctz(mask);
 			R_WriteActiveLight(u + index, buffer, pitch, lo, hi);
 			mask &= mask - 1;
 		}
+		mask = next;
 	}
 	start = lo;
 	end = hi;
 	R_WriteLightTail(u, count, buffer, pitch, start, end);
+}
+
+// On long mixed lists, walk sequentially and prefetch two cache lines
+// 64 updates ahead. Stop before either hint can leave the list, then
+// process the last two blocks with the same ordered masks as shorter lists.
+__attribute__((target("avx2")))
+static void R_StreamLights(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
+                          unsigned pitch, int &start, int &end)
+{
+	constexpr unsigned ahead = 64;
+	int lo = start, hi = end;
+	for (; count > ahead; ++u, --count)
+	{
+		__builtin_prefetch(u + ahead);
+		__builtin_prefetch(u[ahead].rest + 61);
+		if (u->kind)
+			R_WriteActiveLight(u, buffer, pitch, lo, hi);
+	}
+	start = lo;
+	end = hi;
+	if (count < 32)
+		return R_WriteLightTail(u, count, buffer, pitch, start, end);
+	R_WriteLightMasks(u, count, buffer, pitch, start, end, R_LightMask32(u));
+}
+
+__attribute__((target("avx2")))
+static void R_WriteLightsAVX2(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
+                              unsigned pitch, int &start, int &end)
+{
+	if (count < 32)
+		return R_WriteLightTail(u, count, buffer, pitch, start, end);
+	// Predictable first blocks still favor the scalar walk.
+	const unsigned mask = R_LightMask32(u);
+	const unsigned changes = IW6_CountBits((mask ^ (mask >> 1)) & 0x7fffffffu);
+	if (changes < 13 || changes > 19)
+		return R_WriteLightTail(u, count, buffer, pitch, start, end);
+	if (count >= 6144)
+		return R_StreamLights(u, count, buffer, pitch, start, end);
+
+	R_WriteLightMasks(u, count, buffer, pitch, start, end, mask);
 }
 
 static inline void R_WriteLights(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,

@@ -296,7 +296,8 @@ int main()
 		models[4095].placement[2] = pass % 2 ? -0x1p-149f : -0.0f;
 		for (auto &id : ids) id = rand() % 4096;
 		ids[0] = ids[1] = 4095;
-		for (unsigned n : {0, 1, 7, 8, 9, 15, 16, 17, 127, 128, 129, 256, 513})
+		// Exercise all four unlit tails immediately above the AVX2 threshold and near the map limit.
+		for (unsigned n : {0, 1, 7, 8, 9, 10, 11, 15, 16, 17, 125, 126, 127, 128, 129, 256, 513})
 		for (unsigned variant : {1, 2, 3, 4})
 		{
 			GfxStaticModelDrawStream stream = {};
@@ -316,14 +317,14 @@ int main()
 		}
 	}
 	_mm_setcsr(saved);
-	printf("13312 streams and 20 map failures with retries passed, AVX2=%d\n", IW6_HasAVX2());
+	printf("17408 streams and 20 map failures with retries passed, AVX2=%d\n", IW6_HasAVX2());
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif
 	checking = false;
 	for (auto &m : models) m.reflectionProbeIndex = 2;
 	for (unsigned locality : {0, 1, 2})
-	for (unsigned n : {8, 16, 64, 128})
+	for (unsigned n : {8, 11, 16, 64, 128})
 	{
 		benchmark<1>(n, locality);
 		benchmark<2>(n, locality);

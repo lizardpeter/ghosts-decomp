@@ -15,12 +15,14 @@
 static const unsigned char *firstHint, *pastHint;
 static unsigned hints;
 static bool badHint;
-static inline void checkPrefetch(const void *p)
+static inline void checkPrefetch(const void *p, size_t stride)
 {
-	if (p < firstHint || p >= pastHint) badHint = true;
+	if (!firstHint) return;
+	const size_t offset = (64 + hints/2)*stride + (hints&1)*64;
+	if (offset >= (size_t)(pastHint-firstHint) || p != firstHint+offset) badHint = true;
 	++hints;
 }
-#define __builtin_prefetch(p) checkPrefetch(p)
+#define __builtin_prefetch(p) checkPrefetch(p, sizeof(GfxModelLightingUpdate))
 #endif
 #include "gfx_d3d/r_lighting_updates.h"
 #if defined(__linux__) && defined(IW6_CHECK_PREFETCH)
@@ -265,10 +267,12 @@ static bool guardedScans(bool avx2)
 				}
 			}
 			if (!input.protect(PROT_READ)) return false;
-			for (int state : {-1,1})
+			// Also exercise the stream helper directly around the lookahead boundary.
+			for (int path : {-1,1,2})
 			{
-				if (state == 1 && !avx2) continue;
-				__atomic_store_n(&iw6Avx2State,state,__ATOMIC_RELAXED);
+				if (path > 0 && !avx2) continue;
+				if (path == 2 && n > 65) continue;
+				__atomic_store_n(&iw6Avx2State,path > 0 ? 1 : -1,__ATOMIC_RELAXED);
 				int a = 2048, b = -1;
 				trace.clear();
 #ifdef IW6_CHECK_PREFETCH
@@ -277,11 +281,13 @@ static bool guardedScans(bool avx2)
 				hints = 0;
 				badHint = false;
 #endif
-				R_WriteLights(records,n,image,pitch,a,b);
+				if (path == 2) R_StreamLights(records,n,image,pitch,a,b);
+				else R_WriteLights(records,n,image,pitch,a,b);
 				if (a != lo || b != hi || trace != events) return false;
 #ifdef IW6_CHECK_PREFETCH
-				bool stream = state == 1 && n >= 6144 && pattern >= 13 && pattern <= 19;
-				if (badHint || hints != (stream ? 2u*(n-24) : 0u)) return false;
+				firstHint = nullptr;
+				bool stream = path == 2 || (path == 1 && n >= 6144 && pattern >= 13 && pattern <= 19);
+				if (badHint || hints != (stream && n > 64 ? 2u*(n-64) : 0u)) return false;
 #endif
 			}
 		}
@@ -300,7 +306,7 @@ int main()
 	const bool avx2 = IW6_HasAVX2();
 #if defined(__linux__)
 	if (!guardedScans(avx2)) return 5;
-	puts(avx2 ? "14256 guard-page scans matched" : "7128 baseline guard-page scans matched");
+	puts(avx2 ? "15552 guard-page scans matched" : "7128 baseline guard-page scans matched");
 #endif
 	if (!avx2) return 77;
 	sum = 0;

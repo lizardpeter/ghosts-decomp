@@ -13,7 +13,8 @@ def main():
         obj = Path(tmp) / "reference.o"
         flags = [os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
                  "-fno-strict-aliasing", "-fwrapv", "-I.", "-Ienhanced/include", "-Iinclude", *sys.argv[1:]]
-        subprocess.run([*flags, "-DCalcSkelNonRootBones=Original", "-c", "src/xanim/dobj_skel.cpp",
+        subprocess.run([*flags, "-DCalcSkelNonRootBones=Original",
+                        "-DCalcSkelRootBonesNoParentOrDuplicate=RootOriginal", "-c", "src/xanim/dobj_skel.cpp",
                         "-o", obj], cwd=root, check=True)
         subprocess.run([*flags, "tests/enhanced/skel_native.cpp", obj, "-o", exe], cwd=root, check=True)
         return subprocess.run([exe]).returncode

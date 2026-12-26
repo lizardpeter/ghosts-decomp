@@ -145,7 +145,9 @@ static void SkelSequential(const XModel *model, DSkel *skel, int minBoneIndex, i
 }
 
 // Store 1405561D0. One independent bone per lane. Low halves hold
-// bones 0..3 and high halves 4..7. Inputs need no 16-byte alignment.
+// bones 0..3 and high halves 4..7. For groups of four, duplicate the
+// lower half on input and store only that half. Neither the pose nor
+// the 3-float base translations require padding or 16-byte alignment.
 #include <immintrin.h>
 #include "simd/cpu.h"
 
@@ -165,15 +167,18 @@ static SKEL_AVX2 __attribute__((always_inline)) inline __m256 SkelLoad(const flo
 	return _mm256_insertf128_ps(_mm256_castps128_ps256(_mm_loadu_ps(a)),_mm_loadu_ps(b),1);
 }
 
+template<int width = 8>
 static SKEL_AVX2 __attribute__((always_inline)) inline SkelColumns SkelRead(const DObjAnimMat *const *bones, bool translation)
 {
 	__m256 v[4];
 #pragma GCC unroll 8
 	for (int i = 0; i < 4; ++i)
-		v[i] = translation ? SkelLoad(bones[i]->trans,bones[i+4]->trans) : SkelLoad(bones[i]->quat,bones[i+4]->quat);
+		v[i] = translation ? SkelLoad(bones[i]->trans,bones[i+(width-4)]->trans)
+		                   : SkelLoad(bones[i]->quat,bones[i+(width-4)]->quat);
 	return SkelTranspose(v[0],v[1],v[2],v[3]);
 }
 
+template<int width = 8>
 static SKEL_AVX2 __attribute__((always_inline)) inline void SkelWrite(DObjAnimMat *m, bool translation, SkelColumns q)
 {
 	const SkelColumns a = SkelTranspose(q.x,q.y,q.z,q.w);
@@ -182,20 +187,22 @@ static SKEL_AVX2 __attribute__((always_inline)) inline void SkelWrite(DObjAnimMa
 	for (int i = 0; i < 4; ++i)
 	{
 		_mm_storeu_ps(translation ? m[i].trans : m[i].quat,_mm256_castps256_ps128(v[i]));
-		_mm_storeu_ps(translation ? m[i+4].trans : m[i+4].quat,_mm256_extractf128_ps(v[i],1));
+		if constexpr (width == 8)
+			_mm_storeu_ps(translation ? m[i+4].trans : m[i+4].quat,_mm256_extractf128_ps(v[i],1));
 	}
 }
 
-static SKEL_AVX2 bool SkelEight(DObjAnimMat *m, const unsigned char *offsets, const float *base, float scale)
+template<int width>
+static SKEL_AVX2 bool SkelBatch(DObjAnimMat *m, const unsigned char *offsets, const float *base, float scale)
 {
-	const DObjAnimMat *local[8], *parents[8];
+	const DObjAnimMat *local[width], *parents[width];
 #pragma GCC unroll 8
-	for (int i = 0; i < 8; ++i)
+	for (int i = 0; i < width; ++i)
 	{
 		local[i] = m+i;
 		parents[i] = m+i-offsets[i];
 	}
-	const SkelColumns p = SkelRead(parents,false), c = SkelRead(local,false);
+	const SkelColumns p = SkelRead<width>(parents,false), c = SkelRead<width>(local,false);
 	const __m256 x = ((p.x*c.w + c.x*p.w) + c.z*p.y) - c.y*p.z;
 	const __m256 y = ((c.y*p.w - c.z*p.x) + p.y*c.w) + p.z*c.x;
 	const __m256 w = ((c.w*p.w - p.x*c.x) - c.y*p.y) - p.z*c.z;
@@ -206,10 +213,11 @@ static SKEL_AVX2 bool SkelEight(DObjAnimMat *m, const unsigned char *offsets, co
 	const __m256 one = _mm256_set1_ps(1);
 	const __m256 valid = _mm256_cmp_ps(len,_mm256_set1_ps(1e-6f),_CMP_GT_OQ);
 	const __m256 weight = _mm256_set1_ps(2) / _mm256_blendv_ps(one,len,valid);
-	const SkelColumns pt = SkelRead(parents,true), t = SkelRead(local,true);
-	// Read exactly 24 base floats. Back up one float on the last pair.
-	const SkelColumns b = SkelTranspose(SkelLoad(base,base+12),SkelLoad(base+3,base+15),
-	                                  SkelLoad(base+6,base+18),_mm256_permute_ps(SkelLoad(base+8,base+20),0xf9));
+	const SkelColumns pt = SkelRead<width>(parents,true), t = SkelRead<width>(local,true);
+	// Read exactly 3 floats per bone. Back up one float on the last pair.
+	const float *hi = base + 3*(width-4);
+	const SkelColumns b = SkelTranspose(SkelLoad(base,hi),SkelLoad(base+3,hi+3),
+	                                  SkelLoad(base+6,hi+6),_mm256_permute_ps(SkelLoad(base+8,hi+8),0xf9));
 	const __m256 k = _mm256_set1_ps(scale);
 	const __m256 tx = k*t.x + b.x, ty = k*t.y + b.y, tz = k*t.z + b.z;
 	const __m256 sx = p.x*pt.w, sy = p.y*pt.w, sz = p.z*pt.w;
@@ -220,14 +228,15 @@ static SKEL_AVX2 bool SkelEight(DObjAnimMat *m, const unsigned char *offsets, co
 	// Preserve scalar NaN payloads. All quaternion components feed len.
 	if (_mm256_movemask_ps(_mm256_or_ps(_mm256_cmp_ps(len,rx,_CMP_UNORD_Q),_mm256_cmp_ps(ry,rz,_CMP_UNORD_Q))))
 		return false;
-	SkelWrite(m,false,{x,y,z,_mm256_blendv_ps(one,w,valid)});
-	SkelWrite(m,true,{rx,ry,rz,weight});
+	SkelWrite<width>(m,false,{x,y,z,_mm256_blendv_ps(one,w,valid)});
+	SkelWrite<width>(m,true,{rx,ry,rz,weight});
 	return true;
 }
 #undef SKEL_AVX2
 
 // Store 1405561D0. Flush pending scalar work before reading a batch's
 // parents. A later batch can in turn use any of the results just stored.
+template<int width>
 __attribute__((noinline)) static void SkelWalk(const XModel *model, DSkel *skel, int first, int *calc,
                                               const int *control, const int *world)
 {
@@ -243,10 +252,10 @@ __attribute__((noinline)) static void SkelWalk(const XModel *model, DSkel *skel,
 		const unsigned valid = left < 32 ? 0xffffffffu << (32-left) : 0xffffffffu;
 		ready &= valid;
 		if (w == first/32) ready &= 0xffffffffu >> (first%32);
-		// Keep only starts of eight consecutive ordinary active bones.
+		// Keep only starts of consecutive ordinary active bones.
 		ready &= ready << 1;
 		ready &= ready << 2;
-		ready &= ready << 4;
+		if constexpr (width == 8) ready &= ready << 4;
 		while (ready)
 		{
 			const unsigned i = HighBitIndex(ready);
@@ -255,14 +264,16 @@ __attribute__((noinline)) static void SkelWalk(const XModel *model, DSkel *skel,
 			const unsigned char *offsets = model->parentList + local;
 			// Lane j's parent distance must exceed j. When the last
 			// child fails, every start through its parent fails too.
-			if (offsets[7] < 8)
+			if (offsets[width-1] < width)
 			{
-				ready &= 0x7fffffffu >> (i+7-offsets[7]);
+				ready &= 0x7fffffffu >> (i+width-1-offsets[width-1]);
 				continue;
 			}
 			ready &= ~(0x80000000u >> i);
-			const __m128i required = _mm_set_epi32(0,0,0x08070605,0x04030201);
-			const __m128i delta = _mm_subs_epu8(required,_mm_loadl_epi64((const __m128i *)offsets));
+			const __m128i required = _mm_set_epi32(0,0,width == 8 ? 0x08070605 : 0,0x04030201);
+			const __m128i distances = width == 8 ? _mm_loadl_epi64((const __m128i *)offsets)
+			                                     : _mm_loadu_si32(offsets);
+			const __m128i delta = _mm_subs_epu8(required,distances);
 			if (_mm_cvtsi128_si64(delta)) continue;
 
 			pending[w] = calc[w] & ~(0xffffffffu >> i);
@@ -273,9 +284,9 @@ __attribute__((noinline)) static void SkelWalk(const XModel *model, DSkel *skel,
 				calc[w] &= 0xffffffffu >> i;
 				any = false;
 			}
-			if (SkelEight(skel->mat+index,offsets,model->trans+local*3,model->scale))
+			if (SkelBatch<width>(skel->mat+index,offsets,model->trans+local*3,model->scale))
 			{
-				const unsigned mask = 0xff000000u >> i;
+				const unsigned mask = (0xffffffffu << (32-width)) >> i;
 				calc[w] &= ~mask;
 				ready &= ~mask;
 			}
@@ -286,12 +297,129 @@ __attribute__((noinline)) static void SkelWalk(const XModel *model, DSkel *skel,
 	if (any) SkelSequential(model,skel,first,calc,control,world);
 }
 
+// An independent N-bone block requires the final child to have a
+// parent distance of at least N. The dispatcher guarantees count >= 16.
+static inline int SkelWidth(const unsigned char *offsets, int count)
+{
+	// Try the first and last possible block ends before scanning.
+	if (offsets[7] >= 8 || offsets[count-1] >= 8) return 8;
+	__m128i peak = _mm_loadu_si128((const __m128i *)offsets);
+	for (int i = count-16; i > 0; i -= 16)
+		peak = _mm_max_epu8(peak,_mm_loadu_si128((const __m128i *)(offsets+i)));
+	const __m128i eight = _mm_set1_epi8(8);
+	if (_mm_movemask_epi8(_mm_cmpeq_epi8(_mm_min_epu8(peak,eight),eight))) return 8;
+	// All remaining distances are below 8, so a signed compare is safe.
+	return _mm_movemask_epi8(_mm_cmpgt_epi8(peak,_mm_set1_epi8(3))) ? 4 : 1;
+}
+
 void CalcSkelNonRootBones(const XModel *model, DSkel *skel, int first, int *const calc,
                           const int *const control, const int *const world)
 {
 	// Scanning masks rarely pays on short chains.
 	const int count = model->numBones - model->numRootBones;
-	if (count < 16 || !IW6_HasAVX2())
+	if (count < 16 || !IW6_HasAVX2() || !model->parentList)
 		return SkelSequential(model,skel,first,calc,control,world);
-	SkelWalk(model,skel,first,calc,control,world);
+	switch (SkelWidth(model->parentList,count))
+	{
+	case 8: return SkelWalk<8>(model,skel,first,calc,control,world);
+	case 4: return SkelWalk<4>(model,skel,first,calc,control,world);
+	default: return SkelSequential(model,skel,first,calc,control,world);
+	}
+}
+
+// Store 140556990. Root rotations already use model space. Only the weight
+// and, for degenerate inputs, the fourth quaternion component can change.
+__attribute__((target("avx2"))) static void SkelRootEight(DObjAnimMat *m)
+{
+	const DObjAnimMat *bones[8];
+	for (int i = 0; i < 8; ++i) bones[i] = m + i;
+	const SkelColumns q = SkelRead(bones, false);
+	const __m256 len = ((q.y*q.y + q.x*q.x) + q.z*q.z) + q.w*q.w;
+	// 1e-6f rounds down, so the strict comparison agrees with the double test.
+	const __m256 valid = _mm256_cmp_ps(len, _mm256_set1_ps(1e-6f), _CMP_GT_OQ);
+	const __m256 weights = _mm256_set1_ps(2) / _mm256_blendv_ps(_mm256_set1_ps(1), len, valid);
+	unsigned degenerate = (unsigned)_mm256_movemask_ps(valid) ^ 255u;
+	while (degenerate)
+	{
+		m[__builtin_ctz(degenerate)].quat[3] = 1.0f;
+		degenerate &= degenerate - 1;
+	}
+	float output[8];
+	_mm256_storeu_ps(output, weights);
+	for (int i = 0; i < 8; ++i) m[i].transWeight = output[i];
+}
+
+// Root bones have no dependencies. Consume from the low bit to clear
+// one selection without shifting the mask by a variable amount.
+static inline void SkelRootTail(DObjAnimMat *m, unsigned bits)
+{
+	while (bits)
+	{
+		SetTransWeight(m + (31 - __builtin_ctz(bits)));
+		bits &= bits - 1;
+	}
+}
+
+__attribute__((noinline)) static void SkelRootRange(DObjAnimMat *mats, int word, int end, int *calc)
+{
+	for (; word <= (end-1) >> 5; ++word)
+	{
+		if (!calc[word]) continue;
+		const int left = end - word*32;
+		const unsigned mask = left < 32 ? 0xffffffffu << (32-left) : 0xffffffffu;
+		unsigned active = calc[word] & mask;
+		if (!active) continue;
+		calc[word] &= ~mask;
+		DObjAnimMat *m = mats + word*32;
+		unsigned starts = active & (active << 1);
+		starts &= starts << 2;
+		starts &= starts << 4;
+		if (starts && IW6_HasAVX2())
+		{
+			do
+			{
+				const int bit = __builtin_clz(starts);
+				SkelRootEight(m + bit);
+				const unsigned group = 0xff000000u >> bit;
+				starts &= ~group;
+				active &= ~group;
+			} while (starts);
+		}
+		SkelRootTail(m, active);
+	}
+}
+
+void CalcSkelRootBonesNoParentOrDuplicate(const XModel *model, DSkel *skel, int first, int *const calc)
+{
+	const int count = model->numRootBones;
+	const int word = first >> 5;
+	const int limit = (first & 31) + count;
+	if (count == 1)
+	{
+		const unsigned bit = 0x80000000u >> (first & 31);
+		const unsigned active = calc[word] & (0u - bit);
+		if (!active) return;
+		if (active == bit)
+		{
+			calc[word] ^= bit;
+			SetTransWeight(skel->mat + first);
+			return;
+		}
+	}
+	// The Store walk includes any active bits before the model in
+	// its first word. Leave all later models' bits untouched.
+	if (limit <= 32)
+	{
+		if (!limit) return;
+		const unsigned mask = 0xffffffffu << (32-limit);
+		const unsigned active = calc[word] & mask;
+		if (!active) return;
+		if (count < 8 || !(active & (active << 1)))
+		{
+			calc[word] &= ~mask;
+			SkelRootTail(skel->mat + word*32, active);
+			return;
+		}
+	}
+	SkelRootRange(skel->mat, word, first + count, calc);
 }

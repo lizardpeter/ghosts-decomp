@@ -168,7 +168,8 @@ ENHANCED = {
     0x140640610: '?R_MultiplySkelMat@@YAXPEBUDObjSkelMat@@0PEAU1@@Z',
     0x1406408A0: '?R_SkinXModelCmd@@YAXPEAX@Z',
     0x14063FB50: '?sub_14063FB50@@YA_NPEAUGfxSkinBuffer@@PEAXHPEBUDObjAnimMat@@PEBHGG@Z',
-    # P0138: parent-aware non-root skeleton transforms.
+    # P0138-P0140: skeleton transforms and root weights.
+    0x140556990: '?CalcSkelRootBonesNoParentOrDuplicate@@YAXPEBUXModel@@PEAUDSkel@@HQEAH@Z',
     0x1405561D0: '?CalcSkelNonRootBones@@YAXPEBUXModel@@PEAUDSkel@@HQEAHQEBH3@Z',
     # P0133: regular subdivision patch preparation shared by both renderer builds.
     0x1401B3DC0: '?sub_1401B3DC0@@YAXPEAPEAUXSurfaceSubdivInfo@@PEAUXSurface@@@Z',

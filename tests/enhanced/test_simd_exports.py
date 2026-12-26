@@ -6,7 +6,8 @@ from harness import Image
 
 
 def test_simd_exports(env):
-    shared = (0x1401B3DC0, 0x140640610, 0x1406408A0, 0x14063FB50, 0x1405316F0, 0x140531BD0, 0x1405561D0)
+    shared = (0x1401B3DC0, 0x140640610, 0x1406408A0, 0x14063FB50, 0x1405316F0, 0x140531BD0,
+              0x1405561D0, 0x140556990)
     renderer = (0x1406175F0, 0x1406178B0, 0x140617D10, 0x14063DCB0, 0x14066ABE0)
     paths = [env.dll_path]
     vk = env.dll_path.parent.parent / "enhanced-vulkan" / "recon.dll"

@@ -187,6 +187,42 @@ faithful implementation and time synthetic layouts. Clang 19 on the same host me
 measured 0.92× and a 32-bone chain measured 0.97×. Mask checks cost time on layouts without suitable
 batches. The timings include restoring the pose for each call. No game frame time or GPU time was measured.
 
+P0139 chooses the non-root walk from the parent distances. If every distance is below four, even
+the last child in a four-bone group would depend on a bone inside the group. That case goes straight
+to the sequential walk. A maximum distance of four through seven selects four-bone groups. Larger
+distances keep the eight-bone walk. The width check is only a filter. Each group must still pass its
+mask, control and parent checks. Four-bone batches repeat the low half and store only those four results.
+
+Compared with P0138, 75 interleaved samples per layout on an EPYC 9V74 gave 1.84× and 1.78× speedups
+for 32 and 128 bones in groups of four with Clang 19. GCC 14 measured 1.89× and 1.87×. Chains were
+slightly faster and groups of eight stayed close to parity. The 128-bone mixed layout was 5% slower
+with GCC. The benchmark copies the pose each call.
+
+P0140 handles root weights at 140556990. A single selected root needs no batch scan. Groups of eight
+selected roots use AVX2 where available. Independent remaining roots use the baseline arithmetic.
+The original processes any selected bits before the starting index in its first word, so the enhanced
+path does too. `python3 tests/enhanced/skel_native.py` compares 12,000 root walks and 8,000 non-root
+walks with the faithful object, then times the layouts. In one Clang 19 run, one active root took
+4.44 ns versus 5.97 ns and eight active roots took 11.97 ns versus 19.63 ns. These figures include
+resetting the masks. The known model in docs/assets/models.md has one root. Large root counts are
+synthetic, and some sparse or empty lists were slower.
+
+P0141 resolves the indices of four already-visible unlit instances together. The helper still writes
+one matrix per model. Lit and ambient draws retain their ordering. The two mocked renderers each
+exercise 17,408 streams including all unlit tail lengths and 20 mapping failure and retry cases.
+Against P0132 with contraction disabled, median unlit fill time across 27 combinations of length
+and locality fell 12.7% with Clang 19 and 8.2% with GCC 14. GCC lost up to 4.1% on rotating lists
+of 9 to 11 models. With dynamic rounding enabled for the stress test the median gains were 10.1%
+and 2.1% respectively and a short rotating GCC case lost 10.4%.
+
+P0142 reads the next 32 immutable lighting headers before the current block's writer calls. Lists
+of 6,144 or more with mixed activity prefetch two addresses 64 records ahead until the final 64,
+which use ordered masks. The tests check the exact hints, guard pages, callback order and dirty
+rows. For random 25%, 50% and 75% activity, rotating 2, 4 or 16 lists of 3,072 to 7,168 entries
+gave median speedups over P0131 of 1.076× with GCC and 1.051× with Clang. Predictable patterns
+were close to parity. Rotating 64 lists to stress the cache cost 2–3% overall. These are CPU tests
+with mock writers and devices. They do not measure visibility determination, GPU work or game FPS.
+
 The item-list experiment in `tests/enhanced/item_filter_native.py` compares predicted pickup candidates
 on fixed and rotating snapshots. The results varied by item density, so it stays outside the game build.
 The Store frustum test, brush trace and lighting sample writer still need verified implementations.
