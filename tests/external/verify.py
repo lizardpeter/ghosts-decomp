@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 from listings import ROOT, load
+import flac
 import speex_bits
 import speex_filters
 from differential.harness import HEAP
@@ -81,18 +82,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=int, default=128)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac"), action="append",
+                        help="limit the run to one or more suites (default all)")
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
-    selected = {va: "stb_image" for va in [*ROWS, IDCT]}
-    selected.update({va: "speex" for va in speex_bits.FUNCTIONS | speex_filters.FUNCTIONS})
-    machine = load(BUILDS[0], selected)
+    suites = args.suite or ("image", "bits", "filters", "flac")
     with tempfile.TemporaryDirectory() as tmp:
-        ref = compile_reference(Path(tmp))
-        images(machine, ref, args.cases, random.Random(args.seed))
-        speex = speex_bits.compile_reference(Path(tmp))
-        for suite in (speex_bits, speex_filters):
-            suite.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
+        out = Path(tmp)
+        image = compile_reference(out) if "image" in suites else None
+        speex = speex_bits.compile_reference(out) if {"bits", "filters"}.intersection(suites) else None
+        decoder = flac.compile_reference(out) if "flac" in suites else None
+        for index, build in enumerate(BUILDS):
+            selected = {}
+            if index == 0 and image:
+                selected.update({va: "stb_image" for va in [*ROWS, IDCT]})
+            if index == 0 and speex:
+                selected.update({va: "speex" for va in speex_bits.FUNCTIONS | speex_filters.FUNCTIONS})
+            if decoder:
+                selected.update({pair[index]: "flac" for pair in flac.ROUTINES.values()})
+            if not selected:
+                continue
+            machine = load(build, selected)
+            if index == 0 and image:
+                images(machine, image, args.cases, random.Random(args.seed))
+            if index == 0 and "bits" in suites:
+                speex_bits.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
+            if index == 0 and "filters" in suites:
+                speex_filters.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
+            if decoder:
+                flac.compare(machine, decoder, args.cases, random.Random(args.seed), invoke, index)
 
 
 if __name__ == "__main__":
