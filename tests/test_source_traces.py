@@ -41,3 +41,36 @@ class ReferenceTests(unittest.TestCase):
         self.asm.write_text(self.asm.read_text().split("; 140002000")[0])
         with self.assertRaisesRegex(ValueError, "1 missing"):
             traces.references(self.folder)
+
+
+class SourceTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        (self.folder / "client.cpp").write_text(
+            'void Thing::Perform() {\n    log(__FUNCTION__);\n}\n'
+            'void Failure() {\n    log("Error\\n  in job %u", n);\n}\n')
+
+    def spec(self, name="ns::Thing::Perform", definition=1, trace="2"):
+        return traces.anchor(dict(source="client.cpp", name=name, definition=definition, trace=trace),
+                             self.folder)
+
+    def test_qualified_name_and_export_whitespace(self):
+        self.assertEqual(self.spec().literals, ("ns::Thing::Perform",))
+        self.assertEqual(self.spec("Failure", 4, "5").literals, ("Error   in job %u",))
+
+    def test_source_drift(self):
+        with self.assertRaisesRegex(ValueError, "missing definition"):
+            self.spec("ns::Thing::Stop")
+        with self.assertRaisesRegex(ValueError, "trace literal"):
+            self.spec(trace="3")
+
+    def test_mixed_owners_are_rejected(self):
+        a, b = self.spec(), self.spec("Failure", 4, "5")
+        refs = {a.name: [traces.Reference("F", "A", "X", "RCX")],
+                b.literals[0]: [traces.Reference("F", "B", "Y", "RDX")]}
+        with self.assertRaisesRegex(ValueError, "competing traces"):
+            traces.identify(refs, [a, b])
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous"):
+            traces.identify({}, [a])

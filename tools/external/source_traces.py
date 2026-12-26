@@ -78,3 +78,69 @@ def unique_owner(refs, literals):
         if not owners:
             return None
     return next(iter(owners)) if owners and len(owners) == 1 else None
+
+
+@dataclass(frozen=True)
+class Anchor:
+    source: str
+    definition: int
+    name: str
+    lines: tuple[int, ...]
+    literals: tuple[str, ...]
+    method: str
+
+    @property
+    def library(self):
+        return self.source.split("/")[0]
+
+
+def anchor(row, external):
+    """Resolve reviewed source coordinates against the exact upstream copy.
+
+    MSVC's __FUNCTION__ expands to a qualified name. Some hand-written
+    messages use a different name, so the definition determines the identity.
+    """
+    source, name = row["source"], row["name"]
+    definition = int(row["definition"])
+    locations = tuple(map(int, row["trace"].split(",")))
+    path = external / source
+    # A few vendored comments are in Windows-1252. The anchors are ASCII.
+    lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    if not 0 < definition <= min(locations) <= max(locations) <= len(lines):
+        raise ValueError(f"{source}: invalid locations for {name}")
+    short = name.removeprefix("xbox::httpclient::detail::")
+    short = "::".join(short.split("::")[-2:])
+    signature = lines[definition - 1]
+    if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature):
+        raise ValueError(f"{source}:{definition}: missing definition of {name}")
+    literals = []
+    method = "message"
+    for line in locations:
+        text = lines[line - 1]
+        if "__FUNCTION__" in text:
+            method = "function"
+            literals.append(name)
+        else:
+            # ExportAll replaces control whitespace with spaces and doubles backslashes.
+            match = re.search(r'"((?:[^"\\]|\\.)+)"', text)
+            if not match or re.search(r"\\[^nrt]", match[1]):
+                raise ValueError(f"{source}:{line}: expected a simple trace literal")
+            literals.append(re.sub(r"\\[nrt]", " ", match[1]))
+    return Anchor(source, definition, name, locations, tuple(literals), method)
+
+
+def anchors(root=ROOT):
+    return [anchor(r, root / "external") for r in read_rows(root / "records/library_traces.tsv")]
+
+
+def identify(refs, specs):
+    """Require independent, unambiguous evidence for every reviewed definition."""
+    found = {}
+    for spec in specs:
+        va = unique_owner(refs, spec.literals)
+        if not va:
+            raise ValueError(f"{spec.source}:{spec.definition}: missing or ambiguous trace for {spec.name}")
+        if va in found:
+            raise ValueError(f"{va}: competing traces for {found[va].name} and {spec.name}")
+        found[va] = spec
+    return found
