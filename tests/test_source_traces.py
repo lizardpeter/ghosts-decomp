@@ -140,8 +140,8 @@ class SourceTests(unittest.TestCase):
     def test_only_the_literal_key_is_a_member_name(self):
         (self.folder / "client.cpp").write_text(
             'void Thing::Perform() {\n    root.AddMember("state", val.AddMember("id", "text"));\n'
-            '    log("ignore"); // root.AddMember("ignore", value);\n}\n')
-        self.assertEqual(self.spec(trace="2,2:2,2:3,3").json_keys, (0, 1))
+            '    log("ignore"); // root.AddMember("ignore", value);\n    root.HasMember("name");\n}\n')
+        self.assertEqual(self.spec(trace="2,2:2,2:3,3,4").json_keys, (0, 1, 4))
 
     def test_source_drift(self):
         with self.assertRaisesRegex(ValueError, "missing definition"):
@@ -201,6 +201,18 @@ class SourceTests(unittest.TestCase):
 
 
 class KeyStoreTests(unittest.TestCase):
+    def test_scanned_key_requires_a_complete_terminator_loop(self):
+        body = {107: "488BCE", 110: "0F1F00", 113: "48FFC1", 116: "803900", 119: "75F8"}
+        body = {site: bytes.fromhex(raw) for site, raw in body.items()}
+        spec = traces.Anchor("lib/api.cpp", 1, "Read", (2, 3), ("id", "extra"), "literal", json_keys=(0,))
+        refs = {"id": [traces.Reference("A", "64", "1", "RSI")],
+                "extra": [traces.Reference("A", "84", "2", "RDX")]}
+        evidence = traces.load_evidence({"A": body}, {"A": spec}, refs)
+        self.assertEqual(evidence["Read", 0, "RSI/length"], 1)
+        body[119] = bytes.fromhex("75F9")
+        with self.assertRaisesRegex(ValueError, "length scan"):
+            traces.load_evidence({"A": body}, {"A": spec}, refs)
+
     def test_pointer_and_size_at_adjacent_rbp_offsets(self):
         for raw, size in (("488945DF", "C745E706000000"), ("488985D0000000", "C785D800000006000000")):
             body = {107: bytes.fromhex(raw), 107 + len(raw) // 2: bytes.fromhex(size)}

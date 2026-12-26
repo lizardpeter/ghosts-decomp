@@ -91,6 +91,7 @@ xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	5
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	93	XblMultiplayerActivityGetActivityAsync	103	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	235	XblMultiplayerActivityDeleteActivityAsync	243	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	265	XblMultiplayerActivitySendInvitesAsync	277	-
+xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_info.cpp	27	xbox::services::multiplayer_activity::ActivityInfo::Deserialize	32,61,62,63,66	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	64	xbox::services::multiplayer_activity::MultiplayerActivityService::FlushRecentPlayers	195,196,200	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	225	xbox::services::multiplayer_activity::MultiplayerActivityService::SetActivity	232,232:2,232:3,237,238,239,242,246	254
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	283	xbox::services::multiplayer_activity::MultiplayerActivityService::GetActivity	289,289:2,296	-
@@ -146,6 +147,7 @@ xbox-live-api/Source/Services/Stats/title_managed_statistics_service.cpp	9	xbox:
 xbox-live-api/Source/Shared/global_state.cpp	165	xbox::services::GlobalState::CleanupAsync	184	-
 xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	96	xbox::services::HttpCall::Perform	122	-
 xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	296	xbox::services::HttpCall::Result	305,316	-
+xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	810	XblHttpCall::HandleThrottleError	823,823:2,825,826,827	-
 xbox-live-api/Source/Shared/http_utils.cpp	516	xbox::services::datetime::from_string	530,566,587,614	-
 xbox-live-api/Source/Shared/user.cpp	56	xbox::services::User::WrapHandle	60,73	79
 xbox-live-api/Source/Shared/user.cpp	92	xbox::services::User::InitializeUser	97,104,111	108,117,126,135

@@ -153,7 +153,7 @@ def body_clues(lines, definition, locations, fields=None):
             if line in locations:
                 clues[line].append(token)
                 if fields is not None and token.startswith('"') and re.search(
-                        r"\.AddMember\(\s*$", text[:match.start()]):
+                        r"\.(?:Add|Has)Member\(\s*$", text[:match.start()]):
                     fields.add((line, token))
     return clues
 
@@ -390,6 +390,15 @@ def load_evidence(bodies, fns, refs):
                     has_argument = True
                 elif ref.register == "RAX" and spec.method == "literal" and i in spec.json_keys:
                     pending[va].append((ref.site, i, literal))
+                elif ref.register == "RSI" and spec.method == "literal" and i in spec.json_keys:
+                    # The lookup scans a nonempty key for its length. Check
+                    # MOV RCX,RSI; NOP; INC RCX; CMP byte [RCX],0; JNZ INC.
+                    cursor = int(ref.site, 16) + 7
+                    for op in ("488BCE", "0F1F00", "48FFC1", "803900", "75F8"):
+                        if bodies[va].get(cursor) != bytes.fromhex(op):
+                            raise ValueError(f"{ref.site}: expected key length scan for {literal!r}")
+                        cursor += len(op) // 2
+                    arguments[spec.name, i, "RSI/length"] += 1
                 else:
                     raise ValueError(f"{ref.site}: trace outside Win64 argument registers")
         if not has_argument:
