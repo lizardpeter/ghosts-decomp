@@ -152,6 +152,40 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(status, 0, log)
         self.assertIn("0/1 passed, 1 failing but not claimed for sample", log)
 
+    def test_invalid_instruction_limit_cannot_disable_the_budget(self):
+        # Use terminating code to avoid relying on an actual hang as the failure mode.
+        for value in (0, -1, 1 << 64):
+            with self.subTest(value=value):
+                fixture = f'CASES[0]["instruction_limit"] = {value}'
+                status, log, rows = self.check([[]], fixture=fixture)
+                self.assertNotEqual(status, 0, log)
+                self.assertIn("invalid instruction_limit", rows[0]["result"])
+                self.assertEqual(rows[0]["cases"], "0")
+
+    def test_unknown_observation_kind_cannot_silently_become_a_32_bit_integer(self):
+        fixture = 'CASES[0]["observe"] = {"example": "x"}'
+        status, log, rows = self.check([[1 << 40]], fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("invalid observation", rows[0]["result"])
+
+    def test_folded_observations_must_agree_on_the_signature(self):
+        symbols = {"alias": (0x140000000, "function")}
+        with patch.object(run.symbols, "table", return_value=symbols):
+            fixture = 'CASES[0]["observe"] = {"example": "q", "alias": "i"}'
+            status, log, rows = self.check([[1 << 40]], fixture=fixture)
+            self.assertNotEqual(status, 0, log)
+            self.assertIn("conflicting observations", rows[0]["result"])
+            fixture = 'CASES[0]["observe"] = {"example": "q", "alias": "q"}  # same signature'
+            status, log, rows = self.check([[1 << 40]], fixture=fixture)
+            self.assertEqual(status, 0, log)
+
+    def test_unresolved_observation_does_not_abort_other_results(self):
+        fixture = 'CASES[0]["observe"] = {"missing": "q"}'
+        status, log, rows = self.check([[]], fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("untestable", rows[0]["result"])
+        self.assertIn("missing", rows[0]["result"])
+
     def test_endless_automatic_inputs_are_untestable(self):
         case = {"inputs": [[]] * 30, "ret": "int", "instruction_limit": 4}
         with patch.object(run, "auto_case", return_value=(case, "generated")):

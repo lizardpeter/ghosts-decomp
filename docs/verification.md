@@ -29,7 +29,8 @@ original faults are skipped; too few usable inputs means untestable, never passe
 An input is usable when the original returns or a fake deliberately stops it. If the reconstruction faults on
 that same input, the comparison fails. A pass needs at least `min(20, number of inputs)` usable inputs and no
 mismatches. Empty input lists are untestable. Use `[[]]` for one call with no arguments. An automatic case
-stops after five instruction-limit faults if no input has yet been usable.
+stops after five instruction-limit faults if no input has yet been usable. Set `instruction_limit` to a
+positive integer that fits the host's `size_t`. Zero disables Unicorn's limit, so the runner rejects it.
 
 When a symbol has several applicable declarations, the runner checks them in file and declaration order.
 Each has its own return type, fakes, observations, instruction limit and minimum usable input count. The
@@ -80,7 +81,9 @@ without giving up the bit-exact contract:
   or double, and `s` for the bytes of a C string. For example, `iiiif` includes the fifth argument, a stack float.
   An empty signature compares calls and their order without inspecting arguments. The runner translates code
   addresses in the callee and `q` positions only. Untyped tuples logged directly by fixtures can contain a
-  callback pointer in any integer position.
+  callback pointer in any integer position. An observation with an unknown signature character or no
+  original address makes the declaration untestable. Names that share a callee address must agree on
+  its signature in each declaration.
 - **Fakes.** A case can replace an original function with Python for both runs (`Dvar_GetInt` for dvars that
   were never registered, `Com_ErrorEntering`), so the paths behind them are exercised. The runner ignores
   a fake that would replace the entry under test, including one registered under an alias at the same address.

@@ -257,10 +257,19 @@ class Runner:
         warned_entry = False
         # an observed function that is also reconstructed is reached at the reconstruction's own copy
         # when the reconstruction calls it: watch both, and report either as the original address
-        observe = {mapsyms[s]: spec for s, spec in case.get("observe", {}).items()}
-        observe.update({recon.exports[s]: spec for s, spec in case.get("observe", {}).items()
-                        if s in recon.exports})
+        observe = {}
+        for name, spec in case.get("observe", {}).items():
+            if name not in mapsyms:
+                return f"untestable: no original address for observed function {name}", 0
+            if not isinstance(spec, str) or set(spec) - set("biqfds"):
+                return f"untestable: invalid observation {spec!r} for {name}", 0
+            for address in (mapsyms[name], recon.exports.get(name)):
+                if address is not None and observe.setdefault(address, spec) != spec:
+                    return f"untestable: conflicting observations at {address:09X}", 0
         limit = case.get("instruction_limit", 2_000_000)
+        # Unicorn takes a size_t. Zero (including a wrapped value) disables the limit.
+        if not isinstance(limit, int) or not 0 < limit < 1 << (8 * struct.calcsize("P")):
+            return f"untestable: invalid instruction_limit {limit!r}", 0
         for index, inp in enumerate(islice(case["inputs"], skip, None), start=skip):
             args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
             # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
