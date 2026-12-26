@@ -215,3 +215,31 @@ class UniquenessTests(unittest.TestCase):
         row, = hold.score(hold.predict(mp, sp), [pair], hold.key_index(mp), hold.key_index(sp))
         self.assertEqual((row.mp_methods, row.sp_methods), ("neighbors", "neighbors"))
         self.assertEqual((row.mp_to_sp, row.shape_signal), ("correct", "none"))
+
+
+class ComparisonTests(unittest.TestCase):
+    def test_shared_snapshot_separates_control_and_preserves_new_subset(self):
+        def load(control):
+            digest = "" if control else "unique"
+            return {"R": hold.c.Function(50, 12, digest)}, {"T": hold.c.Function(50, 12, digest)}
+
+        raw = [hold.Label("sample", ("lib", "suite", "src", "new"), hold.MP, "R"),
+               hold.Label("sample", ("lib", "suite", "src", "new"), hold.SP, "T")]
+        prior = [{"build": hold.MP, "va": "old", "library": "lib", "name": "old"}]
+        regular = b"mp_va\tsp_va\tmethods\tanchors\nR\tT\tbytes\t0\n"
+        control = b"mp_va\tsp_va\tmethods\tanchors\nR\t\tabstain\t0\n\tT\tabstain\t0\n"
+        with (patch.object(hold, "load_graphs", side_effect=load),
+              patch.object(hold.Path, "read_bytes", side_effect=[regular, control, regular, control]),
+              patch.object(hold.c.validate, "rd", return_value=prior), patch.object(hold, "labels", return_value=raw) as labels):
+            output = StringIO()
+            with redirect_stdout(output):
+                hold.compare(hold.Path("."), False)
+            labels.assert_called_once()
+            self.assertEqual(output.getvalue().count("precision_pct"), 1)
+            self.assertIn("default\tsample-new\tmp_to_sp\t1\t1\t0\t0", output.getvalue())
+            self.assertIn("no-digest\tsample\tmp_to_sp\t1\t0\t0\t1", output.getvalue())
+            details = StringIO()
+            with redirect_stdout(details):
+                hold.compare(hold.Path("."), True)
+            self.assertEqual(len(details.getvalue().splitlines()), 3)
+            self.assertIn("default\t1\tsample", details.getvalue())

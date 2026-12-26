@@ -336,6 +336,15 @@ git show 5e4d33b1d075:records/library_tests.tsv > .work/labels-before.tsv
 python3 tools/match/store_holdout.py --new-since .work/labels-before.tsv --check-manifest .work/store-predictions.tsv
 ```
 
+To compare both frozen manifests on a single snapshot of the labels, use the three
+inputs created above. The combined summary includes the newly sampled subset. In the
+combined details, `new_sample` marks those cases without repeating the rows.
+
+```sh
+python3 tools/match/store_holdout.py --compare .work > .work/store-holdout-summary.tsv
+python3 tools/match/store_holdout.py --compare .work --details > .work/store-holdout-details.tsv
+```
+
 | Cohort | Evidence and scope |
 |---|---|
 | `sample` | Same library, suite, source and function in both builds in `records/library_tests.tsv`. The [upstream comparisons](external-libraries.md) test sampled behavior. |

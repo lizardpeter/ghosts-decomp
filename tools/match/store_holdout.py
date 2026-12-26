@@ -220,11 +220,12 @@ def percent(n, total):
     return f"{100 * n / total:.2f}" if total else "n/a"
 
 
-def summary(results, omitted, mode):
+def summary(results, omitted, mode, *, header=True):
     """Coverage includes wrong selections. Precision excludes abstentions."""
-    print("mode", "cohort", "direction", "pairs", "correct", "wrong", "abstain", "precision_pct", "coverage_pct",
-          "shape_picks", "graph_picks", "unique", "contested", "collision", "none", "missing",
-          "mp_only", "sp_only", "ambiguous", sep="\t")
+    if header:
+        print("mode", "cohort", "direction", "pairs", "correct", "wrong", "abstain", "precision_pct", "coverage_pct",
+              "shape_picks", "graph_picks", "unique", "contested", "collision", "none", "missing",
+              "mp_only", "sp_only", "ambiguous", sep="\t")
     cohorts = set(omitted) | {r.cohort for r in results}
     for cohort in sorted(cohorts, key=lambda group: (not group.startswith("sample"), group)):
         rows = [r for r in results if r.cohort == cohort]
@@ -241,6 +242,41 @@ def summary(results, omitted, mode):
                   excluded["MP only"], excluded["SP only"], excluded["ambiguous"], sep="\t")
 
 
+def freeze(without_bytes, manifest):
+    mp, sp = load_graphs(without_bytes)
+    assignment = predict(mp, sp)
+    if manifest:
+        current = StringIO()
+        write_predictions(assignment, current)
+        if current.getvalue().encode() != manifest.read_bytes():
+            raise ValueError(f"predictions changed since {manifest}, no labels scored")
+    return assignment, mp, sp
+
+
+def compare(folder, details):
+    """Check both published manifests first, then score against the same label snapshot."""
+    runs = {
+        "default": freeze(False, folder / "store-predictions.tsv"),
+        "no-digest": freeze(True, folder / "store-nobytes.tsv"),
+    }
+    inventory = list(labels(c.validate.ROOT))
+    pairs, omitted = pair_labels(inventory)
+    fresh, exclusions = pair_labels(inventory, c.validate.rd(folder / "labels-before.tsv"))
+    new_keys = {(p.mp, p.sp) for p in fresh}
+    omitted.update(exclusions)
+    omitted.setdefault("sample-new", Counter())
+    if details:
+        print("mode", "new_sample", *Observation._fields, sep="\t")
+    for i, (mode, (assignment, mp, sp)) in enumerate(runs.items()):
+        results = score(assignment, pairs, key_index(mp), key_index(sp))
+        if details:
+            for r in results:
+                print(mode, int((r.mp_va, r.sp_va) in new_keys), *r, sep="\t")
+        else:
+            subset = [r._replace(cohort="sample-new") for r in results if (r.mp_va, r.sp_va) in new_keys]
+            summary(results + subset, omitted, mode, header=i == 0)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--without-bytes", action="store_true", help="control with all body digests removed")
@@ -248,17 +284,20 @@ def main():
                         help="require exact agreement with an earlier --predictions file before scoring")
     parser.add_argument("--new-since", type=Path, metavar="PREVIOUS_TESTS",
                         help="score only new sampled names and endpoints absent from a prior library_tests.tsv")
+    parser.add_argument("--compare", type=Path, metavar="DIR",
+                        help="compare store-predictions.tsv and store-nobytes.tsv with labels-before.tsv in DIR")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--predictions", action="store_true", help="emit only the blind prediction manifest")
     output.add_argument("--details", action="store_true", help="one row per held-out pair instead of totals")
     args = parser.parse_args()
-    mp, sp = load_graphs(args.without_bytes)
-    assignment = predict(mp, sp)
-    if args.check_manifest:
-        current = StringIO()
-        write_predictions(assignment, current)
-        if current.getvalue().encode() != args.check_manifest.read_bytes():
-            parser.error("predictions changed since the supplied manifest, no labels scored")
+    try:
+        if args.compare:
+            if args.without_bytes or args.predictions or args.check_manifest or args.new_since:
+                parser.error("--compare takes only the optional --details flag")
+            return compare(args.compare, args.details)
+        assignment, mp, sp = freeze(args.without_bytes, args.check_manifest)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     if args.predictions:
         write_predictions(assignment)
         return
