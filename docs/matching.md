@@ -132,6 +132,68 @@ integers equated, and resolves only when the 360 client has exactly one function
 the rest changed parameters before release and stay unresolved). Tested on 199 Store functions only the 360 match
 names, with x64 names from the PS4 MAP: 185 resolved, all to the right address. C names are the same on both.
 
+## Additional review candidates from metadata
+
+`tools/match/candidates.py` reads the checked-in tables. It needs Python 3.11+ and no game files.
+Run it from the repository root. The summary goes to stderr. The optional TSV on stdout is
+for review only. It does not feed the matcher, graph, build, tests or status.
+
+```sh
+mkdir -p .work
+python3 tools/match/candidates.py iw6_ds_ps4 iw6_ds_xb3 --summary-only
+python3 tools/match/candidates.py x360_mp_0909 x360_sp_0909 --summary-only
+python3 tools/match/candidates.py iw6_ds_ps4 iw6mp64_MSStore_ship > .work/mp-candidates.tsv
+python3 tools/match/candidates.py iw6_ds_ps4 iw6sp64_MSStore_ship > .work/sp-candidates.tsv
+python3 -m unittest discover -s tests -p 'test_matching*.py'
+```
+
+### Exact shapes
+
+The discovery pass reads just `ghidra/functions.tsv` and `ghidra/callgraph.tsv`, ignoring names,
+signatures and symbol sources. It excludes thunks, empty bodies, recursion and unresolved edges.
+A function's *shape* is its byte size and instruction count. Call sites use the offset within the
+caller and the edge kind (call or tail call). Moving or reordering whole functions has no effect.
+
+| Key | Required agreement in addition to the function's shape |
+|---|---|
+| `bytes` | Identical body digest, at least eight instructions |
+| `sites` | All outgoing sites, at least two sites or one in a body of at least 20 instructions |
+| `callees` | All outgoing sites with callee shapes, at least five instructions |
+| `callers` | All incoming sites with caller shapes |
+| `caller-site` | One site in a caller with the same shape and complete outgoing site layout |
+
+Each key must occur exactly once in each build. If different keys disagree at either endpoint,
+all competing pairs are discarded. Confidence is a review aid, low for one rule and medium for
+several. These rules share evidence and their votes are correlated. No probabilities are implied.
+
+Only after discovery does the script read the existing per-reference pairs, merged table,
+records and symbol names. The queue excludes occupied endpoints, already authored or library
+functions, names already taken elsewhere and functions lacking a unique reference name.
+The summary scores pairs against MAP/PDB aliases or, for the Store builds, the authored
+function names and symbols. A shared alias counts as agreement only if unique to one address
+in each build. Shared names that fail this test are ambiguous. Missing names are unknown.
+The tested subset overlaps the other rows. It uses the target's `matches` and `integrated`
+statuses and does not claim that a new pair passed a differential test.
+
+| Reference → target | Eligible targets | Raw pairs | Unique agreement | Ambiguous | Disagree | Unknown | Review queue |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| PS4 → Xbox One server | 17,470 | 13,941 | 13,914 | 25 | 2 | 0 | 2,892 |
+| 360 MP → 360 SP | 34,669 | 18,876 | 18,666 | 68 | 96 | 46 | 18,762 |
+| PS4 server → Store MP | 23,249 | 1,877 | 152 | 0 | 0 | 1,725 | 512 |
+| PS4 server → Store SP | 18,812 | 1,233 | 0 | 0 | 0 | 1,233 | 938 |
+
+The Xbox One server is the blind target. Its queue adds 2,892 pairs beyond the 11,637 already
+in `match/iw6_ds_ps4.tsv`. Of those, 2,891 have a unique shared alias (99.97%). The exception is
+a scalar deleting destructor shared in form by two different classes, despite an exact byte match.
+The two 360 clients provide another check across different modes with private symbols. Ghidra
+used PDB function bounds on those builds, so this comparison is less independent.
+
+On Store MP, 137 of the 152 named agreements were already paired by this reference and 15 were
+in authored records outside its pairs. Of 81 predictions on tested functions, 79 agree and two
+lack named ground truth. Records overlap with earlier matcher work and cover a selected subset.
+The 512 MP and 938 SP queue entries all lack independent target names. The server precision
+cannot be assumed for them. In particular, identical wrappers can implement different operations.
+
 ## Next
 
 - Fuzzy structural matching for the rest (instruction n-grams, constant sets, CFG shape), scored the same way.
