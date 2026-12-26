@@ -32,12 +32,13 @@ def names(build):
     publics = ROOT / "analysis" / build / "map" / "publics.tsv"
     if publics.exists():
         for r in rd(publics):
-            if "f" in r["flags"]:
+            if "f" in r["flags"] and r["name"]:
                 out[r["va"]].add(r["name"])
     pdb = ROOT / "analysis" / build / "pdb" / "functions.tsv"
     if pdb.exists():
         for r in rd(pdb):
-            out[r["va"]].add(r["name"])
+            if r["name"]:
+                out[r["va"]].add(r["name"])
     return out
 
 

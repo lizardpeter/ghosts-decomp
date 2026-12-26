@@ -36,3 +36,17 @@ class ValidateTests(unittest.TestCase):
         (self.match / "second.tsv").write_text(self.columns + "140002000\tfirst\t140001000\tstring\n")
         with self.assertRaisesRegex(ValueError, "first"):
             validate.score("second", "target")
+
+    def test_folded_aliases_require_nonempty_function_names(self):
+        target = self.match.parent
+        ref = target.parent / "second"
+        (target / "map").mkdir()
+        (target / "map" / "publics.tsv").write_text(
+            "va\tname\tflags\n140002000\tShared\tf\n140002010\tAlpha\t\n140002020\t\tf\n")
+        (ref / "pdb").mkdir()
+        (ref / "pdb" / "functions.tsv").write_text(
+            "va\tname\n140001010\tShared\n140001020\t\n")
+        (self.match / "second.tsv").write_text(
+            self.columns + "140002000\tsecond\t140001010\tstring\n"
+            "140002010\tsecond\t140001000\tstring\n140002020\tsecond\t140001020\tstring\n")
+        self.assertEqual(validate.score("second", "target"), {"string": [1, 1, 1]})
