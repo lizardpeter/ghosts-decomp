@@ -158,3 +158,15 @@ class GraphValidationTests(unittest.TestCase):
         path.write_bytes(b" " + path.read_bytes())
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             validate.check_replay(self.out, previous)
+
+    def test_replay_requires_a_complete_previous_inventory(self):
+        current = shutil.copytree(self.out, self.out.parent / "current")
+        (self.out / "calls-obsolete.jsonl").write_text("")
+        with self.assertRaisesRegex(ValueError, "unlisted JSONL"):
+            validate.check_replay(self.out, current)
+
+    def test_replay_checks_for_a_function_shard_per_previous_build(self):
+        current = shutil.copytree(self.out, self.out.parent / "current")
+        self.change("builds", lambda rows: rows.append(dict(rows[0], id="unaccounted")))
+        with self.assertRaisesRegex(ValueError, "build list"):
+            validate.check_replay(self.out, current)

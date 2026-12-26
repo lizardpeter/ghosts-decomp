@@ -27,6 +27,12 @@ def read_manifest(directory, graph):
     return imports
 
 
+def check_unlisted(directory, imports):
+    extra = sorted(p.name for p in directory.glob("*.jsonl") if f"iw6/{p.name}" not in imports)
+    if extra:
+        raise ValueError(f"unlisted JSONL files: {', '.join(extra)}")
+
+
 def read_rows(directory, imports, name):
     """Stream a shard, verifying its import metadata and digest on exhaustion."""
     path = directory / f"{name}.jsonl"
@@ -117,9 +123,7 @@ def validate(directory):
     expected = [f"iw6/{name}.jsonl" for name in ["builds", "sourcefiles", *function_files, *call_files]]
     if list(imports) != expected:
         raise ValueError("manifest.json: unexpected imports or wrong dependency order")
-    extra = sorted(p.name for p in directory.glob("*.jsonl") if f"iw6/{p.name}" not in imports)
-    if extra:
-        raise ValueError(f"unlisted JSONL files: {', '.join(extra)}")
+    check_unlisted(directory, imports)
     return {"builds": counts, "keys": len(keys), "sourcefiles": len(sources)}
 
 
@@ -148,6 +152,10 @@ def check_replay(previous, directory):
     new = read_manifest(directory, graph)
     if not {"iw6/builds.jsonl", "iw6/sourcefiles.jsonl"} <= old.keys():
         raise ValueError("incomplete previous manifest")
+    check_unlisted(previous, old)
+    build_files = {f"iw6/functions-{r['id']}.jsonl" for r in read_rows(previous, old, "builds")}
+    if build_files != {path for path in old if path.startswith("iw6/functions-")}:
+        raise ValueError("previous build list and function imports disagree")
     removed = old.keys() - new.keys()
     if removed:
         raise ValueError(f"retired imports: {sorted(removed)}")
