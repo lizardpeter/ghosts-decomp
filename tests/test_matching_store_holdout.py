@@ -42,3 +42,41 @@ class PredictionTests(unittest.TestCase):
         with patch.object(hold.c, "neighbors", return_value={("sp1", "mp2"): 3}):
             with self.assertRaisesRegex(ValueError, "nonreciprocal"):
                 hold.predict(self.graph(hold.MP), self.graph(hold.SP))
+
+
+class LabelTests(unittest.TestCase):
+    def test_unique_keys_only_and_never_join_by_address(self):
+        rows = [
+            hold.Label("sample", ("fn",), hold.MP, "same"),
+            hold.Label("sample", ("other",), hold.SP, "same"),
+            hold.Label("sample", ("fn",), hold.SP, "moved"),
+            hold.Label("sample", ("Fn",), hold.MP, "unrelated"),
+        ]
+        pairs, omitted = hold.pair_labels(rows)
+        self.assertEqual(pairs, [hold.Pair("sample", ("fn",), "same", "moved")])
+        self.assertEqual(omitted["sample"], {"MP only": 1, "SP only": 1})
+
+    def test_folding_duplicates_and_multiple_addresses_do_not_break_ties(self):
+        rows = [
+            hold.Label("sample", ("a",), hold.MP, "one"),
+            hold.Label("sample", ("b",), hold.MP, "one"),
+            hold.Label("sample", ("a",), hold.SP, "two"),
+            hold.Label("sample", ("b",), hold.SP, "three"),
+            hold.Label("trace", ("c",), hold.SP, "four"),
+            hold.Label("trace", ("c",), hold.SP, "five"),
+            hold.Label("trace", ("c",), hold.MP, "six"),
+        ]
+        for order in (rows, reversed(rows)):
+            pairs, omitted = hold.pair_labels(order)
+            self.assertFalse(pairs)
+            self.assertEqual(omitted["sample"]["ambiguous"], 2)
+            self.assertEqual(omitted["trace"]["ambiguous"], 1)
+
+    def test_order_and_content_names_are_never_used_for_scoring(self):
+        def read(path):
+            if path.name == "library.tsv":
+                return [{"how": how} for how in ("order", "content", "sample", "item")]
+            return []
+
+        with patch.object(hold.c.validate, "rd", side_effect=read):
+            self.assertFalse(list(hold.labels(hold.c.validate.ROOT)))
