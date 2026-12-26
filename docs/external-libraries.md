@@ -21,6 +21,7 @@ the exes contain, so nobody has to decompile them.
 
 `records/library.tsv` lists the functions, each with the reason (`how`):
 
+- `sample` means that comparing upstream C with the Store listing supplied or corrected the name.
 - `trace`: an upstream log message or compiler-emitted name has one owner in each Store listing (below).
 - `content`, `order`: `tools/external/identify.py` knows which function of the library it is;
 - `item`: it uses a string or table only that library has;
@@ -33,12 +34,12 @@ the exes contain, so nobody has to decompile them.
 | libHttpClient | 627 | 50 | 548 | 50 |
 | libtomcrypt | 146 | 96 | 146 | 93 |
 | ode | 118 | 118 | 119 | 119 |
-| speex | 104 | 54 | 0 | 0 |
+| speex | 104 | 58 | 0 | 0 |
 | libtommath | 87 | 80 | 86 | 80 |
-| zlib | 75 | 45 | 57 | 38 |
-| flac | 50 | 19 | 47 | 19 |
-| stb_image | 23 | 0 | 0 | 0 |
-| **All** | **2,332** | **493** | **1,739** | **430** |
+| zlib | 75 | 50 | 58 | 43 |
+| flac | 50 | 26 | 47 | 26 |
+| stb_image | 23 | 5 | 0 | 0 |
+| **All** | **2,332** | **514** | **1,740** | **442** |
 
 `STATUS.md` gives the total beside the reconstructed functions, never as part of them.
 
@@ -96,10 +97,42 @@ both numbers. `compiled_line` is the number in the original instruction and `lin
 source location. The graph uses the latter. Handler addresses remain separate and unnamed.
 A handler gives no address for the API body that owns it.
 
+### Comparing the published C with Store code
+
+On x64 Linux, install `unicorn==2.1.4` and `pefile` and use a system C compiler.
+
+```sh
+python3 tests/external/verify.py
+python3 tests/external/verify.py --suite flac --cases 1024 --seed 35
+```
+
+The verifier builds the pinned C in a temporary directory. It maps only the selected upstream routines
+from the Ghidra listings into Unicorn, checking each byte count, instruction count and body hash.
+Only the vendored open-source C runs natively. Neither the original exe nor a reconstruction is needed.
+The comparison includes return values, modified buffers, padding and caller-owned state.
+The default checks 128 inputs per address. The [test inventory](../records/library_tests.tsv)
+lists every address and source. When adding a case, update the suite and inventory together,
+run `python3 tools/external/samples.py --write` and rerun the verifier. The extent pipeline retains
+an existing identification when it agrees, so counting only `sample` rows misses corroborations.
+
+| Suite | MP | SP | Inputs and limits |
+|---|---:|---:|---|
+| `image` | 5 | 0 | JPEG resampling, including the width-one cases, and inverse DCT. The vertical filter uses widths below 16 to avoid a separate SIMD path. |
+| `bits` | 8 | 0 | Speex bit packing, reads and cursor movement in caller-owned buffers, without allocation. |
+| `filters` | 5 | 0 | Speex floating-point filters, quantization and delay state. |
+| `flac` | 18 | 18 | Bitreader operations without refill, integer prediction and metadata. LPC orders 1–12 avoid the separate jump table. |
+| `zlib` | 6 | 6 | Adler-32 including the 5,552-byte boundary, stored blocks and bit output. The host adapter accounts for 32-bit Windows `long`. |
+
+The MP and SP routines at `1406CFFF0` and `140656940` **restore** FLAC samples. The content matcher
+had identified the opposite direction, `FLAC__lpc_compute_residual_from_qlp_coefficients_wide`.
+The comparison checks the destination, including its preceding warm-up samples. Larger inputs
+also distinguish the wide accumulator from `FLAC__lpc_restore_signal`. The campaign `adler32` at
+`1404A31A0` lies outside the earlier library extent. All 362 instruction bytes match the multiplayer
+library function, and its checksums agree independently with zlib.
+
 ## What this does and doesn't show
 
-- **The exe's copies aren't tested against this source yet.** That takes a differential test per function, so library
-  functions are `named` in the status table, not `matches`.
+- The tests sample selected inputs. A named library function keeps its own provenance even when sampled.
 - **ODE is heavily changed.** Infinity Ward replaced its allocation, rewrote the solver's inner loop and dropped the
   shapes the game doesn't use. A function counted here has the name of one in ODE 0.5.0; its body can differ a lot
   (`dxQuickStepper`, `dCollide`). The 38 functions they added to or renamed in ODE's files are named in the record with `upstream` =
