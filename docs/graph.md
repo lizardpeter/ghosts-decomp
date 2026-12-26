@@ -4,6 +4,15 @@
 tables, records and Ghidra call graphs. The manifest lists the import statements in
 dependency order. No game files or database connection are required to generate it.
 
+Run `python3 tools/graph/validate.py` before importing. It checks the graph name,
+schema, import order, statements, row counts and hashes. Each row must agree with
+the current build, source, function and call tables, including the order of
+addresses and all internal caller, callee and kind triples. Validation is
+read-only. Pass a directory to check a copy, or `--json` to capture counts.
+The report counts each pair with both call kinds once in `both_kinds` and twice
+in `calls`. The `omitted` and `offsets` columns count excluded edges and their
+distinct unresolved targets, respectively.
+
 ## Reading the data
 
 - Look up an instance by `build:va`. Its `name`, original `source` and `line` belong
