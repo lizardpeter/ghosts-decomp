@@ -21,25 +21,43 @@ def rd(p):
         return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
-def names(build):
-    """Every name at each function address: identical code folding (/OPT:ICF) gives one body several names,
-    and the two builds may fold differently, so a pair is correct when the name sets intersect."""
-    out = collections.defaultdict(set)
-    for r in rd(ROOT / "analysis" / build / "functions.tsv"):
-        for n in (r["map_name"], r["pdb_name"]):
-            if n:
-                out[r["va"]].add(n)
-    publics = ROOT / "analysis" / build / "map" / "publics.tsv"
+def symbol_index(build):
+    """All symbol spellings plus entries with multiple names in a single source.
+
+    Normally one address has both a decorated MAP symbol and a PDB display
+    name. More than one distinct spelling within either table can indicate
+    identical code folding or aliases. Avoid choosing between them.
+    """
+    folder = ROOT / "analysis" / build
+    names = collections.defaultdict(set)
+    folded = set()
+    first = {}
+
+    def add(kind, va, name):
+        name = name.strip()
+        if name:
+            names[va].add(name)
+            if first.setdefault((kind, va), name) != name:
+                folded.add(va)
+
+    for r in rd(folder / "functions.tsv"):
+        add("map", r["va"], r["map_name"])
+        add("pdb", r["va"], r["pdb_name"])
+    publics = folder / "map" / "publics.tsv"
     if publics.exists():
         for r in rd(publics):
-            if "f" in r["flags"] and r["name"]:
-                out[r["va"]].add(r["name"])
-    pdb = ROOT / "analysis" / build / "pdb" / "functions.tsv"
+            if "f" in r["flags"]:
+                add("map", r["va"], r["name"])
+    pdb = folder / "pdb" / "functions.tsv"
     if pdb.exists():
         for r in rd(pdb):
-            if r["name"]:
-                out[r["va"]].add(r["name"])
-    return out
+            add("pdb", r["va"], r["name"])
+    return names, folded
+
+
+def names(build):
+    """Scoring accepts any shared name, even when builds fold differently."""
+    return symbol_index(build)[0]
 
 
 def score(ref_id, tgt_id):

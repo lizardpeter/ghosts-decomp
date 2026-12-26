@@ -163,6 +163,14 @@ def bridge_links(ref_names, via_names):
     return dict(unopposed(pairs))
 
 
+def reference_links(ref_id, via_id, ref, via):
+    """Check global name uniqueness before removing thunks and folded sources."""
+    left, left_folded = validate.symbol_index(ref_id)
+    right, right_folded = validate.symbol_index(via_id)
+    return {v: r for v, r in bridge_links(left, right).items()
+            if v in via and r in ref and v not in right_folded and r not in left_folded}
+
+
 def via_neighbors(ref, target, via, direct, links):
     """Project same-architecture anchors into a different instruction set.
 
@@ -211,7 +219,7 @@ def records(tgt_id):
             continue
         authored.add(row["va"])
         if row["method"] != "unnamed":
-            names[row["va"]].update({row["name"], row["symbol"]} - {""})
+            names[row["va"]].update({row["name"].strip(), row["symbol"].strip()} - {""})
     tested = set()
     for row in validate.rd(folder / "functions.tsv"):
         if row["build"] == tgt_id:
@@ -231,17 +239,17 @@ def evaluate(ref_id, tgt_id, pairs, *, overlap=()):
     manual, authored, tested, library = records(tgt_id)
     reserved = {row["ref_name"] for row in merged} | set().union(*manual.values())
     ref = {r["va"]: r for r in validate.rd(validate.ROOT / "analysis" / ref_id / "functions.tsv")}
-    aliases = validate.names(ref_id)
+    aliases, folded = validate.symbol_index(ref_id)
     truth = validate.names(tgt_id)
-    if not truth:
-        truth = manual
+    for t, labels in manual.items():
+        truth.setdefault(t, labels)
     distinct = unique_names(aliases)
     specific = distinct & unique_names(truth)
     groups = defaultdict(Counter)
     candidates = {}
     for t, r in sorted(pairs):
         row = ref[r]
-        options = (row["pdb_name"], row["map_name"])
+        options = (row["pdb_name"].strip(), row["map_name"].strip())
         name = next((n for n in options if n in distinct), "")
         if (t, r) in baseline:
             group = "already matched"
@@ -255,6 +263,8 @@ def evaluate(ref_id, tgt_id, pairs, *, overlap=()):
             group = "library"
         elif (t, r) in overlap:
             group = "prior neighbors"
+        elif r in folded:
+            group = "folded source"
         elif not name or aliases[r] & distinct & reserved:
             group = "name unavailable"
         else:
@@ -315,9 +325,8 @@ def report(ref_id, tgt_id, summary_only, *, use_neighbors=False, via_id=None):
     if use_neighbors or via_id:
         anchors = dict(pairs.keys())
         if via_id:
-            left = {v: a for v, a in validate.names(ref_id).items() if v in ref}
-            right = {v: a for v, a in validate.names(via_id).items() if v in via}
-            support, overlap, n = via_neighbors(ref, target, via, anchors, bridge_links(left, right))
+            links = reference_links(ref_id, via_id, ref, via)
+            support, overlap, n = via_neighbors(ref, target, via, anchors, links)
             print(f"Projected {n:,} of {len(anchors):,} shape anchors via {via_id}", file=sys.stderr)
         else:
             support = neighbors(ref, target, anchors)
@@ -327,7 +336,7 @@ def report(ref_id, tgt_id, summary_only, *, use_neighbors=False, via_id=None):
     print(f"{tgt_id} <- {ref_id}: {len(target):,} eligible targets", file=sys.stderr)
     print(f"{'group':18} {'pairs':>7} {'agree':>7} {'ambiguous':>10} {'disagree':>9} {'unknown':>8}", file=sys.stderr)
     for label in ("all", "already matched", "endpoint conflict", "other reference", "authored",
-                  "library", "prior neighbors", "name unavailable", "candidates", "tested subset"):
+                  "library", "prior neighbors", "folded source", "name unavailable", "candidates", "tested subset"):
         if label in groups or label in ("all", "candidates"):
             g = groups[label]
             print(f"{label:18} {g.total():7} {g['agree']:7} {g['ambiguous']:10} "

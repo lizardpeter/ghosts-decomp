@@ -119,6 +119,20 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(groups["name unavailable"], {"agree": 1})
         self.assertEqual(groups["candidates"], {"ambiguous": 1})
 
+    def test_shared_folded_body_can_score_but_cannot_supply_a_single_name(self):
+        (self.ref / "pdb").mkdir()
+        (self.ref / "pdb" / "functions.tsv").write_text("va\tname\nR0\tSecondIdentity\n")
+        (self.tgt / "functions.tsv").write_text(self.header + "T0\t\tSecondIdentity\tother.cpp\n")
+        queue, groups = candidates.evaluate("ref", "tgt", [("T0", "R0")])
+        self.assertEqual(queue, {})
+        self.assertEqual(groups["folded source"], {"agree": 1})
+
+    def test_partial_symbols_use_authored_labels_only_for_missing_addresses(self):
+        (self.tgt / "functions.tsv").write_text(self.header + "T0\t\t f0 \tother.cpp\n")
+        _, groups = candidates.evaluate("ref", "tgt", [("T0", "R0"), ("T5", "R5")])
+        self.assertEqual(groups["authored"], {"agree": 1})
+        self.assertEqual(groups["candidates"], {"disagree": 1})
+
     def test_refuse_inconsistent_baseline(self):
         (self.match / "functions.tsv").write_text(self.columns + "T0\tref\tR0\tF0\n")
         with self.assertRaisesRegex(ValueError, "missing pairs"):
@@ -205,6 +219,14 @@ class BridgeTests(unittest.TestCase):
         right = {"1": {"plain"}, "2": {"decorated"}, "3": {"dup"}, "4": {"good", "good2"}}
         self.assertEqual(candidates.bridge_links(left, right), {"4": "D"})
         self.assertEqual(candidates.bridge_links(right, left), {"D": "4"})
+
+    def test_reject_folds_and_aliases_shared_with_excluded_thunks(self):
+        left = {"r": {"A"}, "thunk": {"A"}, "s": {"B", "Other"}, "u": {"C"}, "v": {"D"}}
+        right = {"a": {"A"}, "b": {"B"}, "c": {"C", "Alias"}, "d": {"D"}}
+        indexes = [(left, {"s"}), (right, {"c"})]
+        with patch.object(candidates.validate, "symbol_index", side_effect=indexes):
+            result = candidates.reference_links("ref", "via", {"r", "s", "u", "v"}, right)
+        self.assertEqual(result, {"d": "v"})
 
     def test_skip_earlier_shapes_and_mark_neighbor_overlap(self):
         def node(prefix):

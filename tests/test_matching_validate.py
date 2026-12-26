@@ -50,3 +50,19 @@ class ValidateTests(unittest.TestCase):
             self.columns + "140002000\tsecond\t140001010\tstring\n"
             "140002010\tsecond\t140001000\tstring\n140002020\tsecond\t140001020\tstring\n")
         self.assertEqual(validate.score("second", "target"), {"string": [1, 1, 1]})
+
+    def test_symbol_index_distinguishes_alternate_spellings_from_folding(self):
+        ref = self.match.parent.parent / "second"
+        (ref / "functions.tsv").write_text(
+            "va\tmap_name\tpdb_name\nR0\t?Alpha\tAlpha\nR1\t?Beta\tBeta\nR2\t?Gamma\tGamma\n")
+        (ref / "map").mkdir()
+        (ref / "map" / "publics.tsv").write_text(
+            "va\tname\tflags\nR0\t ?Alpha \tf\nR0\tData\t\nR1\t?Fold\tf\n")
+        (ref / "pdb").mkdir()
+        (ref / "pdb" / "functions.tsv").write_text(
+            "va\tname\nR0\t Alpha \nR1\t    \nR2\tgamma\n")
+        aliases, folded = validate.symbol_index("second")
+        self.assertEqual(folded, {"R1", "R2"})
+        self.assertEqual(aliases["R0"], {"?Alpha", "Alpha"})
+        self.assertEqual(aliases["R1"], {"?Beta", "?Fold", "Beta"})
+        self.assertEqual(aliases["R2"], {"?Gamma", "Gamma", "gamma"})

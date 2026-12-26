@@ -25,13 +25,16 @@ class StoreQueueTests(unittest.TestCase):
         self.enterContext(patch.object(sq.c, "existing", return_value=(set(), self.old)))
 
     def test_only_unique_tested_nonlibrary_source_names(self):
-        rows = [dict(va=v, name=n, source="source.cpp", build=sq.MP, kind="function", method="test")
+        rows = [dict(va=v, name=n, symbol="", source="source.cpp", build=sq.MP, kind="function", method="test")
                 for v, n in (("M1", "First"), ("M2", "Second"), ("M3", "Third"))]
         with patch.object(sq.c.validate, "rd", return_value=rows):
             self.assertEqual(sq.tested_identities(), {"M1": ("First", "source.cpp")})
             self.mp["M2"].add("First")
             self.assertEqual(sq.tested_identities(), {})
             self.mp["M2"].remove("First")
+            rows.append(dict(rows[0], symbol="?DifferentOverload"))
+            self.assertEqual(sq.tested_identities(), {})
+            rows.pop()
             rows[0]["method"] = "unnamed"
             self.assertEqual(sq.tested_identities(), {})
 

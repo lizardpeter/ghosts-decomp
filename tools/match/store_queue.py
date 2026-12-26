@@ -36,9 +36,8 @@ def from_references(tgt_id, target):
 
     client_id = CLIENT[tgt_id]
     client = c.graph(analysis / client_id / "ghidra")
-    left = {v: a for v, a in c.validate.names(client_id).items() if v in client}
-    right = {v: a for v, a in c.validate.names(SERVER).items() if v in server}
-    support, overlap, _ = c.via_neighbors(client, target, server, direct, c.bridge_links(left, right))
+    links = c.reference_links(client_id, SERVER, client, server)
+    support, overlap, _ = c.via_neighbors(client, target, server, direct, links)
     queue, _ = c.evaluate(client_id, tgt_id, support, overlap=overlap)
     for p, identity in queue.items():
         yield c.row(target, p, client_id, identity, {"neighbors"}, support=support[p], via_id=SERVER)
@@ -51,9 +50,10 @@ def tested_identities():
     identities = defaultdict(set)
     for r in c.validate.rd(c.validate.ROOT / "records" / "names.tsv"):
         if (r["build"] == MP and r["kind"] == "function" and r["method"] != "unnamed"
-                and r["va"] in tested and r["va"] not in library and r["name"] in distinct):
-            identities[r["va"]].add((r["name"], r["source"]))
-    return {v: next(iter(rows)) for v, rows in identities.items() if len(rows) == 1}
+                and r["va"] in tested and r["va"] not in library):
+            identities[r["va"]].add((r["name"].strip(), r["source"], r["symbol"].strip()))
+    return {v: (name, src) for v, rows in identities.items() if len(rows) == 1
+            for name, src, symbol in rows if name in distinct}
 
 
 def from_mp(target):
