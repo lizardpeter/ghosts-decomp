@@ -115,13 +115,14 @@ class Anchor:
     method: str
     calls: tuple[tuple[int, tuple[str, ...]], ...] = ()
     string_types: tuple[str, ...] = ()
+    json_keys: tuple[int, ...] = ()
 
     @property
     def library(self):
         return self.source.split("/")[0]
 
 
-def body_clues(lines, definition, locations):
+def body_clues(lines, definition, locations, fields=None):
     """Collect literals and call names inside this definition, stopping at its closing brace."""
     text = "\n".join(lines[definition - 1:max(locations)])
     clues = defaultdict(list)
@@ -147,6 +148,9 @@ def body_clues(lines, definition, locations):
             line = definition + text.count("\n", 0, match.start())
             if line in locations:
                 clues[line].append(token)
+                if fields is not None and token.startswith('"') and re.search(
+                        r"\.AddMember\(\s*$", text[:match.start()]):
+                    fields.add((line, token))
     return clues
 
 
@@ -183,8 +187,9 @@ def anchor(row, external):
     signature = lines[definition - 1]
     if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature.split("//", 1)[0]):
         raise ValueError(f"{source}:{definition}: missing definition of {name}")
-    clues = body_clues(lines, definition, locations + call_lines)
-    literals, string_types = [], []
+    fields = set()
+    clues = body_clues(lines, definition, locations + call_lines, fields)
+    literals, string_types, json_keys = [], [], []
     # Distinguish protocol strings such as request paths and JSON keys from
     # diagnostics in the evidence report. Some trace macros span two lines.
     method = "literal"
@@ -204,11 +209,14 @@ def anchor(row, external):
             literal = token.removeprefix("L")[1:-1]
             if not literal or re.search(r"\\[^nrt]", literal):
                 raise ValueError(f"{source}:{line}: expected a simple trace literal inside {name}")
+            if re.fullmatch(r"\w+", literal, re.ASCII) and (line, token) in fields:
+                json_keys.append(len(literals))
             literals.append(re.sub(r"\\[nrt]", " ", literal))
             string_types.append("unicode" if token.startswith('L"') else "string")
     calls = tuple((line, tuple(t for t in clues[line] if t != "__FUNCTION__" and not t.startswith(QUOTES)))
                   for line in call_lines)
-    return Anchor(source, definition, name, locations, tuple(literals), method, calls, tuple(string_types))
+    return Anchor(source, definition, name, locations, tuple(literals), method, calls,
+                  tuple(string_types), tuple(json_keys))
 
 
 def anchors(root=ROOT):
@@ -273,6 +281,73 @@ def call_evidence(fns, graph, direct):
         yield caller, callee, lines, sorted(actual)
 
 
+def key_store(body, site, literal):
+    """Verify adjacent stores of an AddMember key address and its exact byte length.
+
+    The checked LEA into RAX is seven bytes. Accept the two observed layouts
+    only: pointer/length at RBP offsets, or a packed pointer retaining the top
+    16 bits of an RSP slot, with its length eight bytes before the pointer.
+    """
+    length = len(literal).to_bytes(4, "little")
+    after = site + 7
+    store = body.get(after, b"")
+    for prefix, width, move in ((b"\x48\x89\x45", 1, b"\xc7\x45"), (b"\x48\x89\x85", 4, b"\xc7\x85")):
+        if store.startswith(prefix) and len(store) == len(prefix) + width:
+            offset = int.from_bytes(store[-width:], "little", signed=True)
+            second = body.get(after + len(store), b"")
+            if (second.startswith(move) and len(second) == len(move) + width + 4 and second[-4:] == length
+                    and int.from_bytes(second[len(move):-4], "little", signed=True) == offset + 8):
+                return "RBP"
+    # MOV RCX,[RSP+n]; MOV RAX,mask; AND RCX,RAX; LEA RAX,key;
+    # OR RCX,RAX; MOV [RSP+n],RCX; MOV dword ptr [RSP+n-8],length
+    slot = body.get(site - 18, b"")
+    if (len(slot) == 5 and slot.startswith(bytes.fromhex("488B4C24")) and 8 <= slot[4] < 128
+            and body.get(site - 13) == bytes.fromhex("48B8000000000000FFFF")
+            and body.get(site - 3) == bytes.fromhex("4823C8") and store == bytes.fromhex("480BC8")
+            and body.get(after + 3) == bytes.fromhex("48894C24") + slot[4:]
+            and body.get(after + 8) == bytes.fromhex("C74424") + bytes([slot[4] - 8]) + length):
+        return "RSP"
+    raise ValueError(f"{site:X}: no adjacent key and length stores for {literal!r}")
+
+
+def load_evidence(folder, fns, refs):
+    """Require argument-register loads, optionally corroborated by stored JSON keys."""
+    arguments = Counter()
+    pending = defaultdict(list)
+    for va, spec in fns.items():
+        has_argument = False
+        for i, literal in enumerate(spec.literals):
+            for ref in refs[literal]:
+                if ref.function != va:
+                    continue
+                if ref.register in {"RCX", "RDX", "R8", "R9"}:
+                    arguments[spec.name, i, ref.register] += 1
+                    has_argument = True
+                elif ref.register == "RAX" and spec.method == "literal" and i in spec.json_keys:
+                    pending[va].append((ref.site, i, literal))
+                else:
+                    raise ValueError(f"{ref.site}: trace outside Win64 argument registers")
+        if not has_argument:
+            raise ValueError(f"{va}: no argument-register evidence")
+    if not pending:
+        return arguments
+
+    bodies = defaultdict(dict)
+    for path in sorted((folder / "disasm").rglob("*.asm")):
+        va = None
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                if line.startswith("; "):
+                    va = line[2:11]
+                elif va in pending and (m := INSTRUCTION.match(line)):
+                    bodies[va][int(m[1], 16)] = bytes.fromhex(m[2])
+    for va, uses in pending.items():
+        for site, i, literal in uses:
+            layout = key_store(bodies[va], int(site, 16), literal)
+            arguments[fns[va].name, i, f"RAX/{layout}"] += 1
+    return arguments
+
+
 def scan(root=ROOT, report=None, call_report=None):
     """Resolve both builds, then independently compare function lengths and internal call edges."""
     specs = anchors(root)
@@ -296,10 +371,7 @@ def scan(root=ROOT, report=None, call_report=None):
             if call_report:
                 print(build, caller, callee, fns[caller].name, fns[callee].name, fns[caller].source,
                       ",".join(map(str, lines)), ",".join(sites), sep="\t", file=call_report)
-        arguments = Counter((spec.name, i, ref.register) for va, spec in fns.items()
-                            for i, lit in enumerate(spec.literals) for ref in refs[lit] if ref.function == va)
-        if any(reg not in {"RCX", "RDX", "R8", "R9"} for _, _, reg in arguments):
-            raise ValueError(f"{build}: trace outside Win64 argument registers")
+        arguments = load_evidence(folder, fns, refs)
         if len(counts) != len(specs) or not edges:
             raise ValueError(f"{build}: duplicate trace names or missing call graph evidence")
         if baseline is not None and (counts, edges, arguments) != baseline:

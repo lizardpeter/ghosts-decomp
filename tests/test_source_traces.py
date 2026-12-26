@@ -137,6 +137,12 @@ class SourceTests(unittest.TestCase):
             'void Thing::Perform() {\n    HC_TRACE_INFORMATION(CLIENT,\n        "Failed");\n}\n')
         self.assertEqual(self.spec(trace="3").method, "message")
 
+    def test_only_the_literal_key_is_a_member_name(self):
+        (self.folder / "client.cpp").write_text(
+            'void Thing::Perform() {\n    root.AddMember("state", val.AddMember("id", "text"));\n'
+            '    log("ignore"); // root.AddMember("ignore", value);\n}\n')
+        self.assertEqual(self.spec(trace="2,2:2,2:3,3").json_keys, (0, 1))
+
     def test_source_drift(self):
         with self.assertRaisesRegex(ValueError, "missing definition"):
             self.spec("ns::Thing::Stop")
@@ -185,6 +191,40 @@ class SourceTests(unittest.TestCase):
             traces.overlay(merged, {})
         with self.assertRaisesRegex(ValueError, "conflicts"):
             traces.overlay(rows, {("mp", "B"): a})
+
+
+class KeyStoreTests(unittest.TestCase):
+    def test_pointer_and_size_at_adjacent_rbp_offsets(self):
+        for raw, size in (("488945DF", "C745E706000000"), ("488985D0000000", "C785D800000006000000")):
+            body = {107: bytes.fromhex(raw), 107 + len(raw) // 2: bytes.fromhex(size)}
+            self.assertEqual(traces.key_store(body, 100, "params"), "RBP")
+            with self.assertRaisesRegex(ValueError, "length stores"):
+                traces.key_store(body, 100, "short")
+        for bad in ("48894DDF", "488945E0", "488945DF00"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "length stores"):
+                traces.key_store({107: bytes.fromhex(bad), 111: bytes.fromhex("C745E706000000")}, 100, "params")
+
+    def test_packed_pointer_requires_contiguous_mask_store_and_length(self):
+        body = {82: "488B4C2468", 87: "48B8000000000000FFFF", 97: "4823C8",
+                107: "480BC8", 110: "48894C2468", 115: "C744246009000000"}
+        body = {site: bytes.fromhex(raw) for site, raw in body.items()}
+        self.assertEqual(traces.key_store(body, 100, "timestamp"), "RSP")
+        for site in body:
+            broken = dict(body)
+            broken[site] = broken[site][:-1] + b"\x0b"
+            with self.subTest(site=site), self.assertRaisesRegex(ValueError, "length stores"):
+                traces.key_store(broken, 100, "timestamp")
+
+    def test_stored_key_is_supplementary_and_never_replaces_a_trace(self):
+        from dataclasses import replace
+
+        ref = traces.Reference("A", "140001000", "B", "RAX")
+        spec = traces.Anchor("lib/api.cpp", 1, "Send", (2,), ("params",), "literal", json_keys=(0,))
+        with self.assertRaisesRegex(ValueError, "no argument-register"):
+            traces.load_evidence(None, {"A": spec}, {"params": [ref]})
+        for invalid in (replace(spec, method="message"), replace(spec, json_keys=())):
+            with self.assertRaisesRegex(ValueError, "outside Win64"):
+                traces.load_evidence(None, {"A": invalid}, {"params": [ref]})
 
 
 class CallTests(unittest.TestCase):

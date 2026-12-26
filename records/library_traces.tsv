@@ -81,6 +81,8 @@ xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	5
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	93	XblMultiplayerActivityGetActivityAsync	103	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	235	XblMultiplayerActivityDeleteActivityAsync	243	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_api.cpp	265	XblMultiplayerActivitySendInvitesAsync	277	-
+xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	64	xbox::services::multiplayer_activity::MultiplayerActivityService::FlushRecentPlayers	195,196,200	-
+xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	225	xbox::services::multiplayer_activity::MultiplayerActivityService::SetActivity	232,232:2,232:3,237,238,239,242,246	254
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	283	xbox::services::multiplayer_activity::MultiplayerActivityService::GetActivity	289,289:2,296	-
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	367	xbox::services::multiplayer_activity::MultiplayerActivityService::SendInvites	375,375:2,394	382
 xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_service.cpp	422	xbox::services::multiplayer_activity::MultiplayerActivityService::ScheduleRecentPlayersUpdate	447	-
@@ -93,6 +95,7 @@ xbox-live-api/Source/Services/Presence/presence_device_record.cpp	80	xbox::servi
 xbox-live-api/Source/Services/Presence/presence_service.cpp	289	xbox::services::presence::PresenceService::SetPresence	296,296:2	-
 xbox-live-api/Source/Services/Presence/presence_service.cpp	326	xbox::services::presence::PresenceService::GetPresence	332,332:2	-
 xbox-live-api/Source/Services/Presence/presence_service.cpp	432	xbox::services::presence::PresenceService::HandleRTAResync	436,436:2	506
+xbox-live-api/Source/Services/Presence/presence_title_request.cpp	27	xbox::services::presence::TitleRequest::Serialize	31,43,46,46:2	-
 xbox-live-api/Source/Services/Presence/presence_user_batch_request.cpp	81	xbox::services::presence::UserBatchRequest::Serialize	95,102,115,127,133	-
 xbox-live-api/Source/Services/Presence/title_presence_change_subscription.cpp	11	xbox::services::presence::TitlePresenceChangeSubscription::TitlePresenceChangeSubscription	21,21:2	-
 xbox-live-api/Source/Services/Presence/title_presence_change_subscription.cpp	25	xbox::services::presence::TitlePresenceChangeSubscription::OnSubscribe	31	-
