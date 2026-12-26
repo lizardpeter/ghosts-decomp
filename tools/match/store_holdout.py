@@ -2,6 +2,9 @@
 """Blind evaluation of Store MP to SP metadata matching.
 
     python3 tools/match/store_holdout.py --predictions > .work/store-predictions.tsv
+    python3 tools/match/store_holdout.py
+    python3 tools/match/store_holdout.py --without-bytes
+    python3 tools/match/store_holdout.py --details > .work/store-heldout.tsv
 
 Freeze the entire assignment before reading any labels. Do not run consolidation,
 subtract matches or restrict the search to entries with known identities.
@@ -126,14 +129,112 @@ def pair_labels(rows):
     return pairs, omitted
 
 
+class Observation(NamedTuple):
+    cohort: str
+    label: str
+    mp_va: str
+    sp_va: str
+    predicted_sp: str
+    predicted_mp: str
+    mp_to_sp: str
+    sp_to_mp: str
+    mp_methods: str
+    sp_methods: str
+    shape_signal: str
+    shared_keys: int
+    unique_keys: int
+    best_mp_hits: int
+    best_sp_hits: int
+
+
+def key_index(graph):
+    """Count all occurrences, including unlabelled distractors and repeated sites."""
+    keys = defaultdict(set)
+    hits = Counter()
+    for key, va in c.fingerprints(graph):
+        keys[va].add(key)
+        hits[key] += 1
+    return keys, hits
+
+
+def outcome(found, expected):
+    if not found:
+        return "abstain"
+    return "correct" if found == expected else "wrong"
+
+
+def score(assignment, pairs, mp_index, sp_index):
+    """Diagnostics only. Never rerank, fill a missing selection or choose between ties."""
+    mp_keys, mp_hits = mp_index
+    sp_keys, sp_hits = sp_index
+    results = []
+    for cohort, label, r, t in pairs:
+        forward = assignment.by_mp.get(r)
+        reverse = assignment.by_sp.get(t)
+        predicted_sp = forward.sp if forward else ""
+        predicted_mp = reverse.mp if reverse else ""
+        shared = mp_keys.get(r, set()) & sp_keys.get(t, set())
+        sizes = [(mp_hits[k] * sp_hits[k], mp_hits[k], sp_hits[k]) for k in shared]
+        unique = sum(area == 1 for area, _, _ in sizes)
+        _, m, s = min(sizes, default=(0, 0, 0))
+        if r not in assignment.mp or t not in assignment.sp:
+            signal = "missing"
+        elif unique:
+            signal = "unique"
+        elif shared:
+            signal = "collision"
+        else:
+            signal = "none"
+        results.append(Observation(cohort, " | ".join(label), r, t, predicted_sp, predicted_mp,
+                                   outcome(predicted_sp, t), outcome(predicted_mp, r),
+                                   forward.methods if forward else "", reverse.methods if reverse else "",
+                                   signal, len(shared), unique, m, s))
+    return results
+
+
+def percent(n, total):
+    return f"{100 * n / total:.2f}" if total else "n/a"
+
+
+def summary(results, omitted, mode):
+    """Coverage includes wrong selections. Precision excludes abstentions."""
+    print("mode", "cohort", "direction", "pairs", "correct", "wrong", "abstain", "precision_pct", "coverage_pct",
+          "unique", "collision", "none", "missing", "mp_only", "sp_only", "ambiguous", sep="\t")
+    for cohort in sorted(set(omitted) | {r.cohort for r in results}):
+        rows = [r for r in results if r.cohort == cohort]
+        signals = Counter(r.shape_signal for r in rows)
+        excluded = omitted.get(cohort, Counter())
+        for direction in ("mp_to_sp", "sp_to_mp"):
+            counts = Counter(getattr(r, direction) for r in rows)
+            picked = counts["correct"] + counts["wrong"]
+            print(mode, cohort, direction, len(rows), counts["correct"], counts["wrong"], counts["abstain"],
+                  percent(counts["correct"], picked), percent(picked, len(rows)),
+                  signals["unique"], signals["collision"], signals["none"], signals["missing"],
+                  excluded["MP only"], excluded["SP only"], excluded["ambiguous"], sep="\t")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--without-bytes", action="store_true", help="control with all body digests removed")
-    parser.add_argument("--predictions", action="store_true", help="emit only the blind prediction manifest")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--predictions", action="store_true", help="emit only the blind prediction manifest")
+    output.add_argument("--details", action="store_true", help="one row per held-out pair instead of totals")
     args = parser.parse_args()
     mp, sp = load_graphs(args.without_bytes)
     assignment = predict(mp, sp)
-    write_predictions(assignment)
+    if args.predictions:
+        write_predictions(assignment)
+        return
+
+    # Label access starts only after the full, unrestricted search has finished.
+    pairs, omitted = pair_labels(labels(c.validate.ROOT))
+    results = score(assignment, pairs, key_index(mp), key_index(sp))
+    if args.details:
+        print(*Observation._fields, sep="\t")
+        for result in results:
+            print(*result, sep="\t")
+    else:
+        summary(results, omitted, "no-digest" if args.without_bytes else "default")
 
 
 if __name__ == "__main__":

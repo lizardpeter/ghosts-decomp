@@ -80,3 +80,65 @@ class LabelTests(unittest.TestCase):
 
         with patch.object(hold.c.validate, "rd", side_effect=read):
             self.assertFalse(list(hold.labels(hold.c.validate.ROOT)))
+
+
+class ScoringTests(unittest.TestCase):
+    def score(self, mp_digests, sp_digests):
+        def graph(digests):
+            return {va: hold.c.Function(40, 10, key) for va, key in digests.items()}
+
+        mp, sp = graph(mp_digests), graph(sp_digests)
+        expected = hold.Pair("test", ("held out",), "R", "T")
+        return hold.score(hold.predict(mp, sp), [expected], hold.key_index(mp), hold.key_index(sp))[0]
+
+    def test_unlabelled_distractors_still_force_abstention(self):
+        row = self.score({"R": "body", "extra": "body"}, {"T": "body"})
+        self.assertEqual((row.mp_to_sp, row.sp_to_mp), ("abstain", "abstain"))
+        self.assertEqual(row.shape_signal, "collision")
+        self.assertEqual((row.shared_keys, row.unique_keys, row.best_mp_hits, row.best_sp_hits), (1, 0, 2, 1))
+
+    def test_picking_an_unlabelled_address_is_wrong_even_if_reverse_abstains(self):
+        row = self.score({"R": "body"}, {"T": "different", "wrong": "body"})
+        self.assertEqual((row.mp_to_sp, row.sp_to_mp), ("wrong", "abstain"))
+        self.assertEqual((row.predicted_sp, row.predicted_mp), ("wrong", ""))
+        self.assertEqual(row.shape_signal, "none")
+
+    def test_missing_metadata_and_zero_predictions_remain_visible(self):
+        row = self.score({}, {"T": "body"})
+        self.assertEqual(row.shape_signal, "missing")
+        output = StringIO()
+        with redirect_stdout(output):
+            hold.summary([row], {}, "default")
+        self.assertIn("mp_to_sp\t1\t0\t0\t1\tn/a\t0.00", output.getvalue())
+
+    def test_abstention_is_not_an_error_or_a_hit(self):
+        correct = self.score({"R": "A"}, {"T": "A"})
+        wrong = self.score({"R": "A"}, {"T": "B", "extra": "A"})
+        abstain = self.score({"R": "A"}, {"T": "B"})
+        output = StringIO()
+        with redirect_stdout(output):
+            hold.summary([correct, wrong, abstain], {}, "default")
+        self.assertIn("mp_to_sp\t3\t1\t1\t1\t50.00\t66.67", output.getvalue())
+        self.assertIn("sp_to_mp\t3\t1\t0\t2\t100.00\t33.33", output.getvalue())
+
+    def test_predictions_freeze_before_labels_are_opened(self):
+        calls = []
+
+        def predict(mp, sp):
+            calls.append("predict")
+            return hold.Assignment(set(), set(), {}, {})
+
+        def labels(root):
+            calls.append("labels")
+            return []
+
+        with (patch.object(hold, "load_graphs", return_value=({}, {})),
+              patch.object(hold, "predict", side_effect=predict), patch.object(hold, "labels", side_effect=labels),
+              redirect_stdout(StringIO())):
+            with patch("sys.argv", ["store_holdout.py", "--predictions"]):
+                hold.main()
+            self.assertEqual(calls, ["predict"])
+            calls.clear()
+            with patch("sys.argv", ["store_holdout.py"]):
+                hold.main()
+            self.assertEqual(calls, ["predict", "labels"])
