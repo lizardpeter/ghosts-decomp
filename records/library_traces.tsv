@@ -20,6 +20,7 @@ libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	337	xbox::httpclient::CurlEas
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	14	xbox::httpclient::CurlMulti::Initialize	24	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	52	xbox::httpclient::CurlMulti::AddRequest	59	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	72	xbox::httpclient::CurlMulti::CleanupAsync	74	-
+libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	122	xbox::httpclient::CurlMulti::TaskQueueCallback	131	128,132,137
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	141	xbox::httpclient::CurlMulti::Perform	149,169	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	220	xbox::httpclient::CurlMulti::FailAllRequests	231	-
 libHttpClient/Source/HTTP/Curl/CurlProvider.cpp	59	xbox::httpclient::CurlProvider::PerformAsync	64	-
@@ -68,6 +69,7 @@ libHttpClient/Source/HTTP/httpcall_response.cpp	220	HCHttpCallResponseSetStatusC
 libHttpClient/Source/HTTP/httpcall_response.cpp	257	HCHttpCallResponseSetNetworkErrorCode	271	-
 libHttpClient/Source/HTTP/httpcall_response.cpp	294	HCHttpCallResponseSetPlatformNetworkErrorMessage	309	-
 libHttpClient/Source/HTTP/httpcall_response.cpp	414	HCHttpCallResponseSetHeaderWithLength	438,444	-
+libHttpClient/Source/Logger/trace.cpp	109	FormatTrace	142	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	17	HC_WEBSOCKET_OBSERVER::~HC_WEBSOCKET_OBSERVER	19	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	136	xbox::httpclient::WebSocket::~WebSocket	138	-
 libHttpClient/Source/WebSocket/hcwebsocket.cpp	471	xbox::httpclient::WebSocket::BinaryMessageFragmentFunc	496	-
@@ -134,3 +136,6 @@ xbox-live-api/Source/Shared/user.cpp	56	xbox::services::User::WrapHandle	60,73	7
 xbox-live-api/Source/Shared/user.cpp	92	xbox::services::User::InitializeUser	97,104,111	108,117,126,135
 xbox-live-api/Source/Shared/user.cpp	147	xbox::services::User::Copy	151,159	165
 xbox-live-api/Source/Shared/user.cpp	407	xbox::services::User::GetGamertagComponent	423	-
+xbox-live-api/Source/System/local_storage.cpp	211	xbox::services::system::LocalStorage::DefaultWrite	247,255	-
+xbox-live-api/Source/System/local_storage.cpp	264	xbox::services::system::LocalStorage::DefaultRead	282,290,302	-
+xbox-live-api/Source/System/local_storage.cpp	311	xbox::services::system::LocalStorage::DefaultClear	329	-
