@@ -256,6 +256,38 @@ The 360 SP → Xbox One server comparison was held out until after rule selectio
 disagreement had four anchored neighbors but paired two different file loaders. The samples
 are small and the server comparisons overlap. All Store leads from this pass remain unverified.
 
+### Consolidated Store review queues
+
+To reproduce the combined queues, including reviewed MP names as another source for SP, run:
+
+```sh
+mkdir -p .work
+python3 tools/match/store_queue.py iw6mp64_MSStore_ship > .work/store-mp.tsv
+python3 tools/match/store_queue.py iw6sp64_MSStore_ship > .work/store-sp.tsv
+```
+
+The Store builds share a compiler and much of their code. Matching MP to SP by metadata
+alone gives 10,688 exact shapes and 592 more pairs from their anchored edges. Only then
+does the script look up MP records. Transfer requires a unique authored name on an MP
+function marked `matches` or `integrated` and outside `records/library.tsv`. No generated
+MP identity is used as a label. A source test says nothing about whether the SP function
+has passed that test.
+
+Of 45 eligible transfers overlapping the earlier 360 → SP matches, 42 share a unique
+name and three disagree. None of these 45 goes into the queue. This is a consistency
+check against another prediction, with no SP symbol ground truth. Of the transfers that
+overlap other queued SP leads, 67 agree, recorded as additional evidence in the same row.
+Disputed aliases and names already used elsewhere are suppressed across references.
+
+| Target | PS4 server | 360 client | Tested MP source | Total | Medium | Low |
+|---|---:|---:|---:|---:|---:|---:|
+| Store MP | 539 | 14 | — | 553 | 128 | 425 |
+| Store SP | 1,040 | 42 | 462 | 1,544 | 631 | 913 |
+
+Rows are sorted by target address. Each has the candidate name, source, reference build
+and address, methods, confidence and evidence. All 2,097 target identities await review.
+None is counted in `STATUS.md`.
+
 ## Next
 
 - Fuzzy structural matching for the rest (instruction n-grams, constant sets, CFG shape), scored the same way.
