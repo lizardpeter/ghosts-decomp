@@ -1,0 +1,65 @@
+"""Run the differential verdict and record checks on two synthetic images."""
+import contextlib
+import io
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from differential import run
+
+
+def image(base, code):
+    return SimpleNamespace(base=base, size=0x1000, data=code, iat={}, tls=None,
+                           rdata=[], exports={"example": base})
+
+
+class Verdicts(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "records").mkdir()
+        (self.root / "recon.symbols.tsv").write_text("symbol\tva\nexample\t140000000\n")
+        self.enterContext(patch.multiple(run, ROOT=self.root, OUT=self.root, BUILD="sample",
+                                        __file__=str(self.root / "run.py"),
+                                        reference_build=lambda: "sample", original_exe=lambda build: "example"))
+        self.enterContext(patch.object(run.syms, "BUILD", None))
+        self.enterContext(patch.object(run.symbols, "table", return_value={}))
+
+    def check(self, inputs, code=b"\xc3", record="matches", extra_records="", options=("--check-records",)):
+        (self.root / "records/functions.tsv").write_text(
+            "build\tva\tstatus\tsrc\tnote\n"
+            f"sample\t140000000\t{record}\tsrc/example.cpp\t\n" + extra_records)
+        case = {"symbol": "example", "inputs": inputs, "ret": "int"}
+        (self.root / "test_example.py").write_text(f"CASES = {[case]!r}\n")
+        log = io.StringIO()
+        images = [image(0x180000000, code), image(0x140000000, b"\xc3")]
+        with patch.object(run, "Image", side_effect=images), patch.object(sys, "argv", ["run.py", *options]), \
+                contextlib.redirect_stdout(log), self.assertRaises(SystemExit) as exit:
+            run.main()
+        results = run.read_tsv(self.root / "test-results.tsv")
+        return exit.exception.code, log.getvalue(), results
+
+    def test_empty_input_list_cannot_substantiate_a_match(self):
+        status, log, rows = self.check([])
+        self.assertNotEqual(status, 0)
+        self.assertIn("without a passing test", log)
+        self.assertEqual(rows[0]["cases"], "0")
+        self.assertIn("untestable", rows[0]["result"])
+
+    def test_one_call_without_arguments_can_substantiate_a_match(self):
+        status, log, rows = self.check([[]])
+        self.assertEqual(status, 0, log)
+        self.assertEqual(rows[0]["cases"], "1")
+        self.assertEqual(rows[0]["result"], "pass")
+
+    def test_empty_selection_is_reported(self):
+        for options in (("--cases", "test_typo"), ("-k", "typo")):
+            with self.subTest(options=options):
+                status, log, rows = self.check([[]], options=options)
+                self.assertNotEqual(status, 0)
+                self.assertIn("no exports selected", log)
+                self.assertEqual(rows, [])

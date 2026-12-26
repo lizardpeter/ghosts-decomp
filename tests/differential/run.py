@@ -157,6 +157,8 @@ def main():
         target = recon.exports.get(export_name(sym))
         if target is None:
             verdict, used = "missing: no export with the original decorated name", 0
+        elif not case["inputs"]:
+            verdict, used = "untestable: no inputs", 0
         else:
             verdict, used, endless = "pass", 0, 0
             for inp in case["inputs"]:
@@ -250,6 +252,9 @@ def main():
           (f", {known} known failure(s)" if known else "") +
           (f", {unclaimed} failing but not claimed for {BUILD}" if unclaimed else "") +
           (f", {elsewhere} claimed for and tested against another build only" if elsewhere else ""))
+    if not results:
+        print(f"FAIL no exports selected for {BUILD} (--cases {cases!r}, -k {only!r})")
+        sys.exit(1)
     sys.exit(1 if failed else 0)
 
 
