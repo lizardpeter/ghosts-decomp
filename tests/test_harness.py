@@ -1,9 +1,10 @@
 """Exercise the differential harness with tiny x64 functions and no original images."""
+from types import SimpleNamespace
 import unittest
 
-from unicorn.x86_const import UC_X86_REG_RIP
+from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RIP
 
-from differential.harness import Machine, STACK, STACK_SIZE, TEB, TLS_BLOCK
+from differential.harness import HEAP, Machine, STACK, STACK_SIZE, STUBS, TEB, TLS_BLOCK
 
 
 CODE = 0x700000
@@ -105,10 +106,48 @@ class CallIsolation(unittest.TestCase):
         self.assertEqual(writes, {})
         self.assertEqual(self.machine.mu.mem_read(data, 8), b"original")
 
+    def test_setup_and_callback_exceptions_still_undo_writes(self):
+        data = CODE + 128
+
+        def fail_setup(w):
+            w.write(data, b"setup")
+            raise ValueError("setup error")
+
+        def fail_callback(mu):
+            self.machine._emulated_write(TLS_BLOCK, b"callback")
+            raise ValueError("callback error")
+
+        with self.assertRaisesRegex(ValueError, "setup error"):
+            self.machine.call(CODE, [], setup=fail_setup)
+        self.assertEqual(self.machine.mu.mem_read(data, 5), bytes(5))
+        with self.assertRaisesRegex(ValueError, "callback error"):
+            self.machine.call(CODE, [], fakes={CODE: fail_callback}, setup=lambda w: w.write(data, b"setup"))
+        self.assertEqual(self.machine.mu.mem_read(data, 5), bytes(5))
+        self.assertEqual(self.machine.mu.mem_read(TLS_BLOCK, 8), bytes(8))
+
+    def test_buffer_result_is_read_before_undoing_setup(self):
+        _, buffers, _, _ = self.machine.call(CODE, [bytes(8), 123], setup=lambda w: w.u64(HEAP, 5))
+        self.assertEqual(buffers, [(123).to_bytes(8, "little")])
+
     def test_tls_writes_are_compared_before_rollback(self):
         result = self.machine.call(CODE, [TLS_BLOCK, 123], setup=lambda w: w.u64(TLS_BLOCK, 42))
         self.assertEqual(result[2][TLS_BLOCK], bytes([123]))
         self.assertEqual(self.machine.call(CODE + 16, [TLS_BLOCK])[0], 0)
+
+
+class ImportIsolation(unittest.TestCase):
+    def setUp(self):
+        imports = {CODE: "sample!Counter", CODE + 8: "sample!__intrinsic_setjmp", CODE + 16: "sample!longjmp"}
+        self.machine = Machine(SimpleNamespace(base=CODE, size=0x1000, data=b"", iat=imports, tls=None))
+
+    def test_setup_override_does_not_replace_machine_default(self):
+        self.machine.on_import("sample!Counter", lambda mu: mu.reg_write(UC_X86_REG_RAX, 17))
+
+        def override(w):
+            w.m.on_import("sample!Counter", lambda mu: mu.reg_write(UC_X86_REG_RAX, 99))
+
+        self.assertEqual(self.machine.call(STUBS, [], setup=override)[0], 99)
+        self.assertEqual(self.machine.call(STUBS, [])[0], 17)
 
 
 if __name__ == "__main__":

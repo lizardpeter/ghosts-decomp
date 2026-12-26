@@ -608,7 +608,7 @@ class Machine:
     def on_import(self, name, fn):
         """fn(mu) runs when the original calls import `name` ("user32.dll!GetCursorPos"); it may set RAX and
         write through the argument registers. Without one, an import returns 0 (but for CRT_IMPORTS and the memory
-        routines)."""
+        routines). A handler installed during setup lasts for that call only."""
         self._import_fns[name.lower()] = fn
 
     def _on_stub(self, mu, address, size, user):
@@ -663,12 +663,33 @@ class Machine:
         Returns (return value, [buffer contents after the call], {address: byte} written in mapped images,
         [observed calls]).
         Image writes are rolled back afterwards, so calls never see each other's state.
-        A crash returns ("fault: ...", [], writes)."""
+        A crash returns ("fault: ...", [], writes, observed)."""
+        # A write past the heap can reach the TEB and the TLS block. Save both before setup.
+        thread = bytes(self.mu.mem_read(TEB, STUBS - TEB))
+        defaults = self._import_fns
+        self._import_fns = defaults.copy()
+        self._journal = {}
+        self._setup_journal = []
+        try:
+            return self._call(va, args, ret, setup, fakes, observe, limit)
+        finally:
+            # Collect all results before undoing any write, even if setup touched a pointer buffer.
+            # Python exceptions from fixtures or hooks still propagate after restoring the machine.
+            self._import_fns = defaults
+            self._fakes, self._observe = {}, {}
+            for start, old in _runs(self._journal):
+                self.mu.mem_write(start, old)
+            for start, old in reversed(self._setup_journal):
+                self.mu.mem_write(start, old)
+            self.mu.mem_write(TEB, thread)
+            self._journal.clear()
+            self._setup_journal.clear()
+
+    def _call(self, va, args, ret, setup, fakes, observe, limit):
         mu = self.mu
         mu.mem_write(STACK, _EMPTY_STACK)
         mu.mem_write(HEAP, _EMPTY_HEAP)
         mu.mem_write(SCRATCH, _EMPTY_SCRATCH)
-        self._setup_journal = []
         self.imports_called = []
         self.tsc = 0x100000000
         self._fakes, self._observe, self.observed = dict(fakes or {}), dict(observe or {}), []
@@ -706,8 +727,6 @@ class Machine:
             # MSVC also passes floating-point values of varargs in the integer register; harmless otherwise
             mu.reg_write(INT_REGS[i], v)
         mu.reg_write(UC_X86_REG_RSP, sp)
-        self._journal = {}
-        thread = bytes(mu.mem_read(TEB, STUBS - TEB))  # and the TLS block after it
         self._stopped = False
         try:
             mu.emu_start(va, SENTINEL, count=limit)
@@ -726,22 +745,8 @@ class Machine:
         for start, n in _spans(sorted(changed), 8):
             now = bytes(mu.mem_read(start, n))
             globals_written.update((start + i, now[i:i + 1]) for i in range(n))
-        returned_str = None
-        if ret == "cstr" and not fault:
-            ptr = mu.reg_read(UC_X86_REG_RAX)
-            returned_str = self.read_cstr(ptr) if ptr else None  # before rollback: it may point at a written global
-        for start, old in _runs(self._journal):
-            mu.mem_write(start, old)
-        # A write past the heap can reach the TEB even on a normal return or an instruction limit.
-        # Restore the snapshot after collecting TLS changes and before undoing setup.
-        mu.mem_write(TEB, thread)
-        for start, old in reversed(self._setup_journal):
-            mu.mem_write(start, old)
-        self._journal = {}
-        self._setup_journal = []
-        observed, self._fakes, self._observe = self.observed, {}, {}
         if fault:
-            return fault, [], globals_written, observed
+            return fault, [], globals_written, self.observed
         rax = mu.reg_read(UC_X86_REG_RAX)
         xmm0 = mu.reg_read(UC_X86_REG_XMM0)
         eax = rax & 0xFFFFFFFF
@@ -753,8 +758,6 @@ class Machine:
             "float": struct.unpack("<f", struct.pack("<I", xmm0 & 0xFFFFFFFF))[0],
             "double": struct.unpack("<d", struct.pack("<Q", xmm0 & MASK64))[0],
             "void": None,
-            "cstr": None,
+            "cstr": self.read_cstr(rax) if ret == "cstr" and rax else None,
         }[ret]
-        if ret == "cstr":
-            value = returned_str
-        return value, [bytes(mu.mem_read(a, n)) for a, n in bufs], globals_written, observed
+        return value, [bytes(mu.mem_read(a, n)) for a, n in bufs], globals_written, self.observed
