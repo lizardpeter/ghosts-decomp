@@ -221,34 +221,68 @@ def _stack_arg(mu, i):
     return struct.unpack("<Q", bytes(mu.mem_read(mu.reg_read(UC_X86_REG_RSP) + 0x28 + 8 * (i - 4), 8)))[0]
 
 
+_PRINTF = re.compile(rb"%([-+ #0]*)(\*|[1-9][0-9]*)?(?:\.(\*|[0-9]*))?(hh|h|ll|l|I64|I32|z)?([a-zA-Z%])")
+
+
 def _format(mu, fmt, args):
-    """printf's text for a format and an argument list in memory."""
-    def one(m):
+    """Format a narrow CRT string using a Win64 va_list (one eight-byte slot per value)."""
+    def field(token):
         nonlocal args
-        flags, conv = m.group(1), chr(m.group(2)[0])
+        if token == b"*":
+            value = struct.unpack("<i", mu.mem_read(args, 4))[0]
+            args += 8
+        else:
+            digits = token.lstrip(b"0") or b"0"
+            value = int(digits) if len(digits) <= 7 else HEAP_SIZE + 1
+        if abs(value) > HEAP_SIZE:
+            raise _CallFault("printf field exceeds test heap")
+        return value
+
+    def render(m):
+        nonlocal args
+        flags, width, precision, length, conversion = m.groups()
+        conv = chr(conversion[0])
         if conv == "%":
             return b"%"
-        if b"*" in flags:
-            flags = flags.replace(b"*", b"%d" % struct.unpack("<i", bytes(mu.mem_read(args, 4)))[0])
-            args += 8
+        if conv not in "scdiuoxXpeEfFgG":
+            raise _CallFault(f"unsupported printf conversion %{conv}")
+        if width:
+            n = field(width)
+            flags += (b"-" if n < 0 else b"") + (b"%d" % abs(n) if n else b"")
+        limit = None
+        if precision is not None:
+            n = field(precision)
+            if n >= 0:  # negative precision from * is treated as omitted
+                limit = n
+                flags += b".%d" % n
         raw = bytes(mu.mem_read(args, 8))
         args += 8
         if conv == "p":
             return b"%016X" % struct.unpack("<Q", raw)
-        flags = re.sub(rb"hh|h|ll|l|I64|z", b"", flags)
-        wide = m.group(1).endswith((b"ll", b"I64", b"z"))
         if conv == "s":
             va = struct.unpack("<Q", raw)[0]
-            return (b"%" + flags + b"s") % (_text(mu, va) if va else b"(null)")
-        if conv in "eEfgG":
-            return (b"%" + flags + conv.encode()) % struct.unpack("<d", raw)[0]
-        if conv in "di":
-            return (b"%" + flags + b"d") % struct.unpack("<q" if wide else "<i", raw[:8 if wide else 4])[0]
-        if conv == "c":
-            return raw[:1]
-        return (b"%" + flags + (b"d" if conv == "u" else conv.encode())) % struct.unpack(
-            "<Q" if wide or conv == "p" else "<I", raw[:8 if wide or conv == "p" else 4])[0]
-    return re.sub(rb"%([-+ #0-9.*]*(?:hh|h|ll|l|I64|z)?)([a-zA-Z%])", one, fmt)
+            value = _text(mu, va, limit) if va else b"(null)"
+        elif conv == "c":
+            value = raw[:1]
+        elif conv in "eEfFgG":
+            value = struct.unpack("<d", raw)[0]
+        else:
+            size = {b"hh": 1, b"h": 2, b"ll": 8, b"I64": 8, b"z": 8}.get(length, 4)
+            value = int.from_bytes(raw[:size], "little", signed=conv in "di")
+        return (b"%" + flags + conversion) % value
+
+    out = bytearray()
+    pos = 0
+    for m in _PRINTF.finditer(fmt):
+        out.extend(fmt[pos:m.start()])
+        out.extend(render(m))
+        if len(out) > HEAP_SIZE:
+            raise _CallFault("formatted output exceeds test heap")
+        pos = m.end()
+    out.extend(fmt[pos:])
+    if len(out) > HEAP_SIZE:
+        raise _CallFault("formatted output exceeds test heap")
+    return bytes(out)
 
 
 def _text(mu, va, most=None):
