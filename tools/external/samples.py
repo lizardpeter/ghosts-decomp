@@ -53,8 +53,16 @@ def same_body(key, case, tests, present, root):
     return False
 
 
+# The original content score can conflate nearby functions. Keep this
+# allowlist narrow so future discrepancies continue to stop regeneration.
+CORRECTIONS = {
+    "FLAC__lpc_compute_residual_from_qlp_coefficients_wide": "FLAC__lpc_restore_signal_wide",
+    "FLAC__bitreader_free": "FLAC__bitreader_delete",
+}
+
+
 def overlay(lines, tests, root=ROOT):
-    """Keep corroborating identifications, fill gaps and correct the known FLAC direction error."""
+    """Keep corroborating identifications, fill gaps and correct reviewed FLAC misidentifications."""
     remaining = dict(tests)
     output = [lines[0]]
     for row in lines[1:]:
@@ -66,9 +74,7 @@ def overlay(lines, tests, root=ROOT):
         else:
             if case["library"] != library or upstream != "yes":
                 raise ValueError(f"{build} {va}: wrong library for {case['name']}")
-            if name and name != case["name"] and not (
-                    name == "FLAC__lpc_compute_residual_from_qlp_coefficients_wide"
-                    and case["name"] == "FLAC__lpc_restore_signal_wide"):
+            if name and name != case["name"] and CORRECTIONS.get(name) != case["name"]:
                 raise ValueError(f"{build} {va}: review {name} vs {case['name']}")
             if name != case["name"] or how == "sample":
                 row = "\t".join((build, va, library, "sample", case["name"], case["source"], "", upstream))
