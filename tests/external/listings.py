@@ -48,7 +48,7 @@ def callback_pages(machine, targets):
             machine.poke(page, b"\xcc" * 4096)
 
 
-def load(build, selected):
+def read_bodies(build, selected):
     """selected is {hex address: library}. Map pages read/execute with holes filled by INT3."""
     folder = ROOT / "analysis" / build
     libs = {r["va"]: r["library"] for r in read_rows(ROOT / "records/library.tsv")
@@ -66,10 +66,16 @@ def load(build, selected):
                     current = HEADER.match(line)[1]
                 elif current in selected and (m := INSN.match(line)):
                     bodies[current].append((int(m[1], 16), bytes.fromhex(m[2])))
+    for va in selected:
+        check_body(va, bodies[va], inventory[va])
+    return dict(bodies)
+
+
+def map_bodies(bodies, selected):
+    """Map only a suite's declared dependencies. Never inherit another suite's fixture pages."""
     machine = SampleMachine()
     mapped = set()
     for va in selected:
-        check_body(va, bodies[va], inventory[va])
         for pos, raw in bodies[va]:
             for page in {pos & ~4095, (pos + len(raw) - 1) & ~4095} - mapped:
                 machine.mu.mem_map(page, 4096, UC_PROT_READ | UC_PROT_EXEC)
@@ -77,3 +83,7 @@ def load(build, selected):
                 mapped.add(page)
             machine.poke(pos, raw)
     return machine
+
+
+def load(build, selected):
+    return map_bodies(read_bodies(build, selected), selected)

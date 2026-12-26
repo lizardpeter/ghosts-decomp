@@ -14,7 +14,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from listings import ROOT, load
+from listings import ROOT, load, map_bodies, read_bodies
 import deflate
 import flac
 import inflate
@@ -175,18 +175,21 @@ def run(out, suites, count, seed):
             entries = list(suite.entries(index))
             if not entries:
                 continue
-            active[key] = entries
-            selected.update({va: suite.library for va, _ in entries})
+            needed = {va: suite.library for va, _ in entries}
             if suite.dependencies:
-                selected.update(suite.dependencies(index))
+                needed.update(suite.dependencies(index))
+            for va, library in needed.items():
+                if selected.setdefault(va, library) != library:
+                    raise ValueError(f"{build} {va}: inconsistent library dependencies")
+            active[key] = entries, needed
         if not selected:
             continue
-        machine = load(build, selected)
-        for key, entries in active.items():
+        bodies = read_bodies(build, selected)
+        for key, (entries, needed) in active.items():
             suite = SUITES[key]
             if suite.compile not in compiled:
                 compiled[suite.compile] = suite.compile(out)
-            machine.calls.clear()
+            machine = map_bodies(bodies, needed)
             suite.run(machine, compiled[suite.compile], count, random.Random(seed), index)
             check_calls(key, entries, machine.calls, count)
             for va, name in entries:

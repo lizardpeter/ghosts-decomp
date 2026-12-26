@@ -124,3 +124,29 @@ class LibrarySampleTests(unittest.TestCase):
         self.assertFalse(samples.database_pair(symbols, {}, "db_inflate", source))
         symbols["db_inflate"].add("C")
         self.assertFalse(samples.database_pair(symbols, modules, "db_inflate", source))
+
+    def test_suite_isolation_even_with_functions_on_the_same_page(self):
+        from listings import map_bodies
+
+        bodies = {"140001000": [(0x140001000, b"\xc3")],
+                  "140001020": [(0x140001020, b"\x90\xc3")]}
+        first = map_bodies(bodies, ["140001000"])
+        second = map_bodies(bodies, ["140001020"])
+        self.assertEqual(bytes(first.mu.mem_read(0x140001020, 2)), b"\xcc\xcc")
+        self.assertEqual(bytes(second.mu.mem_read(0x140001020, 2)), b"\x90\xc3")
+        self.assertEqual(bytes(second.mu.mem_read(0x140001000, 1)), b"\xcc")
+
+    def test_missing_jpeg_entry_requires_both_loops_and_all_refill_sites(self):
+        source = "stb_image-1.33/stb_image.c"
+        names = ["decode_block", "parse_entropy_coded_data", "idct_block", "grow_buffer_unsafe"]
+        tests = {("mp", str(i)): dict(source=source, library="stb_image", name=name)
+                 for i, name in enumerate(names)}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "analysis/mp/ghidra"
+            folder.mkdir(parents=True)
+            graph = folder / "callgraph.tsv"
+            edges = "1\t0\tcall\n1\t2\tcall\n1\t3\tcall\n" * 2 + "0\t3\tcall\n" * 4
+            key = "mp", "0"
+            for ok, body in [(True, edges), (False, edges[9:]), (False, edges + "4\t0\tcall\n")]:
+                graph.write_text("caller\tcallee\tkind\n" + body)
+                self.assertEqual(samples.jpeg_block(key, tests[key], tests, tests.keys() - {key}, Path(tmp)), ok)
