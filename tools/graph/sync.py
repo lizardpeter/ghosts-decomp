@@ -30,6 +30,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -77,6 +78,54 @@ def write_jsonl(directory, name, rows):
             "rows": count, "cypher": CYPHER[name.split("-")[0]]}
 
 
+def map_scopes(builds):
+    """Find symbols that occur at multiple addresses within any one linker MAP.
+
+    A static function or initializer can appear in more than one translation
+    unit, even with the same decorated name. Qualify these names consistently
+    across builds, including a build that has just one copy.
+    """
+    repeated, owners = set(), {}
+    for b in builds:
+        bid = b["id"]
+        path = ROOT / "analysis" / bid / "map" / "publics.tsv"
+        if not path.exists():
+            continue
+        first = {}
+        with path.open(encoding="utf-8", newline="") as stream:
+            for r in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if "f" not in r["flags"] or not r["name"]:
+                    continue
+                symbol, va = r["name"], r["va"]
+                if first.setdefault(symbol, va) != va:
+                    repeated.add(symbol)
+                key = symbol, bid, va
+                owner = r["lib"], r.get("obj", "")
+                if owners.setdefault(key, owner) != owner:
+                    owners[key] = None  # conflicting records for one address
+    scopes = {symbol: {} for symbol in repeated}
+    for (symbol, bid, va), owner in owners.items():
+        if symbol in repeated and owner and owner[1]:
+            lib, obj = owner
+            scopes[symbol][bid, va] = f"{lib}:{obj}::{symbol}" if lib else f"{obj}::{symbol}"
+    return scopes
+
+
+def graph_keys(fns, scopes):
+    """If the object is unknown or still ambiguous, keep the instance local."""
+    keys = {}
+    for va, f in fns.items():
+        if f.symbol in scopes:
+            keys[va] = scopes[f.symbol].get((f.build, va), f"{f.build}:{va}")
+        else:
+            keys[va] = f.key
+    counts = Counter(keys.values())
+    for va, key in keys.items():
+        if counts[key] > 1:
+            keys[va] = f"{fns[va].build}:{va}"
+    return keys
+
+
 def call_sites(path):
     if path.exists():
         with path.open(encoding="utf-8", newline="") as f:
@@ -110,6 +159,7 @@ def call_edges(bid, functions):
 
 def generate(directory):
     cfg = config()
+    scopes = map_scopes(cfg["build"])
     builds, files = [], set()
     functions, calls = [], []
     for b in cfg["build"]:
@@ -120,8 +170,9 @@ def generate(directory):
         builds.append({"id": bid, "timestamp": b.get("timestamp", ""), "exe_sha256": b["exe"]["sha256"],
                        "pdb_guid": b.get("pdb_guid", "")})
         files.update((f.source, f.subsystem) for f in fns.values() if f.source)
+        keys = graph_keys(fns, scopes)
         rows = ({"id": f"{bid}:{f.va}", "build": bid, "va": f.va, "size": f.size, "status": f.status,
-                 "type": f.type, "src": f.src, "sha": f.extra.get("bytes_sha256", ""), "key": f.key,
+                 "type": f.type, "src": f.src, "sha": f.extra.get("bytes_sha256", ""), "key": keys[f.va],
                  "name": f.name, "symbol": f.symbol, "source": f.source, "line": f.line}
                 for f in sorted(fns.values(), key=lambda f: f.va))
         functions.append(write_jsonl(directory, f"functions-{bid}", rows))

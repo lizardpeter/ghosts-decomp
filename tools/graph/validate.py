@@ -59,14 +59,14 @@ def check_rows(directory, imports, name, expected):
         raise ValueError(f"{path.name}: SHA-256 mismatch")
 
 
-def function_rows(bid, fns):
+def function_rows(bid, fns, keys):
     for va, f in sorted(fns.items()):
         instance = f"{bid}:{va}"
         if not re.fullmatch(r"[0-9A-F]{9}", va):
             raise ValueError(f"{instance}: invalid address")
-        if (f.status == "located" or f.extra.get("label_only")) and f.key != instance:
-            raise ValueError(f"{instance}: unidentified function has shared key {f.key}")
-        yield {"id": instance, "build": bid, "va": va, "key": f.key, "status": f.status,
+        if (f.status == "located" or f.extra.get("label_only")) and keys[va] != instance:
+            raise ValueError(f"{instance}: unidentified function has shared key {keys[va]}")
+        yield {"id": instance, "build": bid, "va": va, "key": keys[va], "status": f.status,
                "name": f.name, "symbol": f.symbol, "size": f.size, "type": f.type,
                "source": f.source, "line": f.line, "src": f.src, "sha": f.extra.get("bytes_sha256", "")}
 
@@ -74,6 +74,7 @@ def function_rows(bid, fns):
 def validate(directory):
     cfg = sync.config()
     imports = read_manifest(directory, cfg["graph"])
+    scopes = sync.map_scopes(cfg["build"])
     builds, sources, keys, counts = [], set(), set(), []
     function_files, call_files = [], []
     for build in cfg["build"]:
@@ -84,9 +85,12 @@ def validate(directory):
         builds.append({"id": bid, "timestamp": build.get("timestamp", ""), "exe_sha256": build["exe"]["sha256"],
                        "pdb_guid": build.get("pdb_guid", "")})
         sources.update((f.source, f.subsystem) for f in fns.values() if f.source)
-        keys.update(f.key for f in fns.values())
+        build_keys = sync.graph_keys(fns, scopes)
+        if len(set(build_keys.values())) != len(fns):
+            raise ValueError(f"{bid}: duplicate function identities within a build")
+        keys.update(build_keys.values())
         function_files.append(f"functions-{bid}")
-        check_rows(directory, imports, function_files[-1], function_rows(bid, fns))
+        check_rows(directory, imports, function_files[-1], function_rows(bid, fns, build_keys))
         edges, external = sync.call_edges(bid, fns)
         if edges:
             call_files.append(f"calls-{bid}")

@@ -25,6 +25,11 @@ distinct unresolved targets, respectively.
 - A function's shared key uses the decorated symbol when available. Ghidra
   labels alone never establish identity across builds, even after a successful
   differential test. Those functions keep the instance ID as their key.
+- A MAP symbol used at several addresses within one build is ambiguous across
+  all builds. Its graph key includes the object file and, when present, the
+  library, as in `ui:common.obj::Init`. A missing or conflicting object, or a
+  key still repeated within a build, falls back to the instance ID. The
+  original symbol remains available for lookup.
 - A shared function can have different names in different builds, for example
   when several symbols refer to a single body. Use the instance name for an
   exact lookup. Each `DEFINED_IN` edge carries the instance ID and line, so
@@ -41,9 +46,10 @@ generation. Do not use an offset alone to name an external function.
 
 ## Updating an existing graph
 
-Use a fresh graph when moving from shared Ghidra labels or the older `DEFINED_IN`
-and `CALLS` keys. Replaying the manifest updates matching keys and leaves obsolete
-relationships in place. The generator never contacts or clears a database.
+Use a fresh graph when moving from shared Ghidra labels, unqualified ambiguous
+MAP symbols or the older `DEFINED_IN` and `CALLS` keys. Replaying the manifest
+updates matching keys and leaves obsolete relationships in place. The
+generator never contacts or clears a database.
 
 The optional `tests/test_graph_import.py` exercises the import statements twice
 on a temporary local database with TCP disabled. It uses the `falkordblite` wheel
