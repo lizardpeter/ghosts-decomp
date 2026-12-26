@@ -20,10 +20,10 @@ int jpeg_reference(int op, unsigned char *data, int arg, uintptr_t base)
     start_mem(&stream, data + (pointers[0] - base), pointers[1] - pointers[0]);
     memcpy(&stream, data, 12);
     j.s = &stream;
-    memcpy(j.huff_dc, data + 0xb0, 0x3598);
+    memcpy((unsigned char *)&j + offsetof(jpeg, huff_dc), data + 0xb0, 0x3598);
     for (int i = 0; i < 4; ++i)
         memcpy(&j.img_comp[i], data + 0x3648 + 72*i, 40);
-    memcpy(&j.code_buffer, data + 0x3768, 44);
+    memcpy((unsigned char *)&j + offsetof(jpeg, code_buffer), data + 0x3768, 44);
     int value = 0;
     switch (op) {
     case 1: value = get16(&stream); break;
@@ -39,9 +39,9 @@ int jpeg_reference(int op, unsigned char *data, int arg, uintptr_t base)
     pointers[0] = base + (stream.img_buffer - data);
     pointers[1] = base + (stream.img_buffer_end - data);
     memcpy(data + 0xa0, pointers, 16);
-    memcpy(data + 0xb0, j.huff_dc, 0x3598);
+    memcpy(data + 0xb0, (unsigned char *)&j + offsetof(jpeg, huff_dc), 0x3598);
     for (int i = 0; i < 4; ++i)
         memcpy(data + 0x3648 + 72*i, &j.img_comp[i], 40);
-    memcpy(data + 0x3768, &j.code_buffer, 44);
+    memcpy(data + 0x3768, (unsigned char *)&j + offsetof(jpeg, code_buffer), 44);
     return value;
 }
