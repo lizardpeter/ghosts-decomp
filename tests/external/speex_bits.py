@@ -16,12 +16,17 @@ STATE = struct.Struct("<Q7i4xQ")
 CAPACITY = 64
 
 
-def compile_reference(out):
+def config_header(out):
     speex = ROOT / "external/speex-1.1.9"
     config = out / "speex/speex_config_types.h"
-    config.parent.mkdir()
+    config.parent.mkdir(exist_ok=True)
     source = (speex / "include/speex/speex_config_types.h.in").read_text()
     config.write_text(source.replace("@SIZE16@", "short").replace("@SIZE32@", "int"))
+    return speex
+
+
+def compile_reference(out):
+    speex = config_header(out)
     path = out / "bits.so"
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
                     "-I", speex / "include", "-I", out, "-ffp-contract=off",

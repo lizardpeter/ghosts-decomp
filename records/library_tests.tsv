@@ -69,6 +69,14 @@ iw6mp64_MSStore_ship	140796C50	speex	bits	speex_bits_remaining	speex-1.1.9/libsp
 iw6mp64_MSStore_ship	140796C70	speex	bits	speex_bits_reset	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796C90	speex	bits	speex_bits_unpack_unsigned	speex-1.1.9/libspeex/bits.c
 iw6mp64_MSStore_ship	140796D20	speex	bits	speex_bits_write	speex-1.1.9/libspeex/bits.c
+iw6mp64_MSStore_ship	140796E70	speex	modes	speex_decoder_ctl	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140796E80	speex	modes	speex_decoder_destroy	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140796E90	speex	modes	speex_decoder_init	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140796EA0	speex	modes	speex_encode_int	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140797000	speex	modes	speex_encoder_ctl	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140797010	speex	modes	speex_encoder_destroy	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	140797020	speex	modes	speex_encoder_init	speex-1.1.9/libspeex/speex.c
+iw6mp64_MSStore_ship	1407970A0	speex	modes	speex_mode_query	speex-1.1.9/libspeex/modes.c
 iw6mp64_MSStore_ship	1407A7510	speex	filters	bw_lpc	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A7D00	speex	filters	comb_filter_mem_init	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A8600	speex	filters	fir_mem2	speex-1.1.9/libspeex/filters.c

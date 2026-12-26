@@ -1499,16 +1499,16 @@ iw6mp64_MSStore_ship	140796D20	speex	sample	speex_bits_write	speex-1.1.9/libspee
 iw6mp64_MSStore_ship	140796DE0	speex	content	nb_mode_query	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/speex.c	0.94	yes
 iw6mp64_MSStore_ship	140796E50	speex	between				yes
 iw6mp64_MSStore_ship	140796E60	speex	between				yes
-iw6mp64_MSStore_ship	140796E70	speex	between				yes
-iw6mp64_MSStore_ship	140796E80	speex	between				yes
-iw6mp64_MSStore_ship	140796E90	speex	between				yes
-iw6mp64_MSStore_ship	140796EA0	speex	between				yes
+iw6mp64_MSStore_ship	140796E70	speex	sample	speex_decoder_ctl	speex-1.1.9/libspeex/speex.c		yes
+iw6mp64_MSStore_ship	140796E80	speex	sample	speex_decoder_destroy	speex-1.1.9/libspeex/speex.c		yes
+iw6mp64_MSStore_ship	140796E90	speex	sample	speex_decoder_init	speex-1.1.9/libspeex/speex.c		yes
+iw6mp64_MSStore_ship	140796EA0	speex	sample	speex_encode_int	speex-1.1.9/libspeex/speex.c		yes
 iw6mp64_MSStore_ship	140796FF0	speex	between				yes
-iw6mp64_MSStore_ship	140797000	speex	between				yes
-iw6mp64_MSStore_ship	140797010	speex	between				yes
-iw6mp64_MSStore_ship	140797020	speex	between				yes
+iw6mp64_MSStore_ship	140797000	speex	sample	speex_encoder_ctl	speex-1.1.9/libspeex/speex.c		yes
+iw6mp64_MSStore_ship	140797010	speex	sample	speex_encoder_destroy	speex-1.1.9/libspeex/speex.c		yes
+iw6mp64_MSStore_ship	140797020	speex	sample	speex_encoder_init	speex-1.1.9/libspeex/speex.c		yes
 iw6mp64_MSStore_ship	140797030	speex	content	wb_mode_query	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/speex.c	0.94	yes
-iw6mp64_MSStore_ship	1407970A0	speex	between				yes
+iw6mp64_MSStore_ship	1407970A0	speex	sample	speex_mode_query	speex-1.1.9/libspeex/modes.c		yes
 iw6mp64_MSStore_ship	1407970B0	speex	between				yes
 iw6mp64_MSStore_ship	1407970C0	speex	content	speex_error	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.75	yes
 iw6mp64_MSStore_ship	1407970F0	speex	between				yes
