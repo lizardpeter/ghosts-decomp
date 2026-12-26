@@ -68,6 +68,7 @@ iw6mp64_MSStore_ship	140696930	stb_image	jpeg	build_huffman	stb_image-1.33/stb_i
 iw6mp64_MSStore_ship	140696AE0	stb_image	jpeg_io	cleanup_jpeg	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140696B70	stb_image	jpeg_blocks	decode_block	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140696F00	stb_image	jpeg	decode_jpeg_header	stb_image-1.33/stb_image.c
+iw6mp64_MSStore_ship	140697150	stb_image	jpeg_images	decode_jpeg_image	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140697A90	stb_image	jpeg	get16	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140697B30	stb_image	jpeg	get_marker	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140697BE0	stb_image	jpeg	grow_buffer_unsafe	stb_image-1.33/stb_image.c
