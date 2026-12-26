@@ -18,6 +18,13 @@ void *__wrap_malloc(size_t bytes)
     return pool + 256 * used++;
 }
 
+void *__wrap_calloc(size_t count, size_t width)
+{
+    void *p = __wrap_malloc(count * width);
+    sizes[used - 1] = (count << 32) | width;
+    return memset(p, 0, count * width);
+}
+
 static uintptr_t translate(void *p, uintptr_t guest)
 {
     return p ? guest + (uintptr_t)p - (uintptr_t)pool : 0;
@@ -48,6 +55,12 @@ int metadata_reference(unsigned op, unsigned char *data, uintptr_t guest, int la
         pic->mime_type = (char *)translate(pic->mime_type, origin);
         pic->description = (void *)translate(pic->description, origin);
         pic->data = (void *)translate(pic->data, origin);
+    } else if (op == 3) {
+        FLAC__StreamMetadata_CueSheet *sheet = (void *)(data + 1536);
+        value = read_metadata_cuesheet_(&decoder, sheet);
+        for (unsigned i = 0; i < sheet->num_tracks; ++i)
+            sheet->tracks[i].indices = (void *)translate(sheet->tracks[i].indices, origin);
+        sheet->tracks = (void *)translate(sheet->tracks, origin);
     } else {
         FLAC__StreamMetadata_VorbisComment *vc = (void *)(data + 1536);
         value = read_metadata_vorbiscomment_(&decoder, vc);

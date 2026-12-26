@@ -266,10 +266,10 @@ iw6mp64_MSStore_ship	1406B0E24	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	1406CB800	flac	item				yes
 iw6mp64_MSStore_ship	1406CBD50	flac	between				yes
 iw6mp64_MSStore_ship	1406CC4C0	flac	between				yes
-iw6mp64_MSStore_ship	1406CCB00	flac	between				yes
-iw6mp64_MSStore_ship	1406CCE20	flac	between				yes
-iw6mp64_MSStore_ship	1406CD050	flac	between				yes
-iw6mp64_MSStore_ship	1406CD270	flac	between				yes
+iw6mp64_MSStore_ship	1406CCB00	flac	sample	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6mp64_MSStore_ship	1406CCE20	flac	sample	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6mp64_MSStore_ship	1406CD050	flac	sample	read_metadata_streaminfo_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6mp64_MSStore_ship	1406CD270	flac	sample	read_metadata_vorbiscomment_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6mp64_MSStore_ship	1406CD410	flac	between				yes
 iw6mp64_MSStore_ship	1406CD6B0	flac	between				yes
 iw6mp64_MSStore_ship	1406CDA10	flac	between				yes
@@ -3332,10 +3332,10 @@ iw6sp64_MSStore_ship	140650BE0	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140652150	flac	item				yes
 iw6sp64_MSStore_ship	1406526A0	flac	between				yes
 iw6sp64_MSStore_ship	140652E10	flac	between				yes
-iw6sp64_MSStore_ship	140653450	flac	between				yes
-iw6sp64_MSStore_ship	140653770	flac	between				yes
-iw6sp64_MSStore_ship	1406539A0	flac	between				yes
-iw6sp64_MSStore_ship	140653BC0	flac	between				yes
+iw6sp64_MSStore_ship	140653450	flac	sample	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6sp64_MSStore_ship	140653770	flac	sample	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6sp64_MSStore_ship	1406539A0	flac	sample	read_metadata_streaminfo_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
+iw6sp64_MSStore_ship	140653BC0	flac	sample	read_metadata_vorbiscomment_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6sp64_MSStore_ship	140653D60	flac	between				yes
 iw6sp64_MSStore_ship	140654000	flac	between				yes
 iw6sp64_MSStore_ship	140654360	flac	between				yes
