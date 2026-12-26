@@ -37,7 +37,7 @@ from pathlib import Path
 import pefile
 from unicorn.unicorn_py3.arch.intel import HOOK_INSN_CPUID_CFUNC  # rdtsc hooks share the cpuid callback type
 from unicorn.unicorn_py3.unicorn import uccallback
-from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, Uc, UcError
+from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE, Uc, UcError
 from unicorn import x86_const
 from unicorn.x86_const import (UC_X86_REG_RIP, UC_X86_INS_RDTSC, UC_X86_INS_RDTSCP, UC_X86_REG_MXCSR, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX,
                                UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_RSP, UC_X86_REG_XMM0,
@@ -365,6 +365,22 @@ class _CallFault(Exception):
     """An emulated call cannot complete with the current input."""
 
 
+def _check_large_span(mu, va, size, permission):
+    """Check large transfers before allocating a host buffer for a guest size_t."""
+    if size <= HEAP_SIZE:  # ordinary small transfers can rely on Unicorn's own bounds checks
+        return
+    cursor = va
+    for lo, hi, perms in sorted(mu.mem_regions()):  # ends are inclusive
+        if hi < cursor:
+            continue
+        if lo > cursor or not perms & permission:
+            break
+        cursor = hi + 1
+        if cursor >= va + size:
+            return
+    raise _CallFault(f"invalid {size}-byte transfer at {va:#x}")
+
+
 class Machine:
     def __init__(self, *images: Image):
         self.mu = Uc(UC_ARCH_X86, UC_MODE_64)
@@ -498,6 +514,8 @@ class Machine:
     def _memmove(self, mu):
         dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
         if n:
+            _check_large_span(mu, dst, n, UC_PROT_WRITE)
+            _check_large_span(mu, src, n, UC_PROT_READ)
             self._emulated_write(dst, mu.mem_read(src, n))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
@@ -522,6 +540,7 @@ class Machine:
     def _memset(self, mu):
         dst, c, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFF, mu.reg_read(UC_X86_REG_R8)
         if n:
+            _check_large_span(mu, dst, n, UC_PROT_WRITE)
             self._emulated_write(dst, bytes([c]) * n)
         mu.reg_write(UC_X86_REG_RAX, dst)
 
@@ -641,6 +660,7 @@ class Machine:
     def _strncpy(self, mu):
         dst, src, n = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX), mu.reg_read(UC_X86_REG_R8)
         if n:
+            _check_large_span(mu, dst, n, UC_PROT_WRITE)
             self._emulated_write(dst, _text(mu, src, n).ljust(n, b"\0"))
         mu.reg_write(UC_X86_REG_RAX, dst)
 
@@ -760,6 +780,8 @@ class Machine:
         slots, bufs = [], []  # slot: (is_float, 64-bit value)
         for a in args:
             if isinstance(a, (bytes, bytearray)):
+                if heap >= HEAP + HEAP_SIZE or heap + len(a) > HEAP + HEAP_SIZE:
+                    raise ValueError(f"pointer arguments exceed the {HEAP_SIZE}-byte test heap")
                 mu.mem_write(heap, bytes(a))
                 bufs.append((heap, len(a)))
                 slots.append((False, heap))

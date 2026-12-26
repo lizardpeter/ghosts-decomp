@@ -2,7 +2,7 @@
 from types import SimpleNamespace
 import unittest
 
-from differential.harness import Machine
+from differential.harness import HEAP_SIZE, Machine
 
 
 CODE = 0x700000
@@ -97,3 +97,34 @@ class Journal(unittest.TestCase):
         self.assertTrue(isinstance(fault, str) and fault.startswith("fault:"), fault)
         self.assertEqual(m.mu.mem_read(stub, 3), initial)
         self.assertEqual(m.call(stub, [b"---", 65, 3])[1], [b"AAA"])
+
+    def test_argument_buffers_cannot_spill_out_of_the_heap(self):
+        m = machine(page(DATA))
+        with self.assertRaisesRegex(ValueError, "heap"):
+            m.call(CODE, [bytes(HEAP_SIZE + 1), 1])
+        # Each argument also has alignment and guard space before the next.
+        with self.assertRaisesRegex(ValueError, "heap"):
+            m.call(CODE, [bytes(HEAP_SIZE - 16), b"!"])
+
+    def test_invalid_transfer_lengths_fault_without_a_host_allocation(self):
+        image = page(DATA)
+        image.iat = {DATA: "sample!memset", DATA + 8: "sample!memmove", DATA + 16: "sample!strncpy"}
+        m = machine(image)
+        for slot in image.iat:
+            with self.subTest(name=image.iat[slot]):
+                stub = int.from_bytes(m.mu.mem_read(slot, 8), "little")
+                status = m.call(stub, [DATA + 128, DATA + 256, -1])[0]
+                self.assertTrue(isinstance(status, str) and status.startswith("fault:"), status)
+                self.assertEqual(m.mu.mem_read(DATA + 128, 8), bytes(8))
+
+    def test_large_transfer_can_span_adjacent_mappings(self):
+        image = page(DATA)
+        image.iat = {DATA: "sample!memset"}
+        m = machine(image)
+        stub = int.from_bytes(m.mu.mem_read(DATA, 8), "little")
+        destination = 0x900000
+        m.mu.mem_map(destination, HEAP_SIZE)
+        m.mu.mem_map(destination + HEAP_SIZE, 0x1000)
+        result = m.call(stub, [destination, 65, HEAP_SIZE + 1])
+        self.assertEqual(result[0], destination)
+        self.assertEqual(m.mu.mem_read(destination + HEAP_SIZE - 1, 3), b"AA\0")
