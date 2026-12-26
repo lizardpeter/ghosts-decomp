@@ -62,7 +62,21 @@ changed shared display name requires a fresh graph. This check assumes a
 complete prior import and no subsequent database changes. It reads local
 files only.
 
-The optional `tests/test_graph_import.py` exercises the import statements twice
-on a temporary local database with TCP disabled. It uses the `falkordblite` wheel
-(tested with 0.14.0 on Python 3.12). Run it with
-`python3 -m unittest discover -s tests -p test_graph_import.py`.
+## Testing the import offline
+
+The optional pilot requires the `falkordblite` wheel (tested with 0.14.0 on
+Python 3.12). Run the following in a virtual environment with it installed.
+
+```sh
+python3 -m unittest discover -s tests -p test_graph_import.py
+python3 tools/graph/pilot.py
+```
+
+The tests simulate key changes, obsolete call kinds and safe updates to
+instance properties. The pilot validates the current files, then loads them
+twice into a fresh temporary database over a Unix socket with TCP disabled.
+After each pass it compares the imported identities, instance properties,
+source locations and call triples to the JSONL rows. It checks total node
+and relationship counts separately to catch orphans. This exercises the
+Cypher statements locally. It cannot check a remote server's import path,
+bulk loader or current contents.
