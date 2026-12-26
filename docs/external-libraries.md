@@ -36,10 +36,10 @@ the exes contain, so nobody has to decompile them.
 | ode | 118 | 118 | 119 | 119 |
 | speex | 104 | 58 | 0 | 0 |
 | libtommath | 87 | 80 | 86 | 80 |
-| zlib | 75 | 50 | 58 | 43 |
-| flac | 50 | 26 | 47 | 26 |
+| zlib | 75 | 57 | 58 | 45 |
+| flac | 50 | 31 | 47 | 31 |
 | stb_image | 23 | 5 | 0 | 0 |
-| **All** | **2,332** | **514** | **1,740** | **442** |
+| **All** | **2,332** | **526** | **1,740** | **449** |
 
 `STATUS.md` gives the total beside the reconstructed functions, never as part of them.
 
@@ -104,6 +104,7 @@ On x64 Linux, install `unicorn==2.1.4` and `pefile` and use a system C compiler.
 ```sh
 python3 tests/external/verify.py
 python3 tests/external/verify.py --suite flac --cases 1024 --seed 35
+python3 tests/external/sweeps.py
 ```
 
 The verifier builds the pinned C in a temporary directory. It maps only the selected upstream routines
@@ -122,6 +123,19 @@ an existing identification when it agrees, so counting only `sample` rows misses
 | `filters` | 5 | 0 | Speex floating-point filters, quantization and delay state. |
 | `flac` | 18 | 18 | Bitreader operations without refill, integer prediction and metadata. LPC orders 1–12 avoid the separate jump table. |
 | `zlib` | 6 | 6 | Adler-32 including the 5,552-byte boundary, stored blocks and bit output. The host adapter accounts for 32-bit Windows `long`. |
+| `inflate` | 10 | 5 | Allocation, cleanup on failure, checksum callbacks and state transitions. MP has a second copy called by `db_inflate` and `db_inflate_blocks`. The PS4 PDB folds each tested `db_` alias with its ordinary zlib name. |
+| `readers` | 6 | 6 | FLAC allocation and cleanup, including null pointers, failed allocations and the no-assembly CPU setup. |
+| `words` | 6 | 6 | FLAC CRC, unary and Rice decoding, with the vendored CRC and unary tables supplied at the addresses expected by each listing. The original data pages are unavailable here. |
+
+The optional sweeps enumerate all 65,536 byte pairs in three JPEG resampling cases and every
+bit pattern of lengths zero through 16 for zlib's `bi_flush`, `bi_windup` and `_tr_stored_block`.
+The stored block runs with both final-bit values, a fixed payload and a fixed output offset.
+These finite checks cover 1,245,176 cases across the two suites.
+
+The FLAC routine labelled `FLAC__bitreader_free` in each original content match also releases
+the reader itself. Its allocator trace agrees with `FLAC__bitreader_delete`. The adjacent
+function releases the buffer only. In both builds the proposed `FLAC__crc8_update_block`
+returns a byte and leaves a nonzero third argument unchanged, agreeing with `FLAC__crc8`.
 
 The MP and SP routines at `1406CFFF0` and `140656940` **restore** FLAC samples. The content matcher
 had identified the opposite direction, `FLAC__lpc_compute_residual_from_qlp_coefficients_wide`.
