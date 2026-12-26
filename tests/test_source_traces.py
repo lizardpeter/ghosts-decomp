@@ -80,6 +80,30 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(self.spec().literals, ("ns::Thing::Perform",))
         self.assertEqual(self.spec("Failure", 4, "5").literals, ("Error   in job %u",))
 
+    def test_exact_literal_in_a_stream_expression(self):
+        (self.folder / "client.cpp").write_text(
+            'void Thing::Perform() {\n    log(__FUNCTION__) << "/users/" /* "skip" */ << x << "/state";\n}\n')
+        self.assertEqual(self.spec(trace="2,2:1,2:2").literals,
+                         ("ns::Thing::Perform", "/users/", "/state"))
+        self.assertEqual(self.spec(trace="2,2:2").method, "function")
+        for trace in ("2:0", "2:3", "2:", "2:-1", "2:1:2"):
+            with self.subTest(trace=trace), self.assertRaisesRegex(ValueError, "trace"):
+                self.spec(trace=trace)
+
+    def test_namespace_scoped_http_helper(self):
+        (self.folder / "client.cpp").write_text(
+            'void Headers() {\n    add(L"User-Agent:client\\r\\n");\n}\n')
+        spec = self.spec("xbox::httpclient::Headers")
+        self.assertEqual(spec.literals, ("User-Agent:client  ",))
+        self.assertEqual(spec.method, "literal")
+        with self.assertRaisesRegex(ValueError, "missing definition"):
+            self.spec("xbox::httpclient::Thing::Headers")
+
+    def test_multiline_trace_macro_is_reported_as_a_message(self):
+        (self.folder / "client.cpp").write_text(
+            'void Thing::Perform() {\n    HC_TRACE_INFORMATION(CLIENT,\n        "Failed");\n}\n')
+        self.assertEqual(self.spec(trace="3").method, "message")
+
     def test_source_drift(self):
         with self.assertRaisesRegex(ValueError, "missing definition"):
             self.spec("ns::Thing::Stop")

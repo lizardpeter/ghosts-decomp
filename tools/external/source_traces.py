@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relate the Store builds' trace messages to the vendored client libraries.
+"""Relate the Store listings' trace messages and protocol literals to the vendored client libraries.
 
 Read only the checked-in Ghidra listings and string tables. The two Store builds
 are searched independently. A reference in a caller can be an inlined function,
@@ -141,30 +141,45 @@ def anchor(row, external):
 
     MSVC's __FUNCTION__ expands to a qualified name. Some hand-written
     messages use a different name, so the definition determines the identity.
+    A trace position of LINE:N selects the Nth quoted literal on that line
+    (1-based), e.g. the suffix after a common request path prefix.
     """
     source, name = row["source"], row["name"]
     definition = int(row["definition"])
-    locations = tuple(map(int, row["trace"].split(",")))
+    positions = []
+    for position in row["trace"].split(","):
+        match = re.fullmatch(r"([1-9][0-9]*)(?::([1-9][0-9]*))?", position)
+        if not match:
+            raise ValueError(f"{source}: invalid trace position {position!r} for {name}")
+        positions.append((int(match[1]), int(match[2]) if match[2] else None))
+    locations = tuple(line for line, _ in positions)
     path = external / source
     # A few vendored comments are in Windows-1252. The anchors are ASCII.
     lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
     if not 0 < definition <= min(locations) <= max(locations) <= len(lines):
         raise ValueError(f"{source}: invalid locations for {name}")
-    short = name.removeprefix("xbox::httpclient::detail::")
+    short = name.removeprefix("xbox::httpclient::detail::").removeprefix("xbox::httpclient::")
     short = "::".join(short.split("::")[-2:])
     signature = lines[definition - 1]
     if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature.split("//", 1)[0]):
         raise ValueError(f"{source}:{definition}: missing definition of {name}")
     clues = body_clues(lines, definition, locations)
     literals = []
-    method = "message"
-    for line in locations:
-        if "__FUNCTION__" in clues[line]:
+    # Distinguish protocol strings such as request paths and JSON keys from
+    # diagnostics in the evidence report. Some trace macros span two lines.
+    method = "literal"
+    for line, ordinal in positions:
+        if ordinal is None and "__FUNCTION__" in clues[line]:
             method = "function"
             literals.append(name)
         else:
+            if method == "literal" and re.search(
+                    r"\b(?:HC_TRACE|LOGS?)_\w+\b", "\n".join(lines[max(0, line - 2):line])):
+                method = "message"
             # ExportAll replaces control whitespace with spaces and doubles backslashes.
-            literal = clues[line][0][1:-1] if clues[line] else ""
+            quoted = [token[1:-1] for token in clues[line] if token.startswith('"')]
+            index = (ordinal or 1) - 1
+            literal = quoted[index] if index < len(quoted) else ""
             if not literal or re.search(r"\\[^nrt]", literal):
                 raise ValueError(f"{source}:{line}: expected a simple trace literal inside {name}")
             literals.append(re.sub(r"\\[nrt]", " ", literal))
