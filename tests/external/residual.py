@@ -3,6 +3,7 @@ import ctypes as ct
 import struct
 import subprocess
 from pathlib import Path
+from typing import NamedTuple
 
 from unicorn import UC_PROT_READ
 from listings import ROOT
@@ -26,6 +27,11 @@ def dependencies(index):
                                             flac.ROUTINES["bitreader_read_raw_int32"])}
 
 
+class DecoderReference(NamedTuple):
+    decoder: ct.CDLL
+    tables: ct.CDLL
+
+
 def compile_reference(out):
     lib = ROOT / "external/flac-1.2.1"
     src = lib / "src/libFLAC"
@@ -36,13 +42,16 @@ def compile_reference(out):
                     "-I", lib / "include", "-I", src / "include", "-I", src,
                     Path(__file__).with_name("residual_reference.c"),
                     *(src / f"{u}.c" for u in ("bitreader", "crc", "bitmath", "format", "fixed", "lpc")), "-lm", "-o", path], check=True)
-    fn = ct.CDLL(str(path)).residual_reference
+    decoder = ct.CDLL(str(path))
+    fn = decoder.residual_reference
     fn.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint, ct.c_uint, ct.c_int, ct.c_uint]
     fn.restype = ct.c_int
-    subframe = ct.CDLL(str(path)).subframe_reference
+    subframe = decoder.subframe_reference
     subframe.argtypes = [ct.c_void_p, ct.c_uint64] + [ct.c_uint] * 5
     subframe.restype = ct.c_int
-    return fn, words.compile_reference(out, "residual_tables.so"), subframe
+    decoder.header_reference.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint]
+    decoder.header_reference.restype = ct.c_int
+    return DecoderReference(decoder, words.compile_reference(out, "residual_tables.so"))
 
 
 def encode(rng, size, prediction, partition, extended, prefix=""):
@@ -76,8 +85,8 @@ def pack(stream):
 
 
 def compare(machine, refs, count, rng, index):
-    fn, tables, _ = refs
-    words.tables(machine, tables, index)
+    fn = refs.decoder.residual_reference
+    words.tables(machine, refs.tables, index)
     addr = LENGTHS[index]
     if not any(lo <= addr <= hi for lo, hi, _ in machine.mu.mem_regions()):
         machine.mu.mem_map(addr & ~4095, 4096, UC_PROT_READ)

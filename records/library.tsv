@@ -264,7 +264,7 @@ iw6mp64_MSStore_ship	140699D30	stb_image	item				yes
 iw6mp64_MSStore_ship	1406A2220	stb_image	callee				yes
 iw6mp64_MSStore_ship	1406B0E24	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	1406CB800	flac	item				yes
-iw6mp64_MSStore_ship	1406CBD50	flac	between				yes
+iw6mp64_MSStore_ship	1406CBD50	flac	sample	read_frame_header_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6mp64_MSStore_ship	1406CC4C0	flac	between				yes
 iw6mp64_MSStore_ship	1406CCB00	flac	sample	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6mp64_MSStore_ship	1406CCE20	flac	sample	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
@@ -3330,7 +3330,7 @@ iw6sp64_MSStore_ship	140650A50	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140650AA0	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140650BE0	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140652150	flac	item				yes
-iw6sp64_MSStore_ship	1406526A0	flac	between				yes
+iw6sp64_MSStore_ship	1406526A0	flac	sample	read_frame_header_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6sp64_MSStore_ship	140652E10	flac	between				yes
 iw6sp64_MSStore_ship	140653450	flac	sample	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes
 iw6sp64_MSStore_ship	140653770	flac	sample	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c		yes

@@ -58,9 +58,9 @@ def stream(rng, mode, size, bps, i):
 
 
 def compare(machine, refs, count, rng, index):
-    _, tables, fn = refs
+    fn = refs.decoder.subframe_reference
     callback_pages(machine, [COPY[index]])
-    words.tables(machine, tables, index)
+    words.tables(machine, refs.tables, index)
     addr = residual.LENGTHS[index]
     if not any(lo <= addr <= hi for lo, hi, _ in machine.mu.mem_regions()):
         machine.mu.mem_map(addr & ~4095, 4096, UC_PROT_READ)

@@ -83,3 +83,33 @@ int subframe_reference(unsigned char *data, uintptr_t guest, unsigned mode,
     memcpy(data + 128 + 0x580, sf, sizeof(*sf));
     return result;
 }
+
+__attribute__((visibility("default")))
+int header_reference(unsigned char *data, uintptr_t guest, unsigned fixed)
+{
+    FLAC__StreamDecoder decoder = {0};
+    FLAC__StreamDecoderPrivate priv = {0};
+    FLAC__StreamDecoderProtected prot = {0};
+    decoder.protected_ = &prot;
+    decoder.private_ = &priv;
+    priv.input = (void *)(data + 7168);
+    priv.is_seeking = true;
+    priv.fixed_block_size = fixed;
+    priv.next_fixed_block_size = 99;
+    priv.header_warmup[0] = data[128 + 0xfc4];
+    priv.header_warmup[1] = data[128 + 0xfc5];
+    prot.state = FLAC__STREAM_DECODER_READ_FRAME;
+    unsigned char *words = data + 7296;
+    memcpy(data + 7168, &words, 8);
+    int result = read_frame_header_(&decoder);
+    uintptr_t addr = guest + 7296;
+    memcpy(data + 7168, &addr, 8);
+    if(sizeof(priv.frame.header) != 40) return -1;
+    memcpy(data + 64, &prot.state, 4);
+    memcpy(data + 128 + 0x558, &priv.frame.header, sizeof(priv.frame.header));
+    memcpy(data + 128 + 0x1cc, &priv.next_fixed_block_size, 4);
+    memcpy(data + 128 + 0xf88, &priv.cached, 4);
+    memcpy(data + 128 + 0x1ad0, &priv.unparseable_frame_count, 4);
+    data[128 + 0xfc6] = priv.lookahead;
+    return result;
+}
