@@ -57,19 +57,56 @@ static int control(void *state, int request, void *data, int encoder)
 int speex_encoder_ctl(void *s, int req, void *p) { return control(s, req, p, 1); }
 int speex_decoder_ctl(void *s, int req, void *p) { return control(s, req, p, 0); }
 
-// Translate only aligned links into this allocation in the header and
-// state struct. Float arrays, scratch storage and guards remain byte-exact.
-static void rebase(unsigned char *bytes, size_t size, uintptr_t guest)
+// Translate declared pointer fields only. Every expected link must point
+// inside the header or allocated space. Leave numeric fields and all data
+// buffers untouched, even if their bytes happen to resemble an address.
+static void rebase(void *field, uintptr_t guest)
 {
-    for (size_t i = 0; i + sizeof(uintptr_t) <= size; i += sizeof(uintptr_t)) {
-        uintptr_t word;
-        memcpy(&word, bytes + i, sizeof word);
-        uintptr_t offset = word - (uintptr_t)arena;
-        if (offset < SPACE) {
-            word = guest + offset;
-            memcpy(bytes + i, &word, sizeof word);
-        }
+    uintptr_t word;
+    memcpy(&word, field, sizeof word);
+    uintptr_t offset = word - (uintptr_t)arena;
+    if (offset >= (uintptr_t)position) longjmp(invalid, 1);
+    word = guest + offset;
+    memcpy(field, &word, sizeof word);
+}
+
+static void header_links(unsigned char *data, int op, uintptr_t guest)
+{
+    rebase(&((SpeexMode *)data)->mode, guest);
+    if (op) rebase(&((SpeexSBMode *)(data + 256))->nb_mode, guest);
+}
+
+static void state_links(void *state, int op, uintptr_t guest)
+{
+#define LINK(field) rebase(&st->field, guest)
+#define COMMON() LINK(mode); LINK(stack); LINK(submodes); LINK(qlsp); LINK(old_qlsp); \
+    LINK(interp_qlsp); LINK(interp_qlpc); LINK(mem_sp); LINK(pi_gain); LINK(exc)
+#define ENCODER() LINK(excBuf); LINK(window); LINK(lagWindow); LINK(autocorr); LINK(lpc); \
+    LINK(lsp); LINK(old_lsp); LINK(interp_lsp); LINK(interp_lpc); LINK(bw_lpc1); \
+    LINK(bw_lpc2); LINK(mem_sw); LINK(sw)
+#define SUBBAND() LINK(st_low); LINK(x0d); LINK(x1d); LINK(high); LINK(y0); LINK(y1); \
+    LINK(g0_mem); LINK(g1_mem)
+    if (op == 0) {
+        EncState *st = state;
+        COMMON();
+        ENCODER();
+        LINK(inBuf); LINK(frame); LINK(swBuf); LINK(innov); LINK(mem_sw_whole);
+        LINK(mem_exc); LINK(pitch); LINK(vbr);
+    } else if (op == 1) {
+        SBDecState *st = state;
+        COMMON();
+        SUBBAND();
+    } else {
+        SBEncState *st = state;
+        COMMON();
+        ENCODER();
+        SUBBAND();
+        LINK(h0_mem); LINK(h1_mem); LINK(buf); LINK(res); LINK(target); LINK(mem_sp2);
     }
+#undef SUBBAND
+#undef ENCODER
+#undef COMMON
+#undef LINK
 }
 
 __attribute__((visibility("default")))
@@ -112,16 +149,16 @@ int sample_init(int op, unsigned char *storage, unsigned char *header, uintptr_t
         mode->lpc_floor = weights[3];
     }
     memcpy(header, arena, HEADER);
-    rebase(header, HEADER, guest);
+    header_links(header, op, guest);
     void *state;
-    size_t size;
     switch (op) {
-    case 0: state = nb_encoder_init(m); size = sizeof(EncState); break;
-    case 1: state = sb_decoder_init(m); size = sizeof(SBDecState); break;
-    case 2: state = sb_encoder_init(m); size = sizeof(SBEncState); break;
+    case 0: state = nb_encoder_init(m); break;
+    case 1: state = sb_decoder_init(m); break;
+    case 2: state = sb_encoder_init(m); break;
     default: return -1;
     }
     if (state != (fail_first ? NULL : arena + HEADER)) return -1;
-    rebase(arena, HEADER + size, guest);
+    header_links(arena, op, guest);
+    if (state) state_links(state, op, guest);
     return used;
 }
