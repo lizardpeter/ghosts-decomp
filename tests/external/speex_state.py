@@ -16,21 +16,26 @@ from speex_filters import vector
 
 RANDOM = {"140797120": "speex_rand", "140797170": "speex_rand_vec"}
 VBR = {"14079FAB0": "vbr_init", "14079F2A0": "vbr_analysis"}
+SIGNAL = {"1407A3BA0": "mix_and_saturate"}
 RAND, POW, LOG = 0x1407AC798, 0x1407AC7F2, 0x1407AC84C
 
 
 def entries(index):
-    return [] if index else list((RANDOM | VBR).items())
+    return [] if index else list((RANDOM | VBR | SIGNAL).items())
 
 
 def compile_reference(out):
     src = config_header(out)
     path = out / "speex_state.so"
-    subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
-                    "-ffp-contract=off", "-I", src / "include", "-I", out, "-I", src / "libspeex",
-                    Path(__file__).with_name("speex_state_reference.c"), src / "libspeex/vbr.c",
-                    "-Wl,-z,defs", "-o", path, "-lm"],
-                   check=True)
+    flags = ["cc", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
+             "-ffp-contract=off", "-I", src / "include", "-I", out, "-I", src / "libspeex"]
+    # Expose only the wrapper for sb_celp.c's local mixer. Discard the
+    # unreferenced codec functions and their transitive dependencies.
+    obj = out / "speex_state_signal.o"
+    subprocess.run([*flags, "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", "-c",
+                    Path(__file__).with_name("speex_state_signal.c"), "-o", obj], check=True)
+    subprocess.run([*flags, "-shared", obj, Path(__file__).with_name("speex_state_reference.c"),
+                    src / "libspeex/vbr.c", "-Wl,--gc-sections,-z,defs", "-o", path, "-lm"], check=True)
     ref = ct.CDLL(str(path))
     ref.sample_random_input.argtypes = [ct.POINTER(ct.c_int), ct.c_uint]
     ref.sample_random_input.restype = None
@@ -39,6 +44,7 @@ def compile_reference(out):
     ref.speex_rand_vec.restype = None
     ref.vbr_analysis.restype = ct.c_float
     ref.vbr_init.restype = None
+    ref.sample_mix_and_saturate.restype = None
     return ref
 
 
@@ -68,6 +74,12 @@ def constants(machine):
         0x1408D07F0: ("d", 6000), 0x1408D07F8: ("f", 7.0 - 0.7),
         0x1408D0800: ("d", 60000), 0x1408D0808: ("f", 30000),
     })
+    # sb_celp.c uses symmetric clipping at +/-32767. The scalar and
+    # four-wide paths access separate operands for the same limits.
+    for addr, value in ((0x1408D04A0, 2), (0x1408D0C50, 32767), (0x1408D0C60, -32767)):
+        for lane in range(4):
+            values[addr + 4 * lane] = ("f", value)
+    values[0x1408D09F8] = ("f", -32767)
     for page in {address & ~4095 for address in values}:
         machine.mu.mem_map(page, 4096, UC_PROT_READ)
     for address, (fmt, value) in values.items():
@@ -150,12 +162,25 @@ def rate(machine, ref, va, name, count, rng):
         state = check(machine, va, name, i, ref.vbr_analysis, args, "float", callbacks)[0]
 
 
+def mix(machine, ref, va, name, count, rng):
+    for i in range(count):
+        n = (0, 1, 15, 16, 17, 31, 32, 33, rng.randrange(321))[i % 9]
+        low = [rng.uniform(-32768, 32768) for _ in range(n)]
+        high = [rng.uniform(-32768, 32768) for _ in range(n)]
+        if n:
+            low[-1] = (-16384, -16383.5, -16383, -0.0, 16383, 16383.5, 16384)[i % 7]
+            high[-1] = 0.0
+        args = [struct.pack(f"<{n}f", *x) + rng.randbytes(16) for x in (low, high)]
+        args.extend([rng.randbytes(4 * n + 16), n])
+        check(machine, va, name, i, ref.sample_mix_and_saturate, args, "void", {})
+
+
 def compare(machine, ref, count, rng, index):
     if index:
         return
     constants(machine)
     callback_pages(machine, [RAND, POW, LOG])
     for va, name in entries(index):
-        run = noise if va in RANDOM else rate
+        run = noise if va in RANDOM else rate if va in VBR else mix
         run(machine, ref, va, name, count, rng)
         print(f"{va} {name}: {count} cases", flush=True)
