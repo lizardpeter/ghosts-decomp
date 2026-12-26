@@ -169,29 +169,36 @@ several. These rules share evidence and their votes are correlated. No probabili
 Only after discovery does the script read the existing per-reference pairs, merged table,
 records and symbol names. The queue excludes occupied endpoints, already authored or library
 functions, names already taken elsewhere and functions lacking a unique reference name.
-The summary scores pairs against MAP/PDB aliases or, for the Store builds, the authored
-function names and symbols. A shared alias counts as agreement only if unique to one address
+A body can have a unique name and still have several aliases due to identical code folding.
+The queue also excludes reference addresses with multiple distinct names in either the MAP
+or the PDB, even when those aliases might describe the same logical operation. A single
+decorated MAP name plus a single PDB display name is ordinary.
+The summary scores pairs against all MAP/PDB aliases, using authored function names and
+symbols for target addresses without symbols. Comparisons trim surrounding whitespace and
+preserve case, namespaces and exact type and pointer spellings. This can miss agreement across
+ABIs. A shared alias counts as agreement only if unique to one address
 in each build. Shared names that fail this test are ambiguous. Missing names are unknown.
 The tested subset overlaps the other rows. It uses the target's `matches` and `integrated`
 statuses and does not claim that a new pair passed a differential test.
 
 | Reference → target | Eligible targets | Raw pairs | Unique agreement | Ambiguous | Disagree | Unknown | Review queue |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| PS4 → Xbox One server | 17,470 | 13,941 | 13,914 | 25 | 2 | 0 | 2,892 |
-| 360 MP → 360 SP | 34,669 | 18,876 | 18,666 | 68 | 96 | 46 | 18,762 |
-| PS4 server → Store MP | 23,249 | 1,877 | 152 | 0 | 0 | 1,725 | 512 |
-| PS4 server → Store SP | 18,812 | 1,233 | 0 | 0 | 0 | 1,233 | 938 |
+| PS4 → Xbox One server | 17,470 | 13,941 | 13,914 | 25 | 2 | 0 | 2,836 |
+| 360 MP → 360 SP | 34,669 | 18,876 | 18,666 | 68 | 96 | 46 | 18,715 |
+| PS4 server → Store MP | 23,249 | 1,877 | 152 | 0 | 0 | 1,725 | 507 |
+| PS4 server → Store SP | 18,812 | 1,233 | 0 | 0 | 0 | 1,233 | 907 |
 
-The Xbox One server is the blind target. Its queue adds 2,892 pairs beyond the 11,637 already
-in `match/iw6_ds_ps4.tsv`. Of those, 2,891 have a unique shared alias (99.97%). The exception is
-a scalar deleting destructor shared in form by two different classes, despite an exact byte match.
+The Xbox One server is the blind target. Its queue adds 2,836 pairs beyond the 11,637 already
+in `match/iw6_ds_ps4.tsv`. All 2,836 share unique symbols. Before the multi-name filter, the
+queue had 56 more pairs, one wrong. Two classes had byte-identical deleting destructors.
+That filter was added during review, so these figures describe the development data.
 The two 360 clients provide another check across different modes with private symbols. Ghidra
 used PDB function bounds on those builds, so this comparison is less independent.
 
 On Store MP, 137 of the 152 named agreements were already paired by this reference and 15 were
 in authored records outside its pairs. Of 81 predictions on tested functions, 79 agree and two
 lack named ground truth. Records overlap with earlier matcher work and cover a selected subset.
-The 512 MP and 938 SP queue entries all lack independent target names. The server precision
+The 507 MP and 907 SP queue entries all lack independent target names. The server precision
 cannot be assumed for them. In particular, identical wrappers can implement different operations.
 
 ### Call graph beyond the exact shapes
@@ -215,10 +222,10 @@ python3 tools/match/candidates.py iw6_ds_ps4 iw6sp64_MSStore_ship --neighbors > 
 
 | Reference → target | Anchors | Additional pairs | Unique agreement | Ambiguous | Disagree | Unknown | Review queue |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| PS4 → Xbox One server | 13,941 | 331 | 331 | 0 | 0 | 0 | 70 |
+| PS4 → Xbox One server | 13,941 | 331 | 331 | 0 | 0 | 0 | 69 |
 | 360 MP → 360 SP | 18,876 | 812 | 805 | 1 | 4 | 2 | 809 |
 | PS4 server → Store MP | 1,877 | 332 | 9 | 0 | 0 | 323 | 27 |
-| PS4 server → Store SP | 1,233 | 146 | 0 | 0 | 0 | 146 | 106 |
+| PS4 server → Store SP | 1,233 | 146 | 0 | 0 | 0 | 146 | 104 |
 
 These measurements informed the thresholds. On Store MP, six graph pairs conflict at one
 or both endpoints with the PS4 matcher. At `1404C56A0`, eight anchored neighbors agree
@@ -230,7 +237,8 @@ enter the review queue.
 
 `--via` first matches a reference of the target's architecture to the target by exact shapes.
 An anchor transfers to the other reference only when a MAP or PDB alias is unique on both
-references and all its unique aliases that resolve agree in both directions. This compares
+references, its unique aliases agree in both directions and neither source address has
+multiple MAP or PDB names. Uniqueness is checked before filtering thunks. This compares
 **reference** symbols only. The target's labels are still held back for scoring.
 
 The graph pass now requires at least three anchored neighbors, even on identical shapes.
@@ -247,12 +255,13 @@ python3 tools/match/candidates.py x360_sp_0909 iw6sp64_MSStore_ship --via iw6_ds
 
 | Reference → target via PS4 server | Projected anchors | Pairs | Unique agreement | Disagree | Unknown | Review queue |
 |---|---:|---:|---:|---:|---:|---:|
-| 360 MP → Xbox One server | 9,700 | 38 | 38 | 0 | 0 | 3 |
-| 360 SP → Xbox One server | 7,914 | 20 | 19 | 1 | 0 | 3 |
-| 360 MP → Store MP | 1,589 | 221 | 4 | 0 | 217 | 14 |
-| 360 SP → Store SP | 964 | 128 | 0 | 0 | 128 | 42 |
+| 360 MP → Xbox One server | 9,642 | 38 | 38 | 0 | 0 | 3 |
+| 360 SP → Xbox One server | 7,834 | 19 | 18 | 1 | 0 | 3 |
+| 360 MP → Store MP | 1,579 | 223 | 4 | 0 | 219 | 15 |
+| 360 SP → Store SP | 958 | 130 | 0 | 0 | 130 | 43 |
 
-The 360 SP → Xbox One server comparison was held out until after rule selection. Its one
+The 360 SP → Xbox One server comparison was held out during graph threshold selection. It
+was rerun after the multi-name filter excluded one previously correct prediction. Its one
 disagreement had four anchored neighbors but paired two different file loaders. The samples
 are small and the server comparisons overlap. All Store leads from this pass remain unverified.
 
@@ -276,16 +285,16 @@ has passed that test.
 Of 45 eligible transfers overlapping the earlier 360 → SP matches, 42 share a unique
 name and three disagree. None of these 45 goes into the queue. This is a consistency
 check against another prediction, with no SP symbol ground truth. Of the transfers that
-overlap other queued SP leads, 67 agree, recorded as additional evidence in the same row.
+overlap other queued SP leads, 66 agree, recorded as additional evidence in the same row.
 Disputed aliases and names already used elsewhere are suppressed across references.
 
 | Target | PS4 server | 360 client | Tested MP source | Total | Medium | Low |
 |---|---:|---:|---:|---:|---:|---:|
-| Store MP | 539 | 14 | — | 553 | 128 | 425 |
-| Store SP | 1,040 | 42 | 462 | 1,544 | 631 | 913 |
+| Store MP | 534 | 15 | — | 549 | 128 | 421 |
+| Store SP | 1,010 | 43 | 464 | 1,517 | 628 | 889 |
 
 Rows are sorted by target address. Each has the candidate name, source, reference build
-and address, methods, confidence and evidence. All 2,097 target identities await review.
+and address, methods, confidence and evidence. All 2,066 target identities await review.
 None is counted in `STATUS.md`.
 
 ## Next
