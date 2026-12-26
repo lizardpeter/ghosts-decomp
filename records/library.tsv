@@ -309,7 +309,7 @@ iw6mp64_MSStore_ship	1406CF720	flac	sample	FLAC__lpc_restore_signal	flac-1.2.1/s
 iw6mp64_MSStore_ship	1406CFFF0	flac	sample	FLAC__lpc_restore_signal_wide	flac-1.2.1/src/libFLAC/lpc.c		yes
 iw6mp64_MSStore_ship	1406D0A60	flac	callee				yes
 iw6mp64_MSStore_ship	1406D14E0	flac	callee				yes
-iw6mp64_MSStore_ship	1406D17C0	flac	callee				yes
+iw6mp64_MSStore_ship	1406D17C0	flac	sample	FLAC__memory_alloc_aligned_int32_array	flac-1.2.1/src/libFLAC/memory.c		yes
 iw6mp64_MSStore_ship	1406D1F70	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	1406D27D0	xbox-live-api	trace	XblProfileGetUserProfilesForSocialGroupAsync	xbox-live-api/Source/Services/Social/profile_api.cpp		yes
 iw6mp64_MSStore_ship	1406D30F0	xbox-live-api	callee				yes
@@ -3375,7 +3375,7 @@ iw6sp64_MSStore_ship	140656070	flac	sample	FLAC__lpc_restore_signal	flac-1.2.1/s
 iw6sp64_MSStore_ship	140656940	flac	sample	FLAC__lpc_restore_signal_wide	flac-1.2.1/src/libFLAC/lpc.c		yes
 iw6sp64_MSStore_ship	1406573B0	flac	callee				yes
 iw6sp64_MSStore_ship	140657E30	flac	callee				yes
-iw6sp64_MSStore_ship	140658110	flac	callee				yes
+iw6sp64_MSStore_ship	140658110	flac	sample	FLAC__memory_alloc_aligned_int32_array	flac-1.2.1/src/libFLAC/memory.c		yes
 iw6sp64_MSStore_ship	1406674F0	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140670450	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	1406704F0	xbox-live-api	callee				yes
