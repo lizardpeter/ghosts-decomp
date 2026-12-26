@@ -16,6 +16,7 @@ import sys
 import tomllib
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 if __package__:
     from . import validate
@@ -272,6 +273,37 @@ def evaluate(ref_id, tgt_id, pairs, *, overlap=()):
     return candidates, groups
 
 
+class Candidate(NamedTuple):
+    target_va: str
+    ref_build: str
+    ref_va: str
+    candidate_name: str
+    source: str
+    methods: str
+    confidence: str
+    evidence: str
+
+
+def row(target, pair, ref_id, identity, methods, *, support=0, via_id=None):
+    t, r = pair
+    name, source = identity
+    f = target[t]
+    evidence = (f"{f.size} bytes, {f.instructions} instructions, {len(f.calls)} outgoing and "
+                f"{len(f.callers)} incoming call sites")
+    if support:
+        evidence += f", {support} distinct anchored neighbors"
+        if via_id:
+            evidence += f" via {via_id}"
+    confidence = "medium" if len(methods) > 1 else "low"
+    return Candidate(t, ref_id, r, name, source, "+".join(sorted(methods)), confidence, evidence)
+
+
+def emit(rows):
+    print(*Candidate._fields, sep="\t")
+    for item in rows:
+        print(*item, sep="\t")
+
+
 def report(ref_id, tgt_id, summary_only, *, use_neighbors=False, via_id=None):
     analysis = validate.ROOT / "analysis"
     ref = graph(analysis / ref_id / "ghidra")
@@ -279,6 +311,7 @@ def report(ref_id, tgt_id, summary_only, *, use_neighbors=False, via_id=None):
     via = graph(analysis / via_id / "ghidra") if via_id else ref
     pairs = discover(via, target)
     overlap = set()
+    support = {}
     if use_neighbors or via_id:
         anchors = dict(pairs.keys())
         if via_id:
@@ -301,18 +334,8 @@ def report(ref_id, tgt_id, summary_only, *, use_neighbors=False, via_id=None):
                   f"{g['disagree']:9} {g['unknown']:8}", file=sys.stderr)
 
     if not summary_only:
-        print("target_va\tref_build\tref_va\tcandidate_name\tsource\tmethods\tconfidence\tevidence")
-        for (t, r), (name, source) in queue.items():
-            methods = pairs[t, r]
-            f = target[t]
-            evidence = (f"{f.size} bytes, {f.instructions} instructions, {len(f.calls)} outgoing and "
-                        f"{len(f.callers)} incoming call sites")
-            if use_neighbors or via_id:
-                evidence += f", {support[t, r]} distinct anchored neighbors"
-                if via_id:
-                    evidence += f" via {via_id}"
-            confidence = "medium" if len(methods) > 1 else "low"
-            print(t, ref_id, r, name, source, "+".join(sorted(methods)), confidence, evidence, sep="\t")
+        emit(row(target, p, ref_id, identity, pairs[p], support=support.get(p, 0), via_id=via_id)
+             for p, identity in queue.items())
 
 
 def main():
