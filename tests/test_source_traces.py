@@ -37,6 +37,11 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "140002000"):
             traces.references(self.folder)
 
+    def test_register_must_agree_with_rex_and_modrm(self):
+        self.asm.write_text(self.asm.read_text().replace("LEA R9", "LEA RCX"))
+        with self.assertRaisesRegex(ValueError, "140001007"):
+            traces.references(self.folder)
+
     def test_missing_file_cannot_make_a_string_unique(self):
         self.asm.write_text(self.asm.read_text().split("; 140002000")[0])
         with self.assertRaisesRegex(ValueError, "1 missing"):

@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BUILDS = ("iw6mp64_MSStore_ship", "iw6sp64_MSStore_ship")
 HEADER = re.compile(r"^; ([0-9A-F]{9})  ")
+GPRS = ("RAX", "RCX", "RDX", "RBX", "RSP", "RBP", "RSI", "RDI", *(f"R{i}" for i in range(8, 16)))
 LEA = re.compile(r"^  ([0-9A-F]{9})  ([0-9A-F]{14}) +LEA (\w+),\[0x([a-fA-F0-9]+)\]$")
 
 
@@ -60,7 +61,8 @@ def references(folder):
                 if code[0] not in (0x48, 0x4c) or code[1] != 0x8d or code[2] & 0xc7 != 5:
                     continue
                 displacement = int.from_bytes(code[3:], "little", signed=True)
-                if not function or int(site, 16) + len(code) + displacement != int(target, 16):
+                reg = ((code[2] >> 3) & 7) + (8 if code[0] == 0x4c else 0)
+                if not function or register != GPRS[reg] or int(site, 16) + len(code) + displacement != int(target, 16):
                     raise ValueError(f"{path}: inconsistent string reference at {site}")
                 refs[strings[target]].append(Reference(function, site, target, register))
     if not expected or seen != expected:
@@ -162,13 +164,17 @@ def scan(root=ROOT, report=None):
         edges = {(fns[r["caller"]].name, fns[r["callee"]].name, r["kind"])
                  for r in read_rows(folder / "ghidra/callgraph.tsv")
                  if r["caller"] in fns and r["callee"] in fns}
+        arguments = {(spec.name, i, ref.register) for va, spec in fns.items()
+                     for i, lit in enumerate(spec.literals) for ref in refs[lit] if ref.function == va}
+        if any(reg not in {"RCX", "RDX", "R8", "R9"} for _, _, reg in arguments):
+            raise ValueError(f"{build}: trace outside Win64 argument registers")
         if len(counts) != len(specs) or not edges:
             raise ValueError(f"{build}: duplicate trace names or missing call graph evidence")
-        if baseline is not None and (counts, edges) != baseline:
+        if baseline is not None and (counts, edges, arguments) != baseline:
             different = sorted(n for n, count in counts.items() if baseline[0].get(n) != count)
             raise ValueError(f"{build}: review changed instruction counts {different} "
-                             f"or edges {sorted(edges ^ baseline[1])}")
-        baseline = counts, edges
+                             f"edges {sorted(edges ^ baseline[1])} or arguments {sorted(arguments ^ baseline[2])}")
+        baseline = counts, edges, arguments
         for va, spec in sorted(fns.items()):
             found[build, va] = spec
             if report:
