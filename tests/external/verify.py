@@ -18,6 +18,7 @@ import inflate
 import readers
 import speex_bits
 import speex_filters
+import words
 from differential.harness import HEAP
 from tools.external.source_traces import BUILDS
 from tools.external import samples
@@ -104,6 +105,9 @@ def check_records():
     for name, (_, *pair) in readers.ROUTINES.items():
         for build, va in zip(BUILDS, pair, strict=True):
             expected[build, va] = "readers", "FLAC__" + name
+    for name, pair in words.ROUTINES.items():
+        for build, va in zip(BUILDS, pair, strict=True):
+            expected[build, va] = "words", name
     recorded = {key: (row["suite"], row["name"]) for key, row in tested.items()}
     if expected != recorded:
         raise ValueError(f"test and record disagree: {sorted(expected.items() ^ recorded.items())}")
@@ -116,13 +120,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=int, default=128)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac", "zlib", "inflate", "readers"), action="append",
+    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words"), action="append",
                         help="limit the run to one or more suites (default all)")
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
     check_records()
-    suites = args.suite or ("image", "bits", "filters", "flac", "zlib", "inflate", "readers")
+    suites = args.suite or ("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         image = compile_reference(out) if "image" in suites else None
@@ -131,6 +135,7 @@ def main():
         zlib = deflate.compile_reference(out) if "zlib" in suites else None
         inflater = inflate.compile_reference(out) if "inflate" in suites else None
         reader = readers.compile_reference(out) if "readers" in suites else None
+        word = words.compile_reference(out) if "words" in suites else None
         for index, build in enumerate(BUILDS):
             selected = {}
             if index == 0 and image:
@@ -145,6 +150,8 @@ def main():
                 selected.update({va: "zlib" for va, _ in inflate.entries(index)})
             if reader:
                 selected.update({row[index + 1]: "flac" for row in readers.ROUTINES.values()})
+            if word:
+                selected.update(words.selected(index))
             if not selected:
                 continue
             machine = load(build, selected)
@@ -162,6 +169,8 @@ def main():
                 inflate.compare(machine, inflater, args.cases, random.Random(args.seed), index)
             if reader:
                 readers.compare(machine, reader, args.cases, random.Random(args.seed), index)
+            if word:
+                words.compare(machine, word, args.cases, random.Random(args.seed), invoke, index)
 
 
 if __name__ == "__main__":

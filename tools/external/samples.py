@@ -56,6 +56,7 @@ def same_body(key, case, tests, present, root):
 # The original content score can conflate nearby functions. Keep this
 # allowlist narrow so future discrepancies continue to stop regeneration.
 CORRECTIONS = {
+    "FLAC__crc8_update_block": "FLAC__crc8",
     "FLAC__lpc_compute_residual_from_qlp_coefficients_wide": "FLAC__lpc_restore_signal_wide",
     "FLAC__bitreader_free": "FLAC__bitreader_delete",
 }
