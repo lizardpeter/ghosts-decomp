@@ -27,6 +27,7 @@ No code text is ever stored in the graph.
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -56,7 +57,7 @@ CYPHER = {
                  "WITH fn, r WHERE r.source <> '' "
                  "MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[d:DEFINED_IN]->(sf) SET d.line=r.line",
     "calls": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) "
-             "MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind",
+             "MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)",
 }
 
 
@@ -67,6 +68,28 @@ def write_jsonl(name, rows):
             f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
     return {"file": f"iw6/{path.name}", "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "rows": len(rows), "cypher": CYPHER[name.split("-")[0]]}
+
+
+def call_edges(bid, functions):
+    """Collapse repeated sites of each kind, separating Ghidra's external offsets."""
+    edges, unresolved = set(), set()
+    path = ROOT / "analysis" / bid / "ghidra" / "callgraph.tsv"
+    for line, e in enumerate(read_tsv(path), 2):
+        caller, callee, kind = e["caller"], e["callee"], e["kind"]
+        if kind not in ("call", "tailcall"):
+            raise ValueError(f"{path}:{line}: unknown call kind {kind!r}")
+        if caller not in functions:
+            raise ValueError(f"{path}:{line}: missing caller {caller}")
+        edge = caller, callee, kind
+        if callee in functions:
+            edges.add(edge)
+        # ExportAll skips external functions but writes their zero-based address-space
+        # offsets as callees. The low 64 KiB is outside every image in target.toml.
+        elif re.fullmatch(r"00000[0-9A-F]{4}", callee or ""):
+            unresolved.add(edge)
+        else:
+            raise ValueError(f"{path}:{line}: missing callee {callee}")
+    return edges, unresolved
 
 
 def main():
@@ -93,12 +116,14 @@ def main():
                  "name": f.name, "symbol": f.symbol, "source": f.source, "line": f.line}
                 for f in sorted(fns.values(), key=lambda f: f.va)]
         manifest["imports"].append(write_jsonl(f"functions-{bid}", rows))
-    for bid in per_build:
-        edges = read_tsv(ROOT / "analysis" / bid / "ghidra" / "callgraph.tsv")
-        uniq = sorted({(e["caller"], e["callee"], e["kind"]) for e in edges})
-        if uniq:
+    for bid, fns in per_build.items():
+        edges, unresolved = call_edges(bid, fns)
+        if unresolved:
+            print(f"{bid}: omitted {len(unresolved)} edges to {len({c for _, c, _ in unresolved})} "
+                  "unresolved external offsets")
+        if edges:
             manifest["imports"].append(write_jsonl(f"calls-{bid}", [
-                {"caller": f"{bid}:{a}", "callee": f"{bid}:{c}", "kind": k} for a, c, k in uniq]))
+                {"caller": f"{bid}:{a}", "callee": f"{bid}:{c}", "kind": k} for a, c, k in sorted(edges)]))
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     for m in manifest["imports"]:
         print(f"{m['rows']:>8}  {m['file']}")

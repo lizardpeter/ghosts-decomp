@@ -64,45 +64,45 @@
     },
     {
       "file": "iw6/calls-iw6mp64_MSStore_ship.jsonl",
-      "sha256": "4ffe245f1d804b6f1eb5344329330fdc0705b6d76e1b8e7368733078ea86aae0",
-      "rows": 77738,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "ae3d8eb92fddf4bacd4fa9ee3db39471e09135b47a10bc3b5bb43de5d2eb214c",
+      "rows": 75464,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     },
     {
       "file": "iw6/calls-iw6sp64_MSStore_ship.jsonl",
-      "sha256": "cc46d5aa1f2e0bc1f810ef28eef105b5ae27a10e6701360406022f54851e54ca",
-      "rows": 62247,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "a9bc84ae623c5f97b8d3caa5dacc8798e9b5635dfcf146e2272568f4a53cdd0a",
+      "rows": 60148,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     },
     {
       "file": "iw6/calls-iw6_ds_ps4.jsonl",
-      "sha256": "3ce357c78bf29f3291e92781fdbed700581843d74818f3a592d72d88d19b9ea8",
-      "rows": 54055,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "f4048754f492c58cc2c589255b5f94986709ea46357928c7e5ccf36d5b859141",
+      "rows": 53190,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     },
     {
       "file": "iw6/calls-iw6_ds_xb3.jsonl",
-      "sha256": "2d6e9b1b8fa128a71e96f08c814c916865ecf1d77444c1f68ceaf233c93d29a7",
-      "rows": 53980,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "ccd5d30fb6a8c1301a4fe8a111174d168b89ad5542307a755961edf0366ca931",
+      "rows": 53115,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     },
     {
       "file": "iw6/calls-x360_mp_0909.jsonl",
-      "sha256": "3806add937100f1c3b00a607397bda91650a6949e7f2c4899865b1cf94302970",
-      "rows": 139619,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "18459a7440cb44f93ca1ddd3c15607d0f1432b7ece1f2df3eb03de0143dee714",
+      "rows": 139350,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     },
     {
       "file": "iw6/calls-x360_sp_0909.jsonl",
-      "sha256": "3a0fee67baef46bc900e5f22ee7bbaae2ee421dc8616ef811acfdddb59cc7263",
-      "rows": 118557,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "71b7f19e39541d3afc8ab766675eada87f3757fdc9f7003daf32655d63d37cd3",
+      "rows": 118297,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     },
     {
       "file": "iw6/calls-iw6mp64_ship.jsonl",
-      "sha256": "4c962b31e7b4ec3acfd6d2eb5c25779687767c8c0671408ddf8269b4d1e5150c",
-      "rows": 83035,
-      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+      "sha256": "bbf088a28d79db3651e586559fd0e819670d056ae04629946dfc92e649aedf4e",
+      "rows": 82078,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[:CALLS {kind:r.kind}]->(c)"
     }
   ]
 }
