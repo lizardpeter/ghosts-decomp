@@ -11,7 +11,7 @@ END = BASE + 0x1000
 
 class Strings(unittest.TestCase):
     def setUp(self):
-        imports = ["strncmp", "strncpy"]
+        imports = ["strncmp", "strncpy", "strncpy_s"]
         slots = {BASE + 128 + i * 8: "api-ms-win-crt-test!" + name for i, name in enumerate(imports)}
         image = SimpleNamespace(base=BASE, size=0x1000, data=b"\x48\x89\xc8\xc3",  # mov rax, rcx / ret
                                 iat=slots, tls=None)
@@ -56,3 +56,26 @@ class Strings(unittest.TestCase):
         observed = self.machine.call(BASE, [text], observe={BASE: "s"})
         self.assertIn("fault: no string terminator", observed[0])
         self.assertEqual(self.machine.call(self.stubs["strncmp"], [text, text, len(text)])[0], 0)
+
+    def test_strncpy_s_distinguishes_count_truncation_and_insufficient_space(self):
+        stub = self.stubs["strncpy_s"]
+        for src, n, status, expected in ((b"abc\0", -1, 0, b"abc\0"),
+                                         (b"abcd\0", -1, 80, b"abc\0"),
+                                         (b"abcd\0", 3, 0, b"abc\0"),
+                                         (b"abcd\0", 4, 34, b"\0---"),
+                                         (b"a\0", 20, 0, b"a\0--"),
+                                         (0, 0, 0, b"\0---"),
+                                         (0, 3, 22, b"\0---")):
+            with self.subTest(src=src, n=n):
+                result = self.machine.call(stub, [b"----", 4, src, n])
+                self.assertEqual(result[0], status)
+                self.assertEqual(result[1][0], expected)
+
+    def test_strncpy_s_respects_both_pointer_bounds(self):
+        self.machine.poke(END - 3, b"abc")
+        stub = self.stubs["strncpy_s"]
+        result = self.machine.call(stub, [b"----", 4, END - 3, 3])
+        self.assertEqual(result[:2], (0, [b"abc\0"]))
+        result = self.machine.call(stub, [b"----", 0, b"a\0", 1])
+        self.assertEqual(result[:2], (22, [b"----", b"a\0"]))
+        self.assertEqual(self.machine.call(stub, [0, 0, 0, 0])[0], 0)

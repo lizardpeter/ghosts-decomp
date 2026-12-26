@@ -550,10 +550,22 @@ class Machine:
         mu.reg_write(UC_X86_REG_RAX, (len(out) if len(out) <= room else -1) & 0xFFFFFFFF)
 
     def _strncpy_s(self, mu):
-        """strncpy_s(dest, size, source, count), for what fits or is cut off (_TRUNCATE)."""
-        dst, size, src, n = (mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
-        self._emulated_write(dst, _text(mu, src)[:min(n, size - 1)] + b"\0")
-        mu.reg_write(UC_X86_REG_RAX, 0)
+        """strncpy_s(dest, size, source, count), assuming the CRT invalid parameter handler returns."""
+        dst, size, src, n = (mu.reg_read(r) for r in INT_REGS)
+        if not dst or not size:
+            mu.reg_write(UC_X86_REG_RAX, 0 if not (dst or size or n) else 22)  # EINVAL
+            return
+        if n and not src:
+            text, status = b"", 22
+        else:
+            text, status = _text(mu, src, min(n, size)), 0
+            if len(text) == size:  # no space for a terminator
+                if n == MASK64:  # _TRUNCATE permits a partial copy
+                    text, status = text[:-1], 80  # STRUNCATE
+                else:
+                    text, status = b"", 34  # ERANGE
+        self._emulated_write(dst, text + b"\0")
+        mu.reg_write(UC_X86_REG_RAX, status)
 
     def _strtod(self, mu):
         """strtod(text, &end), decimal numbers only."""
