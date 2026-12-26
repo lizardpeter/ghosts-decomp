@@ -19,6 +19,7 @@ import deflate
 import flac
 import inflate
 import output
+import zlib_extra
 import residual
 import speex_extra
 import metadata
@@ -137,6 +138,7 @@ SUITES = {
     "metadata": Suite("flac", metadata.entries, metadata.compile_reference, metadata.compare, metadata.dependencies),
     "speex_extra": Suite("speex", speex_extra.entries, speex_extra.compile_reference, speex_extra.compare, speex_extra.dependencies),
     "residual": Suite("flac", residual.entries, residual.compile_reference, residual.compare, residual.dependencies),
+    "zlib_extra": Suite("zlib", zlib_extra.entries, zlib_extra.compile_reference, zlib_extra.compare, zlib_extra.dependencies),
     "output": Suite("zlib", output.entries, output.compile_reference, output.compare),
     "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
     "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],
