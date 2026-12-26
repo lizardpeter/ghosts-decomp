@@ -5,6 +5,9 @@ iw6mp64_MSStore_ship	14056C780	zlib	inflate	inflate_blocks_new	zlib-1.1.4/infblo
 iw6mp64_MSStore_ship	14056C860	zlib	inflate	inflate_blocks_reset	zlib-1.1.4/infblock.c
 iw6mp64_MSStore_ship	14056CEC0	zlib	inflate	inflate_codes_free	zlib-1.1.4/infcodes.c
 iw6mp64_MSStore_ship	14056CED0	zlib	inflate	inflate_codes_new	zlib-1.1.4/infcodes.c
+iw6mp64_MSStore_ship	14056D770	zlib	streams	inflateEnd	zlib-1.1.4/inflate.c
+iw6mp64_MSStore_ship	14056D7D0	zlib	streams	inflateInit2_	zlib-1.1.4/inflate.c
+iw6mp64_MSStore_ship	14056D990	zlib	streams	inflateInit_	zlib-1.1.4/inflate.c
 iw6mp64_MSStore_ship	14056E8D0	zlib	zlib	_tr_stored_block	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	14056EA20	zlib	zlib	bi_flush	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	14056EAB0	zlib	zlib	bi_windup	zlib-1.1.4/trees.c
@@ -15,6 +18,9 @@ iw6mp64_MSStore_ship	140694C70	zlib	inflate	db_inflate_blocks_new	zlib-1.1.4/inf
 iw6mp64_MSStore_ship	140694D50	zlib	inflate	db_inflate_blocks_reset	zlib-1.1.4/infblock.c
 iw6mp64_MSStore_ship	1406953B0	zlib	inflate	db_inflate_codes_free	zlib-1.1.4/infcodes.c
 iw6mp64_MSStore_ship	1406953C0	zlib	inflate	db_inflate_codes_new	zlib-1.1.4/infcodes.c
+iw6mp64_MSStore_ship	140695C60	zlib	streams	db_inflateEnd	zlib-1.1.4/inflate.c
+iw6mp64_MSStore_ship	140695CC0	zlib	streams	db_inflateInit2_	zlib-1.1.4/inflate.c
+iw6mp64_MSStore_ship	140695E80	zlib	streams	db_inflateInit_	zlib-1.1.4/inflate.c
 iw6mp64_MSStore_ship	140697CC0	stb_image	image	idct_block	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699890	stb_image	image	resample_row_1	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	1406998E0	stb_image	image	resample_row_h_2	stb_image-1.33/stb_image.c
@@ -69,6 +75,9 @@ iw6sp64_MSStore_ship	1404A5400	zlib	inflate	inflate_blocks_new	zlib-1.1.4/infblo
 iw6sp64_MSStore_ship	1404A54E0	zlib	inflate	inflate_blocks_reset	zlib-1.1.4/infblock.c
 iw6sp64_MSStore_ship	1404A5B40	zlib	inflate	inflate_codes_free	zlib-1.1.4/infcodes.c
 iw6sp64_MSStore_ship	1404A5B50	zlib	inflate	inflate_codes_new	zlib-1.1.4/infcodes.c
+iw6sp64_MSStore_ship	1404A63F0	zlib	streams	inflateEnd	zlib-1.1.4/inflate.c
+iw6sp64_MSStore_ship	1404A6450	zlib	streams	inflateInit2_	zlib-1.1.4/inflate.c
+iw6sp64_MSStore_ship	1404A6610	zlib	streams	inflateInit_	zlib-1.1.4/inflate.c
 iw6sp64_MSStore_ship	1404A7550	zlib	zlib	_tr_stored_block	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A76A0	zlib	zlib	bi_flush	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A7730	zlib	zlib	bi_windup	zlib-1.1.4/trees.c

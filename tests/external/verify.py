@@ -19,6 +19,7 @@ import readers
 import speex_bits
 import speex_filters
 import words
+import streams
 from differential.harness import HEAP
 from tools.external.source_traces import BUILDS
 from tools.external import samples
@@ -108,6 +109,9 @@ def check_records():
     for name, pair in words.ROUTINES.items():
         for build, va in zip(BUILDS, pair, strict=True):
             expected[build, va] = "words", name
+    for index, build in enumerate(BUILDS):
+        for va, name in streams.entries(index):
+            expected[build, va] = "streams", name
     recorded = {key: (row["suite"], row["name"]) for key, row in tested.items()}
     if expected != recorded:
         raise ValueError(f"test and record disagree: {sorted(expected.items() ^ recorded.items())}")
@@ -120,13 +124,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=int, default=128)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words"), action="append",
+    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words", "streams"), action="append",
                         help="limit the run to one or more suites (default all)")
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
     check_records()
-    suites = args.suite or ("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words")
+    suites = args.suite or ("image", "bits", "filters", "flac", "zlib", "inflate", "readers", "words", "streams")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         image = compile_reference(out) if "image" in suites else None
@@ -136,6 +140,7 @@ def main():
         inflater = inflate.compile_reference(out) if "inflate" in suites else None
         reader = readers.compile_reference(out) if "readers" in suites else None
         word = words.compile_reference(out) if "words" in suites else None
+        stream = streams.compile_reference(out) if "streams" in suites else None
         for index, build in enumerate(BUILDS):
             selected = {}
             if index == 0 and image:
@@ -152,6 +157,8 @@ def main():
                 selected.update({row[index + 1]: "flac" for row in readers.ROUTINES.values()})
             if word:
                 selected.update(words.selected(index))
+            if stream:
+                selected.update(streams.selected(index))
             if not selected:
                 continue
             machine = load(build, selected)
@@ -171,6 +178,8 @@ def main():
                 readers.compare(machine, reader, args.cases, random.Random(args.seed), index)
             if word:
                 words.compare(machine, word, args.cases, random.Random(args.seed), invoke, index)
+            if stream:
+                streams.compare(machine, stream, args.cases, random.Random(args.seed), index)
 
 
 if __name__ == "__main__":

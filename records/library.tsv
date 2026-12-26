@@ -31,8 +31,8 @@ iw6mp64_MSStore_ship	14056CED0	zlib	sample	inflate_codes_new	zlib-1.1.4/infcodes
 iw6mp64_MSStore_ship	14056CF40	zlib	content	inflate_fast	zlib/inffast.c	0.84	yes
 iw6mp64_MSStore_ship	14056D320	zlib	content	inflate	zlib/inflate.c	0.74	yes
 iw6mp64_MSStore_ship	14056D770	zlib	content	inflateEnd	zlib/inflate.c	0.88	yes
-iw6mp64_MSStore_ship	14056D7D0	zlib	between				yes
-iw6mp64_MSStore_ship	14056D990	zlib	between				yes
+iw6mp64_MSStore_ship	14056D7D0	zlib	sample	inflateInit2_	zlib-1.1.4/inflate.c		yes
+iw6mp64_MSStore_ship	14056D990	zlib	sample	inflateInit_	zlib-1.1.4/inflate.c		yes
 iw6mp64_MSStore_ship	14056D9A0	zlib	content	huft_build	zlib/inftrees.c	0.91	yes
 iw6mp64_MSStore_ship	14056DE40	zlib	content	inflate_trees_bits	zlib/inftrees.c	1.00	yes
 iw6mp64_MSStore_ship	14056DF20	zlib	content	inflate_trees_dynamic	zlib/inftrees.c	1.00	yes
@@ -227,9 +227,9 @@ iw6mp64_MSStore_ship	1406953B0	zlib	sample	db_inflate_codes_free	zlib-1.1.4/infc
 iw6mp64_MSStore_ship	1406953C0	zlib	sample	db_inflate_codes_new	zlib-1.1.4/infcodes.c		yes
 iw6mp64_MSStore_ship	140695430	zlib	content	db_inflate_fast	db_zlib/db_inffast.c	0.84	yes
 iw6mp64_MSStore_ship	140695810	zlib	content	db_inflate	db_zlib/db_inflate.c	0.93	yes
-iw6mp64_MSStore_ship	140695C60	zlib	between				yes
-iw6mp64_MSStore_ship	140695CC0	zlib	between				yes
-iw6mp64_MSStore_ship	140695E80	zlib	between				yes
+iw6mp64_MSStore_ship	140695C60	zlib	sample	db_inflateEnd	zlib-1.1.4/inflate.c		yes
+iw6mp64_MSStore_ship	140695CC0	zlib	sample	db_inflateInit2_	zlib-1.1.4/inflate.c		yes
+iw6mp64_MSStore_ship	140695E80	zlib	sample	db_inflateInit_	zlib-1.1.4/inflate.c		yes
 iw6mp64_MSStore_ship	140695E90	zlib	between				yes
 iw6mp64_MSStore_ship	140696330	zlib	item				yes
 iw6mp64_MSStore_ship	140696410	zlib	content	db_inflate_trees_dynamic	db_zlib/db_inftrees.c	1.00	yes
@@ -2556,8 +2556,8 @@ iw6sp64_MSStore_ship	1404A5B50	zlib	sample	inflate_codes_new	zlib-1.1.4/infcodes
 iw6sp64_MSStore_ship	1404A5BC0	zlib	content	inflate_fast	zlib/inffast.c	1.00	yes
 iw6sp64_MSStore_ship	1404A5FA0	zlib	content	inflate	zlib/inflate.c	1.00	yes
 iw6sp64_MSStore_ship	1404A63F0	zlib	content	inflateEnd	zlib/inflate.c	1.00	yes
-iw6sp64_MSStore_ship	1404A6450	zlib	between				yes
-iw6sp64_MSStore_ship	1404A6610	zlib	between				yes
+iw6sp64_MSStore_ship	1404A6450	zlib	sample	inflateInit2_	zlib-1.1.4/inflate.c		yes
+iw6sp64_MSStore_ship	1404A6610	zlib	sample	inflateInit_	zlib-1.1.4/inflate.c		yes
 iw6sp64_MSStore_ship	1404A6620	zlib	content	huft_build	zlib/inftrees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A6AC0	zlib	content	inflate_trees_bits	zlib/inftrees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A6BA0	zlib	content	inflate_trees_dynamic	zlib/inftrees.c	1.00	yes
