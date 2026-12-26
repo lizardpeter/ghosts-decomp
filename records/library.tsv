@@ -26,8 +26,8 @@ iw6mp64_MSStore_ship	14056C6E0	zlib	content	inflate_blocks_free	zlib/infblock.c	
 iw6mp64_MSStore_ship	14056C780	zlib	content	inflate_blocks_new	zlib/infblock.c	1.00	yes
 iw6mp64_MSStore_ship	14056C860	zlib	content	inflate_blocks_reset	zlib/infblock.c	0.89	yes
 iw6mp64_MSStore_ship	14056C8E0	zlib	content	inflate_codes	zlib/infcodes.c	0.63	yes
-iw6mp64_MSStore_ship	14056CEC0	zlib	between				yes
-iw6mp64_MSStore_ship	14056CED0	zlib	between				yes
+iw6mp64_MSStore_ship	14056CEC0	zlib	sample	inflate_codes_free	zlib-1.1.4/infcodes.c		yes
+iw6mp64_MSStore_ship	14056CED0	zlib	sample	inflate_codes_new	zlib-1.1.4/infcodes.c		yes
 iw6mp64_MSStore_ship	14056CF40	zlib	content	inflate_fast	zlib/inffast.c	0.84	yes
 iw6mp64_MSStore_ship	14056D320	zlib	content	inflate	zlib/inflate.c	0.74	yes
 iw6mp64_MSStore_ship	14056D770	zlib	content	inflateEnd	zlib/inflate.c	0.88	yes
@@ -219,12 +219,12 @@ iw6mp64_MSStore_ship	1405A13E0	ode	content	dRFrom2Axes	physics/ode/src/rotation.
 iw6mp64_MSStore_ship	1405A15E0	ode	content	dRSetIdentity	physics/ode/src/rotation.cpp	1.00	yes
 iw6mp64_MSStore_ship	1405A1610	ode	content	dRfromQ	physics/ode/src/rotation.cpp	0.80	yes
 iw6mp64_MSStore_ship	140694230	zlib	content	db_inflate_blocks	db_zlib/db_infblock.c	0.67	yes
-iw6mp64_MSStore_ship	140694BD0	zlib	between				yes
-iw6mp64_MSStore_ship	140694C70	zlib	between				yes
-iw6mp64_MSStore_ship	140694D50	zlib	between				yes
+iw6mp64_MSStore_ship	140694BD0	zlib	sample	db_inflate_blocks_free	zlib-1.1.4/infblock.c		yes
+iw6mp64_MSStore_ship	140694C70	zlib	sample	db_inflate_blocks_new	zlib-1.1.4/infblock.c		yes
+iw6mp64_MSStore_ship	140694D50	zlib	sample	db_inflate_blocks_reset	zlib-1.1.4/infblock.c		yes
 iw6mp64_MSStore_ship	140694DD0	zlib	content	db_inflate_codes	db_zlib/db_infcodes.c	0.68	yes
-iw6mp64_MSStore_ship	1406953B0	zlib	between				yes
-iw6mp64_MSStore_ship	1406953C0	zlib	between				yes
+iw6mp64_MSStore_ship	1406953B0	zlib	sample	db_inflate_codes_free	zlib-1.1.4/infcodes.c		yes
+iw6mp64_MSStore_ship	1406953C0	zlib	sample	db_inflate_codes_new	zlib-1.1.4/infcodes.c		yes
 iw6mp64_MSStore_ship	140695430	zlib	content	db_inflate_fast	db_zlib/db_inffast.c	0.84	yes
 iw6mp64_MSStore_ship	140695810	zlib	content	db_inflate	db_zlib/db_inflate.c	0.93	yes
 iw6mp64_MSStore_ship	140695C60	zlib	between				yes
@@ -2551,8 +2551,8 @@ iw6sp64_MSStore_ship	1404A5360	zlib	content	inflate_blocks_free	zlib/infblock.c	
 iw6sp64_MSStore_ship	1404A5400	zlib	content	inflate_blocks_new	zlib/infblock.c	1.00	yes
 iw6sp64_MSStore_ship	1404A54E0	zlib	content	inflate_blocks_reset	zlib/infblock.c	1.00	yes
 iw6sp64_MSStore_ship	1404A5560	zlib	content	inflate_codes	zlib/infcodes.c	0.75	yes
-iw6sp64_MSStore_ship	1404A5B40	zlib	between				yes
-iw6sp64_MSStore_ship	1404A5B50	zlib	between				yes
+iw6sp64_MSStore_ship	1404A5B40	zlib	sample	inflate_codes_free	zlib-1.1.4/infcodes.c		yes
+iw6sp64_MSStore_ship	1404A5B50	zlib	sample	inflate_codes_new	zlib-1.1.4/infcodes.c		yes
 iw6sp64_MSStore_ship	1404A5BC0	zlib	content	inflate_fast	zlib/inffast.c	1.00	yes
 iw6sp64_MSStore_ship	1404A5FA0	zlib	content	inflate	zlib/inflate.c	1.00	yes
 iw6sp64_MSStore_ship	1404A63F0	zlib	content	inflateEnd	zlib/inflate.c	1.00	yes

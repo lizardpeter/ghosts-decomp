@@ -13,12 +13,23 @@ else:
 
 def cases(root=ROOT):
     result = {}
+    symbols = None
     for r in read_rows(root / "records/library_tests.tsv"):
         key = r["build"], r["va"]
         if key in result:
             raise ValueError(f"duplicate test address {key}")
         text = (root / "external" / r["source"]).read_text(errors="replace")
-        if not re.search(r'\b' + re.escape(r["name"]) + r'\s*\(', text):
+        name = r["name"]
+        if r["library"] == "zlib" and name.startswith("db_"):
+            if symbols is None:
+                symbols = {}
+                for symbol in read_rows(root / "analysis/iw6_ds_ps4/pdb/functions.tsv"):
+                    symbols.setdefault(symbol["name"], set()).add(symbol["va"])
+            plain = name.removeprefix("db_")
+            if not (symbols.get(name, set()) & symbols.get(plain, set())):
+                raise ValueError(f"{key}: no folded reference alias for {name}")
+            name = plain
+        if not re.search(r'\b' + re.escape(name) + r'\s*\(', text):
             raise ValueError(f"{key}: {r['name']} absent from {r['source']}")
         result[key] = r
     return result
