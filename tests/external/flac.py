@@ -136,13 +136,22 @@ def compare(machine, ref, count, rng, invoke, build_index):
                 # The selected bitreader functions only inspect scalar fields.
                 # Use no refill callback and never follow a buffer pointer.
                 consumed = (i % 4) * 8 if name == "bitreader_reset_read_crc16" else i % 32
-                prefix = struct.pack("<Q7I", 0, 128, rng.randrange(64, 128), i % 4, rng.randrange(64),
-                                     consumed, rng.getrandbits(16), 0)
-                state = prefix + rng.randbytes(220)
                 if name.startswith("format_"):
                     state = rng.randbytes(64)
-                buf = ct.create_string_buffer(state, len(state))
-                extra = [rng.getrandbits(16)] if name == "bitreader_reset_read_crc16" else []
-                args, expected = [state, *extra], (fn(buf, *extra), [buf.raw])
+                    buf = ct.create_string_buffer(state, len(state))
+                    args, expected = [state], (fn(buf), [buf.raw])
+                else:
+                    payload = bytes(512)
+                    words = ct.create_string_buffer(payload, len(payload))
+                    fields = struct.pack("<7I", 128, rng.randrange(64, 128), i % 4, rng.randrange(64),
+                                         consumed, rng.getrandbits(16), 0) + rng.randbytes(220)
+                    buf = ct.create_string_buffer(struct.pack("<Q", ct.addressof(words)) + fields, 256)
+                    guest = struct.pack("<Q", HEAP + 4096)
+                    extra = [rng.getrandbits(16)] if name == "bitreader_reset_read_crc16" else []
+                    args = [guest + fields, *extra, payload]
+                    value = fn(buf, *extra)
+                    if struct.unpack_from("<Q", buf.raw)[0] != ct.addressof(words):
+                        raise AssertionError(f"{api}: unexpected buffer replacement")
+                    expected = value, [guest + buf.raw[8:], words.raw]
             invoke(machine, va, args, "int" if fn.restype else "void", expected, f"{api} case {i}")
         print(f"{va} {api}: {count} cases", flush=True)
