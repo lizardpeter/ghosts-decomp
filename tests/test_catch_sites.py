@@ -40,3 +40,23 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(line_argument(body, *args), (32, "140001000"))
         with self.assertRaisesRegex(ValueError, "exception object"):
             line_argument([*body[:2], body[2].replace("RCX", "RDX"), body[3]], *args)
+
+
+class HandlerIdentityTests(unittest.TestCase):
+    def test_source_is_known_without_promoting_handler_to_enclosing_api(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from tools import model
+
+        with TemporaryDirectory() as temp, patch.object(model, "ROOT", Path(temp)):
+            root = Path(temp) / "analysis/sample"
+            (root / "library").mkdir(parents=True)
+            (root / "functions.tsv").write_text(
+                "va\tsize\tghidra_name\tpdb_name\tbytes_sha256\tdecompile\n"
+                "140001000\t50\tFUN_140001000\t\t\tok\n")
+            (root / "library/catches.tsv").write_text(
+                "va\tsource\tline\tcompiled_line\tapi\n140001000\tlib/File.cpp\t30\t28\tOuter\n")
+            fn = model.load("sample")["140001000"]
+            self.assertEqual((fn.source, fn.line), ("lib/File.cpp", 30))
+            self.assertEqual((fn.key, fn.name, fn.status), ("sample:140001000", "FUN_140001000", "located"))

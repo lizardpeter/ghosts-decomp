@@ -80,6 +80,22 @@ The `trace` rows have no numeric alignment score. They do not claim binary equiv
 After reviewing a new source site, use `python3 tools/external/source_traces.py --write` to merge
 the results into the existing library record. The full `extent.py` run applies the same step.
 
+### C++ exception handlers
+
+`python3 tools/external/catch_sites.py` checks the two `analysis/<build>/library/catches.tsv` files.
+Add `--write` to regenerate them. Each Store build contains 162 small functions previously
+attributed to libHttpClient only because they sit between its other functions. These are
+the three catch handlers for each of 54 public API entries. The [CATCH_RETURN macros](../external/libHttpClient/Source/Common/pch_common.h#L133)
+pass the original file and line to one of three exception converters. The check requires a complete
+set of all three handlers at each site, plus agreement between the listing and the encoded arguments
+and call destinations.
+
+In each build 105 line numbers agree exactly with the vendored files. The other 57 refer to
+`httpcall_request.cpp`, where the corresponding macro is one or two lines later. The export keeps
+both numbers. `compiled_line` is the number in the original instruction and `line` is the vendored
+source location. The graph uses the latter. Handler addresses remain separate and unnamed.
+A handler gives no address for the API body that owns it.
+
 ## What this does and doesn't show
 
 - **The exe's copies aren't tested against this source yet.** That takes a differential test per function, so library

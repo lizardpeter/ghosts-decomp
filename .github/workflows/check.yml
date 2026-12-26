@@ -28,6 +28,10 @@ jobs:
       - name: Analysis and harness regression tests
         if: steps.recon.outputs.any == '1'
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Verify client library traces and catch sites
+        run: |
+          python3 tools/external/source_traces.py
+          python3 tools/external/catch_sites.py
       - name: Fetch the reference exe
         if: steps.recon.outputs.any == '1'
         run: |

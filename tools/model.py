@@ -116,6 +116,12 @@ def load(build: str) -> dict[str, Fn]:
         f = fns[r["va"]]
         if f.status == "located":
             f.name, f.source, f.status = r["name"], r["source"], "named"
+    # A compiler-generated handler has an upstream source location but no
+    # independent API name. Leave its identity local to the build.
+    for r in read_tsv(a / "library" / "catches.tsv"):
+        f = fns[r["va"]]
+        if f.status == "located":
+            f.source, f.line = r["source"], int(r["line"])
     for r in records:
         if r["va"] not in fns:
             continue
