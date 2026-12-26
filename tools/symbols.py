@@ -9,7 +9,7 @@
      function's decorated name from the reference MAP. A reference address that carries several names (identical
      code folding: an empty function folded with another empty function) is skipped, since the target build need
      not have folded the same functions.
-  records/names.tsv wins over the matcher when both name the same symbol.
+  records/names.tsv wins when a match disagrees about a symbol or the name at a target address.
   A foreign reference's C++ names (the Xbox 360 clients: 32-bit PowerPC manglings) are not symbols of an x64
   build; foreign_names resolves the x64 symbols a link asks for against them by demangled signature.
 """
@@ -46,6 +46,16 @@ def has_map(build: str) -> bool:
     return (ROOT / "analysis" / build / "map" / "publics.tsv").exists()
 
 
+def _matches(build):
+    """A match may name an inlined callee at its caller's address. Respect all recorded aliases there."""
+    named = {}
+    for r in read_tsv(ROOT / "records" / "names.tsv"):
+        if r["build"] == build and not r["name"].startswith("sub_"):
+            named.setdefault(r["va"], set()).add(r["name"])
+    return [r for r in read_tsv(ROOT / "analysis" / build / "match" / "functions.tsv")
+            if r["target_va"] not in named or r["ref_name"] in named[r["target_va"]]]
+
+
 @lru_cache(maxsize=None)
 def table(build: str) -> dict:
     """{symbol: (va, kind)} with kind 'function' or 'data'."""
@@ -58,7 +68,7 @@ def table(build: str) -> dict:
                 out.setdefault(f"iw6s@{r['source']}@{r['scope']}@{r['name']}", (int(r["va"], 16), "data"))
         return out
 
-    matched = read_tsv(ROOT / "analysis" / build / "match" / "functions.tsv")
+    matched = _matches(build)
     for ref in sorted({r["ref_build"] for r in matched}):
         foreign = is_foreign(ref)
         names_at = {}
@@ -116,16 +126,13 @@ def foreign_names(build: str, wanted) -> dict:
     exactly one function of that signature, compared exactly or with 32- and 64-bit integers equated (size_t is
     32-bit there). A function whose parameters changed between the builds stays unresolved. On the functions the
     MP client shares with the PS4 server, 96.4% of signatures agree this way (docs/matching.md)."""
-    matched = read_tsv(ROOT / "analysis" / build / "match" / "functions.tsv")
+    matched = _matches(build)
     have = table(build)
     wanted = [w for w in wanted if w.startswith("?") and w not in have]
     refs = sorted({r["ref_build"] for r in matched if is_foreign(r["ref_build"])})
     if not wanted or not refs:
         return {}
     want_keys = {w: _signature_keys(d) for w, d in demangle(wanted).items()}
-    # what records/ names stays that, whatever a match says (sub_ names say the name is unknown)
-    named = {r["va"]: r["name"] for r in read_tsv(ROOT / "records" / "names.tsv")
-             if r["build"] == build and not r["name"].startswith("sub_")}
     out = {}
     for ref in refs:
         names_at = {}
@@ -142,7 +149,7 @@ def foreign_names(build: str, wanted) -> dict:
                     count[i][k] = count[i].get(k, 0) + 1
         for r in matched:
             ns = names_at.get(r["ref_va"], [])
-            if r["ref_build"] != ref or len(ns) != 1 or ns[0] not in dm or named.get(r["target_va"], r["ref_name"]) != r["ref_name"]:
+            if r["ref_build"] != ref or len(ns) != 1 or ns[0] not in dm:
                 continue
             for i, k in enumerate(_signature_keys(dm[ns[0]])):
                 if count[i].get(k) == 1:
