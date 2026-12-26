@@ -19,6 +19,10 @@ def main():
         flags = [os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
                  "-Ienhanced/include", "-Iinclude", "-Ienhanced/gfx_d3d", "-I" + tmp]
         extra = list(sys.argv[1:])
+        driver = "tests/enhanced/skin_native.cpp"
+        if "--guard" in extra:
+            extra.remove("--guard")
+            driver = "tests/enhanced/skin_guard.cpp"
         if "--ms-abi" in extra:
             extra.remove("--ms-abi")
             obj = directory / "skin.o"
@@ -26,7 +30,7 @@ def main():
                             "-fno-builtin", "-mno-red-zone", "-fno-strict-aliasing", "-fwrapv",
                             "-c", "tests/enhanced/skin_msabi.cpp", "-o", obj], cwd=root, check=True)
             extra.extend(["-DIW6_TEST_MS_ABI", obj])
-        subprocess.run([*flags, *extra, "tests/enhanced/skin_native.cpp", "-o", exe], cwd=root, check=True)
+        subprocess.run([*flags, *extra, driver, "-o", exe], cwd=root, check=True)
         return subprocess.run([exe]).returncode
 
 

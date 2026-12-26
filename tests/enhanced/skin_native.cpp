@@ -1,4 +1,4 @@
-// Native differential test and microbenchmark for P0123, P0124, P0128 and P0134.
+// Native differential test and microbenchmark for P0123, P0124, P0128, P0134 and P0137.
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -96,13 +96,40 @@ int main()
 			}
 		}
 	}
+	// Cover every initial bit position and 0..9 selected bones, including
+	// empty intervening words, a partial vector and a full vector plus a tail.
+	// A set bit just past the last bone must never contribute a lane.
+	const int positions[] = {0, 2, 32, 90, 96, 127, 161, 219, 223, 224};
+	for (int first = 0; first < 32; ++first)
+	for (int selected = 0; selected <= 9; ++selected)
+	{
+		memset(bits, 0, sizeof bits);
+		if (first) bits[0] = (int)(~0u << (32 - first));
+		for (int offset : positions)
+		{
+			const int bit = first + offset;
+			bits[bit >> 5] |= (int)(0x80000000u >> (bit & 31));
+		}
+		for (int mode = 0; mode < 3; ++mode)
+		{
+			memset(&ref, 0xcd, sizeof ref);
+			memset(&got, 0xcd, sizeof got);
+			reference(ref, first, positions[selected], mode);
+			run(got, first, positions[selected], mode, 3);
+			if (memcmp(&ref, &got, sizeof got))
+			{
+				printf("sparse failure first %d selected %d mode %d\n", first, selected, mode);
+				return 4;
+			}
+		}
+	}
 	// Overflow-generated NaNs can carry different sign bits under different
 	// compiler ABIs. Compare every vector path to its own ABI's SSE code.
 	// Preserve the ordinary benchmark inputs after the stress cases.
 	DObjAnimMat savedBase[256], savedPose[256];
 	memcpy(savedBase, base, sizeof base);
 	memcpy(savedPose, pose, sizeof pose);
-	for (int k = 0; k < 256; ++k)
+	for (int k = 0; k < 320; ++k)
 	{
 		for (auto m : {base, pose})
 			for (int i = 0; i < 256; ++i)
@@ -114,7 +141,9 @@ int main()
 				if (i % (1 + k%13) == 0) memcpy(&m[i], raw, sizeof raw);
 				else m[i] = {{0,0,0,1},{1,2,3},2};
 			}
-		for (int &x : bits) x = k%3 == 0 ? -1 : k%3 == 1 ? (int)rng() : 0x55555555;
+		for (int &x : bits)
+			x = k < 256 ? (k%3 == 0 ? -1 : k%3 == 1 ? (int)rng() : 0x55555555) :
+			              (k < 288 ? 0x10101010 : 0x01000000);
 		for (int mode = 0; mode < 3; ++mode)
 		{
 			memset(&ref, 0xcd, sizeof ref);
@@ -133,11 +162,11 @@ int main()
 	}
 	memcpy(base, savedBase, sizeof base);
 	memcpy(pose, savedPose, sizeof pose);
-	puts("48000 ordinary and 2304 extreme input comparisons passed");
+	puts("48000 ordinary, 960 mask boundary and 2880 extreme input comparisons passed");
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif
-	for (int mask : {-1, (int)0xcccc3333u, 0x55555555, 0x11111111, 0x10101010, (int)0xfff0fff0u, 0})
+	for (int mask : {-1, (int)0xcccc3333u, 0x55555555, 0x11111111, 0x10101010, (int)0x80008000u, 0x01000000, (int)0xfff0fff0u, 0})
 	for (int mode = 0; mode < 3; ++mode)
 	{
 		for (int &x : bits) x = mask;

@@ -180,6 +180,7 @@ SIMD_UNITS = {
     "gfx_d3d/r_model_lighting.cpp",
     "gfx_d3d/r_draw_staticmodel.cpp",
     "universal/com_matrix.cpp",
+    "xanim/dobj_skel.cpp",
 }
 
 

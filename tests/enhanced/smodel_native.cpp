@@ -1,5 +1,6 @@
 // P0126, P0129, P0132 / B0088. From the repo root on x86-64 Linux:
-// g++ -std=c++17 -O2 -ffp-contract=off -fno-strict-aliasing -Ienhanced/include -Iinclude tests/enhanced/smodel_native.cpp -o /tmp/smodel && /tmp/smodel
+// g++ -std=c++17 -O2 -ffp-contract=off -frounding-math -fno-strict-aliasing -Ienhanced/include -Iinclude tests/enhanced/smodel_native.cpp -o /tmp/smodel && /tmp/smodel
+// Also build with -DIW6_VULKAN -ffunction-sections -fdata-sections -Wl,--gc-sections to test the Vulkan draw calls.
 #include <algorithm>
 #include <cassert>
 #include <ctime>
@@ -7,7 +8,11 @@
 #include <cstdio>
 #include <cstring>
 #include <random>
+#ifdef IW6_VULKAN
+#include "../../enhanced/gfx_vk/r_draw_staticmodel.cpp"
+#else
 #include "../../enhanced/gfx_d3d/r_draw_staticmodel.cpp"
+#endif
 
 DxGlobals dx;
 static GfxWorld world;
@@ -22,7 +27,8 @@ static bool useProbe;
 static const GfxTexture *active;
 alignas(32) static float matrices[128 * 16 + 2], lights[128 * 4 + 2];
 
-static unsigned callbacks;
+static unsigned callbacks, maps, failMap, indexBinds;
+static bool nullData, mapped[2];
 static bool checking = true;
 
 // Keep an out-of-line call in the lit benchmark, as in the renderer.
@@ -53,14 +59,35 @@ static HRESULT mapBuffer(const void *, ID3D11Resource *resource, unsigned, D3D11
 {
 	assert(type == D3D11_MAP_WRITE_DISCARD);
 	const bool matrix = resource == (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer;
-	assert(matrix || mode != 2);
+	assert(matrix || (mode != 2 && resource == (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer));
+	assert(!mapped[0] && mapped[1] == !matrix);
 	// Offset by one float to exercise unaligned stores.
 	out->pData = (matrix ? matrices : lights) + 1;
 	memset(matrix ? matrices : lights, 0xab, matrix ? sizeof matrices : sizeof lights);
+	++maps;
+	if (maps == failMap)
+	{
+		// A failed HRESULT must win over a non-null pointer. A successful null mapping still needs Unmap.
+		if (!nullData) return E_OUTOFMEMORY;
+		out->pData = nullptr;
+	}
+	mapped[matrix] = true;
 	return 0;
 }
 
-static void unmapBuffer(const void *, ID3D11Resource *, unsigned) {}
+static void unmapBuffer(const void *, ID3D11Resource *resource, unsigned)
+{
+	const bool matrix = resource == (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer;
+	assert(matrix || resource == (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer);
+	assert(mapped[matrix]);
+	mapped[matrix] = false;
+}
+
+static void setIndexBuffer(const void *, ID3D11Buffer *buffer, int format, unsigned offset)
+{
+	assert(buffer == (ID3D11Buffer *)ids && format == DXGI_FORMAT_R16_UINT_VALUE && offset == 0);
+	++indexBinds;
+}
 
 static void bind(const void *, unsigned slot, unsigned count, ID3D11ShaderResourceView *const *view)
 {
@@ -72,7 +99,7 @@ static void bind(const void *, unsigned slot, unsigned count, ID3D11ShaderResour
 
 static void draw(const void *, unsigned indices, unsigned n, unsigned, int, unsigned)
 {
-	assert(indices == 9 && n <= 128 && n <= remaining);
+	assert(!mapped[0] && !mapped[1] && indices == 9 && n && n <= 128 && n <= remaining);
 	unsigned want = std::min(remaining, 128u);
 	if (mode == 1 && useProbe)
 	{
@@ -98,6 +125,89 @@ static void draw(const void *, unsigned indices, unsigned n, unsigned, int, unsi
 	cursor += n;
 	remaining -= n;
 	++draws;
+}
+
+#ifdef IW6_VULKAN
+HRESULT VkMap(ID3D11DeviceContext *ctx, void *resource, unsigned sub, unsigned type, D3D11_MAPPED_SUBRESOURCE *out)
+{
+	return mapBuffer(ctx, (ID3D11Resource *)resource, sub, (D3D11_MAP)type, 0, out);
+}
+
+void VkUnmap(ID3D11DeviceContext *ctx, void *resource, unsigned sub)
+{
+	unmapBuffer(ctx, (ID3D11Resource *)resource, sub);
+}
+
+void VkSetShaderResources(ID3D11DeviceContext *ctx, GfxVkStage stage, unsigned slot, unsigned count,
+                          ID3D11ShaderResourceView *const *views)
+{
+	assert(stage == GFXVK_PS);
+	bind(ctx, slot, count, views);
+}
+
+GfxVkObject *GfxVkObject_Of(const void *pointer, GfxVkObjectType type)
+{
+	assert(type == GFXVK_OBJECT_BUFFER);
+	return (GfxVkObject *)pointer;
+}
+
+void GfxVkCmd_SetIndexBuffer(GfxVkCmdList *list, GfxVkBufferObject *buffer, u32 format, u32 offset)
+{
+	setIndexBuffer(list, (ID3D11Buffer *)buffer, format, offset);
+}
+
+void GfxVkCmd_DrawIndexed(GfxVkCmdList *list, u32 indices, u32 n, u32 start, int base, u32 first)
+{
+	draw(list, indices, n, start, base, first);
+}
+#endif
+
+static void submit(GfxStaticModelDrawStream &stream, GfxCmdBufPrimState &state)
+{
+	if (mode == 1) R_DrawStaticModelArray_Instanced<1>(&stream, &state);
+	if (mode == 2) R_DrawStaticModelArray_Instanced<2>(&stream, &state);
+	if (mode == 3) R_DrawStaticModelArray_Instanced<3>(&stream, &state);
+	assert(!mapped[0] && !mapped[1] && !callbacks && active == stream.reflectionProbeTexture);
+}
+
+static void testFailedMaps(GfxCmdBufPrimState &state, XSurface &surface)
+{
+	// The second batch changes probes in the lit case. Retry just the unsubmitted suffix.
+	for (unsigned i = 0; i < 256; ++i)
+	{
+		ids[i] = i;
+		models[i].reflectionProbeIndex = i / 128;
+	}
+	for (unsigned variant : {1, 2, 3})
+	for (unsigned batch : {0, 1})
+	for (unsigned buffer = 0; buffer < (variant == 2 ? 1u : 2u); ++buffer)
+	for (bool nullPointer : {false, true})
+	{
+		mode = variant;
+		useProbe = mode == 1;
+		GfxStaticModelDrawStream stream = {};
+		stream.localSurf = &surface;
+		stream.smodelCount = remaining = 256;
+		stream.smodelList = ids;
+		stream.customSamplerFlags = useProbe;
+		stream.reflectionProbeTexture = active = probes + 2;
+		state.indexBuffer = nullptr;
+		maps = cursor = draws = indexBinds = 0;
+		failMap = batch * (mode == 2 ? 1 : 2) + buffer + 1;
+		nullData = nullPointer;
+		submit(stream, state);
+		assert(maps == failMap && draws == batch && cursor == 128 * batch);
+		assert(indexBinds == 1 && state.indexBuffer == surface.indexBuffer);
+		assert(active == probes + (useProbe ? batch : 2));
+		const unsigned sentinel = 0xabababab;
+		assert(!memcmp(matrices + 1, &sentinel, 4));
+		if (buffer) assert(!memcmp(lights + 1, &sentinel, 4));
+		failMap = 0;
+		stream.smodelList += cursor;
+		stream.smodelCount = remaining;
+		submit(stream, state);
+		assert(cursor == 256 && !remaining && draws == 2 && indexBinds == 1);
+	}
 }
 
 template<int N>
@@ -144,20 +254,28 @@ static void benchmark(unsigned count, unsigned locality)
 int main()
 {
 	std::mt19937 rand(126);
+	GfxCmdBufPrimState state = {};
+#ifdef IW6_VULKAN
+	GfxVkEngineContext context = {};
+	state.device = (ID3D11DeviceContext *)&context;
+#else
 	void *table[32] = {};
+	table[CTX_IASetIndexBuffer] = (void *)setIndexBuffer;
 	table[CTX_Map] = (void *)mapBuffer;
 	table[CTX_Unmap] = (void *)unmapBuffer;
 	table[CTX_DrawIndexedInstanced] = (void *)draw;
 	table[CTX_PSSetShaderResources] = (void *)bind;
 	void **vtable = table;
-	GfxCmdBufPrimState state = {};
 	state.device = (ID3D11DeviceContext *)&vtable;
+#endif
 	world.dpvs.smodelDrawInsts = models;
 	world.draw.reflectionProbeTextures = probes;
 	dx.smodelWorldMatrixConstantBuffer = (ID3D11Buffer *)matrices;
 	dx.smodelLightingOrAmbientConstantBuffer = (ID3D11Buffer *)lights;
 	XSurface surface = {};
 	surface.triCount = 3;
+	surface.indexBuffer = (ID3D11Buffer *)ids;
+	testFailedMaps(state, surface);
 	const unsigned saved = _mm_getcsr();
 	for (unsigned pass = 0; pass < 256; ++pass)
 	{
@@ -184,20 +302,21 @@ int main()
 			GfxStaticModelDrawStream stream = {};
 			stream.localSurf = &surface;
 			stream.smodelCount = remaining = n;
-			stream.smodelList = ids;
+			stream.smodelList = n ? ids : nullptr;
 			mode = variant == 4 ? 1 : variant;
 			useProbe = variant == 4;
 			stream.customSamplerFlags = useProbe;
 			stream.reflectionProbeTexture = active = probes + pass % 5;
-			cursor = draws = 0;
-			if (mode == 1) R_DrawStaticModelArray_Instanced<1>(&stream, &state);
-			if (mode == 2) R_DrawStaticModelArray_Instanced<2>(&stream, &state);
-			if (mode == 3) R_DrawStaticModelArray_Instanced<3>(&stream, &state);
-			assert(cursor == n && !remaining && draws && active == stream.reflectionProbeTexture);
+			state.indexBuffer = nullptr;
+			maps = cursor = draws = indexBinds = 0;
+			submit(stream, state);
+			assert(cursor == n && !remaining && bool(draws) == bool(n));
+			assert(indexBinds == bool(n) && state.indexBuffer == (n ? surface.indexBuffer : nullptr));
+			assert(maps == draws * (mode == 2 ? 1 : 2));
 		}
 	}
 	_mm_setcsr(saved);
-	printf("13312 streams passed, AVX2=%d\n", IW6_HasAVX2());
+	printf("13312 streams and 20 map failures with retries passed, AVX2=%d\n", IW6_HasAVX2());
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif

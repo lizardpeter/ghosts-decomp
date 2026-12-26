@@ -47,10 +47,9 @@ extern "C" void *memcpy(void *dst, const void *src, unsigned long long n);
 
 void sub_140685880(int rowPitch, int depthPitch);  // the pitches sub_140680790 writes with
 
-// Store 14063DCB0 (name unknown; called from the back end's frame end with the frame's updates): writes the frame's
-// model lighting into the CPU copy of the lighting image (4 slices, 0x20 bytes a model in a row of 128), then Maps the
-// next of the two update images, copies into it the rows this frame or the last one wrote, and copies that image
-// over the lighting image, all under the immediate context's lock. Nothing happens for no updates
+// Store 14063DCB0. Map the next staging image, then update the CPU copy and upload the rows
+// touched by this and the previous successful frame. A failed map must not consume a turn:
+// the next successful upload still needs that previous frame's rows to catch up.
 void sub_14063DCB0(const GfxModelLightingUpdate *updates, unsigned int updateCount)
 {
 	GfxImage *image;
@@ -63,11 +62,25 @@ void sub_14063DCB0(const GfxModelLightingUpdate *updates, unsigned int updateCou
 
 	if (!updateCount)
 		return;
-	modelLightGlob.currentImage = (modelLightGlob.currentImage + 1) % 2;
-	image = modelLightGlob.updateImages[modelLightGlob.currentImage];
 	R_LockImmediateContext();
-	ComCall<HRESULT>(dx.immediateContext, CTX_Map, image->texture.basemap.resource, 0u, 2u, 0u,
-	                 &modelLightGlob.lockedBox);
+	const int next = (modelLightGlob.currentImage + 1) % 2;
+	image = modelLightGlob.updateImages[next];
+	D3D11_MAPPED_SUBRESOURCE mapped = {};
+	if (ComCall<HRESULT>(dx.immediateContext, CTX_Map, image->texture.basemap.resource, 0u, 2u, 0u, &mapped) < 0)
+	{
+		R_UnlockImmediateContext();
+		return;
+	}
+	// Each of the four slices holds 128 model blocks of 32 bytes per row.
+	if (!mapped.pData || mapped.RowPitch < 128u * 32u ||
+	    mapped.DepthPitch < (unsigned long long)mapped.RowPitch * modelLightGlob.imageHeight)
+	{
+		ComCall<void>(dx.immediateContext, CTX_Unmap, image->texture.basemap.resource, 0u);
+		R_UnlockImmediateContext();
+		return;
+	}
+	modelLightGlob.currentImage = next;
+	modelLightGlob.lockedBox = mapped;
 	sub_140685880(modelLightGlob.lockedBox.RowPitch, modelLightGlob.lockedBox.DepthPitch);
 	rowEnd = -1;
 	rowStart = modelLightGlob.imageHeight;

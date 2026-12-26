@@ -93,26 +93,79 @@ static __attribute__((noinline)) void R_SkinBone(const DObjAnimMat *base, const 
 }
 #undef SHUFFLE
 
-// Isolated active bones can still share an eight-lane conversion. Gather only
+// P0137. Isolated active bones can share an eight-lane conversion. Gather only
 // selected inputs, then scatter the outputs so masked slots stay untouched.
-template<bool gpu>
+// The first word has already been shifted and clipped to the model.
+// Return zero for tails better left to pairs and SSE.
+static inline int SkinSparseIndices(int *lanes, const int *bits, int bone, int count, unsigned active)
+{
+	int offset = 0, n = 0;
+	for (;;)
+	{
+		while (active && n < 8)
+		{
+			const int shift = __builtin_clz(active);
+			active ^= 0x80000000u >> shift;
+			lanes[n++] = offset + shift;
+		}
+		if (n == 8) break;
+		offset += 32 - ((bone + offset) & 31);
+		if (offset >= count)
+		{
+			// Repeat the final selected input in spare lanes. Only the first
+			// n results are stored, including for the GPU upload buffer.
+			if (n < 4) return 0;
+			for (int j = n; j < 8; ++j) lanes[j] = lanes[n - 1];
+			break;
+		}
+		active = (unsigned)bits[(bone + offset) >> 5];
+		if (count - offset < 32)
+			active &= ~0u << (32 - (count - offset));
+	}
+	return n;
+}
+
+// The last relative bone index is nonnegative. A rejected batch can be
+// retried in the next word, but a short tail cannot form another group.
+enum { SkinRejected = -1, SkinShortTail = -2 };
+
+template<bool gpu, bool oneWord>
 static __attribute__((target("avx2"))) int SkinSparseEight(const DObjAnimMat *base, const DObjAnimMat *pose,
-                                                          unsigned active, DObjSkelMat *mats, DObjSkelDQ *dq)
+                                                          const int *bits, int bone, int count, unsigned active,
+                                                          DObjSkelMat *mats, DObjSkelDQ *dq)
 {
 	int lanes[8];
 	DObjAnimMat bases[8], poses[8];
 	DObjSkelMat matrices[8];
 	DObjSkelDQ dual[8];
-	for (int j = 0; j < 8; ++j)
+	int n = 8;
+	if (oneWord)
 	{
-		const int k = __builtin_clz(active);
-		active ^= 0x80000000u >> k;
-		lanes[j] = k;
-		bases[j] = base[k];
-		poses[j] = pose[k];
+		for (int j = 0; j < 8; ++j)
+		{
+			const int k = __builtin_clz(active);
+			active ^= 0x80000000u >> k;
+			lanes[j] = k;
+			bases[j] = base[k];
+			poses[j] = pose[k];
+		}
 	}
-	if (!SkinEight(bases, poses, mats ? matrices : nullptr, dual)) return -1;
-	for (int j = 0; j < 8; ++j)
+	else
+	{
+		n = SkinSparseIndices(lanes, bits, bone, count, active);
+		if (!n) return SkinShortTail;
+		// A run split by the end of a mask word can still use direct loads.
+		if (lanes[7] == 7 && n == 8)
+			return SkinEight(base, pose, mats, dq) ? 7 : SkinRejected;
+		for (int j = 0; j < 8; ++j)
+		{
+			const int k = lanes[j];
+			bases[j] = base[k];
+			poses[j] = pose[k];
+		}
+	}
+	if (!SkinEight(bases, poses, mats ? matrices : nullptr, dual)) return SkinRejected;
+	for (int j = 0; j < n; ++j)
 	{
 		if (!gpu || mats)
 			mats[lanes[j]] = matrices[j];
@@ -149,22 +202,29 @@ static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, c
 			i += 7;
 			continue;
 		}
-		else if ((active >> 24) != 255 && sparse && batch && pairs && bone >= nextSparse && i + 8 <= count && (bone & 31) <= 24)
+		else if ((active >> 24) != 255 && sparse && batch && pairs && bone >= nextSparse && i + 8 <= count)
 		{
-			// Ignore active bits past the model's last bone. If fewer than eight
-			// remain, do not repeat the population count for the same word.
+			// A sparse group may span several words. Bound the first word
+			// here and each subsequent word before reading any selected bone.
 			if (count - i < 32)
 				active &= ~0u << (32 - (count - i));
-			if (IW6_CountBits(active) >= 8)
+			const unsigned selected = IW6_CountBits(active);
+			if (selected < 4 && count - i <= 32 - (bone & 31))
+				nextSparse = first + count;
+			else
 			{
-				const int last = SkinSparseEight<gpu>(base + i, pose + bone, active, mats ? mats + i : nullptr, dq + i);
+				auto *m = mats ? mats + i : nullptr;
+				const int last = selected >= 8 ?
+					SkinSparseEight<gpu, true>(base + i, pose + bone, bits, bone, count - i, active, m, dq + i) :
+					SkinSparseEight<gpu, false>(base + i, pose + bone, bits, bone, count - i, active, m, dq + i);
 				if (last >= 0)
 				{
 					i += last;
 					continue;
 				}
+				// Too few bones left, or an extreme value in this batch.
+				nextSparse = last == SkinShortTail ? first + count : (bone | 31) + 1;
 			}
-			nextSparse = (bone | 31) + 1;
 		}
 		if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))) &&
 		    SkinPair(base + i, pose + bone, out))

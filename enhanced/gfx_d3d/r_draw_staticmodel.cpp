@@ -33,6 +33,22 @@ struct GfxStaticModelDrawStream
 static_assert(__builtin_offsetof(GfxStaticModelDrawStream, reflectionProbeTexture) == 0x28, "GfxStaticModelDrawStream");
 static_assert(__builtin_offsetof(GfxStaticModelDrawStream, smodelList) == 0x58, "GfxStaticModelDrawStream");
 
+// A failed Map owns no mapping. Balance even a successful Map that gave us no writable data.
+static inline float *R_MapStaticInstanceBuffer(ID3D11DeviceContext *device, ID3D11Buffer *buffer)
+{
+	if (!buffer)
+		return nullptr;
+	auto *resource = (ID3D11Resource *)buffer;
+	D3D11_MAPPED_SUBRESOURCE mapped;
+	mapped.pData = nullptr;
+	const HRESULT result = ComCall<HRESULT>(device, CTX_Map, resource, 0u, D3D11_MAP_WRITE_DISCARD, 0u, &mapped);
+	if (result & 0x80000000u)
+		return nullptr;
+	if (!mapped.pData)
+		ComCall<void>(device, CTX_Unmap, resource, 0u);
+	return (float *)mapped.pData;
+}
+
 // Draws the stream's models as instances of its surface: each instance's world matrix in
 // dx.smodelWorldMatrixConstantBuffer and, for the lit (1) and ambient (3) forms, its lighting coordinates or ground
 // lighting in dx.smodelLightingOrAmbientConstantBuffer; the unlit form (2) has only the matrices. The lit form starts
@@ -50,10 +66,11 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 	const GfxTexture *reflectionProbeTexture;
 	const GfxTexture *texture;
 	unsigned int useReflectionProbe;
-	D3D11_MAPPED_SUBRESOURCE worldMatrices;
-	D3D11_MAPPED_SUBRESOURCE lighting;
 	unsigned int instanceCount;
 
+	smodelCount = drawStream->smodelCount;
+	if (!smodelCount)
+		return;
 	indexBuffer = drawStream->localSurf->indexBuffer;
 	triCount = drawStream->localSurf->triCount;
 	if (primState->indexBuffer != indexBuffer)
@@ -63,7 +80,6 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 	}
 	device = primState->device;
 	smodelDrawInsts = ((const GfxWorld *)unk_14A34B558)->dpvs.smodelDrawInsts;
-	smodelCount = drawStream->smodelCount;
 	smodelList = drawStream->smodelList;
 	reflectionProbeTexture = drawStream->reflectionProbeTexture;
 	useReflectionProbe = drawStream->customSamplerFlags & 1;
@@ -80,14 +96,18 @@ void R_DrawStaticModelArray_Instanced(GfxStaticModelDrawStream *__restrict drawS
 				ComCall<void>(device, CTX_PSSetShaderResources, 1u, 1u, &texture->shaderView);
 			}
 		}
-		ComCall<HRESULT>(device, CTX_Map, (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer, 0u,
-		                 D3D11_MAP_WRITE_DISCARD, 0u, &worldMatrices);
-		if (N != 2)
-			ComCall<HRESULT>(device, CTX_Map, (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer, 0u,
-			                 D3D11_MAP_WRITE_DISCARD, 0u, &lighting);
+		// Stop at the first failed batch, retaining any probe binding above in the stream cache.
+		float *worldMatrices = R_MapStaticInstanceBuffer(device, dx.smodelWorldMatrixConstantBuffer);
+		if (!worldMatrices)
+			break;
+		float *lighting = N == 2 ? nullptr : R_MapStaticInstanceBuffer(device, dx.smodelLightingOrAmbientConstantBuffer);
+		if (N != 2 && !lighting)
+		{
+			ComCall<void>(device, CTX_Unmap, (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer, 0u);
+			break;
+		}
 		const unsigned int batch = R_StaticInstanceBatch(smodelCount);
-		instanceCount = R_FillStaticInstances<N>(smodelDrawInsts, smodelList, batch, (float *)worldMatrices.pData,
-		                                         N == 2 ? nullptr : (float *)lighting.pData, probe);
+		instanceCount = R_FillStaticInstances<N>(smodelDrawInsts, smodelList, batch, worldMatrices, lighting, probe);
 		ComCall<void>(device, CTX_Unmap, (ID3D11Resource *)dx.smodelWorldMatrixConstantBuffer, 0u);
 		if (N != 2)
 			ComCall<void>(device, CTX_Unmap, (ID3D11Resource *)dx.smodelLightingOrAmbientConstantBuffer, 0u);

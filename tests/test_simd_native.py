@@ -28,8 +28,18 @@ class NativeSIMD(unittest.TestCase):
     def test_skinning_ms_abi(self):
         self.check_program([sys.executable, "tests/enhanced/skin_native.py", "--ms-abi", "-DIW6_VERIFY_ONLY"])
 
+    def test_skinning_guard_pages(self):
+        self.check_program([sys.executable, "tests/enhanced/skin_native.py", "--guard"])
+
+    def test_skeleton(self):
+        self.check_program([sys.executable, "tests/enhanced/skel_native.py", "-DIW6_VERIFY_ONLY"])
+
     def test_lighting(self):
         self.check_program([sys.executable, "tests/enhanced/lighting_native.py", "-DIW6_VERIFY_ONLY"])
+
+    def test_lighting_prefetch(self):
+        self.check_program([sys.executable, "tests/enhanced/lighting_native.py",
+                            "-DIW6_VERIFY_ONLY", "-DIW6_CHECK_PREFETCH"])
 
     def test_subdivision(self):
         self.check_program([sys.executable, "tests/enhanced/subdiv_native.py", "-DIW6_VERIFY_ONLY"])
@@ -40,13 +50,19 @@ class NativeSIMD(unittest.TestCase):
     def test_matrix(self):
         self.check_program([sys.executable, "tests/enhanced/matrix_native.py", "-DIW6_VERIFY_ONLY"])
 
-    def test_instances(self):
+    def check_instances(self, *extra):
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / "smodel"
-            subprocess.run([CXX, "-std=c++17", "-O2", "-ffp-contract=off", "-fno-strict-aliasing",
+            subprocess.run([CXX, "-std=c++17", "-O2", "-ffp-contract=off", "-frounding-math", "-fno-strict-aliasing",
                             "-Ienhanced/include", "-Iinclude", "-DIW6_VERIFY_ONLY",
-                            "tests/enhanced/smodel_native.cpp", "-o", exe], check=True, cwd=ROOT)
+                            *extra, "tests/enhanced/smodel_native.cpp", "-o", exe], check=True, cwd=ROOT)
             self.check_program([exe])
+
+    def test_instances(self):
+        self.check_instances()
+
+    def test_instances_vulkan(self):
+        self.check_instances("-DIW6_VULKAN", "-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections")
 
 
 if __name__ == "__main__":

@@ -150,6 +150,43 @@ intermediate products in range. A rejected group falls back to smaller groups or
 comparisons per ABI use the same ABI's SSE result because overflow-generated NaNs can differ in sign
 between independently compiled copies. The 48,000 ordinary comparisons still use an independent SSE walk.
 
+P0135 checks that an instance stream is nonempty before looking up the first probe. If either buffer
+cannot be mapped, the draw stops before filling that batch. Any successful maps are released. Completed
+draws and the last bound probe remain valid. The Direct3D and Vulkan mocks exercise 13,312 streams and
+20 failure and retry scenarios each. The native build uses dynamic rounding because the tests change
+MXCSR and compare the sign of zero.
+
+P0136 advances the staging image only after mapping succeeds with writable data and sufficient row and
+slice pitches. A rejected update is dropped. The previous successful frame's dirty rows still participate
+in the next upload. The mock checks map, unmap, copy and lock order for both renderers. Linux guard pages
+check scan boundaries. Add `-DIW6_CHECK_PREFETCH` to the lighting test to check hint addresses separately.
+These checks cover the upload and update list. The actual sample writer is still a test double.
+
+P0137 extends P0128 across mask words within the current model. A full group in one word retains the
+shorter gather. With at least eight slots left, a final group of four to seven selected bones can repeat
+its last input to fill the vector. Only selected destinations are written. Pairs and SSE handle smaller
+tails and rejected lanes. The normal test adds 960 boundary and 576 extreme comparisons per ABI.
+Run `python3 tests/enhanced/skin_native.py --guard` on Linux to end the input and output ranges at guard
+pages. It checks 207,540 results against an independent SSE walk. GCC also supports `--guard --ms-abi`.
+
+On an EPYC 9V74 Linux host, the 128-slot range took 64% less CPU time with GCC 14 and 69% less with
+Clang 19 for a repeated 0x10101010 mask versus P0134. For 0x80008000 the reductions were 63% and 67%.
+The all-active mask stayed within 2% in both comparisons. The benchmark alternated separately compiled
+old and new Microsoft ABI entry points with contraction disabled and checked all output bytes. Reported
+percentages are medians across four runs, random and identity poses and the three output modes.
+
+P0138 applies AVX2 to CalcSkelNonRootBones at 1405561D0. The skeleton walk considers groups of eight
+ordinary active bones in one word on models with at least 16 non-root bones. Every parent must precede
+the group. Earlier pending bones are resolved in order before the batch reads its parents. Controls,
+unscaled bones, dependencies and NaN results keep sequential evaluation. The enhanced package uses
+the same entry point for both renderers.
+
+Run `python3 tests/enhanced/skel_native.py` to compare 8,000 skeletons against the separately compiled
+faithful implementation and time synthetic layouts. Clang 19 on the same host measured 2.60× for
+128 siblings, 2.54× for a 128-bone breadth-first tree and 1.15× for mixed controls. Groups of four
+measured 0.92× and a 32-bone chain measured 0.97×. Mask checks cost time on layouts without suitable
+batches. The timings include restoring the pose for each call. No game frame time or GPU time was measured.
+
 The item-list experiment in `tests/enhanced/item_filter_native.py` compares predicted pickup candidates
 on fixed and rotating snapshots. The results varied by item density, so it stays outside the game build.
 The Store frustum test, brush trace and lighting sample writer still need verified implementations.
