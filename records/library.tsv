@@ -1524,10 +1524,10 @@ iw6mp64_MSStore_ship	140797220	speex	between				yes
 iw6mp64_MSStore_ship	140797230	speex	content	speex_warning	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.71	yes
 iw6mp64_MSStore_ship	140797260	speex	content	speex_warning_int	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/misc.c	0.71	yes
 iw6mp64_MSStore_ship	1407972A0	speex	sample	forced_pitch_quant	speex-1.1.9/libspeex/ltp.c		yes
-iw6mp64_MSStore_ship	140797490	speex	between				yes
-iw6mp64_MSStore_ship	140797F80	speex	between				yes
-iw6mp64_MSStore_ship	140798DB0	speex	between				yes
-iw6mp64_MSStore_ship	140799300	speex	between				yes
+iw6mp64_MSStore_ship	140797490	speex	sample	open_loop_nbest_pitch	speex-1.1.9/libspeex/ltp.c		yes
+iw6mp64_MSStore_ship	140797F80	speex	sample	pitch_gain_search_3tap	speex-1.1.9/libspeex/ltp.c		yes
+iw6mp64_MSStore_ship	140798DB0	speex	sample	pitch_search_3tap	speex-1.1.9/libspeex/ltp.c		yes
+iw6mp64_MSStore_ship	140799300	speex	sample	pitch_unquant_3tap	speex-1.1.9/libspeex/ltp.c		yes
 iw6mp64_MSStore_ship	140799B40	speex	sample	compute_quant_weights	speex-1.1.9/libspeex/quant_lsp.c		yes
 iw6mp64_MSStore_ship	140799DB0	speex	sample	lsp_quant	speex-1.1.9/libspeex/quant_lsp.c		yes
 iw6mp64_MSStore_ship	14079A000	speex	sample	lsp_quant_high	speex-1.1.9/libspeex/quant_lsp.c		yes
@@ -1554,7 +1554,7 @@ iw6mp64_MSStore_ship	1407A17D0	speex	content	nb_encode	<external>/trees/iw6/code
 iw6mp64_MSStore_ship	1407A2E90	speex	content	nb_encoder_ctl	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/nb_celp.c	0.85	yes
 iw6mp64_MSStore_ship	1407A3530	speex	content	nb_encoder_destroy	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/nb_celp.c	1.00	yes
 iw6mp64_MSStore_ship	1407A3680	speex	content	nb_encoder_init	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/nb_celp.c	0.97	yes
-iw6mp64_MSStore_ship	1407A3BA0	speex	between				yes
+iw6mp64_MSStore_ship	1407A3BA0	speex	sample	mix_and_saturate	speex-1.1.9/libspeex/sb_celp.c		yes
 iw6mp64_MSStore_ship	1407A3D50	speex	content	sb_decode	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	0.82	yes
 iw6mp64_MSStore_ship	1407A4770	speex	content	sb_decode_lost	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/sb_celp.c	0.74	yes
 iw6mp64_MSStore_ship	1407A4AA0	speex	between				yes
