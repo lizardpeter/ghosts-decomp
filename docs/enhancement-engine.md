@@ -53,8 +53,8 @@ P0163); that is the next step here.
 | BO2 | What it sped up | Ghosts' functions | State |
 |---|---|---|---|
 | P0054 | main thread polling while jobs run | R_ToggleSmpFrame | not needed: it runs queued jobs itself while it waits |
-| P0072, P0073 | skinning matrices from quaternions, and their product | R_MultiplySkelMat 140640610, R_SkinXModelCmd 1406408A0 (skinning on the processor), 14063FB50 (the bones of models the GPU skins) | **P0096**, **P0097**, **P0098**: SSE, the same bits |
-| P0069 | model lighting samples | 140680790 | still to do; the function is rebuilt (src/gfx_d3d/r_model_lighting.cpp) |
+| P0072, P0073 | skinning matrices from quaternions, and their product | R_MultiplySkelMat 140640610, R_SkinXModelCmd 1406408A0 (skinning on the processor), 14063FB50 (the bones of models the GPU skins) | **P0096**, **P0097**, **P0098**: SSE, the same bits. **P0123** pairs adjacent bones on AVX2 hosts |
+| P0069 | model lighting samples | 140680790 | the update loop calls this writer, which is only declared in src/gfx_d3d/r_model_lighting.cpp and faked in tests/differential/test_r_model_lighting.py |
 | P0070 | culling boxes against planes | not found yet | still to rebuild |
 | P0071 | static models drawn one by one | | not needed: Ghosts draws them in instanced arrays |
 | P0074 | traces through brushes | not found yet | still to rebuild |
@@ -62,6 +62,17 @@ P0163); that is the next step here.
 R_MultiplySkelMat's callers were compiled knowing which registers it uses: R_SkinXModelCmd goes on using r8 and r10
 after the call. Whatever replaces it must leave them alone, and `tests/enhanced/test_skin_matrix.py` checks that. The
 product alone gained 3 to 4 ns of about 24 a bone in a native benchmark. The two whole functions were not timed.
+
+P0123 keeps the standalone matrix product unchanged. For adjacent active bones the low and high halves of
+each YMM register compute separate matrices. The SSE path handles isolated bones, odd tails and machines
+without OS support for YMM state or AVX2. Both paths use the same Axis4ToQuat and dual quaternion calculation.
+The compiler may select AVX instructions for the floating-point operations within the AVX2 target.
+
+Run `python3 tests/enhanced/skin_native.py` on x86-64 Linux with GCC (exit 77 if unsupported). It compares
+all output bytes including unused slots for 4,000 inputs in each of three modes, then reports median ns per
+128-slot range. Modes 0, 1 and 2 mean CPU, GPU preparation and GPU preparation with hair matrices.
+Masks cover dense, grouped and isolated active bones. Timings include quaternion conversion and exclude
+surface traversal, vertex processing and rendering. They do not predict frame rate.
 
 ## Voice
 

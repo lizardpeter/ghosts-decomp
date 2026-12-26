@@ -1,0 +1,69 @@
+// Native differential test and microbenchmark for P0123.
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+#include <random>
+#define __forceinline inline __attribute__((always_inline))
+#include "xanim/bone_matrices.h"
+#include <cmath>
+#include "axis.inl"
+#include "r_skin_range.h"
+
+struct Output { DObjSkelMat m[256]; DObjSkelDQ q[256]; };
+static DObjAnimMat base[256], pose[256];
+static int bits[8];
+static Output ref, got;
+
+__attribute__((noinline)) static void run(Output &o, int first, int n, int mode, bool wide)
+{
+	if (!mode)
+		SkinRange<false>(base, pose, bits, first, n, o.m + first, o.q + first, wide);
+	else
+		SkinRange<true>(base, pose, bits, first, n, mode == 1 ? nullptr : o.m, o.q, wide);
+}
+
+int main()
+{
+	if (SkinHasAVX2() != !!__builtin_cpu_supports("avx2")) return 2;
+	if (!SkinHasAVX2()) return 77;
+	std::mt19937 rng(96);
+	for (int k = 0; k < 4000; ++k)
+	{
+		for (auto m : {base, pose})
+			for (int i = 0; i < 256; ++i)
+			{
+				float len = 0;
+				for (float &x : m[i].quat) { x = (int)rng() * 0x1p-31f; len += x*x; }
+				m[i].transWeight = 2.0f / len;
+				for (float &x : m[i].trans) x = (int)rng() * 0x1p-23f;
+				if (k % 13 == 0) m[i] = {{0,-0.0f,0,1},{0,0,0},2};
+			}
+		for (int &x : bits) x = k%3 == 0 ? -1 : k%3 == 1 ? (int)rng() : 0x55555555;
+		int first = rng()%254, n = rng()%(255-first);
+		for (int mode = 0; mode < 3; ++mode)
+		{
+			memset(&ref, 0xcd, sizeof ref);
+			memcpy(&got, &ref, sizeof ref);
+			run(ref, first, n, mode, false);
+			run(got, first, n, mode, true);
+			if (memcmp(&ref, &got, sizeof got)) { printf("failure %d %d\n",k,mode); return 1; }
+		}
+	}
+	puts("12000 comparisons passed");
+	for (int mask : {-1, (int)0xcccc3333u, 0x55555555})
+	for (int mode = 0; mode < 3; ++mode)
+	{
+		for (int &x : bits) x = mask;
+		double times[2][9];
+		for (int i = 0; i < 18; ++i)
+		{
+			int wide = (i ^ (i>>1)) & 1;
+			auto start = std::chrono::steady_clock::now();
+			for (int j = 0; j < 3000; ++j) run(got, 0, 128, mode, wide && SkinHasAVX2());
+			times[wide][i/2] = std::chrono::duration<double,std::nano>(std::chrono::steady_clock::now()-start).count()/3000;
+		}
+		for (auto &t : times) std::sort(t,t+9);
+		printf("%08x mode %d SSE %.0f AVX2 %.0f ns\n",(unsigned)mask,mode,times[0][4],times[1][4]);
+	}
+}
