@@ -92,6 +92,37 @@ def jpeg_block(key, case, tests, present, root):
                              (scan, refill, "call"): 2, (va, refill, "call"): 4})
 
 
+# Exact outgoing calls to separately sampled bitreader functions. The
+# stream decoder entry points lie outside the original cluster in both builds.
+DECODER_CALLS = {
+    "FLAC__stream_decoder_get_decode_position": {"is_consumed_byte_aligned": 1,
+                                                 "get_input_bits_unconsumed": 1},
+    "find_metadata_": {"read_raw_uint32": 4, "skip_byte_block_aligned_no_crc": 1},
+    "frame_sync_": {"is_consumed_byte_aligned": 1, "bits_left_for_byte_alignment": 1,
+                    "read_raw_uint32": 3},
+}
+
+
+def decoder_anchors(tests, present, root):
+    """Require the complete pattern, including multiplicity and edge kind."""
+    accepted = set()
+    for build in {b for (b, v), case in tests.items() if case["name"] in DECODER_CALLS}:
+        readers = {v: r["name"].removeprefix("FLAC__bitreader_") for (b, v), r in tests.items()
+                   if b == build and (b, v) in present and r["library"] == "flac"
+                   and r["source"] == "flac-1.2.1/src/libFLAC/bitreader.c"
+                   and r["name"].startswith("FLAC__bitreader_")}
+        expected = {v: DECODER_CALLS[r["name"]] for (b, v), r in tests.items()
+                    if b == build and r["name"] in DECODER_CALLS and r["library"] == "flac"
+                    and r["source"] == "flac-1.2.1/src/libFLAC/stream_decoder.c"}
+        observed = {v: Counter() for v in expected}
+        for row in read_rows(root / "analysis" / build / "ghidra/callgraph.tsv"):
+            if row["caller"] in observed:
+                target = readers.get(row["callee"]) if row["kind"] == "call" else None
+                observed[row["caller"]][target] += 1
+        accepted.update((build, v) for v in observed if observed[v] == expected[v])
+    return accepted
+
+
 # The original content score can conflate nearby functions. Keep this
 # allowlist narrow so future discrepancies continue to stop regeneration.
 CORRECTIONS = {
@@ -119,9 +150,14 @@ def overlay(lines, tests, root=ROOT):
             if name != case["name"] or how == "sample":
                 row = "\t".join((build, va, library, "sample", case["name"], case["source"], "", upstream))
         output.append(row)
+    present = tests.keys() - remaining.keys()
+    anchored = decoder_anchors(tests, present, root)
+    for key, case in tests.items():
+        if case["name"] in DECODER_CALLS and key not in anchored:
+            raise ValueError(f"{key}: missing bitreader call evidence")
     for key, case in remaining.items():
-        present = tests.keys() - remaining.keys()
-        if not (same_body(key, case, tests, present, root) or jpeg_block(key, case, tests, present, root)):
+        if not (key in anchored or same_body(key, case, tests, present, root)
+                or jpeg_block(key, case, tests, present, root)):
             raise ValueError(f"missing independent library attribution for {key}")
         output.append("\t".join((*key, case["library"], "sample", case["name"], case["source"], "", "yes")))
     return [output[0], *sorted(output[1:])]

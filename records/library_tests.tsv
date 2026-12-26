@@ -82,8 +82,12 @@ iw6mp64_MSStore_ship	1406998E0	stb_image	image	resample_row_h_2	stb_image-1.33/s
 iw6mp64_MSStore_ship	1406999D0	stb_image	image	resample_row_hv_2	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699A90	stb_image	image	resample_row_v_2	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699CC0	stb_image	jpeg	skip	stb_image-1.33/stb_image.c
+iw6mp64_MSStore_ship	1406CA9F0	flac	decoder	FLAC__stream_decoder_get_decode_position	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6mp64_MSStore_ship	1406CB380	flac	decoder	find_metadata_	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6mp64_MSStore_ship	1406CB580	flac	decoder	frame_sync_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CB800	flac	frames	read_frame_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CBD50	flac	headers	read_frame_header_	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6mp64_MSStore_ship	1406CC4C0	flac	decoder	read_metadata_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CCB00	flac	metadata	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CCE20	flac	metadata	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CD050	flac	metadata	read_metadata_streaminfo_	flac-1.2.1/src/libFLAC/stream_decoder.c
@@ -244,8 +248,12 @@ iw6sp64_MSStore_ship	1405C7460	zlib	zlib_extra	db_inflate_codes	zlib-1.1.4/infco
 iw6sp64_MSStore_ship	1405C7A40	zlib	zlib_extra	db_inflate_fast	zlib-1.1.4/inffast.c
 iw6sp64_MSStore_ship	1405C8270	zlib	zlib_extra	db_inflate_trees_dynamic	zlib-1.1.4/inftrees.c
 iw6sp64_MSStore_ship	1405C8430	zlib	zlib_extra	db_inflate_trees_fixed	zlib-1.1.4/inftrees.c
+iw6sp64_MSStore_ship	140651340	flac	decoder	FLAC__stream_decoder_get_decode_position	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6sp64_MSStore_ship	140651CD0	flac	decoder	find_metadata_	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6sp64_MSStore_ship	140651ED0	flac	decoder	frame_sync_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140652150	flac	frames	read_frame_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	1406526A0	flac	headers	read_frame_header_	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6sp64_MSStore_ship	140652E10	flac	decoder	read_metadata_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140653450	flac	metadata	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140653770	flac	metadata	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	1406539A0	flac	metadata	read_metadata_streaminfo_	flac-1.2.1/src/libFLAC/stream_decoder.c

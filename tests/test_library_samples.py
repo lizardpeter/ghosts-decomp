@@ -45,6 +45,30 @@ class LibrarySampleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing independent"):
                 samples.overlay(["header"], tests, root)
 
+    def test_decoder_needs_exact_calls_to_independent_bitreader_entries(self):
+        def case(name, file):
+            return {"library": "flac", "source": f"flac-1.2.1/src/libFLAC/{file}.c", "name": name}
+
+        tests = {("mp", "A"): case("find_metadata_", "stream_decoder"),
+                 ("mp", "B"): case("FLAC__bitreader_read_raw_uint32", "bitreader"),
+                 ("mp", "C"): case("FLAC__bitreader_skip_byte_block_aligned_no_crc", "bitreader")}
+        rows = ["header", *[f"mp\t{v}\tflac\tbetween\t\t\t\tyes" for v in "BC"]]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "analysis/mp/ghidra/callgraph.tsv"
+            path.parent.mkdir(parents=True)
+            header = "caller\tcallee\tkind\n"
+            calls = "A\tB\tcall\n" * 4 + "A\tC\tcall\n"
+            path.write_text(header + calls)
+            populated = samples.overlay(rows, tests, root)
+            self.assertEqual(len(populated), 4)
+            self.assertEqual(samples.overlay(populated, tests, root), populated)
+            for wrong in (calls.replace("call", "jump", 1), calls + "A\tD\tcall\n",
+                          calls.replace("B", "C", 1), calls.replace("A", "X", 1)):
+                path.write_text(header + wrong)
+                with self.assertRaisesRegex(ValueError, "bitreader call evidence"):
+                    samples.overlay(populated, tests, root)
+
     def test_listing_requires_complete_nonoverlapping_bytes(self):
         body = [(0x100, b"ab"), (0x104, b"c")]
         row = dict(size="3", instructions="2", bytes_sha256=hashlib.sha256(b"abc").hexdigest())

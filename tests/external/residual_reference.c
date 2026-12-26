@@ -186,3 +186,53 @@ int frame_reference(unsigned char *data, uintptr_t guest, int write_only, int fu
     }
     return result;
 }
+
+static FLAC__StreamDecoderTellStatus tell_position(const FLAC__StreamDecoder *decoder, FLAC__uint64 *pos, void *client)
+{
+    (void)decoder;
+    unsigned *values = client;
+    values[2]++;
+    *pos = values[0];
+    return values[1];
+}
+
+__attribute__((visibility("default")))
+int sync_reference(unsigned char *data, uintptr_t guest, unsigned mode, unsigned *values)
+{
+    FLAC__StreamDecoder decoder = {0};
+    FLAC__StreamDecoderPrivate priv = {0};
+    FLAC__StreamDecoderProtected prot = {0};
+    decoder.protected_ = &prot;
+    decoder.private_ = &priv;
+    priv.input = (void *)(data + 7168);
+    priv.is_seeking = true;
+    priv.client_data = values;
+    priv.cached = data[128 + 0xf88];
+    priv.lookahead = data[128 + 0xfc6];
+    priv.do_md5_checking = true;
+    priv.first_frame_offset = 123;
+    if(values[1] < 3)
+        priv.tell_callback = tell_position;
+    prot.state = data[64];
+    unsigned char *words = data + 7296;
+    memcpy(data + 7168, &words, 8);
+    int result;
+    switch(mode) {
+    case 0: result = find_metadata_(&decoder); break;
+    case 1: result = frame_sync_(&decoder); break;
+    case 2: result = FLAC__stream_decoder_get_decode_position(&decoder, (void *)(data + 32)); break;
+    case 3: result = read_metadata_(&decoder); break;
+    default: return -1;
+    }
+    uintptr_t addr = guest + 7296;
+    memcpy(data + 7168, &addr, 8);
+    memcpy(data + 64, &prot.state, 4);
+    memcpy(data + 128 + 0xf88, &priv.cached, 4);
+    memcpy(data + 128 + 0xfc4, priv.header_warmup, 2);
+    data[128 + 0xfc6] = priv.lookahead;
+    memcpy(data + 128 + 0x1d8, &priv.has_stream_info, 4);
+    memcpy(data + 128 + 0x1e0, &priv.stream_info, 72);
+    memcpy(data + 128 + 0x1008, &priv.do_md5_checking, 4);
+    memcpy(data + 128 + 0x1ac0, &priv.first_frame_offset, 8);
+    return result;
+}

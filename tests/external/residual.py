@@ -53,6 +53,8 @@ def compile_reference(out):
     decoder.header_reference.restype = ct.c_int
     decoder.frame_reference.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_int, ct.c_int, ct.POINTER(ct.c_int)]
     decoder.frame_reference.restype = ct.c_int
+    decoder.sync_reference.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint, ct.POINTER(ct.c_uint)]
+    decoder.sync_reference.restype = ct.c_int
     return DecoderReference(decoder, words.compile_reference(out, "residual_tables.so"))
 
 
