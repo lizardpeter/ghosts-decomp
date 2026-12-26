@@ -166,12 +166,15 @@ def anchor(row, external):
     A trace position of LINE:N selects the Nth quoted literal on that line
     (1-based), e.g. the suffix after a common request path prefix.
     identity:LINE and provider:LINE refer to a reviewed XAsyncBegin caller.
+    callee:LINE requires a reviewed caller in addition to the literal load.
     """
     source, name = row["source"], row["name"]
     definition = int(row["definition"])
     pointer = re.fullmatch(r"(identity|provider):([1-9][0-9]*)", row["trace"])
+    callee = row["trace"].startswith("callee:")
+    trace = row["trace"].removeprefix("callee:")
     positions = []
-    for position in (() if pointer else row["trace"].split(",")):
+    for position in (() if pointer else trace.split(",")):
         match = re.fullmatch(r"([1-9][0-9]*)(?::([1-9][0-9]*))?", position)
         if not match:
             raise ValueError(f"{source}: invalid trace position {position!r} for {name}")
@@ -228,7 +231,7 @@ def anchor(row, external):
                 r"[^{};]+\{", "\n".join(lines[definition - 1:definition + 12])):
             raise ValueError(f"{source}:{definition}: expected {pointer[1]} definition for {name}")
         return Anchor(source, definition, name, (int(pointer[2]),), (), pointer[1], calls)
-    return Anchor(source, definition, name, locations, tuple(literals), method, calls,
+    return Anchor(source, definition, name, locations, tuple(literals), "callee" if callee else method, calls,
                   tuple(string_types), tuple(json_keys))
 
 
@@ -255,24 +258,57 @@ def identify(refs, specs):
     return found
 
 
-def call_evidence(fns, graph, direct):
-    """Validate selected same-file calls in addition to the independent literal matches.
+def source_calls(specs):
+    """Resolve reviewed call lines to unique names, normally in the same file.
 
-    Each selected line must invoke exactly one reviewed name from its file.
-    Require that many distinct direct CALLs between those two entries in both
-    the listing and the callgraph. Code motion can reorder the sites, so we
-    don't assign individual instructions to individual source lines.
+    Only an explicitly marked callee may reside in another file of the library.
     """
     names = defaultdict(list)
-    for va, spec in fns.items():
-        names[spec.source, spec.name.rsplit("::", 1)[-1]].append(va)
-    expected = defaultdict(list)
-    for va, spec in fns.items():
+    for spec in specs:
+        names[spec.library, spec.name.rsplit("::", 1)[-1]].append(spec)
+    for spec in specs:
         for line, candidates in spec.calls:
-            targets = [target for name in candidates for target in names[spec.source, name]]
-            if len(targets) != 1 or targets[0] == va:
+            targets = [t for name in candidates for t in names[spec.library, name]
+                       if t.source == spec.source or t.method == "callee"]
+            if len(targets) != 1 or targets[0] == spec:
                 raise ValueError(f"{spec.source}:{line}: expected one other reviewed callee in {spec.name}")
-            expected[va, targets[0]].append(line)
+            yield spec, targets[0], line
+
+
+def identify_callees(specs, refs, fns, direct):
+    """A shared message must have exactly one owner called from the reviewed routine.
+
+    Use only primary matches as callers, never another inferred callee. Do not
+    exclude an already named owner to force a match. call_evidence checks the
+    exact counts and the independently exported callgraph after identification.
+    """
+    primary = {spec.name: va for va, spec in fns.items()}
+    calls = list(source_calls(specs))
+    for spec in specs:
+        if spec.method != "callee":
+            continue
+        parents = {c.name for c, t, _ in calls if t == spec}
+        if len(parents) != 1 or not parents <= primary.keys():
+            raise ValueError(f"{spec.name}: expected one independently identified caller")
+        caller = primary[parents.pop()]
+        eligible = {target for (va, _), target in direct.items() if va == caller}
+        subset = {s: [r for r in refs.get(s, ()) if r.function in eligible] for s in spec.literals}
+        result = identify(subset, [spec])
+        if result.keys() & fns.keys():
+            raise ValueError(f"{spec.name}: conflicting callee identification")
+        fns.update(result)
+
+
+def call_evidence(fns, graph, direct):
+    """Check exact direct call counts in the listing and the exported graph.
+
+    Code motion can reorder sites, so don't assign individual instructions
+    to individual source lines.
+    """
+    addresses = {spec.name: va for va, spec in fns.items()}
+    expected = defaultdict(list)
+    for caller, callee, line in source_calls(fns.values()):
+        expected[addresses[caller.name], addresses[callee.name]].append(line)
     sites = defaultdict(list)
     listed = defaultdict(set)
     for (caller, site), callee in direct.items():
@@ -468,7 +504,8 @@ def scan(root=ROOT, report=None, call_report=None):
         folder = root / "analysis" / build
         direct, pointers = {}, {}
         refs = references(folder, direct, pointers)
-        fns = identify(refs, [s for s in specs if s.literals])
+        fns = identify(refs, [s for s in specs if s.literals and s.method != "callee"])
+        identify_callees(specs, refs, fns, direct)
         bodies = instruction_bytes(folder, fns)
         arguments = load_evidence(bodies, fns, refs)
         evidence = async_targets(root, linked, fns, refs, bodies, direct, pointers)

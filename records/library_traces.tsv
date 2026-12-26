@@ -14,6 +14,7 @@ libHttpClient/Source/Global/NetworkState.cpp	453	xbox::httpclient::NetworkState:
 libHttpClient/Source/Global/global.cpp	118	xbox::httpclient::http_singleton::cleanup_async	124	-
 libHttpClient/Source/Global/global.cpp	127	xbox::httpclient::http_singleton::CleanupAsyncProvider	183	-
 libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	139	xbox::httpclient::CurlEasyRequest::Complete	141,145	-
+libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	178	xbox::httpclient::CurlEasyRequest::Fail	callee:180	-
 libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	202	xbox::httpclient::CurlEasyRequest::ReadCallback	204,214	-
 libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	238	xbox::httpclient::CurlEasyRequest::WriteHeaderCallback	240	-
 libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	302	xbox::httpclient::CurlEasyRequest::WriteDataCallback	304,315	-
@@ -24,7 +25,7 @@ libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	72	xbox::httpclient::CurlMulti::Cle
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	79	xbox::httpclient::CurlMulti::CleanupAsyncProvider	provider:74	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	122	xbox::httpclient::CurlMulti::TaskQueueCallback	131	128
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	141	xbox::httpclient::CurlMulti::Perform	149,169	-
-libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	220	xbox::httpclient::CurlMulti::FailAllRequests	231	-
+libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	220	xbox::httpclient::CurlMulti::FailAllRequests	231	233
 libHttpClient/Source/HTTP/Curl/CurlProvider.cpp	59	xbox::httpclient::CurlProvider::PerformAsync	64	-
 libHttpClient/Source/HTTP/Curl/CurlProvider.cpp	92	xbox::httpclient::CurlProvider::CleanupAsync	94	-
 libHttpClient/Source/HTTP/Curl/CurlProvider.cpp	168	xbox::httpclient::CurlProvider::MultiCleanupComplete	173	-
@@ -34,11 +35,13 @@ libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	156	xbox::httpclient::W
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	312	xbox::httpclient::WinHttpConnection::WebSocketConnectAsync	335,355	327
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	365	xbox::httpclient::WinHttpConnection::WebSocketSendMessageAsync	374	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	397	xbox::httpclient::WinHttpConnection::Close	418	446
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	464	xbox::httpclient::WinHttpConnection::complete_task	callee:485	493
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	498	xbox::httpclient::WinHttpConnection::read_next_response_chunk	503	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	508	xbox::httpclient::WinHttpConnection::_multiple_segment_write_data	553	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	627	xbox::httpclient::WinHttpConnection::callback_status_request_error	637,714,719	702,726
-libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	882	xbox::httpclient::WinHttpConnection::callback_status_headers_available	887,911	918
-libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	921	xbox::httpclient::WinHttpConnection::callback_status_data_available	931,957	-
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	819	xbox::httpclient::WinHttpConnection::parse_status_code	callee:845	-
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	882	xbox::httpclient::WinHttpConnection::callback_status_headers_available	887,911	916,918
+libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	921	xbox::httpclient::WinHttpConnection::callback_status_data_available	931,957	939,959
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1057	xbox::httpclient::WinHttpConnection::completion_callback	1144,1169,1181,1186,1211	1076,1098,1102,1109,1156
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1273	xbox::httpclient::WinHttpConnection::SendRequest	1275,1289,1317	-
 libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp	1327	xbox::httpclient::WinHttpConnection::StartWinHttpClose	1334,1339	-

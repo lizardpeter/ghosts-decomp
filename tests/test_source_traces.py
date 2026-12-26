@@ -289,6 +289,32 @@ class CallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no matching direct call"):
             list(traces.call_evidence(self.functions(), self.graph, self.direct))
 
+    def test_shared_trace_needs_a_unique_direct_target_inside_the_library(self):
+        from dataclasses import replace
+
+        caller, child = self.functions().values()
+        sender = replace(caller, source="lib/send.cpp")
+        child = replace(child, source="lib/callback.cpp", method="callee")
+        refs = {"progress": [traces.Reference(va, "site", "str", "R8") for va in "BC"]}
+        fns = {"A": sender}
+        traces.identify_callees([sender, child], refs, fns, self.direct)
+        self.assertEqual(fns["B"], child)
+        self.assertEqual(list(traces.call_evidence(fns, self.graph, self.direct)), [("A", "B", [3, 4], ["1", "2"])])
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            traces.identify_callees([sender, child], refs, {"A": sender}, {**self.direct, ("A", "3"): "C"})
+        existing = replace(sender, name="AlreadyKnown", calls=())
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            traces.identify_callees([sender, child], refs, {"A": sender, "B": existing}, self.direct)
+        with self.assertRaisesRegex(ValueError, "callee"):
+            traces.identify_callees([sender, replace(child, source="other/file.cpp")], refs, {"A": sender}, self.direct)
+
+    def test_callee_cannot_be_supported_by_another_inference(self):
+        from dataclasses import replace
+
+        caller, child = self.functions().values()
+        with self.assertRaisesRegex(ValueError, "independently identified"):
+            traces.identify_callees([caller, replace(child, method="callee")], {}, {}, self.direct)
+
 
 class AsyncTests(unittest.TestCase):
     def setUp(self):
