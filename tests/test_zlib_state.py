@@ -34,6 +34,20 @@ class ZipState(unittest.TestCase):
                 trailer = struct.unpack_from("<4I", data, prefix + directory - 16)
                 self.assertEqual(trailer, (0x08074B50, checksum, len(payload), len(payload)))
 
+    def test_deflated_members_keep_distinct_compressed_lengths(self):
+        rng = random.Random(215)
+        for i in range(4):
+            payload = rng.randbytes(300 + i)
+            # One valid raw Deflate block of type 0 has a five-byte header.
+            encoded = struct.pack("<BHH", 1, len(payload), 65535 - len(payload)) + payload
+            data, _, _ = archive.archive(rng, i, payload, binascii.crc32(payload), encoded)
+            with zipfile.ZipFile(io.BytesIO(data)) as fixture:
+                member, = fixture.infolist()
+                self.assertEqual(member.compress_type, zipfile.ZIP_DEFLATED)
+                self.assertEqual(member.file_size, len(payload))
+                self.assertEqual(member.compress_size, len(encoded))
+                self.assertEqual(fixture.read(member), payload)
+
     def test_position_and_handle_are_checked_at_each_callback(self):
         file = archive.MemoryFile(b"0123456789", 8, 0)
         regs = {UC_X86_REG_RCX: HEAP + archive.HANDLE, UC_X86_REG_RDX: 2, UC_X86_REG_R8: 2}
