@@ -51,16 +51,26 @@ def image(i, rng):
         dht += bytes([selector, 0, 0, 0, n]) + bytes(12) + bytes(range(n))
     sos = segment(0xda, bytes([channels]) + b"".join(bytes((c + 1, 0)) for c in range(channels)) + b"\0?\0")
     mcus = ((w + 8*h - 1) // (8*h)) * ((height + 8*v - 1) // (8*v))
+    interval = (0, 1, 2, 3)[(i // 4) % 4]
+    dri = segment(0xdd, struct.pack(">H", interval)) if interval else b""
+    payload = bytearray()
     bits = ""
-    for _ in range(mcus * (h * v + channels - 1)):
-        for val in (rng.randint(-32, 32), rng.choice((0, rng.randint(-24, 24)))):
-            code, size = jpeg_blocks.symbol(val)
-            bits += f"{code:0{size}b}"
-        if val:
-            bits += "0000"
-    bits += "1" * (-len(bits) % 8)
-    payload = int(bits, 2).to_bytes(len(bits) // 8, "big").replace(b"\xff", b"\xff\0")
-    return b"\xff\xd8" + dqt + sof + segment(0xc4, dht) + sos + payload + b"\xff\xd9"
+    for mcu in range(1, mcus + 1):
+        for _ in range(h * v + channels - 1):
+            dc = rng.randint(-32, 32)
+            ac = rng.choice((0, rng.randint(-24, 24)))
+            for value in (dc, ac):
+                code, size = jpeg_blocks.symbol(value)
+                bits += f"{code:0{size}b}"
+            if ac:
+                bits += "0000"
+        if mcu == mcus or (interval and mcu % interval == 0):
+            bits += "1" * (-len(bits) % 8)
+            payload += int(bits, 2).to_bytes(len(bits) // 8, "big").replace(b"\xff", b"\xff\0")
+            bits = ""
+            if mcu != mcus:
+                payload += bytes((255, 0xd0 + (mcu // interval - 1) % 8))
+    return b"\xff\xd8" + dqt + sof + segment(0xc4, dht) + dri + sos + payload + b"\xff\xd9"
 
 
 def compare(machine, ref, count, rng, index):
