@@ -194,6 +194,68 @@ lack named ground truth. Records overlap with earlier matcher work and cover a s
 The 512 MP and 938 SP queue entries all lack independent target names. The server precision
 cannot be assumed for them. In particular, identical wrappers can implement different operations.
 
+### Call graph beyond the exact shapes
+
+`--neighbors` freezes the exact pairs as anchors for one pass. Each remaining function is
+indexed by the total number of incoming sites and a multiset of (direction, call or tail call,
+anchored neighbor). The matcher ignores local instruction position and edge order while
+retaining repeated calls. The index includes the anchors themselves when rejecting duplicate
+keys. It drops other unanchored outgoing edges because inlining can change their count.
+
+Three distinct anchored neighbors are required. Two suffice only with an anchored caller and
+callee, identical shape and the same outgoing count. Size and instruction count must each
+stay within a factor of 1.25. No graph guess becomes another anchor.
+
+```sh
+python3 tools/match/candidates.py iw6_ds_ps4 iw6_ds_xb3 --neighbors --summary-only
+python3 tools/match/candidates.py x360_mp_0909 x360_sp_0909 --neighbors --summary-only
+python3 tools/match/candidates.py iw6_ds_ps4 iw6mp64_MSStore_ship --neighbors > .work/mp-neighbors.tsv
+python3 tools/match/candidates.py iw6_ds_ps4 iw6sp64_MSStore_ship --neighbors > .work/sp-neighbors.tsv
+```
+
+| Reference → target | Anchors | Additional pairs | Unique agreement | Ambiguous | Disagree | Unknown | Review queue |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| PS4 → Xbox One server | 13,941 | 331 | 331 | 0 | 0 | 0 | 70 |
+| 360 MP → 360 SP | 18,876 | 812 | 805 | 1 | 4 | 2 | 809 |
+| PS4 server → Store MP | 1,877 | 332 | 9 | 0 | 0 | 323 | 27 |
+| PS4 server → Store SP | 1,233 | 146 | 0 | 0 | 0 | 146 | 106 |
+
+These measurements informed the thresholds. On Store MP, six graph pairs conflict at one
+or both endpoints with the PS4 matcher. At `1404C56A0`, eight anchored neighbors agree
+with `records/names.tsv` on `SV_ServerThread`. The original matcher's only-unmatched-caller
+rule had supplied `Com_ServerPacketEvent`. Authored names retain priority. Conflicts never
+enter the review queue.
+
+### Comparing different instruction sets
+
+`--via` first matches a reference of the target's architecture to the target by exact shapes.
+An anchor transfers to the other reference only when a MAP or PDB alias is unique on both
+references and all its unique aliases that resolve agree in both directions. This compares
+**reference** symbols only. The target's labels are still held back for scoring.
+
+The graph pass now requires at least three anchored neighbors, even on identical shapes.
+It allows a factor of 2.5 in size and instruction count for the different architectures.
+Pairs already supplied by the same-architecture shape pass are excluded. Earlier graph
+proposals are scored for comparison and kept out of the cross-architecture queue.
+
+```sh
+python3 tools/match/candidates.py x360_mp_0909 iw6_ds_xb3 --via iw6_ds_ps4 --summary-only
+python3 tools/match/candidates.py x360_sp_0909 iw6_ds_xb3 --via iw6_ds_ps4 --summary-only
+python3 tools/match/candidates.py x360_mp_0909 iw6mp64_MSStore_ship --via iw6_ds_ps4 > .work/mp-via.tsv
+python3 tools/match/candidates.py x360_sp_0909 iw6sp64_MSStore_ship --via iw6_ds_ps4 > .work/sp-via.tsv
+```
+
+| Reference → target via PS4 server | Projected anchors | Pairs | Unique agreement | Disagree | Unknown | Review queue |
+|---|---:|---:|---:|---:|---:|---:|
+| 360 MP → Xbox One server | 9,700 | 38 | 38 | 0 | 0 | 3 |
+| 360 SP → Xbox One server | 7,914 | 20 | 19 | 1 | 0 | 3 |
+| 360 MP → Store MP | 1,589 | 221 | 4 | 0 | 217 | 14 |
+| 360 SP → Store SP | 964 | 128 | 0 | 0 | 128 | 42 |
+
+The 360 SP → Xbox One server comparison was held out until after rule selection. Its one
+disagreement had four anchored neighbors but paired two different file loaders. The samples
+are small and the server comparisons overlap. All Store leads from this pass remain unverified.
+
 ## Next
 
 - Fuzzy structural matching for the rest (instruction n-grams, constant sets, CFG shape), scored the same way.
