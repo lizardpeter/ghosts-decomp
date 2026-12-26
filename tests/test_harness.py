@@ -1,6 +1,8 @@
 """Exercise the differential harness with tiny x64 functions and no original images."""
 import unittest
 
+from unicorn.x86_const import UC_X86_REG_RIP
+
 from differential.harness import Machine, TEB, TLS_BLOCK
 
 
@@ -39,6 +41,33 @@ class CallIsolation(unittest.TestCase):
         self.assertTrue(result[0].startswith("fault:"))
         flags = self.machine.call(CODE + 48, [])[0]
         self.assertEqual(flags & (1 << 10), 0)  # direction flag
+
+    def test_fake_can_transfer_control_to_an_observed_callback(self):
+        def redirect(mu):
+            mu.reg_write(UC_X86_REG_RIP, CODE + 16)
+
+        slot = TEB + 0x30
+        value, _, writes, calls = self.machine.call(CODE, [slot], fakes={CODE: redirect}, observe={CODE + 16: "q"})
+        self.assertEqual(value, TEB)
+        self.assertEqual(writes, {})
+        self.assertEqual(calls, [(CODE + 16, slot)])
+
+    def test_intentional_stop_does_not_mask_the_next_instruction_limit(self):
+        def stop(mu):
+            mu.emu_stop()
+            return 7
+
+        self.assertEqual(self.machine.call(CODE, [], fakes={CODE: stop})[0], 7)
+        self.assertIn("instruction limit", self.machine.call(CODE + 16, [TLS_BLOCK], limit=1)[0])
+
+    def test_hooks_can_be_removed_and_reinstalled(self):
+        target = CODE + 16
+        for value in (7, 11):
+            result = self.machine.call(target, [TLS_BLOCK], fakes={target: lambda mu: value}, observe={target: "q"})
+            self.assertEqual(result[0], value)
+            self.assertEqual(result[3], [(target, TLS_BLOCK)])
+            self.assertEqual(self.machine.call(target, [TLS_BLOCK]), (0, [], {}, []))
+            self.assertNotIn(target, self.machine._hooked)
 
     def test_tls_writes_are_compared_before_rollback(self):
         result = self.machine.call(CODE, [TLS_BLOCK, 123], setup=lambda w: w.u64(TLS_BLOCK, 42))
