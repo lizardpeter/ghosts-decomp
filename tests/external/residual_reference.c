@@ -113,3 +113,76 @@ int header_reference(unsigned char *data, uintptr_t guest, unsigned fixed)
     data[128 + 0xfc6] = priv.lookahead;
     return result;
 }
+
+struct callbacks {
+    int status, writes, errors;
+};
+
+static FLAC__StreamDecoderWriteStatus write_frame(const FLAC__StreamDecoder *decoder,
+    const FLAC__Frame *frame, const FLAC__int32 * const buffer[], void *client)
+{
+    struct callbacks *events = client;
+    if(frame != &decoder->private_->frame || buffer != (const int * const *)decoder->private_->output)
+        events->writes = -100;
+    events->writes++;
+    return events->status;
+}
+
+static void report_error(const FLAC__StreamDecoder *decoder, FLAC__StreamDecoderErrorStatus status, void *client)
+{
+    (void)decoder;
+    struct callbacks *events = client;
+    events->errors = 10 * events->errors + 1 + status;
+}
+
+__attribute__((visibility("default")))
+int frame_reference(unsigned char *data, uintptr_t guest, int write_only, int full, struct callbacks *events)
+{
+    FLAC__StreamDecoder decoder = {0};
+    FLAC__StreamDecoderPrivate priv = {0};
+    FLAC__StreamDecoderProtected prot = {0};
+    decoder.protected_ = &prot;
+    decoder.private_ = &priv;
+    priv.input = (void *)(data + 7168);
+    priv.output_capacity = 128;
+    priv.output_channels = 2;
+    priv.client_data = events;
+    priv.write_callback = write_frame;
+    priv.error_callback = report_error;
+    priv.header_warmup[0] = data[128 + 0xfc4];
+    priv.header_warmup[1] = data[128 + 0xfc5];
+    prot.state = FLAC__STREAM_DECODER_READ_FRAME;
+    for(int i = 0; i < 2; i++) {
+        priv.output[i] = (int *)(data + 8448 + 512*i);
+        priv.residual[i] = (int *)(data + 9472 + 512*i);
+    }
+    if(write_only) {
+        priv.has_stream_info = data[128 + 0x1d8];
+        priv.do_md5_checking = data[128 + 0x1008];
+        memcpy(&priv.frame.header, data + 128 + 0x558, sizeof(priv.frame.header));
+        int value = write_audio_frame_to_client_(&decoder, &priv.frame, (const int * const *)priv.output);
+        memcpy(data + 128 + 0x1008, &priv.do_md5_checking, 4);
+        return value;
+    }
+    unsigned char *words = data + 7296;
+    memcpy(data + 7168, &words, 8);
+    FLAC__bool got = false;
+    int result = read_frame_(&decoder, &got, full);
+    uintptr_t addr = guest + 7296;
+    memcpy(data + 7168, &addr, 8);
+    memcpy(data + 32, &got, 4);
+    memcpy(data + 64, &prot, 24);
+    memcpy(data + 128 + 0x558, &priv.frame.header, sizeof(priv.frame.header));
+    memcpy(data + 128 + 0x1c8, &priv.fixed_block_size, 4);
+    memcpy(data + 128 + 0x1cc, &priv.next_fixed_block_size, 4);
+    memcpy(data + 128 + 0x1d0, &priv.samples_decoded, 8);
+    for(unsigned i = 0; i < priv.frame.header.channels; i++) {
+        FLAC__Subframe *sf = &priv.frame.subframes[i];
+        if(sf->type == FLAC__SUBFRAME_TYPE_VERBATIM)
+            sf->data.verbatim.data = (int *)(guest + 9472 + 512*i);
+        else if(sf->type != FLAC__SUBFRAME_TYPE_CONSTANT)
+            return -1;
+        memcpy(data + 128 + 0x580 + i*sizeof(*sf), sf, sizeof(*sf));
+    }
+    return result;
+}

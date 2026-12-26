@@ -41,7 +41,7 @@ def compile_reference(out):
                     "-std=gnu99", "-fgnu89-inline", '-DVERSION="1.2.1"', "-DNDEBUG", "-DFLAC__NO_ASM",
                     "-I", lib / "include", "-I", src / "include", "-I", src,
                     Path(__file__).with_name("residual_reference.c"),
-                    *(src / f"{u}.c" for u in ("bitreader", "crc", "bitmath", "format", "fixed", "lpc")), "-lm", "-o", path], check=True)
+                    *(src / f"{u}.c" for u in ("bitreader", "crc", "bitmath", "format", "fixed", "lpc", "memory", "md5")), "-lm", "-o", path], check=True)
     decoder = ct.CDLL(str(path))
     fn = decoder.residual_reference
     fn.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint, ct.c_uint, ct.c_int, ct.c_uint]
@@ -51,6 +51,8 @@ def compile_reference(out):
     subframe.restype = ct.c_int
     decoder.header_reference.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint]
     decoder.header_reference.restype = ct.c_int
+    decoder.frame_reference.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_int, ct.c_int, ct.POINTER(ct.c_int)]
+    decoder.frame_reference.restype = ct.c_int
     return DecoderReference(decoder, words.compile_reference(out, "residual_tables.so"))
 
 

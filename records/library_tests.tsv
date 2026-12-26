@@ -73,6 +73,7 @@ iw6mp64_MSStore_ship	1406998E0	stb_image	image	resample_row_h_2	stb_image-1.33/s
 iw6mp64_MSStore_ship	1406999D0	stb_image	image	resample_row_hv_2	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699A90	stb_image	image	resample_row_v_2	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699CC0	stb_image	jpeg	skip	stb_image-1.33/stb_image.c
+iw6mp64_MSStore_ship	1406CB800	flac	frames	read_frame_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CBD50	flac	headers	read_frame_header_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CCB00	flac	metadata	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CCE20	flac	metadata	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c
@@ -82,6 +83,7 @@ iw6mp64_MSStore_ship	1406CD410	flac	residual	read_residual_partitioned_rice_	fla
 iw6mp64_MSStore_ship	1406CD6B0	flac	subframes	read_subframe_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CDA10	flac	subframes	read_subframe_fixed_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CDC40	flac	subframes	read_subframe_lpc_	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6mp64_MSStore_ship	1406CE030	flac	frames	write_audio_frame_to_client_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6mp64_MSStore_ship	1406CE260	flac	readers	FLAC__cpu_info	flac-1.2.1/src/libFLAC/cpu.c
 iw6mp64_MSStore_ship	1406CE270	flac	flac	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c
 iw6mp64_MSStore_ship	1406CE280	flac	flac	FLAC__bitreader_clear	flac-1.2.1/src/libFLAC/bitreader.c
@@ -225,6 +227,7 @@ iw6sp64_MSStore_ship	1405C7460	zlib	zlib_extra	db_inflate_codes	zlib-1.1.4/infco
 iw6sp64_MSStore_ship	1405C7A40	zlib	zlib_extra	db_inflate_fast	zlib-1.1.4/inffast.c
 iw6sp64_MSStore_ship	1405C8270	zlib	zlib_extra	db_inflate_trees_dynamic	zlib-1.1.4/inftrees.c
 iw6sp64_MSStore_ship	1405C8430	zlib	zlib_extra	db_inflate_trees_fixed	zlib-1.1.4/inftrees.c
+iw6sp64_MSStore_ship	140652150	flac	frames	read_frame_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	1406526A0	flac	headers	read_frame_header_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140653450	flac	metadata	read_metadata_cuesheet_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140653770	flac	metadata	read_metadata_picture_	flac-1.2.1/src/libFLAC/stream_decoder.c
@@ -234,6 +237,7 @@ iw6sp64_MSStore_ship	140653D60	flac	residual	read_residual_partitioned_rice_	fla
 iw6sp64_MSStore_ship	140654000	flac	subframes	read_subframe_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140654360	flac	subframes	read_subframe_fixed_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140654590	flac	subframes	read_subframe_lpc_	flac-1.2.1/src/libFLAC/stream_decoder.c
+iw6sp64_MSStore_ship	140654980	flac	frames	write_audio_frame_to_client_	flac-1.2.1/src/libFLAC/stream_decoder.c
 iw6sp64_MSStore_ship	140654BB0	flac	readers	FLAC__cpu_info	flac-1.2.1/src/libFLAC/cpu.c
 iw6sp64_MSStore_ship	140654BC0	flac	flac	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	140654BD0	flac	flac	FLAC__bitreader_clear	flac-1.2.1/src/libFLAC/bitreader.c
