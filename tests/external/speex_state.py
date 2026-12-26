@@ -14,6 +14,7 @@ from speex_bits import config_header
 from speex_extra import guest_end, reference
 from speex_filters import vector
 import speex_state_pitch as pitch
+import speex_state_init as init
 
 RANDOM = {"140797120": "speex_rand", "140797170": "speex_rand_vec"}
 VBR = {"14079FAB0": "vbr_init", "14079F2A0": "vbr_analysis"}
@@ -23,7 +24,7 @@ RAND, POW, LOG = 0x1407AC798, 0x1407AC7F2, 0x1407AC84C
 
 
 def entries(index):
-    return [] if index else list((RANDOM | VBR | SIGNAL | pitch.PITCH).items())
+    return [] if index else list((RANDOM | VBR | SIGNAL | pitch.PITCH | init.INIT).items())
 
 
 def dependencies(index):
@@ -60,7 +61,7 @@ def compile_reference(out):
     ref.sample_pitch_unquant_3tap.restype = None
     ref.sample_pitch_gain_search_3tap.restype = ct.c_float
     ref.sample_pitch_search_3tap.restype = ct.c_int
-    return ref
+    return ref, init.compile_init(flags, src, out)
 
 
 def constants(machine):
@@ -109,6 +110,7 @@ def constants(machine):
     values[0x140826278] = ("f", -16)
     values[0x140807968] = ("f", 16)
     values.update(pitch.constants())
+    values.update(init.constants())
     for page in {address & ~4095 for address in values}:
         machine.mu.mem_map(page, 4096, UC_PROT_READ)
     for address, (fmt, value) in values.items():
@@ -266,11 +268,15 @@ def three_tap(machine, ref, va, name, count, rng):
 def compare(machine, ref, count, rng, index):
     if index:
         return
+    ref, init_fn = ref
     constants(machine)
     callback_pages(machine, [RAND, POW, LOG, SQRT, SET])
     signal = {"mix_and_saturate": mix, "comb_filter": comb_filter, "open_loop_nbest_pitch": open_loop,
               **dict.fromkeys(pitch.PITCH.values(), three_tap)}
     for va, name in entries(index):
-        run = noise if va in RANDOM else rate if va in VBR else signal[name]
-        run(machine, ref, va, name, count, rng)
+        if va in init.INIT:
+            init.compare(machine, init_fn, va, name, count, rng, {POW: power, LOG: logarithm})
+        else:
+            run = noise if va in RANDOM else rate if va in VBR else signal[name]
+            run(machine, ref, va, name, count, rng)
         print(f"{va} {name}: {count} cases", flush=True)
