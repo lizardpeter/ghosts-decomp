@@ -27,8 +27,9 @@ def entries(index):
 
 
 def dependencies(index):
-    # compute_rms for comb_filter and speex_bits_unpack_unsigned for pitch.
-    return {} if index else {"1407A81D0": "speex", "140796C90": "speex"}
+    # compute_rms, bit unpack/pack, syn_percep_zero and its two filters.
+    needed = ("1407A81D0", "140796C90", "140796A40", "1407A9430", "1407A8AF0", "1407A82D0")
+    return {} if index else {va: "speex" for va in needed}
 
 
 def compile_reference(out):
@@ -57,6 +58,8 @@ def compile_reference(out):
     ref.sample_comb_filter.restype = None
     ref.sample_open_loop_nbest_pitch.restype = None
     ref.sample_pitch_unquant_3tap.restype = None
+    ref.sample_pitch_gain_search_3tap.restype = ct.c_float
+    ref.sample_pitch_search_3tap.restype = ct.c_int
     return ref
 
 
@@ -246,11 +249,18 @@ def open_loop(machine, ref, va, name, count, rng):
               {SQRT: CRT_IMPORTS["sqrt"]}, {0: history})
 
 
-def unquant(machine, ref, va, name, count, rng):
+def three_tap(machine, ref, va, name, count, rng):
+    fn = getattr(ref, "sample_" + name)
+    fakes = {SET: machine._memset, SQRT: CRT_IMPORTS["sqrt"]}
     for i in range(count):
-        args, links, offsets = pitch.unquant(i, rng)
-        check(machine, va, name, i, ref.sample_pitch_unquant_3tap, args, "void",
-              {SET: machine._memset}, offsets, links)
+        if name == "pitch_unquant_3tap":
+            args, links, offsets = pitch.unquant(i, rng)
+            ret = "void"
+        else:
+            gains_only = name == "pitch_gain_search_3tap"
+            args, links, offsets = pitch.search(i, rng, gains_only=gains_only)
+            ret = "float" if gains_only else "int"
+        check(machine, va, name, i, fn, args, ret, fakes, offsets, links)
 
 
 def compare(machine, ref, count, rng, index):
@@ -259,7 +269,7 @@ def compare(machine, ref, count, rng, index):
     constants(machine)
     callback_pages(machine, [RAND, POW, LOG, SQRT, SET])
     signal = {"mix_and_saturate": mix, "comb_filter": comb_filter, "open_loop_nbest_pitch": open_loop,
-              "pitch_unquant_3tap": unquant}
+              **dict.fromkeys(pitch.PITCH.values(), three_tap)}
     for va, name in entries(index):
         run = noise if va in RANDOM else rate if va in VBR else signal[name]
         run(machine, ref, va, name, count, rng)
