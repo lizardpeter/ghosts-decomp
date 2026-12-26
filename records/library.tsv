@@ -1980,15 +1980,15 @@ iw6mp64_MSStore_ship	1407C55E0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C5610	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C5650	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C5680	libHttpClient	trace	xbox::httpclient::WinHttpConnection::Close	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6mp64_MSStore_ship	1407C57F0	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C57F0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::Initialize	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C6210	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C6620	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407C6690	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C6690	libHttpClient	trace	xbox::httpclient::WinHttpConnection::SendRequest	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C6930	libHttpClient	trace	xbox::httpclient::WinHttpConnection::StartWinHttpClose	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6mp64_MSStore_ship	1407C69E0	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C69E0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::WebSocketConnectAsync	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C6FA0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C6FF0	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407C7060	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C7060	libHttpClient	trace	xbox::httpclient::WinHttpConnection::WebSocketReadAsync	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C7220	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C73C0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C74B0	libHttpClient	between				yes
@@ -2000,21 +2000,21 @@ iw6mp64_MSStore_ship	1407C7890	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C78C0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C78D0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C7A50	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407C7A70	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C7A70	libHttpClient	trace	xbox::httpclient::WinHttpConnection::_multiple_segment_write_data	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C7CE0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C7E50	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407C7FC0	libHttpClient	item				yes
-iw6mp64_MSStore_ship	1407C81B0	libHttpClient	item				yes
-iw6mp64_MSStore_ship	1407C8450	libHttpClient	item				yes
-iw6mp64_MSStore_ship	1407C8720	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C7FC0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_data_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
+iw6mp64_MSStore_ship	1407C81B0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
+iw6mp64_MSStore_ship	1407C8450	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_request_error	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
+iw6mp64_MSStore_ship	1407C8720	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C89D0	libHttpClient	item				yes
-iw6mp64_MSStore_ship	1407C8A60	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C8A60	libHttpClient	trace	xbox::httpclient::WinHttpConnection::completion_callback	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C92E0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C9600	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407C9690	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C9690	libHttpClient	trace	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9760	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C9AB0	libHttpClient	item				yes
-iw6mp64_MSStore_ship	1407C9D50	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C9D50	libHttpClient	trace	xbox::httpclient::WinHttpConnection::read_next_response_chunk	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9E50	libHttpClient	callee				yes
 iw6mp64_MSStore_ship	1407CCEA0	libHttpClient	callee				yes
 iw6mp64_MSStore_ship	1407E1A00	libtomcrypt	content	md5_process	<external>/trees/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/md5.c	0.97	yes
@@ -3881,15 +3881,15 @@ iw6sp64_MSStore_ship	1406BC390	libHttpClient	item				yes
 iw6sp64_MSStore_ship	1406BC410	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BC450	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BC480	libHttpClient	trace	xbox::httpclient::WinHttpConnection::Close	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6sp64_MSStore_ship	1406BC5F0	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BC5F0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::Initialize	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BD010	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BD420	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406BD490	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BD490	libHttpClient	trace	xbox::httpclient::WinHttpConnection::SendRequest	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BD730	libHttpClient	trace	xbox::httpclient::WinHttpConnection::StartWinHttpClose	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6sp64_MSStore_ship	1406BD7E0	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BD7E0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::WebSocketConnectAsync	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BDDA0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BDDF0	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406BDE60	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BDE60	libHttpClient	trace	xbox::httpclient::WinHttpConnection::WebSocketReadAsync	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BE020	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BE1C0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BE2B0	libHttpClient	between				yes
@@ -3898,21 +3898,21 @@ iw6sp64_MSStore_ship	1406BE4A0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BE630	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BE660	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BE7E0	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406BE800	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BE800	libHttpClient	trace	xbox::httpclient::WinHttpConnection::_multiple_segment_write_data	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BEA70	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406BEBE0	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406BED50	libHttpClient	item				yes
-iw6sp64_MSStore_ship	1406BEF40	libHttpClient	item				yes
-iw6sp64_MSStore_ship	1406BF1E0	libHttpClient	item				yes
-iw6sp64_MSStore_ship	1406BF4B0	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BED50	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_data_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
+iw6sp64_MSStore_ship	1406BEF40	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
+iw6sp64_MSStore_ship	1406BF1E0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_request_error	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
+iw6sp64_MSStore_ship	1406BF4B0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BF760	libHttpClient	item				yes
-iw6sp64_MSStore_ship	1406BF7F0	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BF7F0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::completion_callback	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0070	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406C0390	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406C0420	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406C0420	libHttpClient	trace	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C04F0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406C0840	libHttpClient	item				yes
-iw6sp64_MSStore_ship	1406C0AE0	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406C0AE0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::read_next_response_chunk	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0BE0	libHttpClient	callee				yes
 iw6sp64_MSStore_ship	1406D62E0	libtomcrypt	content	yarrow_add_entropy	<external>/trees/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c	1.00	yes
 iw6sp64_MSStore_ship	1406D63C0	libtomcrypt	content	yarrow_ready	<external>/trees/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c	0.48	yes
