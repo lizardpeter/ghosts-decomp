@@ -13,7 +13,7 @@ class ReferenceTests(unittest.TestCase):
         self.folder = Path(temp.name)
         (self.folder / "ghidra").mkdir()
         (self.folder / "disasm").mkdir()
-        (self.folder / "functions.tsv").write_text("va\n140001000\n140002000\n")
+        (self.folder / "functions.tsv").write_text("va\tinstructions\n140001000\t2\n140002000\t1\n")
         (self.folder / "ghidra/strings.tsv").write_text(
             "va\tvalue\n140001020\tShared\n140001030\tUnique\n140001040\tShared\n")
         self.asm = self.folder / "disasm/sample.asm"
@@ -45,6 +45,21 @@ class ReferenceTests(unittest.TestCase):
     def test_missing_file_cannot_make_a_string_unique(self):
         self.asm.write_text(self.asm.read_text().split("; 140002000")[0])
         with self.assertRaisesRegex(ValueError, "1 missing"):
+            traces.references(self.folder)
+
+    def test_truncated_body_with_both_headers_cannot_make_a_string_unique(self):
+        self.asm.write_text(self.asm.read_text().split("  140002000  ")[0])
+        with self.assertRaisesRegex(ValueError, "140002000 has 0 instructions, expected 1"):
+            traces.references(self.folder)
+
+    def test_count_includes_non_loads_and_rejects_truncated_instructions(self):
+        lines = self.asm.read_text().splitlines()
+        lines[-1] = "  140002000  C3                   RET"
+        self.asm.write_text("\n".join(lines) + "\n")
+        self.assertEqual(traces.unique_owner(traces.references(self.folder), ["Shared"]), "140001000")
+        lines[-1] = "  140002000  488D15"
+        self.asm.write_text("\n".join(lines) + "\n")
+        with self.assertRaisesRegex(ValueError, "malformed instruction"):
             traces.references(self.folder)
 
 

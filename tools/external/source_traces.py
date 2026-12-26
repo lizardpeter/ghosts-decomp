@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BUILDS = ("iw6mp64_MSStore_ship", "iw6sp64_MSStore_ship")
 HEADER = re.compile(r"^; ([0-9A-F]{9})  ")
+INSTRUCTION = re.compile(r"^  ([0-9A-F]{9})  ((?:[0-9A-F]{2}){1,15}) +\S")
 GPRS = ("RAX", "RCX", "RDX", "RBX", "RSP", "RBP", "RSI", "RDI", *(f"R{i}" for i in range(8, 16)))
 LEA = re.compile(r"^  ([0-9A-F]{9})  ([0-9A-F]{14}) +LEA (\w+),\[0x([a-fA-F0-9]+)\]$")
 TOKEN = re.compile(r'''//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b__FUNCTION__\b|[{};]''', re.S)
@@ -39,8 +40,8 @@ def references(folder):
     repeated loads by one function, so uniqueness can be checked across the build.
     """
     strings = {r["va"]: r["value"] for r in read_rows(folder / "ghidra/strings.tsv")}
-    expected = {r["va"] for r in read_rows(folder / "functions.tsv")}
-    seen = set()
+    expected = {r["va"]: int(r["instructions"]) for r in read_rows(folder / "functions.tsv")}
+    seen = {}
     refs = defaultdict(list)
     for path in sorted((folder / "disasm").rglob("*.asm")):
         function = None
@@ -51,7 +52,13 @@ def references(folder):
                     if not m or m[1] in seen:
                         raise ValueError(f"{path}: invalid or duplicate function header {line.strip()}")
                     function = m[1]
-                    seen.add(function)
+                    seen[function] = 0
+                    continue
+                if not line.startswith("  "):
+                    continue
+                if function is None or not INSTRUCTION.match(line):
+                    raise ValueError(f"{path}: malformed instruction at {line[2:11]}")
+                seen[function] += 1
                 if "LEA " not in line or not (m := LEA.match(line)):
                     continue
                 site, raw, register, address = m.groups()
@@ -66,9 +73,12 @@ def references(folder):
                 if not function or register != GPRS[reg] or int(site, 16) + len(code) + displacement != int(target, 16):
                     raise ValueError(f"{path}: inconsistent string reference at {site}")
                 refs[strings[target]].append(Reference(function, site, target, register))
-    if not expected or seen != expected:
-        raise ValueError(f"{folder}: incomplete disassembly ({len(expected - seen)} missing, "
-                         f"{len(seen - expected)} unexpected functions)")
+    if not expected or seen.keys() != expected.keys():
+        raise ValueError(f"{folder}: incomplete disassembly ({len(expected.keys() - seen.keys())} missing, "
+                         f"{len(seen.keys() - expected.keys())} unexpected functions)")
+    for va, count in expected.items():
+        if seen[va] != count:
+            raise ValueError(f"{folder}: {va} has {seen[va]} instructions, expected {count}")
     return refs
 
 
