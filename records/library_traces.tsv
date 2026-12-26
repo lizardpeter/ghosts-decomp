@@ -20,7 +20,7 @@ libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp	337	xbox::httpclient::CurlEas
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	14	xbox::httpclient::CurlMulti::Initialize	24	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	52	xbox::httpclient::CurlMulti::AddRequest	59	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	72	xbox::httpclient::CurlMulti::CleanupAsync	74	-
-libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	122	xbox::httpclient::CurlMulti::TaskQueueCallback	131	128,132,137
+libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	122	xbox::httpclient::CurlMulti::TaskQueueCallback	131	128
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	141	xbox::httpclient::CurlMulti::Perform	149,169	-
 libHttpClient/Source/HTTP/Curl/CurlMulti.cpp	220	xbox::httpclient::CurlMulti::FailAllRequests	231	-
 libHttpClient/Source/HTTP/Curl/CurlProvider.cpp	59	xbox::httpclient::CurlProvider::PerformAsync	64	-
