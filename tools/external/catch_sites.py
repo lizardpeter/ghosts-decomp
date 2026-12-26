@@ -26,6 +26,8 @@ DECL = re.compile(r"^STDAPI(?:_\([^)]*\))?\s+(\w+)\s*\(", re.M)
 CATCH = re.compile(r"^CATCH_RETURN(?:_WITH)?\(")
 REQUESTS = "libHttpClient/Source/HTTP/httpcall_request.cpp"
 IMMEDIATE = re.compile(r"  ([0-9A-F]{9})  ((?:41B8|BA)[0-9A-F]{8}) +MOV (R8D|EDX),0x([0-9a-f]+)")
+EXCEPTION_OBJECT = re.compile(
+    r"  [0-9A-F]{9}  488B4D([0-9A-F]{2}) +MOV RCX,qword ptr \[RBP ([+-]) 0x([0-9a-f]+)\]")
 COLUMNS = "va\tsource\tline\tcompiled_line\tapi\tcatch\tconverter\tcall_site\tfile_load\tline_load"
 
 
@@ -65,8 +67,15 @@ def line_argument(body, file_site, call_site, converter, register):
     # into RCX after the file pointer. A catch-all passes only file and line.
     if i < 1 or j != i + (2 if register == "R8D" else 1):
         raise ValueError(f"{file_site}: unexpected argument sequence")
-    if register == "R8D" and "MOV RCX,qword ptr [RBP " not in body[i+1]:
-        raise ValueError(f"{file_site}: unexpected exception object load")
+    if register == "R8D":
+        obj = EXCEPTION_OBJECT.fullmatch(body[i+1])
+        if not obj or int.from_bytes(bytes.fromhex(obj[1]), "little", signed=True) != int(obj[2] + obj[3], 16):
+            raise ValueError(f"{file_site}: unexpected exception object load")
+    # Adjacent rows in a Ghidra listing need not be adjacent in memory.
+    for pos in range(i-1, j):
+        insn = traces.INSTRUCTION.match(body[pos])
+        if not insn or int(insn[1], 16) + len(insn[2]) // 2 != int(sites[pos+1], 16):
+            raise ValueError(f"{file_site}: noncontiguous argument sequence")
     call = re.fullmatch(r"  [0-9A-F]{9}  E8([0-9A-F]{8}) +CALL 0x([0-9a-f]+)", body[j])
     if not call or call[2].upper() != converter or int(call_site, 16) + 5 + int.from_bytes(
             bytes.fromhex(call[1]), "little", signed=True) != int(converter, 16):

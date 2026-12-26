@@ -30,6 +30,8 @@ class SiteTests(unittest.TestCase):
             line_argument([*body[:2], body[2].replace("E8EF", "E8EE")], *args)
         with self.assertRaisesRegex(ValueError, "line number"):
             line_argument([body[0].replace("BA20", "BA21"), *body[1:]], *args)
+        with self.assertRaisesRegex(ValueError, "noncontiguous"):
+            line_argument([body[0].replace("140001000", "140000FFF"), *body[1:]], *args)
 
     def test_typed_catch_requires_exception_object(self):
         body = ["  140001000  41B820000000         MOV R8D,0x20",
@@ -38,8 +40,16 @@ class SiteTests(unittest.TestCase):
                 "  140001011  E8EAFFFFFF           CALL 0x140001000"]
         args = ("140001006", "140001011", "140001000", "R8D")
         self.assertEqual(line_argument(body, *args), (32, "140001000"))
-        with self.assertRaisesRegex(ValueError, "exception object"):
-            line_argument([*body[:2], body[2].replace("RCX", "RDX"), body[3]], *args)
+        for original, wrong in [("RCX", "RDX"), ("488B4D", "488B55"), ("0x28", "0x20"), (" + ", " - ")]:
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "exception object"):
+                line_argument([*body[:2], body[2].replace(original, wrong), body[3]], *args)
+        with self.assertRaisesRegex(ValueError, "noncontiguous"):
+            line_argument([*body[:2], body[2].replace("14000100D", "14000100E"), body[3]], *args)
+        # Moving the call forward one byte while keeping its destination valid
+        # would still leave one unaccounted byte after the RCX load.
+        with self.assertRaisesRegex(ValueError, "noncontiguous"):
+            line_argument([*body[:3], "  140001012  E8E9FFFFFF           CALL 0x140001000"],
+                          "140001006", "140001012", "140001000", "R8D")
 
 
 class HandlerIdentityTests(unittest.TestCase):
