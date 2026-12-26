@@ -10,7 +10,7 @@ iw6mp64_MSStore_ship	1405452F0	zlib	item				yes
 iw6mp64_MSStore_ship	140546610	zlib	item				yes
 iw6mp64_MSStore_ship	140546A60	zlib	callee				yes
 iw6mp64_MSStore_ship	14056A400	zlib	sample	adler32	zlib-1.1.4/adler32.c		yes
-iw6mp64_MSStore_ship	14056A570	zlib	callee				yes
+iw6mp64_MSStore_ship	14056A570	zlib	sample	crc32	zlib-1.1.4/crc32.c		yes
 iw6mp64_MSStore_ship	14056A690	zlib	content	deflate_stored	zlib/deflate.c	0.89	yes
 iw6mp64_MSStore_ship	14056A940	zlib	content	deflate_fast	zlib/deflate.c	0.71	yes
 iw6mp64_MSStore_ship	14056ACF0	zlib	content	deflate_slow	zlib/deflate.c	0.76	yes

@@ -19,6 +19,7 @@ import deflate
 import flac
 import inflate
 import output
+import zlib_state
 import buffers
 import frames
 import headers
@@ -147,6 +148,7 @@ SUITES = {
     "headers": Suite("flac", headers.entries, headers.compile_reference, headers.compare, headers.dependencies),
     "frames": Suite("flac", frames.entries, frames.compile_reference, frames.compare, frames.dependencies),
     "buffers": Suite("flac", buffers.entries, buffers.compile_reference, buffers.compare),
+    "zlib_state": Suite("zlib", zlib_state.entries, zlib_state.compile_reference, zlib_state.compare, zlib_state.dependencies),
     "output": Suite("zlib", output.entries, output.compile_reference, output.compare),
     "streams": Suite("zlib", streams.entries, streams.compile_reference, streams.compare, streams.selected),
     "refill": Suite("flac", lambda i: [(refill.REFILL[i], "bitreader_read_from_client_")],

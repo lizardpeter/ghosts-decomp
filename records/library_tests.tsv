@@ -1,5 +1,6 @@
 build	va	library	suite	name	source
 iw6mp64_MSStore_ship	14056A400	zlib	zlib	adler32	zlib-1.1.4/adler32.c
+iw6mp64_MSStore_ship	14056A570	zlib	zlib_state	crc32	zlib-1.1.4/crc32.c
 iw6mp64_MSStore_ship	14056A690	zlib	zlib_extra	deflate_stored	zlib-1.1.4/deflate.c
 iw6mp64_MSStore_ship	14056A940	zlib	zlib_extra	deflate_fast	zlib-1.1.4/deflate.c
 iw6mp64_MSStore_ship	14056ACF0	zlib	zlib_extra	deflate_slow	zlib-1.1.4/deflate.c
@@ -41,6 +42,12 @@ iw6mp64_MSStore_ship	14056F820	zlib	zlib_extra	scan_tree	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	14056F930	zlib	zlib_extra	send_all_trees	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	14056FBE0	zlib	zlib_extra	send_tree	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	140570170	zlib	zlib	set_data_type	zlib-1.1.4/trees.c
+iw6mp64_MSStore_ship	140570480	zlib	zlib_state	unzClose	zlib-1.1.4/contrib/minizip/unzip.c
+iw6mp64_MSStore_ship	1405704C0	zlib	zlib_state	unzCloseCurrentFile	zlib-1.1.4/contrib/minizip/unzip.c
+iw6mp64_MSStore_ship	140570560	zlib	zlib_state	unzOpenCurrentFile	zlib-1.1.4/contrib/minizip/unzip.c
+iw6mp64_MSStore_ship	140570750	zlib	zlib_state	unzReadCurrentFile	zlib-1.1.4/contrib/minizip/unzip.c
+iw6mp64_MSStore_ship	1405709E0	zlib	zlib_state	unzlocal_CheckCurrentFileCoherencyHeader	zlib-1.1.4/contrib/minizip/unzip.c
+iw6mp64_MSStore_ship	140570BE0	zlib	zlib_state	unzlocal_GetCurrentFileInfoInternal	zlib-1.1.4/contrib/minizip/unzip.c
 iw6mp64_MSStore_ship	140694230	zlib	zlib_extra	db_inflate_blocks	zlib-1.1.4/infblock.c
 iw6mp64_MSStore_ship	140694BD0	zlib	inflate	db_inflate_blocks_free	zlib-1.1.4/infblock.c
 iw6mp64_MSStore_ship	140694C70	zlib	inflate	db_inflate_blocks_new	zlib-1.1.4/infblock.c
@@ -224,6 +231,12 @@ iw6sp64_MSStore_ship	1404A84A0	zlib	zlib_extra	scan_tree	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A85B0	zlib	zlib_extra	send_all_trees	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A8860	zlib	zlib_extra	send_tree	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	1404A8DF0	zlib	zlib	set_data_type	zlib-1.1.4/trees.c
+iw6sp64_MSStore_ship	1404A9100	zlib	zlib_state	unzClose	zlib-1.1.4/contrib/minizip/unzip.c
+iw6sp64_MSStore_ship	1404A9180	zlib	zlib_state	unzCloseCurrentFile	zlib-1.1.4/contrib/minizip/unzip.c
+iw6sp64_MSStore_ship	1404A9200	zlib	zlib_state	unzOpenCurrentFile	zlib-1.1.4/contrib/minizip/unzip.c
+iw6sp64_MSStore_ship	1404A93D0	zlib	zlib_state	unzReadCurrentFile	zlib-1.1.4/contrib/minizip/unzip.c
+iw6sp64_MSStore_ship	1404A9600	zlib	zlib_state	unzlocal_CheckCurrentFileCoherencyHeader	zlib-1.1.4/contrib/minizip/unzip.c
+iw6sp64_MSStore_ship	1404A9800	zlib	zlib_state	unzlocal_GetCurrentFileInfoInternal	zlib-1.1.4/contrib/minizip/unzip.c
 iw6sp64_MSStore_ship	1405C6AC0	zlib	zlib_extra	db_inflate_blocks	zlib-1.1.4/infblock.c
 iw6sp64_MSStore_ship	1405C7460	zlib	zlib_extra	db_inflate_codes	zlib-1.1.4/infcodes.c
 iw6sp64_MSStore_ship	1405C7A40	zlib	zlib_extra	db_inflate_fast	zlib-1.1.4/inffast.c
