@@ -52,3 +52,40 @@ class LibrarySampleTests(unittest.TestCase):
         for invalid in [body[:1], [body[0], (0x101, b"c")], [body[0], (0x104, b"x")]]:
             with self.assertRaises(ValueError):
                 check_body("100", invalid, row)
+
+    def test_every_address_needs_the_requested_number_of_calls(self):
+        from collections import Counter
+        from verify import check_calls
+
+        entries = [("A", "first"), ("B", "second")]
+        check_calls("example", entries, Counter(A=2, B=2), 2)
+        for incorrect in [Counter(A=4), Counter(A=2, B=1), Counter(A=2, B=2, C=1)]:
+            with self.assertRaisesRegex(ValueError, "missing calls"):
+                check_calls("example", entries, incorrect, 2)
+
+    def test_callback_registration_preserves_existing_code(self):
+        from listings import SampleMachine, callback_pages
+
+        machine = SampleMachine()
+        target = 0x760000
+        callback_pages(machine, [target])
+        machine.poke(target, bytes.fromhex("b807000000c3"))
+        callback_pages(machine, [target + 32, target + 4096])
+        self.assertEqual(machine.call(target, [], "int")[0], 7)
+        self.assertEqual(machine.calls, {"000760000": 1})
+        self.assertEqual(bytes(machine.mu.mem_read(target + 4096, 4)), b"\xcc" * 4)
+
+    def test_database_prefix_requires_reference_alias_at_one_address(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ["analysis/iw6_ds_ps4/pdb", "records", "external"]:
+                (root / folder).mkdir(parents=True)
+            (root / "external/stream.c").write_text("void entry(void) {}")
+            (root / "records/library_tests.tsv").write_text(
+                "build\tva\tlibrary\tsuite\tname\tsource\nmp\tA\tzlib\tstreams\tdb_entry\tstream.c\n")
+            symbols = root / "analysis/iw6_ds_ps4/pdb/functions.tsv"
+            symbols.write_text("va\tname\n1\tdb_entry\n2\tentry\n")
+            with self.assertRaisesRegex(ValueError, "folded reference"):
+                samples.cases(root)
+            symbols.write_text("va\tname\n1\tdb_entry\n1\tentry\n")
+            self.assertEqual(samples.cases(root)["mp", "A"]["name"], "db_entry")
