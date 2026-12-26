@@ -679,7 +679,7 @@ iw6mp64_MSStore_ship	1406FD8A0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406FDAA0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406FDB00	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406FDB90	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	1406FDBF0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1406FDBF0	xbox-live-api	trace	xbox::services::multiplayer_activity::ActivityInfo::Deserialize	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_info.cpp		yes
 iw6mp64_MSStore_ship	1406FE710	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406FE730	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1406FE750	xbox-live-api	between				yes
@@ -903,7 +903,7 @@ iw6mp64_MSStore_ship	140713EA0	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	140714150	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	140714370	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	1407145C0	xbox-live-api	callee				yes
-iw6mp64_MSStore_ship	1407174A0	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	1407174A0	xbox-live-api	trace	xbox::services::user_statistics::TitleManagedStatisticsService::TitleManagedStatisticsService	xbox-live-api/Source/Services/Stats/title_managed_statistics_service.cpp		yes
 iw6mp64_MSStore_ship	1407177C0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1407178B0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140717910	xbox-live-api	between				yes
@@ -985,7 +985,7 @@ iw6mp64_MSStore_ship	14071D240	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	14071D340	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	14071D4B0	xbox-live-api	callee				yes
 iw6mp64_MSStore_ship	14071D890	xbox-live-api	callee				yes
-iw6mp64_MSStore_ship	14071E440	xbox-live-api	item				yes
+iw6mp64_MSStore_ship	14071E440	xbox-live-api	trace	XblHttpCall::HandleThrottleError	xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp		yes
 iw6mp64_MSStore_ship	14071E950	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	14071E980	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	14071EFF0	xbox-live-api	between				yes
@@ -1030,7 +1030,7 @@ iw6mp64_MSStore_ship	140720C30	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	1407211C0	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	1407215C0	xbox-live-api	trace	xbox::services::presence::DeviceRecord::DeserializeTitleRecord	xbox-live-api/Source/Services/Presence/presence_device_record.cpp		yes
 iw6mp64_MSStore_ship	140721C40	xbox-live-api	between				yes
-iw6mp64_MSStore_ship	140721C50	xbox-live-api	between				yes
+iw6mp64_MSStore_ship	140721C50	xbox-live-api	trace	xbox::services::presence::DeviceRecord::DeviceTypeAsString	xbox-live-api/Source/Services/Presence/presence_device_record.cpp		yes
 iw6mp64_MSStore_ship	140721CB0	xbox-live-api	item				yes
 iw6mp64_MSStore_ship	140721E00	xbox-live-api	between				yes
 iw6mp64_MSStore_ship	140721E10	xbox-live-api	item				yes
@@ -1743,8 +1743,8 @@ iw6mp64_MSStore_ship	1407B5A00	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407B5A70	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407B5B70	libHttpClient	trace	xbox::httpclient::NetworkState::ScheduleCleanup	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6mp64_MSStore_ship	1407B5BE0	libHttpClient	item				yes
-iw6mp64_MSStore_ship	1407B5CC0	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407B5E20	libHttpClient	between				yes
+iw6mp64_MSStore_ship	1407B5CC0	libHttpClient	trace	xbox::httpclient::NetworkState::WebSocketConnectAsync	libHttpClient/Source/Global/NetworkState.cpp		yes
+iw6mp64_MSStore_ship	1407B5E20	libHttpClient	trace	xbox::httpclient::NetworkState::WebSocketConnectAsyncProvider	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6mp64_MSStore_ship	1407B5F30	libHttpClient	trace	xbox::httpclient::NetworkState::WebSocketConnectComplete	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6mp64_MSStore_ship	1407B6240	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407B6410	libHttpClient	between				yes
@@ -1815,8 +1815,8 @@ iw6mp64_MSStore_ship	1407BA370	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407BA3D0	libHttpClient	trace	xbox::httpclient::WebSocket::BinaryMessageFragmentFunc	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
 iw6mp64_MSStore_ship	1407BA5D0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407BA780	libHttpClient	trace	xbox::httpclient::WebSocket::CloseFunc	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
-iw6mp64_MSStore_ship	1407BAA80	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407BAC50	libHttpClient	between				yes
+iw6mp64_MSStore_ship	1407BAA80	libHttpClient	trace	xbox::httpclient::WebSocket::ConnectAsync	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
+iw6mp64_MSStore_ship	1407BAC50	libHttpClient	trace	xbox::httpclient::WebSocket::ConnectAsyncProvider	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
 iw6mp64_MSStore_ship	1407BADE0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407BAEF0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407BAFD0	libHttpClient	between				yes
@@ -1928,7 +1928,7 @@ iw6mp64_MSStore_ship	1407C10D0	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C1100	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C1240	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::Complete	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
 iw6mp64_MSStore_ship	1407C1350	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::DebugCallback	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
-iw6mp64_MSStore_ship	1407C1420	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C1420	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::Fail	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
 iw6mp64_MSStore_ship	1407C1470	libHttpClient	callee				yes
 iw6mp64_MSStore_ship	1407C2300	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::ReadCallback	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
 iw6mp64_MSStore_ship	1407C2420	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::WriteDataCallback	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
@@ -2011,13 +2011,13 @@ iw6mp64_MSStore_ship	1407C7FC0	libHttpClient	trace	xbox::httpclient::WinHttpConn
 iw6mp64_MSStore_ship	1407C81B0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C8450	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_request_error	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C8720	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6mp64_MSStore_ship	1407C89D0	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C89D0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::complete_task	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C8A60	libHttpClient	trace	xbox::httpclient::WinHttpConnection::completion_callback	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C92E0	libHttpClient	trace	xbox::httpclient::flatten_http_headers	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9600	libHttpClient	between				yes
 iw6mp64_MSStore_ship	1407C9690	libHttpClient	trace	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9760	libHttpClient	between				yes
-iw6mp64_MSStore_ship	1407C9AB0	libHttpClient	item				yes
+iw6mp64_MSStore_ship	1407C9AB0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::parse_status_code	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9D50	libHttpClient	trace	xbox::httpclient::WinHttpConnection::read_next_response_chunk	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6mp64_MSStore_ship	1407C9E50	libHttpClient	callee				yes
 iw6mp64_MSStore_ship	1407CCEA0	libHttpClient	callee				yes
@@ -2821,7 +2821,7 @@ iw6sp64_MSStore_ship	140619500	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140619550	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140619750	xbox-live-api	callee				yes
 iw6sp64_MSStore_ship	140619840	xbox-live-api	callee				yes
-iw6sp64_MSStore_ship	1406198A0	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	1406198A0	xbox-live-api	trace	xbox::services::multiplayer_activity::ActivityInfo::Deserialize	xbox-live-api/Source/Services/MultiplayerActivity/multiplayer_activity_info.cpp		yes
 iw6sp64_MSStore_ship	14061A3C0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061A3E0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14061A530	xbox-live-api	between				yes
@@ -3016,7 +3016,7 @@ iw6sp64_MSStore_ship	14062EC20	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14062ECB0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14062EED0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14062EF70	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	14062F200	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	14062F200	xbox-live-api	trace	xbox::services::user_statistics::TitleManagedStatisticsService::TitleManagedStatisticsService	xbox-live-api/Source/Services/Stats/title_managed_statistics_service.cpp		yes
 iw6sp64_MSStore_ship	14062F520	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14062F560	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	14062F5F0	xbox-live-api	between				yes
@@ -3101,7 +3101,7 @@ iw6sp64_MSStore_ship	1406352A0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406353C0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406354E0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140635830	xbox-live-api	between				yes
-iw6sp64_MSStore_ship	140635840	xbox-live-api	item				yes
+iw6sp64_MSStore_ship	140635840	xbox-live-api	trace	XblHttpCall::HandleThrottleError	xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp		yes
 iw6sp64_MSStore_ship	140635D50	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140635D80	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	1406363F0	xbox-live-api	between				yes
@@ -3141,7 +3141,7 @@ iw6sp64_MSStore_ship	140637F00	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	140637F30	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	1406384C0	xbox-live-api	between				yes
 iw6sp64_MSStore_ship	1406388C0	xbox-live-api	trace	xbox::services::presence::DeviceRecord::DeserializeTitleRecord	xbox-live-api/Source/Services/Presence/presence_device_record.cpp		yes
-iw6sp64_MSStore_ship	140638F40	xbox-live-api	between				yes
+iw6sp64_MSStore_ship	140638F40	xbox-live-api	trace	xbox::services::presence::DeviceRecord::DeviceTypeAsString	xbox-live-api/Source/Services/Presence/presence_device_record.cpp		yes
 iw6sp64_MSStore_ship	140638FA0	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	1406390F0	xbox-live-api	item				yes
 iw6sp64_MSStore_ship	1406392D0	xbox-live-api	between				yes
@@ -3703,8 +3703,8 @@ iw6sp64_MSStore_ship	1406AF500	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406AF570	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406AF670	libHttpClient	trace	xbox::httpclient::NetworkState::ScheduleCleanup	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6sp64_MSStore_ship	1406AF6E0	libHttpClient	item				yes
-iw6sp64_MSStore_ship	1406AF7C0	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406AF920	libHttpClient	between				yes
+iw6sp64_MSStore_ship	1406AF7C0	libHttpClient	trace	xbox::httpclient::NetworkState::WebSocketConnectAsync	libHttpClient/Source/Global/NetworkState.cpp		yes
+iw6sp64_MSStore_ship	1406AF920	libHttpClient	trace	xbox::httpclient::NetworkState::WebSocketConnectAsyncProvider	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6sp64_MSStore_ship	1406AFA30	libHttpClient	trace	xbox::httpclient::NetworkState::WebSocketConnectComplete	libHttpClient/Source/Global/NetworkState.cpp		yes
 iw6sp64_MSStore_ship	1406AFD40	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406AFF10	libHttpClient	between				yes
@@ -3753,8 +3753,8 @@ iw6sp64_MSStore_ship	1406B2940	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406B29A0	libHttpClient	trace	xbox::httpclient::WebSocket::BinaryMessageFragmentFunc	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
 iw6sp64_MSStore_ship	1406B2BA0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406B2D50	libHttpClient	trace	xbox::httpclient::WebSocket::CloseFunc	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
-iw6sp64_MSStore_ship	1406B3050	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406B3220	libHttpClient	between				yes
+iw6sp64_MSStore_ship	1406B3050	libHttpClient	trace	xbox::httpclient::WebSocket::ConnectAsync	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
+iw6sp64_MSStore_ship	1406B3220	libHttpClient	trace	xbox::httpclient::WebSocket::ConnectAsyncProvider	libHttpClient/Source/WebSocket/hcwebsocket.cpp		yes
 iw6sp64_MSStore_ship	1406B33B0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406B34C0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406B35A0	libHttpClient	between				yes
@@ -3843,7 +3843,7 @@ iw6sp64_MSStore_ship	1406B8770	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406B87A0	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406B88E0	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::Complete	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
 iw6sp64_MSStore_ship	1406B89F0	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::DebugCallback	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
-iw6sp64_MSStore_ship	1406B8AC0	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406B8AC0	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::Fail	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
 iw6sp64_MSStore_ship	1406B8B10	libHttpClient	item				yes
 iw6sp64_MSStore_ship	1406B9990	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::ReadCallback	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
 iw6sp64_MSStore_ship	1406B9AB0	libHttpClient	trace	xbox::httpclient::CurlEasyRequest::WriteDataCallback	libHttpClient/Source/HTTP/Curl/CurlEasyRequest.cpp		yes
@@ -3912,13 +3912,13 @@ iw6sp64_MSStore_ship	1406BED50	libHttpClient	trace	xbox::httpclient::WinHttpConn
 iw6sp64_MSStore_ship	1406BEF40	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BF1E0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_status_request_error	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BF4B0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::callback_websocket_status_headers_available	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
-iw6sp64_MSStore_ship	1406BF760	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406BF760	libHttpClient	trace	xbox::httpclient::WinHttpConnection::complete_task	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406BF7F0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::completion_callback	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0070	libHttpClient	trace	xbox::httpclient::flatten_http_headers	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0390	libHttpClient	between				yes
 iw6sp64_MSStore_ship	1406C0420	libHttpClient	trace	xbox::httpclient::WinHttpConnection::on_websocket_disconnected	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C04F0	libHttpClient	between				yes
-iw6sp64_MSStore_ship	1406C0840	libHttpClient	item				yes
+iw6sp64_MSStore_ship	1406C0840	libHttpClient	trace	xbox::httpclient::WinHttpConnection::parse_status_code	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0AE0	libHttpClient	trace	xbox::httpclient::WinHttpConnection::read_next_response_chunk	libHttpClient/Source/HTTP/WinHttp/winhttp_connection.cpp		yes
 iw6sp64_MSStore_ship	1406C0BE0	libHttpClient	callee				yes
 iw6sp64_MSStore_ship	1406D62E0	libtomcrypt	content	yarrow_add_entropy	<external>/trees/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c	1.00	yes
