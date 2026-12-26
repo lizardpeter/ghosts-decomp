@@ -7,8 +7,9 @@
 The review queue goes to stdout and evaluation to stderr. Never redirect the
 queue into analysis/ or records/.
 
-Symbols, authored records and the existing match tables are deliberately absent
-from discovery. A pair is a lead for review, never an automatic identification.
+Discovery ignores target names, records and existing matches. Only --via uses
+symbols, from two references. A pair is a lead for review, never an automatic
+identification.
 """
 import argparse
 import sys
@@ -93,9 +94,13 @@ def discover(reference, target):
         r = ref.get(key)
         if t and r:
             votes[t, r].add(key[0])
-    targets = Counter(t for t, r in votes)
-    refs = Counter(r for t, r in votes)
-    return {(t, r): methods for (t, r), methods in votes.items() if targets[t] == refs[r] == 1}
+    return {p: votes[p] for p in unopposed(votes)}
+
+
+def unopposed(pairs):
+    targets = Counter(t for t, r in pairs)
+    refs = Counter(r for t, r in pairs)
+    return [(t, r) for t, r in pairs if targets[t] == refs[r] == 1]
 
 
 def neighborhood_index(functions, anchors):
@@ -141,6 +146,38 @@ def neighbors(reference, target, anchors, *, cross_arch=False):
     return found
 
 
+def bridge_links(ref_names, via_names):
+    """Map a second reference to the first by unambiguous aliases in both."""
+    def owners(names):
+        result = {}
+        for va, aliases in names.items():
+            for alias in aliases:
+                result[alias] = va if alias not in result else None
+        return result
+
+    left, right = owners(ref_names), owners(via_names)
+    pairs = {(v, left[name]) for name, v in right.items() if v and left.get(name)}
+    # Two different unique aliases of one folded body can point to distinct
+    # bodies in the other build. Drop the whole conflict in either direction.
+    return dict(unopposed(pairs))
+
+
+def via_neighbors(ref, target, via, direct, links):
+    """Project same-architecture anchors into a different instruction set.
+
+    The target has supplied no labels. Keep previous proposals out of the
+    review queue, even if their particular symbol did not map across builds.
+    """
+    projected = {t: links[v] for t, v in direct.items() if v in links}
+    support = neighbors(ref, target, projected, cross_arch=True)
+    earlier = neighbors(via, target, direct)
+    used_t = {t for t, v in earlier}
+    used_r = {links[v] for t, v in earlier if v in links}
+    residual = {p: n for p, n in support.items() if p[0] not in direct}
+    overlap = {p for p in residual if p[0] in used_t or p[1] in used_r}
+    return residual, overlap, len(projected)
+
+
 def unique_names(names):
     counts = Counter(name for aliases in names.values() for name in aliases)
     return {name for name, n in counts.items() if n == 1}
@@ -184,7 +221,7 @@ def records(tgt_id):
     return names, authored, tested, library
 
 
-def evaluate(ref_id, tgt_id, pairs):
+def evaluate(ref_id, tgt_id, pairs, *, overlap=()):
     """Classify completed predictions without allowing labels to influence discovery."""
     baseline, merged = existing(ref_id, tgt_id)
     used_t = {t for t, r in baseline}
@@ -215,6 +252,8 @@ def evaluate(ref_id, tgt_id, pairs):
             group = "authored"
         elif t in library:
             group = "library"
+        elif (t, r) in overlap:
+            group = "prior neighbors"
         elif not name or aliases[r] & distinct & reserved:
             group = "name unavailable"
         else:
@@ -233,21 +272,29 @@ def evaluate(ref_id, tgt_id, pairs):
     return candidates, groups
 
 
-def report(ref_id, tgt_id, summary_only, *, use_neighbors=False):
+def report(ref_id, tgt_id, summary_only, *, use_neighbors=False, via_id=None):
     analysis = validate.ROOT / "analysis"
     ref = graph(analysis / ref_id / "ghidra")
     target = graph(analysis / tgt_id / "ghidra")
-    pairs = discover(ref, target)
-    if use_neighbors:
+    via = graph(analysis / via_id / "ghidra") if via_id else ref
+    pairs = discover(via, target)
+    overlap = set()
+    if use_neighbors or via_id:
         anchors = dict(pairs.keys())
-        print(f"Using {len(anchors):,} fixed shape anchors", file=sys.stderr)
-        support = neighbors(ref, target, anchors)
+        if via_id:
+            left = {v: a for v, a in validate.names(ref_id).items() if v in ref}
+            right = {v: a for v, a in validate.names(via_id).items() if v in via}
+            support, overlap, n = via_neighbors(ref, target, via, anchors, bridge_links(left, right))
+            print(f"Projected {n:,} of {len(anchors):,} shape anchors via {via_id}", file=sys.stderr)
+        else:
+            support = neighbors(ref, target, anchors)
+            print(f"Using {len(anchors):,} fixed shape anchors", file=sys.stderr)
         pairs = {pair: {"neighbors"} for pair in support}
-    queue, groups = evaluate(ref_id, tgt_id, pairs)
+    queue, groups = evaluate(ref_id, tgt_id, pairs, overlap=overlap)
     print(f"{tgt_id} <- {ref_id}: {len(target):,} eligible targets", file=sys.stderr)
     print(f"{'group':18} {'pairs':>7} {'agree':>7} {'ambiguous':>10} {'disagree':>9} {'unknown':>8}", file=sys.stderr)
     for label in ("all", "already matched", "endpoint conflict", "other reference", "authored",
-                  "library", "name unavailable", "candidates", "tested subset"):
+                  "library", "prior neighbors", "name unavailable", "candidates", "tested subset"):
         if label in groups or label in ("all", "candidates"):
             g = groups[label]
             print(f"{label:18} {g.total():7} {g['agree']:7} {g['ambiguous']:10} "
@@ -260,8 +307,10 @@ def report(ref_id, tgt_id, summary_only, *, use_neighbors=False):
             f = target[t]
             evidence = (f"{f.size} bytes, {f.instructions} instructions, {len(f.calls)} outgoing and "
                         f"{len(f.callers)} incoming call sites")
-            if use_neighbors:
+            if use_neighbors or via_id:
                 evidence += f", {support[t, r]} distinct anchored neighbors"
+                if via_id:
+                    evidence += f" via {via_id}"
             confidence = "medium" if len(methods) > 1 else "low"
             print(t, ref_id, r, name, source, "+".join(sorted(methods)), confidence, evidence, sep="\t")
 
@@ -270,17 +319,27 @@ def main():
     with (validate.ROOT / "target.toml").open("rb") as stream:
         builds = {b["id"]: b for b in tomllib.load(stream)["build"]}
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("reference", choices=[b for b in builds if builds[b]["kind"] == "reference"])
+    references = [b for b in builds if builds[b]["kind"] == "reference"]
+    parser.add_argument("reference", choices=references)
     parser.add_argument("target", choices=builds)
     parser.add_argument("--summary-only", action="store_true", help="suppress the candidate TSV")
-    parser.add_argument("--neighbors", action="store_true",
-                        help="show only additional candidates supported by anchored call edges")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--neighbors", action="store_true",
+                      help="show only additional candidates supported by anchored call edges")
+    mode.add_argument("--via", choices=references,
+                      help="compare different architectures via a reference matching the target architecture")
     args = parser.parse_args()
     if args.reference == args.target:
         parser.error("choose two different builds")
-    if builds[args.reference].get("ghidra_language") != builds[args.target].get("ghidra_language"):
-        parser.error("shape comparison requires the same instruction set")
-    report(args.reference, args.target, args.summary_only, use_neighbors=args.neighbors)
+    target_arch = builds[args.target].get("ghidra_language")
+    if args.via and (args.via == args.target or builds[args.via].get("ghidra_language") != target_arch):
+        parser.error("--via must be a separate reference with the target instruction set")
+    cross_arch = builds[args.reference].get("ghidra_language") != target_arch
+    if cross_arch and not args.via:
+        parser.error("comparing different instruction sets requires --via")
+    if args.via and not cross_arch:
+        parser.error("use --neighbors when both builds have the same instruction set")
+    report(args.reference, args.target, args.summary_only, use_neighbors=args.neighbors, via_id=args.via)
 
 
 if __name__ == "__main__":

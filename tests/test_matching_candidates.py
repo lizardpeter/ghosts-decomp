@@ -197,3 +197,40 @@ class NeighborhoodTests(unittest.TestCase):
         self.assertEqual(self.predict(), {("t", "r"): 2})
         self.tgt["t"].instructions += 1
         self.assertEqual(self.predict(), {})
+
+
+class BridgeTests(unittest.TestCase):
+    def test_duplicate_and_disagreeing_folded_aliases_do_not_anchor(self):
+        left = {"A": {"plain", "decorated"}, "B": {"dup"}, "C": {"dup"}, "D": {"good", "good2"}}
+        right = {"1": {"plain"}, "2": {"decorated"}, "3": {"dup"}, "4": {"good", "good2"}}
+        self.assertEqual(candidates.bridge_links(left, right), {"4": "D"})
+        self.assertEqual(candidates.bridge_links(right, left), {"D": "4"})
+
+    def test_skip_earlier_shapes_and_mark_neighbor_overlap(self):
+        def node(prefix):
+            f = function()
+            f.calls = [(10, "call", prefix + x) for x in "abc"]
+            return f
+
+        anchors = {"ta": "va", "tb": "vb", "tc": "vc"}
+        links = {"va": "ra", "vb": "rb", "vc": "rc"}
+        ref = {"r": node("r")}
+        tgt = {"t": node("t")}
+        via = {"v": node("v")}
+        result = candidates.via_neighbors(ref, tgt, via, anchors, links)
+        self.assertEqual(result, ({("t", "r"): 3}, {("t", "r")}, 3))
+        anchors["t"] = "other"
+        self.assertEqual(candidates.via_neighbors(ref, tgt, via, anchors, links), ({}, set(), 3))
+
+    def test_cross_architecture_needs_three_distinct_neighbors(self):
+        ref = {"r": function()}
+        tgt = {"t": function()}
+        anchors = {"ta": "ra", "tb": "rb", "tc": "rc"}
+        for prefix, f in (("t", tgt["t"]), ("r", ref["r"])):
+            f.callers = [(1, "call", prefix + "a")]
+            f.calls = [(2, "call", prefix + "b"), (3, "call", prefix + "b")]
+        self.assertEqual(candidates.neighbors(ref, tgt, anchors, cross_arch=True), {})
+        for prefix, f in (("t", tgt["t"]), ("r", ref["r"])):
+            f.calls.append((4, "call", prefix + "c"))
+        tgt["t"].size *= 2
+        self.assertEqual(candidates.neighbors(ref, tgt, anchors, cross_arch=True), {("t", "r"): 3})
