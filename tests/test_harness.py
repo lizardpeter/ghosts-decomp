@@ -32,6 +32,14 @@ class CallIsolation(unittest.TestCase):
         self.assertTrue(result[0].startswith("fault:"))
         self.assertEqual(self.machine.call(CODE + 16, [slot])[0], TEB)
 
+    def test_fault_does_not_leave_string_instructions_running_backwards(self):
+        self.machine.poke(CODE + 32, b"\xfd\x8b\x00")  # std / mov eax, [rax] (null)
+        self.machine.poke(CODE + 48, b"\x9c\x58\xc3")  # pushfq / pop rax / ret
+        result = self.machine.call(CODE + 32, [])
+        self.assertTrue(result[0].startswith("fault:"))
+        flags = self.machine.call(CODE + 48, [])[0]
+        self.assertEqual(flags & (1 << 10), 0)  # direction flag
+
     def test_tls_writes_are_compared_before_rollback(self):
         result = self.machine.call(CODE, [TLS_BLOCK, 123], setup=lambda w: w.u64(TLS_BLOCK, 42))
         self.assertEqual(result[2][TLS_BLOCK], bytes([123]))

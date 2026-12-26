@@ -704,6 +704,7 @@ class Machine:
             mu.reg_write(INT_REGS[i], v)
         mu.reg_write(UC_X86_REG_RSP, sp)
         mu.reg_write(UC_X86_REG_RBP, 0)
+        mu.reg_write(x86_const.UC_X86_REG_EFLAGS, 2)  # initial flags, in particular DF clear at Win64 entry
         mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
         self._journal = {}
         thread = bytes(mu.mem_read(TEB, STUBS - TEB))  # and the TLS block after it
