@@ -297,6 +297,72 @@ Rows are sorted by target address. Each has the candidate name, source, referenc
 and address, methods, confidence and evidence. All 2,066 target identities await review.
 None is counted in `STATUS.md`.
 
+### Blind test on the Store pair
+
+The production queue excludes library routines. `tools/match/store_holdout.py` scores the raw
+MP to SP matcher **before** those exclusions. It searches every eligible function in both
+graphs, including unlabelled distractors. As in `store_queue.py`, the only anchors are the
+matcher’s own exact predictions. No library, name, source path, candidate list or earlier
+match restricts the search. There is no training step.
+
+The prediction-only command was committed at `5e4d33b1d075` before scoring. It writes every
+selected pair and every unmatched endpoint. Freeze both the ordinary run and a control
+that removes body digests before either pass. `--check-manifest` requires byte-for-byte
+reproduction before it opens the labels.
+
+```sh
+mkdir -p .work
+python3 tools/match/store_holdout.py --predictions > .work/store-predictions.tsv
+python3 tools/match/store_holdout.py --predictions --without-bytes > .work/store-nobytes.tsv
+sha256sum .work/store-predictions.tsv .work/store-nobytes.tsv
+```
+
+The original Linux manifests have these SHA-256 digests, so changes to the search or input
+graph can be detected even if a fresh manifest has replaced the local one.
+
+| Manifest | SHA-256 |
+|---|---|
+| `store-predictions.tsv` | `cb4fb6624c2ef027e17509703d5341a33cbf7fbcd8f165d5f8df401dfc90f0a6` |
+| `store-nobytes.tsv` | `c9b42d5ea2415cfe7224e63b761002f1f0be2ede307e788afbf8f0cae4a6fc82` |
+
+Generate current scores and the individual decisions. The test inventory grows separately
+from the matcher, so the commands compute denominators from the checkout.
+
+```sh
+python3 tools/match/store_holdout.py --check-manifest .work/store-predictions.tsv
+python3 tools/match/store_holdout.py --without-bytes --check-manifest .work/store-nobytes.tsv
+python3 tools/match/store_holdout.py --details --check-manifest .work/store-predictions.tsv > .work/store-heldout.tsv
+git show 5e4d33b1d075:records/library_tests.tsv > .work/labels-before.tsv
+python3 tools/match/store_holdout.py --new-since .work/labels-before.tsv --check-manifest .work/store-predictions.tsv
+```
+
+| Cohort | Evidence and scope |
+|---|---|
+| `sample` | Same library, suite, source and function in both builds in `records/library_tests.tsv`. The [upstream comparisons](external-libraries.md) test sampled behavior. |
+| `sample-new` | Subset of `sample` with neither the library/name nor either endpoint in the earlier inventory. This measures newly tested cases against already frozen predictions. |
+| `trace` | Same library, source and name from reviewed source traces. The trace pipeline also checks cross-build counts and edges, which biases this sample toward structural agreement. |
+| `handler` | Same source file, source line, API and exception type in the two catch tables. Repeated wrapper shapes test whether the matcher abstains. |
+
+Only unique pairs are scored. One-sided labels and ambiguous keys or addresses are reported
+separately. The same pair is queried from each side. Do not pool the directions or add
+`sample-new` to `sample`. A selection outside the labelled pool is still wrong if a known
+counterpart exists. Precision is correct selections divided by selections. Coverage counts
+all selections divided by pairs. An abstention lowers coverage and contributes no evidence
+about precision. A missing entry in the graph still appears in the denominator.
+
+In the per-pair table, `shared_keys` counts exact fingerprints shared by the expected pair.
+`unique_keys` requires a single occurrence in each complete inventory. A shared key can
+repeat on one owner or occur across multiple owners. The `best_*_hits` and `best_*_owners`
+columns describe the key minimizing the product of the two occurrence counts. These are
+diagnostics only. They never break a tie. A `collision` means every shared key repeats.
+A `contested` pair has a unique key but another vote blocks its direct selection. The graph
+pass can resolve pairs without direct evidence, so the report counts graph picks separately.
+
+These labels are selected, often related routines. Some were found through exact body
+comparisons. The digest-free control checks reliance on that signal during discovery but
+cannot remove selection bias. No result verifies unrelated Store leads, promotes a name or
+changes a function's status.
+
 ## Next
 
 - Fuzzy structural matching for the rest (instruction n-grams, constant sets, CFG shape), scored the same way.
