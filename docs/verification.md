@@ -35,6 +35,9 @@ When a symbol has several applicable declarations, the runner checks them in fil
 Each has its own return type, fakes, observations, instruction limit and minimum usable input count. The
 first failure stops that symbol and identifies the file and `CASES` index. The result table has one row per
 symbol. Its `cases` column counts executed comparisons, including a mismatch and excluding original faults.
+Mismatches include a zero-based `inputs` index in the failing declaration, even after skipped faults or reused
+inputs. The report abbreviates long buffers and gives the first differing byte offset. Buffer numbers are
+zero-based among pointer arguments, and observed field zero is the callee or fixture label.
 
 A wrapper may extend a previous declaration by copying its inputs to the start of a longer list. The runner
 can reuse a passing prefix when the argument and setup objects are shared, the effective fakes agree for

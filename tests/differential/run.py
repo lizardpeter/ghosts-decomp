@@ -97,15 +97,47 @@ def same_writes(want, got, m, recon, recon_to_orig):
     return True
 
 
+def preview(value):
+    if isinstance(value, (bytes, bytearray)) and len(value) > 32:
+        return f"{value[:16]!r}... ({len(value)} bytes)"
+    return repr(value)
+
+
+def byte_difference(a, b):
+    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return f"byte {i}: original={a[i:i+1]!r} recon={b[i:i+1]!r}"
+
+
 def first_call_difference(want, got):
     for i, (a, b) in enumerate(zip(want, got)):
         if a != b:
-            return f"\n       call {i}: original {fmt_call(a)} recon {fmt_call(b)}"
-    return f"\n       {len(want)} calls in the original, {len(got)} in the reconstruction"
+            for j, (x, y) in enumerate(zip(a, b)):
+                if x != y:
+                    if isinstance(x, bytes) and isinstance(y, bytes):
+                        return f"call {i} field {j} {byte_difference(x, y)}"
+                    break
+            return f"call {i}: original {fmt_call(a)} recon {fmt_call(b)}"
+    return f"{len(want)} calls in the original, {len(got)} in the reconstruction"
 
 
 def fmt_call(c):
-    return "(" + ", ".join(f"{x:#x}" if isinstance(x, int) and x > 0xFFFF else repr(x) for x in c) + ")"
+    return "(" + ", ".join(f"{x:#x}" if isinstance(x, int) and x > 0xFFFF else preview(x) for x in c) + ")"
+
+
+def mismatch(index, args, want, got, globals_equal):
+    details = [f"FAIL inputs[{index}] bufs_equal={want[1] == got[1]} "
+               f"globals_equal={globals_equal} calls_equal={want[3] == got[3]}",
+               f"original={preview(want[0])}", f"recon   ={preview(got[0])}"]
+    if isinstance(want[0], bytes) and isinstance(got[0], bytes) and want[0] != got[0]:
+        details.append("return " + byte_difference(want[0], got[0]))
+    for i, (a, b) in enumerate(zip(want[1], got[1])):
+        if a != b:
+            details.append(f"buffer {i} {byte_difference(a, b)}")
+            break
+    if want[3] != got[3]:
+        details.append(first_call_difference(want[3], got[3]))
+    details.append("args=[" + ", ".join(map(preview, args)) + "]")
+    return "\n       ".join(details)
 
 
 def export_name(symbol):
@@ -229,7 +261,7 @@ class Runner:
         observe.update({recon.exports[s]: spec for s, spec in case.get("observe", {}).items()
                         if s in recon.exports})
         limit = case.get("instruction_limit", 2_000_000)
-        for inp in islice(case["inputs"], skip, None):
+        for index, inp in enumerate(islice(case["inputs"], skip, None), start=skip):
             args, setup = (inp["args"], inp.get("setup")) if isinstance(inp, dict) else (inp, None)
             # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
             # reconstruction calls it: fake both
@@ -267,9 +299,7 @@ class Runner:
             # recon globals live at the original's addresses (hybrid link), so writes compare 1:1
             globals_equal = same_writes(want[2], got[2], m, recon, self.recon_to_orig)
             if not (same(want[0], got[0]) and want[1] == got[1] and globals_equal and want[3] == got[3]):
-                verdict = (f"FAIL args={args!r}\n       original={want[0]!r} bufs_equal={want[1] == got[1]} "
-                           f"globals_equal={globals_equal} calls_equal={want[3] == got[3]}"
-                           + ("" if want[3] == got[3] else first_call_difference(want[3], got[3])) + f"\n       recon   ={got[0]!r}")
+                verdict = mismatch(index, args, want, got, globals_equal)
                 break
         if verdict == "pass" and used < min(MIN_USABLE, len(case["inputs"])):
             verdict = (f"untestable: original runs into the instruction limit on {ENDLESS} inputs, none usable"

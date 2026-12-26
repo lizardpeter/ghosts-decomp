@@ -76,6 +76,35 @@ class Verdicts(unittest.TestCase):
         self.assertTrue(rows[0]["result"].startswith("FAIL"))
         self.assertTrue(log.splitlines()[-1].startswith("0/1 passed"), log)
 
+    def test_failing_input_index_includes_faults_and_large_buffer_details(self):
+        # The original reads byte zero. The copy reads byte one.
+        original, code = b"\x0f\xb6\x01\xc3", b"\x0f\xb6\x41\x01\xc3"
+        status, log, rows = self.check([[0], [b"xx"], [b"ab" + bytes(8190)]], original=original, code=code)
+        self.assertNotEqual(status, 0, log)
+        self.assertEqual(rows[0]["cases"], "2")
+        for detail in ("inputs[2]", "8192 bytes", "original=97", "recon   =98"):
+            self.assertIn(detail, log)
+            self.assertIn(detail, rows[0]["result"])
+        self.assertLess(len(rows[0]["result"]), 600)
+
+    def test_mutated_output_reports_pointer_index_and_byte_offset(self):
+        # The second pointer receives an incorrect byte at offset 256.
+        code = b"\xc6\x82\x00\x01\x00\x00\x07\xc3"
+        status, log, rows = self.check([[b"ok", bytes(1024)]], code=code)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("bufs_equal=False", log)
+        self.assertIn("buffer 1 byte 256", rows[0]["result"])
+
+    def test_returned_and_observed_string_details_include_late_bytes(self):
+        left = b"x" * 1024
+        right = left + b"!"
+        want = left, [], {}, [("custom", left)]
+        got = right, [], {}, [("custom", right)]
+        report = run.mismatch(4, [], want, got, True)
+        self.assertIn("return byte 1024", report)
+        self.assertIn("call 0 field 1 byte 1024", report)
+        self.assertLess(len(report), 600)
+
     def test_missing_claim_fails_verification_without_subtracting_a_real_pass(self):
         status, log, rows = self.check([[]], extra_records="sample\t140000010\tmatches\tsrc/other.cpp\t\n")
         self.assertNotEqual(status, 0)
@@ -176,6 +205,13 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(status, 0, log)
         self.assertEqual(rows[0]["cases"], "21")
         self.assertIn("21 inherited inputs reused", log)
+
+    def test_failure_in_wrapper_reports_absolute_input_index(self):
+        fixture = 'CASES.append({**CASES[0], "inputs": CASES[0]["inputs"] + [[7]]})'
+        code = b"\x89\xc8\xc3"  # mov eax, ecx / ret
+        status, log, rows = self.check([[0]], code=code, fixture=fixture)
+        self.assertNotEqual(status, 0, log)
+        self.assertIn("test_example.CASES[1] inputs[1]", rows[0]["result"])
 
     def test_selecting_only_a_wrapper_runs_its_full_input_list(self):
         (self.root / "test_wrapper.py").write_text(
@@ -288,7 +324,6 @@ class CalleeHooks(unittest.TestCase):
 
         case["fakes"] = {"helper": hook}
         self.assertEqual(runner.compare("example", case, "explicit"), ("pass", 1))
-
 
     def test_callee_fake_and_observation_apply_to_both_copies(self):
         # The entry jumps to a helper. Without a fake the two helpers return different values.
