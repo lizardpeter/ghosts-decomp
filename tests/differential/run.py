@@ -211,7 +211,7 @@ def main():
     out = OUT / "test-results.tsv"
     out.write_text("build\tva\tsymbol\tcases\tresult\n" +
                    "".join("\t".join(str(x).replace("\n", " ") for x in r) + "\n" for r in results))
-    known = 0
+    known = unsupported_claims = 0
     if "--check-records" in sys.argv:
         passed = {(r[0], r[1]) for r in results if r[4] == "pass"}
         records = {(r["build"], r["va"]): r for r in read_tsv(ROOT / "records" / "functions.tsv")
@@ -219,7 +219,7 @@ def main():
         for key, r in records.items():
             if r["status"] in MATCHED and key not in passed:
                 print(f"FAIL records claim {r['status']} for {key[0]}:{key[1]} without a passing test")
-                failed += 1
+                unsupported_claims += 1
         # A failure is expected, not fatal, only for a function records/ deliberately keeps below
         # `matches` with a note saying why (e.g. it stores its own code addresses in a global).
         for r in results:
@@ -248,14 +248,16 @@ def main():
             if r[4] != "pass" and r[1] not in mine and r[2] in others:
                 elsewhere += 1
         failed -= elsewhere
-    print(f"{len(results) - failed - known - unclaimed - elsewhere}/{len(results)} passed" +
+    passed_count = sum(r[4] == "pass" for r in results)
+    print(f"{passed_count}/{len(results)} passed" +
+          (f", {unsupported_claims} record(s) without passing tests" if unsupported_claims else "") +
           (f", {known} known failure(s)" if known else "") +
           (f", {unclaimed} failing but not claimed for {BUILD}" if unclaimed else "") +
           (f", {elsewhere} claimed for and tested against another build only" if elsewhere else ""))
     if not results:
         print(f"FAIL no exports selected for {BUILD} (--cases {cases!r}, -k {only!r})")
         sys.exit(1)
-    sys.exit(1 if failed else 0)
+    sys.exit(1 if failed or unsupported_claims else 0)
 
 
 if __name__ == "__main__":

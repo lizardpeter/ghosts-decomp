@@ -63,3 +63,17 @@ class Verdicts(unittest.TestCase):
                 self.assertNotEqual(status, 0)
                 self.assertIn("no exports selected", log)
                 self.assertEqual(rows, [])
+
+    def test_failed_match_counts_as_one_failed_test(self):
+        status, log, rows = self.check([[]], code=b"\xb8\x01\x00\x00\x00\xc3")  # mov eax, 1 / ret
+        self.assertNotEqual(status, 0)
+        self.assertIn("without a passing test", log)
+        self.assertTrue(rows[0]["result"].startswith("FAIL"))
+        self.assertTrue(log.splitlines()[-1].startswith("0/1 passed"), log)
+
+    def test_missing_claim_fails_verification_without_subtracting_a_real_pass(self):
+        status, log, rows = self.check([[]], extra_records="sample\t140000010\tmatches\tsrc/other.cpp\t\n")
+        self.assertNotEqual(status, 0)
+        self.assertIn("140000010 without a passing test", log)
+        self.assertEqual(rows[0]["result"], "pass")
+        self.assertTrue(log.splitlines()[-1].startswith("1/1 passed"), log)
