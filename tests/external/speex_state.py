@@ -13,21 +13,22 @@ from differential.harness import CRT_IMPORTS, MASK64, _ret_double, _xmm_double
 from speex_bits import config_header
 from speex_extra import guest_end, reference
 from speex_filters import vector
+import speex_state_pitch as pitch
 
 RANDOM = {"140797120": "speex_rand", "140797170": "speex_rand_vec"}
 VBR = {"14079FAB0": "vbr_init", "14079F2A0": "vbr_analysis"}
 SIGNAL = {"1407A3BA0": "mix_and_saturate", "1407A75D0": "comb_filter", "140797490": "open_loop_nbest_pitch"}
-SQRT = 0x1407AC83A
+SQRT, SET = 0x1407AC83A, 0x1407AC6DE
 RAND, POW, LOG = 0x1407AC798, 0x1407AC7F2, 0x1407AC84C
 
 
 def entries(index):
-    return [] if index else list((RANDOM | VBR | SIGNAL).items())
+    return [] if index else list((RANDOM | VBR | SIGNAL | pitch.PITCH).items())
 
 
 def dependencies(index):
-    # comb_filter computes the RMS of both input and output.
-    return {} if index else {"1407A81D0": "speex"}
+    # compute_rms for comb_filter and speex_bits_unpack_unsigned for pitch.
+    return {} if index else {"1407A81D0": "speex", "140796C90": "speex"}
 
 
 def compile_reference(out):
@@ -41,7 +42,8 @@ def compile_reference(out):
     subprocess.run([*flags, "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", "-c",
                     Path(__file__).with_name("speex_state_signal.c"), "-o", obj], check=True)
     subprocess.run([*flags, "-shared", obj, Path(__file__).with_name("speex_state_reference.c"),
-                    *(src / "libspeex" / f"{name}.c" for name in ("vbr", "filters", "ltp", "bits")),
+                    Path(__file__).with_name("speex_state_pitch.c"),
+                    *(src / "libspeex" / f"{name}.c" for name in ("vbr", "filters", "bits")),
                     "-Wl,--gc-sections,-z,defs", "-o", path, "-lm"], check=True)
     ref = ct.CDLL(str(path))
     ref.sample_random_input.argtypes = [ct.POINTER(ct.c_int), ct.c_uint]
@@ -54,6 +56,7 @@ def compile_reference(out):
     ref.sample_mix_and_saturate.restype = None
     ref.sample_comb_filter.restype = None
     ref.sample_open_loop_nbest_pitch.restype = None
+    ref.sample_pitch_unquant_3tap.restype = None
     return ref
 
 
@@ -102,21 +105,26 @@ def constants(machine):
             values[addr + 4 * lane] = ("f", value)
     values[0x140826278] = ("f", -16)
     values[0x140807968] = ("f", 16)
+    values.update(pitch.constants())
     for page in {address & ~4095 for address in values}:
         machine.mu.mem_map(page, 4096, UC_PROT_READ)
     for address, (fmt, value) in values.items():
         machine.poke(address, struct.pack("<" + fmt, value))
 
 
-def check(machine, va, name, i, fn, args, ret, fakes, history=0):
-    guest, value, buffers = reference(fn, args, ())
-    if history:
-        # The host shim advances into the first buffer. Pass this interior
-        # address to the guest and observe the full buffer as a trailing arg.
-        data = guest[0]
-        guest[0] = guest_end(guest[1:]) + history * 4
-        guest.append(data)
-        buffers.append(buffers.pop(0))
+def check(machine, va, name, i, fn, args, ret, fakes, offsets=None, backing=()):
+    guest, value, buffers = reference(fn, args, backing)
+    if offsets:
+        # Position signal pointers inside their histories. Passing all buffers
+        # as trailing arguments preserves the order assumed by struct links.
+        params, storage = [], []
+        for j, arg in enumerate(guest):
+            if isinstance(arg, bytes):
+                params.append(guest_end(storage) + offsets.get(j, 0) * 4)
+                storage.append(arg)
+            else:
+                params.append(arg)
+        guest = params[:len(args)] + storage
     got = machine.call(int(va, 16), guest, ret, fakes=fakes)
     if ret == "float":
         same = isinstance(got[0], float) and struct.pack("<f", got[0]) == struct.pack("<f", value)
@@ -217,7 +225,7 @@ def comb_filter(machine, ref, va, name, count, rng):
         signal = bytes((history + n + 4) * 4) if i % 13 == 0 else vector(rng, history + n + 4)
         args = [signal, rng.randbytes(4 * n + 16), vector(rng, order), order, n, pitch,
                 struct.pack("<3f", *gains[3:]), ("f", rng.random()), state]
-        check(machine, va, name, i, ref.sample_comb_filter, args, "void", {}, history)
+        check(machine, va, name, i, ref.sample_comb_filter, args, "void", {}, {0: history})
 
 
 def open_loop(machine, ref, va, name, count, rng):
@@ -235,15 +243,23 @@ def open_loop(machine, ref, va, name, count, rng):
         gain = rng.randbytes(4 * keep + 16) if i % 3 else 0
         args = [signal, start, end, length, rng.randbytes(4 * keep + 16), gain, keep, stack]
         check(machine, va, name, i, ref.sample_open_loop_nbest_pitch, args, "void",
-              {SQRT: CRT_IMPORTS["sqrt"]}, history)
+              {SQRT: CRT_IMPORTS["sqrt"]}, {0: history})
+
+
+def unquant(machine, ref, va, name, count, rng):
+    for i in range(count):
+        args, links, offsets = pitch.unquant(i, rng)
+        check(machine, va, name, i, ref.sample_pitch_unquant_3tap, args, "void",
+              {SET: machine._memset}, offsets, links)
 
 
 def compare(machine, ref, count, rng, index):
     if index:
         return
     constants(machine)
-    callback_pages(machine, [RAND, POW, LOG, SQRT])
-    signal = {"mix_and_saturate": mix, "comb_filter": comb_filter, "open_loop_nbest_pitch": open_loop}
+    callback_pages(machine, [RAND, POW, LOG, SQRT, SET])
+    signal = {"mix_and_saturate": mix, "comb_filter": comb_filter, "open_loop_nbest_pitch": open_loop,
+              "pitch_unquant_3tap": unquant}
     for va, name in entries(index):
         run = noise if va in RANDOM else rate if va in VBR else signal[name]
         run(machine, ref, va, name, count, rng)
