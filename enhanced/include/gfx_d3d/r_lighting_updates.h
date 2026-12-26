@@ -27,28 +27,51 @@ __attribute__((noinline))
 static void R_WriteLightTail(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
                                     unsigned pitch, int &start, int &end)
 {
+	int lo = start, hi = end;
 	for (unsigned i = 0; i < count; ++i)
 		if (u[i].kind)
-			R_WriteActiveLight(u + i, buffer, pitch, start, end);
+			R_WriteActiveLight(u + i, buffer, pitch, lo, hi);
+	start = lo;
+	end = hi;
 }
 
-// Use the scalar scan when the first 32 entries are mostly active, mostly
-// empty, or arranged in long runs. Its branch is then cheap to predict.
-static inline bool R_MixedLightBatch(unsigned mask)
+// For very large lists, prefetch the first 64 bytes and the next cache line while
+// walking 24 updates behind it. Keep both hints inside the list.
+static void R_StreamLights(const GfxModelLightingUpdate *u, unsigned count, unsigned char *buffer,
+                          unsigned pitch, int &start, int &end)
 {
-	const unsigned changes = IW6_CountBits((mask ^ (mask >> 1)) & 0x7fffffffu);
-	return changes >= 13 && changes <= 19;
+	int lo = start, hi = end;
+	for (unsigned i = 0; i < count; ++i)
+	{
+		if (count - i > 24)
+		{
+			__builtin_prefetch(u + i + 24);
+			__builtin_prefetch(u[i + 24].rest + 61);
+		}
+		if (u[i].kind)
+			R_WriteActiveLight(u + i, buffer, pitch, lo, hi);
+	}
+	start = lo;
+	end = hi;
+}
+
+// P0131. Load only the kind bytes. Hardware gathers fetch four bytes per
+// update and can serialize the unrelated cache misses of this 120-byte stride.
+__attribute__((target("avx2")))
+static inline __m128i R_LightKinds16(const GfxModelLightingUpdate *u)
+{
+	return _mm_setr_epi8(u[0].kind, u[1].kind, u[2].kind, u[3].kind,
+	                     u[4].kind, u[5].kind, u[6].kind, u[7].kind,
+	                     u[8].kind, u[9].kind, u[10].kind, u[11].kind,
+	                     u[12].kind, u[13].kind, u[14].kind, u[15].kind);
 }
 
 __attribute__((target("avx2")))
-static inline unsigned R_LightMask(const GfxModelLightingUpdate *u)
+static inline unsigned R_LightMask32(const GfxModelLightingUpdate *u)
 {
-	// Read bytes 0..3 of each complete record. Only byte 2 determines activity.
-	const __m256i offsets = _mm256_setr_epi32(0,120,240,360,480,600,720,840);
-	const __m256i headers = _mm256_i32gather_epi32((const int *)u, offsets, 1);
-	const __m256i kinds = _mm256_and_si256(headers, _mm256_set1_epi32(0xff0000));
-	const __m256i live = _mm256_cmpgt_epi32(kinds, _mm256_setzero_si256());
-	return _mm256_movemask_ps(_mm256_castsi256_ps(live));
+	const __m256i kinds = _mm256_set_m128i(R_LightKinds16(u + 16), R_LightKinds16(u));
+	const __m256i inactive = _mm256_cmpeq_epi8(kinds, _mm256_setzero_si256());
+	return ~(unsigned)_mm256_movemask_epi8(inactive);
 }
 
 __attribute__((target("avx2")))
@@ -56,19 +79,28 @@ static void R_WriteLightsAVX2(const GfxModelLightingUpdate *u, unsigned count, u
                                unsigned pitch, int &start, int &end)
 {
 	const GfxModelLightingUpdate *first = u;
+	int lo = start, hi = end;
 	for (; count >= 32; u += 32, count -= 32)
 	{
-		unsigned mask = R_LightMask(u) | (R_LightMask(u + 8) << 8) |
-		                (R_LightMask(u + 16) << 16) | (R_LightMask(u + 24) << 24);
-		if (u == first && !R_MixedLightBatch(mask))
-			return R_WriteLightTail(u, count, buffer, pitch, start, end);
+		unsigned mask = R_LightMask32(u);
+		if (u == first)
+		{
+			// A predictable or dense first block favors the scalar loop.
+			const unsigned changes = IW6_CountBits((mask ^ (mask >> 1)) & 0x7fffffffu);
+			if (changes < 13 || changes > 19)
+				return R_WriteLightTail(u, count, buffer, pitch, start, end);
+			if (count >= 6144)
+				return R_StreamLights(u, count, buffer, pitch, start, end);
+		}
 		while (mask)
 		{
 			const unsigned index = __builtin_ctz(mask);
-			R_WriteActiveLight(u + index, buffer, pitch, start, end);
+			R_WriteActiveLight(u + index, buffer, pitch, lo, hi);
 			mask &= mask - 1;
 		}
 	}
+	start = lo;
+	end = hi;
 	R_WriteLightTail(u, count, buffer, pitch, start, end);
 }
 

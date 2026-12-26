@@ -1,4 +1,4 @@
-// Native differential test and microbenchmark for P0123, P0124 and P0128.
+// Native differential test and microbenchmark for P0123, P0124, P0128 and P0134.
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -96,7 +96,44 @@ int main()
 			}
 		}
 	}
-	puts("48000 comparisons passed");
+	// Overflow-generated NaNs can carry different sign bits under different
+	// compiler ABIs. Compare every vector path to its own ABI's SSE code.
+	// Preserve the ordinary benchmark inputs after the stress cases.
+	DObjAnimMat savedBase[256], savedPose[256];
+	memcpy(savedBase, base, sizeof base);
+	memcpy(savedPose, pose, sizeof pose);
+	for (int k = 0; k < 256; ++k)
+	{
+		for (auto m : {base, pose})
+			for (int i = 0; i < 256; ++i)
+			{
+				const unsigned values[] = {0x80000000u, 0, 0x00800000u, 0x7f7fffffu, 0xff7fffffu,
+				                           1, 0x80000001u, 0x3f800000u, 0xbf800000u, 0x7fc00055u, 0x7f800000u};
+				unsigned raw[8];
+				for (auto &v : raw) v = values[rng() % 11];
+				if (i % (1 + k%13) == 0) memcpy(&m[i], raw, sizeof raw);
+				else m[i] = {{0,0,0,1},{1,2,3},2};
+			}
+		for (int &x : bits) x = k%3 == 0 ? -1 : k%3 == 1 ? (int)rng() : 0x55555555;
+		for (int mode = 0; mode < 3; ++mode)
+		{
+			memset(&ref, 0xcd, sizeof ref);
+			run(ref, k%32, 256-k%32, mode, 0);
+			for (int path = 1; path < 4; ++path)
+			{
+				memset(&got, 0xcd, sizeof got);
+				run(got, k%32, 256-k%32, mode, path);
+				if (memcmp(&ref, &got, sizeof got))
+				{
+					printf("extreme input failure %d mode %d path %d\n",k,mode,path);
+					return 3;
+				}
+			}
+		}
+	}
+	memcpy(base, savedBase, sizeof base);
+	memcpy(pose, savedPose, sizeof pose);
+	puts("48000 ordinary and 2304 extreme input comparisons passed");
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif

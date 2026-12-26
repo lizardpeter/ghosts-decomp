@@ -1,4 +1,4 @@
-// P0126, P0129. Visible static instances: lit (1), unlit (2), ambient (3).
+// P0126, P0129, P0132. Visible static instances: lit (1), unlit (2), ambient (3).
 #pragma once
 #include <immintrin.h>
 #include "gfx_d3d/r_smodel_matrix.h"
@@ -24,18 +24,21 @@ static __attribute__((target("avx2"))) unsigned int R_SModelAVX2(const GfxStatic
 		// x, y: three consecutive axes packed in nine floats. Both unaligned reads
 		// stay within placement[0..12], including on the last instance.
 		const __m256 axes = _mm256_mul_ps(_mm256_loadu_ps(p + 3), scale);
-		const __m256 xy = _mm256_permutevar8x32_ps(axes, _mm256_setr_epi32(0,3,6,0,1,4,7,1));
-		const __m128 origin = _mm_add_ps(_mm_and_ps(_mm_loadu_ps(p), g_keepXYZ), g_unit);
-		// z, w: mask before scaling so negative scales still produce -0 in w.
+		// Route the origin once into spare lanes of the two scaled vectors.
+		// x and y occupy lanes 2 and 5 of axes. z and 1 occupy lanes 4 and 7
+		// of zAxis. Lane 4 of origin is a guaranteed +0 for the homogeneous 1.
+		// Add +0 to xyz as the SSE helper does, including for a signed zero.
+		const __m256 origin = _mm256_zextps128_ps256(_mm_loadu_ps(p));
+		const __m256 placed = _mm256_permutevar8x32_ps(origin, _mm256_setr_epi32(0,0,0,0,2,1,0,4));
+		const __m256 t = _mm256_add_ps(placed, _mm256_setr_ps(0,0,0,0,0,0,0,1));
+		// Mask before scaling so the w column keeps the scale's sign on zero.
 		const __m256 zAxis = _mm256_mul_ps(_mm256_blend_ps(_mm256_setzero_ps(), _mm256_loadu_ps(p + 5), 0x49), scale);
-		const __m256 zw = _mm256_permutevar8x32_ps(zAxis, _mm256_setr_epi32(0,3,6,1,1,1,1,1));
-		// Insert origin.xyz and 1 at the end of each column pair. Only the low
-		// four lanes are selected from t.
-		const __m256 t = _mm256_castps128_ps256(origin);
-		const __m256 tx = _mm256_permutevar8x32_ps(t, _mm256_setr_epi32(0,0,0,0,0,0,0,1));
-		const __m256 tz = _mm256_permutevar8x32_ps(t, _mm256_setr_epi32(0,0,0,2,0,0,0,3));
-		_mm256_storeu_ps(world + i * 16, _mm256_blend_ps(xy, tx, 0x88));
-		_mm256_storeu_ps(world + i * 16 + 8, _mm256_blend_ps(zw, tz, 0x88));
+		const __m256 xy = _mm256_permutevar8x32_ps(_mm256_blend_ps(axes, t, 0x24),
+		                                           _mm256_setr_epi32(0,3,6,2,1,4,7,5));
+		const __m256 zw = _mm256_permutevar8x32_ps(_mm256_blend_ps(zAxis, t, 0x90),
+		                                           _mm256_setr_epi32(0,3,6,4,1,1,1,7));
+		_mm256_storeu_ps(world + i * 16, xy);
+		_mm256_storeu_ps(world + i * 16 + 8, zw);
 		if (N == 3)
 			_mm_storeu_ps(light + i * 4, _mm_loadu_ps(model.groundLighting));
 		if (N == 1)

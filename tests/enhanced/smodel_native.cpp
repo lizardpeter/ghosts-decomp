@@ -1,4 +1,4 @@
-// P0126, P0129 / B0088. From the repo root on x86-64 Linux:
+// P0126, P0129, P0132 / B0088. From the repo root on x86-64 Linux:
 // g++ -std=c++17 -O2 -ffp-contract=off -fno-strict-aliasing -Ienhanced/include -Iinclude tests/enhanced/smodel_native.cpp -o /tmp/smodel && /tmp/smodel
 #include <algorithm>
 #include <cassert>
@@ -116,8 +116,16 @@ static unsigned reference(const GfxStaticModelDrawInst *src, const unsigned shor
 }
 
 template<int N>
-static void benchmark(unsigned count)
+static void benchmark(unsigned count, unsigned locality)
 {
+	// Mode 0 keeps source reads contiguous, 1 reuses a random list, and 2
+	// cycles through 32 lists to include the cost of fetching more placements.
+	unsigned short lists[32][128];
+	std::mt19937 rng(132);
+	for (auto &list : lists)
+		for (unsigned i = 0; i < count; ++i)
+			list[i] = locality ? rng() % 4096 : i;
+	const unsigned mask = locality == 2 ? 31 : 0;
 	double times[2][9];
 	for (unsigned trial = 0; trial < 18; ++trial)
 	{
@@ -126,11 +134,11 @@ static void benchmark(unsigned count)
 		const auto t = std::clock();
 		const unsigned loops = 500000 / count;
 		for (unsigned j = 0; j < loops; ++j)
-			fn(models, ids, count, matrices, lights, 2);
+			fn(models, lists[j & mask], count, matrices, lights, 2);
 		times[fast][trial / 2] = double(std::clock() - t) * 1e9 / CLOCKS_PER_SEC / loops / count;
 	}
 	for (auto &t : times) std::sort(t, t + 9);
-	printf("mode=%d n=%u SSE %.3f dispatched %.3f ns/instance\n", N, count, times[0][4], times[1][4]);
+	printf("mode=%d n=%u locality=%u SSE %.3f dispatched %.3f ns/instance\n", N, count, locality, times[0][4], times[1][4]);
 }
 
 int main()
@@ -150,8 +158,11 @@ int main()
 	dx.smodelLightingOrAmbientConstantBuffer = (ID3D11Buffer *)lights;
 	XSurface surface = {};
 	surface.triCount = 3;
+	const unsigned saved = _mm_getcsr();
 	for (unsigned pass = 0; pass < 256; ++pass)
 	{
+		// Exercise all four rounding modes, including zero sums rounded down.
+		_MM_SET_ROUNDING_MODE(((pass / 4) % 4) << 13);
 		for (auto &m : models)
 		{
 			for (float &v : m.placement) v = (int)rand() * 0x1p-24f;
@@ -161,6 +172,10 @@ int main()
 			const float special[] = {0.0f, -0.0f, INFINITY, -INFINITY, NAN, 0x1p-149f};
 			if (pass % 4 == 0) m.placement[rand() % 13] = special[rand() % 6];
 		}
+		// Force the last model through all three paths with signed origins.
+		models[4095].placement[0] = -0.0f;
+		models[4095].placement[1] = pass % 2 ? -0.0f : 0x1p-149f;
+		models[4095].placement[2] = pass % 2 ? -0x1p-149f : -0.0f;
 		for (auto &id : ids) id = rand() % 4096;
 		ids[0] = ids[1] = 4095;
 		for (unsigned n : {0, 1, 7, 8, 9, 15, 16, 17, 127, 128, 129, 256, 513})
@@ -181,16 +196,18 @@ int main()
 			assert(cursor == n && !remaining && draws && active == stream.reflectionProbeTexture);
 		}
 	}
+	_mm_setcsr(saved);
 	printf("13312 streams passed, AVX2=%d\n", IW6_HasAVX2());
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif
 	checking = false;
 	for (auto &m : models) m.reflectionProbeIndex = 2;
+	for (unsigned locality : {0, 1, 2})
 	for (unsigned n : {8, 16, 64, 128})
 	{
-		benchmark<1>(n);
-		benchmark<2>(n);
-		benchmark<3>(n);
+		benchmark<1>(n, locality);
+		benchmark<2>(n, locality);
+		benchmark<3>(n, locality);
 	}
 }

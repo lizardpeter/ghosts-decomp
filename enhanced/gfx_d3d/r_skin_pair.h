@@ -38,8 +38,28 @@ static SKIN_AVX2 inline __m256 SkinTransform(__m256 v, const __m256 *axis)
 	return _mm256_add_ps(_mm256_add_ps(x,y), _mm256_mul_ps(PAIR_SHUF(v,2,2,2,2), axis[2]));
 }
 
-static SKIN_AVX2 void SkinPair(const DObjAnimMat *base, const DObjAnimMat *pose, DObjSkelMat *out)
+// Very large or non-finite inputs can create intermediate NaNs. Their sign
+// and payload depend on operand order, so leave these bones on the SSE path.
+// Compare magnitudes as integers to avoid floating-point exceptions here.
+template<int count>
+static SKIN_AVX2 inline bool SkinInRange(const DObjAnimMat *base, const DObjAnimMat *pose)
 {
+	const __m256i limits = _mm256_setr_epi32(0x43800000,0x43800000,0x43800000,0x43800000,
+	                                         0x4e800000,0x4e800000,0x4e800000,0x43800000);
+	__m256i peak = _mm256_setzero_si256();
+	for (int i = 0; i < count; ++i)
+	{
+		const __m256i a = _mm256_loadu_si256((const __m256i *)(base+i));
+		const __m256i b = _mm256_loadu_si256((const __m256i *)(pose+i));
+		const __m256i maximum = _mm256_max_epu32(_mm256_slli_epi32(a,1),_mm256_slli_epi32(b,1));
+		peak = _mm256_max_epu32(peak,maximum);
+	}
+	return !_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpgt_epi32(_mm256_srli_epi32(peak,1),limits)));
+}
+
+static SKIN_AVX2 bool SkinPair(const DObjAnimMat *base, const DObjAnimMat *pose, DObjSkelMat *out)
+{
+	if (!SkinInRange<2>(base,pose)) return false;
 	__m256 inv[3], axis[3];
 	SkinAxes<true>(base, inv);
 	SkinAxes<false>(pose, axis);
@@ -55,6 +75,7 @@ static SKIN_AVX2 void SkinPair(const DObjAnimMat *base, const DObjAnimMat *pose,
 	const __m256 origin = _mm256_blend_ps(t, _mm256_set1_ps(1), 0x88);
 	_mm_storeu_ps(out[0].origin, _mm256_castps256_ps128(origin));
 	_mm_storeu_ps(out[1].origin, _mm256_extractf128_ps(origin, 1));
+	return true;
 }
 #undef PAIR_SHUF
 #undef SKIN_AVX2

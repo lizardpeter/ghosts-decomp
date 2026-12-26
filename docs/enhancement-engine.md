@@ -80,10 +80,12 @@ SSE, pairs and batches against an independent SSE walk for 4,000 inputs in each 
 Masks cover dense, grouped and isolated active bones. Timings include quaternion conversion and exclude
 surface traversal, vertex processing and rendering. They do not predict frame rate.
 
-P0125 scans model lighting update headers in groups of 32 and calls the existing writer for each active
-record in submission order. It uses AVX2 gathers from 3,072 records up when the first block has 13 to 19
-transitions. The threshold is a heuristic for mixed inputs. Predictable lists and smaller updates use the
-scalar loop. The tests use a stand-in writer, so they measure header scanning separately from sample generation.
+P0131 replaces four gathers per 32 lighting updates with byte loads and a single AVX2 mask comparison.
+The first 32 headers still select the mixed path with 13 to 19 activity transitions. Mixed lists from
+3,072 to 6,143 records use the packed mask. At 6,144 and above they use a sequential loop that prefetches
+two locations 24 records ahead. Those thresholds are empirical. The native driver exercises every
+nonzero activity byte at every mask position and checks both renderers around the size thresholds.
+Performance depends on list reuse, distribution and writer cost. The real writer is still external.
 
 P0126 speeds up the preparation of **already visible static instances** in both renderers. Unlit and ambient
 draws use AVX2 for at least eight instances, with SSE for shorter runs, other processors and nonstandard XYZ
@@ -127,6 +129,26 @@ object separately using the Microsoft x64 calling convention. This catches accid
 dependencies in freestanding code. The shared bit count uses ordinary unsigned arithmetic so it needs
 neither a compiler runtime helper nor a global POPCNT target. The test runs on Linux and does not
 exercise the Windows loader or graphics driver.
+
+P0132 routes the origin into unused lanes of the scaled axes before the final column permutations.
+It uses three AVX2 permutations per matrix in place of four. The native check covers all four rounding
+modes and signed-zero origins. Benchmark locality 0 reads contiguous models, 1 reuses one random list,
+and 2 cycles through 32 random lists. The gains vary with cache locality and draw length.
+
+P0133 handles geometry loading. Load_XSurface calls 1401B3DC0, which passes the surface to the buffer
+loader at 1401B4100. Large regular-patch lists use an AVX2 byte lookup for the first level before calling
+the same loader. Its shared conversion bit still suppresses subsequent levels. The native test compares
+flags and upload observations for 12,000 cases on an AVX2 host with both CPU paths selected. Run
+`python3 tests/enhanced/subdiv_native.py` to time the conversion with GPU resources mocked. This measures
+load-time work only and excludes draw-time culling.
+
+P0134 processes eight bones per vector from the base and pose quaternions through matrix multiplication,
+rotation extraction and dual quaternion construction. It writes the matrices only when the CPU or hair
+simulation needs them. The two-bone and eight-bone paths reject nonfinite inputs and magnitudes above
+256 for quaternion components and weights or 2^30 for translations. These conservative cutoffs keep
+intermediate products in range. A rejected group falls back to smaller groups or SSE. The 2,304 stress
+comparisons per ABI use the same ABI's SSE result because overflow-generated NaNs can differ in sign
+between independently compiled copies. The 48,000 ordinary comparisons still use an independent SSE walk.
 
 The item-list experiment in `tests/enhanced/item_filter_native.py` compares predicted pickup candidates
 on fixed and rotating snapshots. The results varied by item density, so it stays outside the game build.

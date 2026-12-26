@@ -61,10 +61,10 @@ static bool fullUpdates(std::mt19937 &rng)
 {
 	GfxImage images[3]{};
 	for (unsigned i = 0; i < 3; ++i) images[i].texture.basemap.resource = i;
-	const unsigned sizes[] = {0,1,7,8,31,32,33,3071,3072,3073,4096,7168};
-	for (unsigned k = 0; k < 240; ++k)
+	const unsigned sizes[] = {0,1,7,8,31,32,33,3071,3072,3073,4096,6143,6144,6145,7168};
+	for (unsigned k = 0; k < 300; ++k)
 	{
-		std::vector<GfxModelLightingUpdate> records(sizes[k%12]);
+		std::vector<GfxModelLightingUpdate> records(sizes[(k/5)%15]);
 		base = records.data();
 		for (auto &r : records)
 		{
@@ -72,6 +72,9 @@ static bool fullUpdates(std::mt19937 &rng)
 			r.kind = k%5 == 0 ? 0 : k%5 == 1 ? 255 : (rng()&1) ? (unsigned char)rng() : 0;
 			r.rest[0] = rng();
 		}
+		// Guarantee both sides of the mixed-list dispatch threshold are exercised.
+		if (k%5 == 2 && records.size() >= 32)
+			for (unsigned j = 0; j < 32; ++j) records[j].kind = (j & 2) ? 255 : 0;
 		const unsigned pitch = 4096 + (rng()%8)*128, depth = pitch*16 + 1024;
 		std::vector<unsigned char> mapped(depth*4), expected;
 		std::vector<unsigned> events;
@@ -109,6 +112,20 @@ using Write = void(*)(const GfxModelLightingUpdate *, unsigned, unsigned char *,
 int main()
 {
 	if (!IW6_HasAVX2()) return 77;
+	// Check the exact lane order and distinguish every nonzero kind, even
+	// with high bits set and unrelated bytes around the activity field.
+	GfxModelLightingUpdate lanes[32];
+	std::memset(lanes,0xff,sizeof(lanes));
+	for (auto &lane : lanes) lane.kind = 0;
+	for (unsigned i = 0; i < 32; ++i)
+	{
+		for (unsigned k = 1; k <= 255; ++k)
+		{
+			lanes[i].kind = (unsigned char)k;
+			if (R_LightMask32(lanes) != (1u << i)) return 3;
+		}
+		lanes[i].kind = 0;
+	}
 	std::mt19937 rng(125);
 	for (unsigned k = 0; k < 2000; ++k)
 	{
@@ -137,7 +154,7 @@ int main()
 			}
 		}
 		auto expected = trace;
-		for (Write f : {R_WriteLightTail, R_WriteLightsAVX2, R_WriteLights})
+		for (Write f : {R_WriteLightTail, R_StreamLights, R_WriteLightsAVX2, R_WriteLights})
 		{
 			trace.clear();
 			int gotLo = height, gotHi = -1;
@@ -145,14 +162,14 @@ int main()
 			if (gotLo != lo || gotHi != hi || trace != expected) return 1;
 		}
 	}
-	puts("6000 update scans matched");
+	puts("8160 lane checks and 8000 update scans matched");
 	if (!fullUpdates(rng)) return 2;
-	puts("480 full update comparisons matched");
+	puts("600 full update comparisons matched");
 #ifdef IW6_VERIFY_ONLY
 	return 0;
 #endif
 	checking = false;
-	for (unsigned n : {256,3072,4096,7168})
+	for (unsigned n : {256,3072,4096,6144,7168})
 	for (unsigned percent : {0,10,25,50,75,90,100})
 	{
 		std::vector<GfxModelLightingUpdate> records(n * 16);

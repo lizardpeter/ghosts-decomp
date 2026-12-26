@@ -168,6 +168,8 @@ ENHANCED = {
     0x140640610: '?R_MultiplySkelMat@@YAXPEBUDObjSkelMat@@0PEAU1@@Z',
     0x1406408A0: '?R_SkinXModelCmd@@YAXPEAX@Z',
     0x14063FB50: '?sub_14063FB50@@YA_NPEAUGfxSkinBuffer@@PEAXHPEBUDObjAnimMat@@PEBHGG@Z',
+    # P0133: regular subdivision patch preparation shared by both renderer builds.
+    0x1401B3DC0: '?sub_1401B3DC0@@YAXPEAPEAUXSurfaceSubdivInfo@@PEAUXSurface@@@Z',
     # P0125-P0127, P0129-P0130: verified Store lighting, instances, matrix math and water.
     # The Vulkan build exports its own device implementations under the same names.
     0x1405316F0: '?MatrixMultiply44@@YAXQEAY03$$CBM0QEAY03M@Z',

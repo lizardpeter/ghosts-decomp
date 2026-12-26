@@ -66,7 +66,7 @@ static __forceinline void SkinFinish(DObjSkelMat *outMat, DObjSkelDQ *outDQ)
 	_mm_storeu_ps(outDQ->dq[1], _mm_mul_ps(q, _mm_setr_ps(0.5f, 0.5f, 0.5f, -0.5f)));
 }
 
-static __forceinline void R_SkinBone(const DObjAnimMat *base, const DObjAnimMat *pose, DObjSkelMat *outMat, DObjSkelDQ *outDQ)
+static __attribute__((noinline)) void R_SkinBone(const DObjAnimMat *base, const DObjAnimMat *pose, DObjSkelMat *outMat, DObjSkelDQ *outDQ)
 {
 	const __m128 xyz = _mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0));
 	const __m128 one = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
@@ -111,7 +111,7 @@ static __attribute__((target("avx2"))) int SkinSparseEight(const DObjAnimMat *ba
 		bases[j] = base[k];
 		poses[j] = pose[k];
 	}
-	SkinEight(bases, poses, matrices, dual);
+	if (!SkinEight(bases, poses, mats ? matrices : nullptr, dual)) return -1;
 	for (int j = 0; j < 8; ++j)
 	{
 		if (!gpu || mats)
@@ -126,7 +126,7 @@ template<bool gpu>
 static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, const int *bits,
                            int first, int count, DObjSkelMat *mats, DObjSkelDQ *dq, bool pairs, bool batch = true, bool sparse = true)
 {
-	DObjSkelMat scratch[8];
+	DObjSkelMat scratch[2];
 	int nextSparse = first;
 	for (int i = 0; i < count; ++i)
 	{
@@ -143,16 +143,13 @@ static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, c
 			continue;
 		}
 		DObjSkelMat *out = gpu ? scratch : mats + i;
-		if (pairs && batch && i + 8 <= count && (active >> 24) == 255)
+		if (pairs && batch && i + 8 <= count && (active >> 24) == 255 &&
+		    SkinEight(base + i, pose + bone, mats ? mats + i : nullptr, dq + i))
 		{
-			SkinEight(base + i, pose + bone, out, dq + i);
-			if (gpu && mats)
-				for (int j = 0; j < 8; ++j)
-					mats[i + j] = out[j];
 			i += 7;
 			continue;
 		}
-		else if (sparse && batch && pairs && bone >= nextSparse && i + 8 <= count && (bone & 31) <= 24)
+		else if ((active >> 24) != 255 && sparse && batch && pairs && bone >= nextSparse && i + 8 <= count && (bone & 31) <= 24)
 		{
 			// Ignore active bits past the model's last bone. If fewer than eight
 			// remain, do not repeat the population count for the same word.
@@ -160,14 +157,18 @@ static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, c
 				active &= ~0u << (32 - (count - i));
 			if (IW6_CountBits(active) >= 8)
 			{
-				i += SkinSparseEight<gpu>(base + i, pose + bone, active, mats ? mats + i : nullptr, dq + i);
-				continue;
+				const int last = SkinSparseEight<gpu>(base + i, pose + bone, active, mats ? mats + i : nullptr, dq + i);
+				if (last >= 0)
+				{
+					i += last;
+					continue;
+				}
 			}
 			nextSparse = (bone | 31) + 1;
 		}
-		if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))))
+		if (pairs && i + 1 < count && (bits[(bone + 1) >> 5] & (0x80000000u >> ((bone + 1) & 31))) &&
+		    SkinPair(base + i, pose + bone, out))
 		{
-			SkinPair(base + i, pose + bone, out);
 			SkinFinish(out, dq + i);
 			SkinFinish(out + 1, dq + i + 1);
 			if (gpu && mats)
