@@ -32,6 +32,12 @@ class ReferenceTests(unittest.TestCase):
         self.assertIsNone(traces.unique_owner(refs, ["Unique", "Missing"]))
         self.assertIsNone(traces.unique_owner(refs, []))
 
+    def test_string_width_comes_from_the_referenced_address(self):
+        (self.folder / "ghidra/strings.tsv").write_text(
+            "va\ttype\tvalue\n140001020\tunicode\tShared\n140001040\tstring\tShared\n")
+        refs = traces.references(self.folder)
+        self.assertEqual([r.string_type for r in refs["Shared"]], ["unicode", "string"])
+
     def test_disagreement_between_bytes_and_printed_address(self):
         self.asm.write_text(self.asm.read_text().replace("1539F0", "1538F0"))
         with self.assertRaisesRegex(ValueError, "140002000"):
@@ -110,8 +116,21 @@ class SourceTests(unittest.TestCase):
         spec = self.spec("xbox::httpclient::Headers")
         self.assertEqual(spec.literals, ("User-Agent:client  ",))
         self.assertEqual(spec.method, "literal")
+        self.assertEqual(spec.string_types, ("unicode",))
         with self.assertRaisesRegex(ValueError, "missing definition"):
             self.spec("xbox::httpclient::Thing::Headers")
+
+    def test_wrong_literal_width_is_rejected_after_owner_resolution(self):
+        (self.folder / "client.cpp").write_text('void Thing::Perform() {\n    log(L"Failure");\n}\n')
+        spec = self.spec()
+        refs = {"Failure": [traces.Reference("A", "X", "1", "RDX")]}
+        with self.assertRaisesRegex(ValueError, "expected unicode"):
+            traces.identify(refs, [spec])
+        refs["Failure"].append(traces.Reference("B", "Y", "2", "RDX", "unicode"))
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            traces.identify(refs, [spec])
+        refs["Failure"].pop(0)
+        self.assertEqual(traces.identify(refs, [spec]), {"B": spec})
 
     def test_multiline_trace_macro_is_reported_as_a_message(self):
         (self.folder / "client.cpp").write_text(

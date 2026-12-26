@@ -1,4 +1,7 @@
 source	definition	name	trace	calls
+libHttpClient/Source/Common/uri.cpp	94	xbox::httpclient::Uri::Uri	140	104
+libHttpClient/Source/Common/uri.cpp	477	xbox::httpclient::Uri::ParseAuthority	484	490
+libHttpClient/Source/Common/uri.cpp	521	xbox::httpclient::Uri::ParseHost	525,543,548,558,577,586	-
 libHttpClient/Source/Common/utils.cpp	136	xbox::httpclient::detail::StdBadAllocToResult	138	-
 libHttpClient/Source/Common/utils.cpp	143	xbox::httpclient::detail::StdExceptionToResult	145	-
 libHttpClient/Source/Common/utils.cpp	152	xbox::httpclient::detail::UnknownExceptionToResult	154	-
@@ -126,6 +129,7 @@ xbox-live-api/Source/Services/Social/social_relationship_change_subscription.cpp
 xbox-live-api/Source/Shared/global_state.cpp	165	xbox::services::GlobalState::CleanupAsync	184	-
 xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	96	xbox::services::HttpCall::Perform	122	-
 xbox-live-api/Source/Shared/http_call_wrapper_internal.cpp	296	xbox::services::HttpCall::Result	305,316	-
+xbox-live-api/Source/Shared/http_utils.cpp	516	xbox::services::datetime::from_string	530,566,587,614	-
 xbox-live-api/Source/Shared/user.cpp	56	xbox::services::User::WrapHandle	60,73	79
 xbox-live-api/Source/Shared/user.cpp	92	xbox::services::User::InitializeUser	97,104,111	108,117,126,135
 xbox-live-api/Source/Shared/user.cpp	147	xbox::services::User::Copy	151,159	165

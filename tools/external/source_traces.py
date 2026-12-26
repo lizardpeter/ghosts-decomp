@@ -18,7 +18,8 @@ INSTRUCTION = re.compile(r"^  ([0-9A-F]{9})  ((?:[0-9A-F]{2}){1,15}) +\S")
 GPRS = ("RAX", "RCX", "RDX", "RBX", "RSP", "RBP", "RSI", "RDI", *(f"R{i}" for i in range(8, 16)))
 LEA = re.compile(r"^  ([0-9A-F]{9})  ([0-9A-F]{14}) +LEA (\w+),\[0x([a-fA-F0-9]+)\]$")
 CALL = re.compile(r"^  ([0-9A-F]{9})  E8([0-9A-F]{8}) +CALL 0x([a-fA-F0-9]+)$")
-TOKEN = re.compile(r'''//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b__FUNCTION__\b|[{};]'''
+QUOTES = ('"', 'L"')
+TOKEN = re.compile(r'''//[^\n]*|/\*.*?\*/|L?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b__FUNCTION__\b|[{};]'''
                    r'''|(?P<call>\b\w+)(?=\s*\()''', re.S)
 
 
@@ -33,6 +34,7 @@ class Reference:
     site: str
     string: str
     register: str
+    string_type: str = "string"
 
 
 def references(folder, direct=None):
@@ -42,7 +44,7 @@ def references(folder, direct=None):
     repeated loads by one function, so uniqueness can be checked across the build.
     Optionally index direct calls whose rel32 bytes agree with the printed target.
     """
-    strings = {r["va"]: r["value"] for r in read_rows(folder / "ghidra/strings.tsv")}
+    strings = {r["va"]: (r["value"], r.get("type", "string")) for r in read_rows(folder / "ghidra/strings.tsv")}
     expected = {r["va"]: int(r["instructions"]) for r in read_rows(folder / "functions.tsv")}
     seen = {}
     refs = defaultdict(list)
@@ -81,7 +83,8 @@ def references(folder, direct=None):
                 reg = ((code[2] >> 3) & 7) + (8 if code[0] == 0x4c else 0)
                 if not function or register != GPRS[reg] or int(site, 16) + len(code) + displacement != int(target, 16):
                     raise ValueError(f"{path}: inconsistent string reference at {site}")
-                refs[strings[target]].append(Reference(function, site, target, register))
+                text, string_type = strings[target]
+                refs[text].append(Reference(function, site, target, register, string_type))
     if not expected or seen.keys() != expected.keys():
         raise ValueError(f"{folder}: incomplete disassembly ({len(expected.keys() - seen.keys())} missing, "
                          f"{len(seen.keys() - expected.keys())} unexpected functions)")
@@ -111,6 +114,7 @@ class Anchor:
     literals: tuple[str, ...]
     method: str
     calls: tuple[tuple[int, tuple[str, ...]], ...] = ()
+    string_types: tuple[str, ...] = ()
 
     @property
     def library(self):
@@ -139,7 +143,7 @@ def body_clues(lines, definition, locations):
                 break
         elif token == ";" and depth == 0:
             break  # declaration, not a definition
-        elif depth and not initializer and (token.startswith('"') or token == "__FUNCTION__" or match["call"]):
+        elif depth and not initializer and (token.startswith(QUOTES) or token == "__FUNCTION__" or match["call"]):
             line = definition + text.count("\n", 0, match.start())
             if line in locations:
                 clues[line].append(token)
@@ -180,7 +184,7 @@ def anchor(row, external):
     if not re.search(r"(?<!\w)" + re.escape(short) + r"\s*\(", signature.split("//", 1)[0]):
         raise ValueError(f"{source}:{definition}: missing definition of {name}")
     clues = body_clues(lines, definition, locations + call_lines)
-    literals = []
+    literals, string_types = [], []
     # Distinguish protocol strings such as request paths and JSON keys from
     # diagnostics in the evidence report. Some trace macros span two lines.
     method = "literal"
@@ -188,20 +192,23 @@ def anchor(row, external):
         if ordinal is None and "__FUNCTION__" in clues[line]:
             method = "function"
             literals.append(name)
+            string_types.append("string")
         else:
             if method == "literal" and re.search(
                     r"\b(?:HC_TRACE|LOGS?)_\w+\b", "\n".join(lines[max(0, line - 2):line])):
                 method = "message"
             # ExportAll replaces control whitespace with spaces and doubles backslashes.
-            quoted = [token[1:-1] for token in clues[line] if token.startswith('"')]
+            quoted = [token for token in clues[line] if token.startswith(QUOTES)]
             index = (ordinal or 1) - 1
-            literal = quoted[index] if index < len(quoted) else ""
+            token = quoted[index] if index < len(quoted) else ""
+            literal = token.removeprefix("L")[1:-1]
             if not literal or re.search(r"\\[^nrt]", literal):
                 raise ValueError(f"{source}:{line}: expected a simple trace literal inside {name}")
             literals.append(re.sub(r"\\[nrt]", " ", literal))
-    calls = tuple((line, tuple(t for t in clues[line] if t != "__FUNCTION__" and not t.startswith('"')))
+            string_types.append("unicode" if token.startswith('L"') else "string")
+    calls = tuple((line, tuple(t for t in clues[line] if t != "__FUNCTION__" and not t.startswith(QUOTES)))
                   for line in call_lines)
-    return Anchor(source, definition, name, locations, tuple(literals), method, calls)
+    return Anchor(source, definition, name, locations, tuple(literals), method, calls, tuple(string_types))
 
 
 def anchors(root=ROOT):
@@ -215,6 +222,12 @@ def identify(refs, specs):
         va = unique_owner(refs, spec.literals)
         if not va:
             raise ValueError(f"{spec.source}:{spec.definition}: missing or ambiguous trace for {spec.name}")
+        # Never resolve a tie by discarding copies with a different character width.
+        # Check width only once the text has established a unique owner.
+        types = spec.string_types or ("string",) * len(spec.literals)
+        for literal, kind in zip(spec.literals, types, strict=True):
+            if any(ref.string_type != kind for ref in refs[literal] if ref.function == va):
+                raise ValueError(f"{va}: expected {kind} literal {literal!r} in {spec.name}")
         if va in found:
             raise ValueError(f"{va}: competing traces for {found[va].name} and {spec.name}")
         found[va] = spec
