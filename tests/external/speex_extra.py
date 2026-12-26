@@ -1,5 +1,6 @@
 """Compare Speex 1.1.9 floating-point routines using synthetic, caller-owned buffers."""
 import ctypes as ct
+import math
 import struct
 import subprocess
 
@@ -20,11 +21,20 @@ FILTERS = {
     "1407A9190": "signal_div",
     "1407A9430": "syn_percep_zero",
 }
+PREDICTION = {
+    "1407A9590": "vq_nbest",
+    "1407A9820": "vq_nbest_sign",
+    "1407A9BC0": "_spx_autocorr",
+    "1407A9D00": "_spx_lpc",
+    "1407AA790": "lsp_enforce_margin",
+    "1407AA9E0": "lsp_interpolate",
+    "1407AAC30": "lsp_to_lpc",
+}
 SET = 0x1407AC6DE
 
 
 def entries(index):
-    return [] if index else list(FILTERS.items())
+    return [] if index else list((FILTERS | PREDICTION).items())
 
 
 def dependencies(index):
@@ -36,7 +46,7 @@ def compile_reference(out):
     path = out / "speex_extra.so"
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fwrapv", "-DFLOATING_POINT", "-DRELEASE",
                     "-ffp-contract=off", "-I", src / "include", "-I", out,
-                    *(src / "libspeex" / f"{u}.c" for u in ("misc", "filters")), "-o", path, "-lm"], check=True)
+                    *(src / "libspeex" / f"{u}.c" for u in ("misc", "filters", "vq", "lpc", "lsp")), "-o", path, "-lm"], check=True)
     return ct.CDLL(str(path))
 
 
@@ -44,9 +54,19 @@ def constants(machine):
     # The listings contain no data pages. Supply upstream constants only at
     # their RIP-relative operands. NEG32 is sign-bit XOR in floating-point mode.
     inputs = {
+        0x140806C98: struct.pack("<f", 0.5),  # vq_nbest energy multiplier
         0x140806CA4: struct.pack("<f", 1.0),  # signal_div numerator
         0x140806D00: struct.pack("<f", -0.0),  # arch.h NEG32
+        0x140806D80: struct.pack("<f", 10.0),  # _spx_autocorr zero-lag bias
+        0x14080CCA0: struct.pack("<f", 1.0) * 4,  # lsp_interpolate SIMD complement
+        0x14081BF90: struct.pack("<d", 0.5),  # lsp_enforce_margin
         0x140866B80: struct.pack("<d", 0.1),  # compute_rms bias
+        0x1408D0440: struct.pack("<d", math.pi),  # lsp.c M_PI
+        0x1408D1800: struct.pack("<d", 0.003),  # _spx_lpc error regularizer
+        # spx_cos in lsp.c evaluates the polynomial with subtracts for the
+        # two negative terms, so the operands are -C4, C3, -C2, C1.
+        0x1408D1808: struct.pack("<4f", 0.0012712095, 0.0414877472, 0.4999124376, 0.9999932946),
+        0x1408D1818: struct.pack("<d", 1.5707963268),  # SPX_PI_2
     }
     mapped = set()
     for addr, data in inputs.items():
@@ -98,6 +118,44 @@ def filter_args(name, i, rng):
     raise ValueError(name)
 
 
+def frequencies(order, rng):
+    # Ordered angles in (0, pi) for the prediction routines.
+    return struct.pack(f"<{order}f", *((j + rng.uniform(0.1, 0.9)) * math.pi / order for j in range(order)))
+
+
+def prediction_args(name, i, rng):
+    length = 1 + i % 32
+    if name in ("vq_nbest", "vq_nbest_sign"):
+        rows = rng.randint(1, 32)
+        keep = (1, rows, rng.randint(1, rows))[i % 3]
+        codebook = vector(rng, length * rows)
+        if i % 11 == 10:
+            codebook = codebook[:4 * length] * rows  # tied distances
+        energies = [sum(x * x for x in row) for row in struct.iter_unpack(f"<{length}f", codebook)]
+        return [vector(rng, length), codebook, length, rows, struct.pack(f"<{rows}f", *energies),
+                keep, rng.randbytes(4 * keep + 16), vector(rng, keep + 4), rng.randbytes(16)]
+    if name == "_spx_autocorr":
+        n = length + rng.randrange(160)
+        return [vector(rng, n), rng.randbytes(4 * length + 16), length, n]
+    if name == "_spx_lpc":
+        # Diagonally dominant autocorrelations keep the recurrence stable.
+        ac = struct.pack("<f", 256.0) + vector(rng, length)
+        if i % 7 == 6:
+            ac = bytes(len(ac))
+        return [rng.randbytes(4 * length + 16), ac, length]
+    if name == "lsp_enforce_margin":
+        n = length + 1
+        return [frequencies(n, rng) + rng.randbytes(16), n, ("f", rng.uniform(0, 0.25))]
+    if name == "lsp_interpolate":
+        frames = 1 + (i * 3) % 7
+        return [frequencies(length, rng), frequencies(length, rng), rng.randbytes(4 * length + 16),
+                length, rng.randrange(frames), frames]
+    if name == "lsp_to_lpc":
+        order = 2 * (1 + i % 16)
+        return [frequencies(order, rng), rng.randbytes(4 * order + 16), order, rng.randbytes(12 * order + 24)]
+    raise ValueError(name)
+
+
 def check(machine, va, name, fn, args, ret, i):
     host = [ct.create_string_buffer(x, len(x)) if isinstance(x, bytes)
             else ct.c_float(x[1]) if isinstance(x, tuple) else ct.c_int(x) for x in args]
@@ -122,8 +180,9 @@ def compare(machine, ref, count, rng, index):
     callback_pages(machine, [SET])
     for va, name in entries(index):
         fn = getattr(ref, name)
-        ret = "float" if name == "compute_rms" else "void"
+        ret = "float" if name in ("compute_rms", "_spx_lpc") else "void"
         fn.restype = ct.c_float if ret == "float" else None
+        make = filter_args if va in FILTERS else prediction_args
         for i in range(count):
-            check(machine, va, name, fn, filter_args(name, i, rng), ret, i)
+            check(machine, va, name, fn, make(name, i, rng), ret, i)
         print(f"{va} {name}: {count} cases", flush=True)
