@@ -1,4 +1,4 @@
-"""Exercise the pinned zlib 1.1.4 MiniZip reader on synthetic stored ZIP files."""
+"""Exercise the pinned zlib 1.1.4 MiniZip reader on synthetic ZIP files."""
 import ctypes as ct
 import struct
 import subprocess
@@ -25,7 +25,7 @@ def dependencies(index):
 def compile_reference(out):
     src = ROOT / "external/zlib-1.1.4"
     path = out / "zlib_state.so"
-    units = ("crc32", "adler32", "inflate", "infcodes", "inffast", "infblock", "inftrees", "infutil", "zutil")
+    units = ("crc32", "adler32", "deflate", "trees", "inflate", "infcodes", "inffast", "infblock", "inftrees", "infutil", "zutil")
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-fno-strict-aliasing", "-I", src,
                     "-I", src / "contrib/minizip", "-include", Path(__file__).with_name("stream_types.h"),
                     Path(__file__).with_name("zlib_state_unzip.c"), *(src / f"{unit}.c" for unit in units),

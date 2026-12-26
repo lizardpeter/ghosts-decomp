@@ -1,8 +1,9 @@
-"""Single stored members, optional data descriptors and variable-size directory fields."""
+"""Stored and deflated members, optional data descriptors and variable-size directory fields."""
 import ctypes as ct
 import struct
 
 from listings import callback_pages
+import zlib_state_stream as streams
 from differential.harness import HEAP
 from unicorn.x86_const import UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8
 
@@ -28,6 +29,7 @@ Word = ct.c_uint64
 
 
 def configure(ref):
+    streams.configure(ref)
     ref.zip_case.argtypes = [ct.c_uint, ct.c_void_p, ct.c_void_p, ct.c_void_p, ct.c_void_p,
                              ct.POINTER(Word), ct.POINTER(Word)]
     ref.zip_case.restype = ct.c_int
@@ -35,12 +37,12 @@ def configure(ref):
 
 def setup(machine, index):
     callback_pages(machine, (SEEK[index], READ[index], CLOSE[index], FREE_SLOT[index], MALLOC_SLOT[index],
-                             MALLOC, FREE))
+                             MALLOC, FREE, streams.INFLATE[index]))
     machine.poke(FREE_SLOT[index], struct.pack("<Q", FREE))
     machine.poke(MALLOC_SLOT[index], struct.pack("<Q", MALLOC))
 
 
-def archive(rng, i, payload, crc):
+def archive(rng, i, payload, crc, encoded=None):
     """Return a complete single-member ZIP and the location of its directory."""
     name = b"data/" + rng.randbytes(rng.randint(1, 35)).hex().encode() + b".bin"
     extra = struct.pack("<HHBI", 0x5455, 5, 1, rng.randint(900000000, 1700000000)) if i % 3 else b""
@@ -49,12 +51,14 @@ def archive(rng, i, payload, crc):
     flags = 8 if i // 2 % 2 else 0
     date = (rng.randint(10, 40) << 9) | (rng.randint(1, 12) << 5) | rng.randint(1, 28)
     time = (rng.randrange(24) << 11) | (rng.randrange(60) << 5) | rng.randrange(30)
-    sizes = (crc, len(payload), len(payload))
-    local = struct.pack("<I5H3I2H", 0x04034B50, 20, flags, 0, time, date,
+    method = 0 if encoded is None else 8
+    body_data = payload if encoded is None else encoded
+    sizes = (crc, len(body_data), len(payload))
+    local = struct.pack("<I5H3I2H", 0x04034B50, 20, flags, method, time, date,
                         *((0, 0, 0) if flags else sizes), len(name), len(extra))
     descriptor = struct.pack("<4I", 0x08074B50, *sizes) if flags else b""
-    body = local + name + extra + payload + descriptor
-    entry = struct.pack("<I6H3I5H2I", 0x02014B50, 20, 20, flags, 0, time, date, *sizes,
+    body = local + name + extra + body_data + descriptor
+    entry = struct.pack("<I6H3I5H2I", 0x02014B50, 20, 20, flags, method, time, date, *sizes,
                         len(name), len(extra), len(comment), 0, 0, 0x20, 0)
     directory = entry + name + extra + comment
     end = struct.pack("<I4H2IH", 0x06054B50, 0, 0, 1, 1, len(directory), len(body), 0)
@@ -109,9 +113,16 @@ def compare(machine, ref, rng, va, name, i, index):
     if i % 16 < 4:
         size = (0, 1, 16384, 16385)[i % 16]
     payload = rng.randbytes(size)
-    content, prefix, directory = archive(rng, i, payload, ref.crc32(0, payload, size))
+    # Alternate formats across repetitions of the size schedule. Both
+    # readers cross a 16 KiB refill on an incompressible 16,385-byte member.
+    compressed_case = i % 4 in (0, 3) if i // 16 % 2 == 0 else i % 4 in (1, 2)
+    deflated = op == 3 and compressed_case
+    if deflated and i % 2 == 0:
+        payload = (payload[:17] * (size // 17 + 1))[:size]
+    encoded = streams.encode(ref, payload, i % 10) if deflated else None
+    content, prefix, directory = archive(rng, i, payload, ref.crc32(0, payload, size), encoded)
     active = op in (3, 4) or op in (2, 5) and i % 2
-    consumed = (0, size // 2, size, 0)[i // 4 % 4] if active else 0
+    consumed = (0, size // 2, size, 0)[i // 4 % 4] if active and not deflated else 0
     requested = (1, 64, 16384, 17000, 0)[i % 5]
     mask = (31, 7, 25, 30, 3, 19, 15, 0)[i % 8]
     capacities = [rng.choice((0, 3, 12, 90)) for _ in range(3)]
@@ -125,7 +136,7 @@ def compare(machine, ref, rng, va, name, i, index):
     if op == 3:
         want = payload[consumed:consumed + requested]
         if value != len(want) or after[OUTPUT:OUTPUT + value] != want:
-            raise AssertionError("stored member did not round trip")
+            raise AssertionError("archive member did not round trip")
     events = [tuple(log[j:j + 4]) for j in range(2, 62, 4) if log[j]]
     file = MemoryFile(content, log[0], index)
     args = [before.raw]
@@ -142,7 +153,15 @@ def compare(machine, ref, rng, va, name, i, index):
         args.append(1)
     elif op == 3:
         args.extend([HEAP + OUTPUT, requested])
-    result, buffers, writes, _ = machine.call(int(va, 16), args, "int", fakes=file.fakes)
+    inflater = None
+    if deflated:
+        inflater = streams.Inflater(ref, file, HEAP + READER + 8, HEAP + BUFFER, HEAP + OUTPUT, HEAP + SPACE)
+        file.fakes[streams.INFLATE[index]] = inflater
+    try:
+        result, buffers, writes, _ = machine.call(int(va, 16), args, "int", fakes=file.fakes)
+    finally:
+        if inflater:
+            inflater.close()
     if file.cursor != log[1]:
         raise AssertionError(f"{va} {name} case {i}: position {file.cursor} vs {log[1]}, "
                              f"calls {file.events} vs {events}, result {result}")

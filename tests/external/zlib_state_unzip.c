@@ -64,6 +64,29 @@ static void drop(void *p)
     if (p) record(4, translate(p), 0, 0);
 }
 
+// Make real raw Deflate payloads using the vendored encoder.
+__attribute__((visibility("default")))
+int encode_member(Bytef *input, unsigned n, int level, Bytef *output, unsigned capacity)
+{
+    z_stream z = {0};
+    if (deflateInit2(&z, level, Z_DEFLATED, -15, 8, Z_DEFAULT_STRATEGY) != Z_OK)
+        return -1;
+    z.next_in = input;
+    z.avail_in = n;
+    z.next_out = output;
+    z.avail_out = capacity;
+    int ok = deflate(&z, Z_FINISH) == Z_STREAM_END && z.avail_in == 0;
+    unsigned size = z.total_out;
+    return deflateEnd(&z) == Z_OK && ok ? (int)size : -2;
+}
+
+static int read_deflated(z_streamp stream, int flush)
+{
+    record(5, flush, stream->avail_in, stream->avail_out);
+    return inflate(stream, flush);
+}
+
+#define inflate read_deflated
 #define fseek seek_memory
 #define fread read_memory
 #define fclose close_memory
@@ -113,11 +136,18 @@ static void snapshot(unsigned char *dst)
     r.stream.next_in = (Bytef *)translate(r.stream.next_in);
     r.stream.next_out = (Bytef *)translate(r.stream.next_out);
     r.file = (FILE *)translate(r.file);
+    if (r.stream_initialised) {
+        // These native pointers belong to the opaque nested inflater. The
+        // guest boundary supplies a separate vendored inflater instance.
+        r.stream.state = (void *)(guest + SPACE);
+        r.stream.zalloc = (alloc_func)(guest + SPACE + 8);
+        r.stream.zfree = (free_func)(guest + SPACE + 16);
+    }
     unsigned char *out = dst + READER;
     memset(out, 0xa5, sizeof r);
     memcpy(out, &r, 88);
-    memcpy(out + 88, &r.pos_in_zipfile, campaign ? 20 : 28);
-    memcpy(out + (campaign ? 108 : 116), &r.rest_read_compressed, 28);
+    memcpy(out + 88, (unsigned char *)&r + 96, campaign ? 20 : 28);
+    memcpy(out + (campaign ? 108 : 116), (unsigned char *)&r + 124, 28);
 }
 
 enum { DIRECTORY, LOCAL_HEADER, OPEN, READ, CLOSE_MEMBER, CLOSE_ARCHIVE };
@@ -176,5 +206,7 @@ int zip_case(unsigned op, unsigned char *arena, unsigned char *initial, unsigned
     }
     log[1] = cursor;
     snapshot(expected);
+    if (s->pfile_in_zip_read && s->pfile_in_zip_read->stream_initialised)
+        if (inflateEnd(&s->pfile_in_zip_read->stream) != Z_OK) return -1006;
     return failed ? -1005 : result;
 }
