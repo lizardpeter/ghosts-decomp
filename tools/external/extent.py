@@ -7,6 +7,7 @@ Needs what check.py and identify.py need. Without --write, every named function 
 the record must still be found; the rest may differ, since naming a function of the game changes which gaps can be
 filled. A function counts as a library's when one of these says so, in this order (column how):
 
+- sample: tests/external/verify.py compares results with the upstream functions on synthetic inputs;
 - trace: source_traces.py finds a reviewed library trace and checks both Store builds;
 - content, order: tools/external/identify.py names it;
 - item: its code uses a string or table that only this library has;
@@ -39,6 +40,7 @@ import check  # noqa: E402
 import identify  # noqa: E402
 import model  # noqa: E402
 import source_traces  # noqa: E402
+import samples  # noqa: E402
 
 RECORD = check.ROOT / "records" / "library.tsv"
 SOURCE_ONLY = ("libHttpClient", "xbox-live-api")  # not compiled here: their strings come from the source text
@@ -203,10 +205,14 @@ def main():
         total = sum(n for _, n, _ in exe.functions)
         print(f"{build}: {sum(count.values()):,} functions, {sum(size.values()) / total:.1%} of the code; " +
               ", ".join(f"{n} {count[n]} ({size[n]:,} bytes)" for n in sorted(count, key=size.get, reverse=True)))
+    tested = samples.cases()
+    lines = samples.overlay(lines, tested)
     if "--write" in sys.argv:
         RECORD.write_text("\n".join(lines) + "\n")
         return
     record = RECORD.read_text().splitlines()
+    if samples.overlay(record, tested) != record:
+        sys.exit("records/library.tsv: stale sample names, run samples.py --write")
     if source_traces.overlay(record, traces) != record:
         sys.exit("records/library.tsv: stale source traces, run source_traces.py --write")
     gone = []

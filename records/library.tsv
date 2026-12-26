@@ -246,17 +246,17 @@ iw6mp64_MSStore_ship	140697150	stb_image	item				yes
 iw6mp64_MSStore_ship	140697A90	stb_image	between				yes
 iw6mp64_MSStore_ship	140697B30	stb_image	between				yes
 iw6mp64_MSStore_ship	140697BE0	stb_image	between				yes
-iw6mp64_MSStore_ship	140697CC0	stb_image	between				yes
+iw6mp64_MSStore_ship	140697CC0	stb_image	sample	idct_block	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140698380	stb_image	between				yes
 iw6mp64_MSStore_ship	1406987B0	stb_image	between				yes
 iw6mp64_MSStore_ship	140698C00	stb_image	between				yes
 iw6mp64_MSStore_ship	140699140	stb_image	item				yes
 iw6mp64_MSStore_ship	140699540	stb_image	between				yes
 iw6mp64_MSStore_ship	140699810	stb_image	between				yes
-iw6mp64_MSStore_ship	140699890	stb_image	between				yes
-iw6mp64_MSStore_ship	1406998E0	stb_image	between				yes
-iw6mp64_MSStore_ship	1406999D0	stb_image	between				yes
-iw6mp64_MSStore_ship	140699A90	stb_image	between				yes
+iw6mp64_MSStore_ship	140699890	stb_image	sample	resample_row_1	stb_image-1.33/stb_image.c		yes
+iw6mp64_MSStore_ship	1406998E0	stb_image	sample	resample_row_h_2	stb_image-1.33/stb_image.c		yes
+iw6mp64_MSStore_ship	1406999D0	stb_image	sample	resample_row_hv_2	stb_image-1.33/stb_image.c		yes
+iw6mp64_MSStore_ship	140699A90	stb_image	sample	resample_row_v_2	stb_image-1.33/stb_image.c		yes
 iw6mp64_MSStore_ship	140699CC0	stb_image	between				yes
 iw6mp64_MSStore_ship	140699D10	stb_image	between				yes
 iw6mp64_MSStore_ship	140699D30	stb_image	item				yes
@@ -276,7 +276,7 @@ iw6mp64_MSStore_ship	1406CDC40	flac	between				yes
 iw6mp64_MSStore_ship	1406CE030	flac	between				yes
 iw6mp64_MSStore_ship	1406CE260	flac	between				yes
 iw6mp64_MSStore_ship	1406CE270	flac	content	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c	0.86	yes
-iw6mp64_MSStore_ship	1406CE280	flac	between				yes
+iw6mp64_MSStore_ship	1406CE280	flac	sample	FLAC__bitreader_clear	flac-1.2.1/src/libFLAC/bitreader.c		yes
 iw6mp64_MSStore_ship	1406CE290	flac	content	FLAC__bitreader_free	flac-1.2.1/src/libFLAC/bitreader.c	0.52	yes
 iw6mp64_MSStore_ship	1406CE2D0	flac	between				yes
 iw6mp64_MSStore_ship	1406CE310	flac	content	FLAC__bitreader_get_input_bits_unconsumed	flac-1.2.1/src/libFLAC/bitreader.c	0.68	yes
@@ -298,14 +298,14 @@ iw6mp64_MSStore_ship	1406CF0A0	flac	between				yes
 iw6mp64_MSStore_ship	1406CF1C0	flac	content	FLAC__bitreader_skip_byte_block_aligned_no_crc	flac-1.2.1/src/libFLAC/bitreader.c	0.45	yes
 iw6mp64_MSStore_ship	1406CF280	flac	between				yes
 iw6mp64_MSStore_ship	1406CF3D0	flac	item				yes
-iw6mp64_MSStore_ship	1406CF490	flac	between				yes
+iw6mp64_MSStore_ship	1406CF490	flac	sample	FLAC__bitmath_ilog2	flac-1.2.1/src/libFLAC/bitmath.c		yes
 iw6mp64_MSStore_ship	1406CF4A0	flac	content	FLAC__crc8_update_block	flac-1.2.1/src/libFLAC/crc.c	0.53	yes
-iw6mp64_MSStore_ship	1406CF4D0	flac	between				yes
+iw6mp64_MSStore_ship	1406CF4D0	flac	sample	FLAC__fixed_restore_signal	flac-1.2.1/src/libFLAC/fixed.c		yes
 iw6mp64_MSStore_ship	1406CF640	flac	between				yes
 iw6mp64_MSStore_ship	1406CF680	flac	content	FLAC__format_entropy_coding_method_partitioned_rice_contents_ensure_size	flac-1.2.1/src/libFLAC/format.c	1.00	yes
-iw6mp64_MSStore_ship	1406CF710	flac	between				yes
-iw6mp64_MSStore_ship	1406CF720	flac	between				yes
-iw6mp64_MSStore_ship	1406CFFF0	flac	content	FLAC__lpc_compute_residual_from_qlp_coefficients_wide	flac-1.2.1/src/libFLAC/lpc.c	0.53	yes
+iw6mp64_MSStore_ship	1406CF710	flac	sample	FLAC__format_entropy_coding_method_partitioned_rice_contents_init	flac-1.2.1/src/libFLAC/format.c		yes
+iw6mp64_MSStore_ship	1406CF720	flac	sample	FLAC__lpc_restore_signal	flac-1.2.1/src/libFLAC/lpc.c		yes
+iw6mp64_MSStore_ship	1406CFFF0	flac	sample	FLAC__lpc_restore_signal_wide	flac-1.2.1/src/libFLAC/lpc.c		yes
 iw6mp64_MSStore_ship	1406D0A60	flac	callee				yes
 iw6mp64_MSStore_ship	1406D14E0	flac	callee				yes
 iw6mp64_MSStore_ship	1406D17C0	flac	callee				yes
@@ -1491,11 +1491,11 @@ iw6mp64_MSStore_ship	1407969F0	speex	between				yes
 iw6mp64_MSStore_ship	140796A00	speex	between				yes
 iw6mp64_MSStore_ship	140796A40	speex	content	speex_bits_pack	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	0.95	yes
 iw6mp64_MSStore_ship	140796B40	speex	content	speex_bits_peek	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	0.94	yes
-iw6mp64_MSStore_ship	140796B90	speex	between				yes
+iw6mp64_MSStore_ship	140796B90	speex	sample	speex_bits_read_from	speex-1.1.9/libspeex/bits.c		yes
 iw6mp64_MSStore_ship	140796C50	speex	content	speex_bits_remaining	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	1.00	yes
-iw6mp64_MSStore_ship	140796C70	speex	between				yes
+iw6mp64_MSStore_ship	140796C70	speex	sample	speex_bits_reset	speex-1.1.9/libspeex/bits.c		yes
 iw6mp64_MSStore_ship	140796C90	speex	content	speex_bits_unpack_unsigned	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/bits.c	0.77	yes
-iw6mp64_MSStore_ship	140796D20	speex	between				yes
+iw6mp64_MSStore_ship	140796D20	speex	sample	speex_bits_write	speex-1.1.9/libspeex/bits.c		yes
 iw6mp64_MSStore_ship	140796DE0	speex	content	nb_mode_query	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/speex.c	0.94	yes
 iw6mp64_MSStore_ship	140796E50	speex	between				yes
 iw6mp64_MSStore_ship	140796E60	speex	between				yes
@@ -1566,7 +1566,7 @@ iw6mp64_MSStore_ship	1407A7D00	speex	content	comb_filter_mem_init	<external>/tre
 iw6mp64_MSStore_ship	1407A7D20	speex	content	compute_impulse_response	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/filters.c	0.48	yes
 iw6mp64_MSStore_ship	1407A81D0	speex	content	compute_rms	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/filters.c	0.66	yes
 iw6mp64_MSStore_ship	1407A82D0	speex	between				yes
-iw6mp64_MSStore_ship	1407A8600	speex	between				yes
+iw6mp64_MSStore_ship	1407A8600	speex	sample	fir_mem2	speex-1.1.9/libspeex/filters.c		yes
 iw6mp64_MSStore_ship	1407A8810	speex	content	fir_mem_up	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/filters.c	0.79	yes
 iw6mp64_MSStore_ship	1407A8AF0	speex	between				yes
 iw6mp64_MSStore_ship	1407A8D20	speex	content	qmf_decomp	<external>/trees/iw6/code_source/speex-1.1.9/libspeex/filters.c	0.83	yes
@@ -3341,7 +3341,7 @@ iw6sp64_MSStore_ship	140654590	flac	between				yes
 iw6sp64_MSStore_ship	140654980	flac	between				yes
 iw6sp64_MSStore_ship	140654BB0	flac	between				yes
 iw6sp64_MSStore_ship	140654BC0	flac	content	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c	1.00	yes
-iw6sp64_MSStore_ship	140654BD0	flac	between				yes
+iw6sp64_MSStore_ship	140654BD0	flac	sample	FLAC__bitreader_clear	flac-1.2.1/src/libFLAC/bitreader.c		yes
 iw6sp64_MSStore_ship	140654BE0	flac	content	FLAC__bitreader_free	flac-1.2.1/src/libFLAC/bitreader.c	1.00	yes
 iw6sp64_MSStore_ship	140654C20	flac	between				yes
 iw6sp64_MSStore_ship	140654C60	flac	content	FLAC__bitreader_get_input_bits_unconsumed	flac-1.2.1/src/libFLAC/bitreader.c	1.00	yes
@@ -3363,14 +3363,14 @@ iw6sp64_MSStore_ship	1406559F0	flac	between				yes
 iw6sp64_MSStore_ship	140655B10	flac	content	FLAC__bitreader_skip_byte_block_aligned_no_crc	flac-1.2.1/src/libFLAC/bitreader.c	1.00	yes
 iw6sp64_MSStore_ship	140655BD0	flac	between				yes
 iw6sp64_MSStore_ship	140655D20	flac	item				yes
-iw6sp64_MSStore_ship	140655DE0	flac	between				yes
+iw6sp64_MSStore_ship	140655DE0	flac	sample	FLAC__bitmath_ilog2	flac-1.2.1/src/libFLAC/bitmath.c		yes
 iw6sp64_MSStore_ship	140655DF0	flac	content	FLAC__crc8_update_block	flac-1.2.1/src/libFLAC/crc.c	1.00	yes
-iw6sp64_MSStore_ship	140655E20	flac	between				yes
+iw6sp64_MSStore_ship	140655E20	flac	sample	FLAC__fixed_restore_signal	flac-1.2.1/src/libFLAC/fixed.c		yes
 iw6sp64_MSStore_ship	140655F90	flac	between				yes
 iw6sp64_MSStore_ship	140655FD0	flac	content	FLAC__format_entropy_coding_method_partitioned_rice_contents_ensure_size	flac-1.2.1/src/libFLAC/format.c	1.00	yes
-iw6sp64_MSStore_ship	140656060	flac	between				yes
-iw6sp64_MSStore_ship	140656070	flac	between				yes
-iw6sp64_MSStore_ship	140656940	flac	content	FLAC__lpc_compute_residual_from_qlp_coefficients_wide	flac-1.2.1/src/libFLAC/lpc.c	1.00	yes
+iw6sp64_MSStore_ship	140656060	flac	sample	FLAC__format_entropy_coding_method_partitioned_rice_contents_init	flac-1.2.1/src/libFLAC/format.c		yes
+iw6sp64_MSStore_ship	140656070	flac	sample	FLAC__lpc_restore_signal	flac-1.2.1/src/libFLAC/lpc.c		yes
+iw6sp64_MSStore_ship	140656940	flac	sample	FLAC__lpc_restore_signal_wide	flac-1.2.1/src/libFLAC/lpc.c		yes
 iw6sp64_MSStore_ship	1406573B0	flac	callee				yes
 iw6sp64_MSStore_ship	140657E30	flac	callee				yes
 iw6sp64_MSStore_ship	140658110	flac	callee				yes

@@ -17,6 +17,7 @@ import speex_bits
 import speex_filters
 from differential.harness import HEAP
 from tools.external.source_traces import BUILDS
+from tools.external import samples
 
 HERE = Path(__file__).resolve().parent
 ROWS = {"140699890": "resample_row_1", "1406998E0": "resample_row_h_2",
@@ -78,6 +79,27 @@ def images(machine, ref, count, rng):
     print(f"{IDCT} idct_block: {count} cases", flush=True)
 
 
+def check_records():
+    """Each upstream test in the record must run at the stated address in the default suite."""
+    tested = samples.cases()
+    expected = {}
+    for va, name in {**ROWS, IDCT: "idct_block"}.items():
+        expected[BUILDS[0], va] = "image", name
+    for va, name in speex_bits.FUNCTIONS.items():
+        expected[BUILDS[0], va] = "bits", "speex_bits_" + name
+    for va, name in speex_filters.FUNCTIONS.items():
+        expected[BUILDS[0], va] = "filters", name
+    for name, pair in flac.ROUTINES.items():
+        for build, va in zip(BUILDS, pair, strict=True):
+            expected[build, va] = "flac", "FLAC__" + name
+    recorded = {key: (row["suite"], row["name"]) for key, row in tested.items()}
+    if expected != recorded:
+        raise ValueError(f"test and record disagree: {sorted(expected.items() ^ recorded.items())}")
+    lines = (ROOT / "records/library.tsv").read_text().splitlines()
+    if samples.overlay(lines, tested) != lines:
+        raise ValueError("library names are stale. Run tools/external/samples.py --write")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=int, default=128)
@@ -87,6 +109,7 @@ def main():
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
+    check_records()
     suites = args.suite or ("image", "bits", "filters", "flac")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)

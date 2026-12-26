@@ -56,7 +56,7 @@ CONTENT, STRONG = 0.45, 0.75
 
 # original source folders (as the PDBs give them) -> library
 SOURCES = [(r"libHttpClient/", "libHttpClient"), (r"xbox-live-api/", "xbox-live-api"),
-           (r"(db_)?zlib/", "zlib"), (r"physics/ode/src/", "ode"), (r"mjpeg/stb_image\.c", "stb_image"), (r".*/speex(-1\.1\.9)?(/|$)", "speex"),
+           (r"(db_)?zlib/", "zlib"), (r"physics/ode/src/", "ode"), (r"(mjpeg|stb_image-1\.33)/stb_image\.c", "stb_image"), (r".*/speex(-1\.1\.9)?(/|$)", "speex"),
            (r".*/libtomcrypt-1\.17/", "libtomcrypt"), (r".*/libtommath-0\.41/", "libtommath"),
            (r".*/libs/libnatpmp/", "libnatpmp")]
 

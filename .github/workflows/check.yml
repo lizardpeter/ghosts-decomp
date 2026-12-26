@@ -32,6 +32,9 @@ jobs:
         run: |
           python3 tools/external/source_traces.py
           python3 tools/external/catch_sites.py
+      - name: Compare Store library routines with upstream C
+        if: steps.recon.outputs.any == '1'
+        run: python3 tests/external/verify.py
       - name: Fetch the reference exe
         if: steps.recon.outputs.any == '1'
         run: |
