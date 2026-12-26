@@ -96,3 +96,36 @@ def compare(machine, ref, count, rng, index):
         for i in range(count):
             check(machine, ref, data, va, rng.randint(-1023, 1023), rng.randint(-1023, 1023) if i % 9 else 0)
         print(f"{va} {name}: {count} cases", flush=True)
+
+
+def sweep(out, which):
+    """All pairs in a bounded coefficient domain with a fixed unit quantization table."""
+    from verify import BUILDS, check_calls, load
+
+    va, name = entries(0)[which]
+    machine = load(BUILDS[0], {**dependencies(0), BLOCK: "stb_image", va: "stb_image"})
+    ref = compile_reference(out)
+    data = prepare(machine, ref)
+    for dc in range(-1024, 1024):
+        for ac in range(-1023, 1024):
+            check(machine, ref, data, va, dc, ac)
+        if dc % 64 == 63:
+            print(f"{name}: through DC {dc}, {machine.calls[va]} comparisons", flush=True)
+    check_calls(name, [(va, name)], machine.calls, 2048 * 2047)
+    return f"{BUILDS[0]}\t{va}\t{name}\tDC and first AC\t{machine.calls[va]}"
+
+
+if __name__ == "__main__":
+    import argparse
+    import tempfile
+    from verify import check_records
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("coefficients", "pixels"))
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    check_records()
+    with tempfile.TemporaryDirectory() as tmp:
+        result = sweep(Path(tmp), int(args.stage == "pixels"))
+    if args.report:
+        args.report.write_text("build\tva\tname\tdomain\tcases\n" + result + "\n")
