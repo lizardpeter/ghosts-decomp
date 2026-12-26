@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import shutil
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -124,3 +125,36 @@ class GraphValidationTests(unittest.TestCase):
             sync.main()
         self.assertFalse((self.out / "calls-one.jsonl").exists())
         self.assertEqual(validate.validate(self.out)["builds"][0]["calls"], 0)
+
+    def test_replay_accepts_additions_and_updated_instance_properties(self):
+        current = shutil.copytree(self.out, self.out.parent / "current")
+        self.change("calls-one", lambda rows: rows.pop())
+        self.change("functions-one", lambda rows: rows[0].update(status="matches", line=82))
+        validate.check_replay(self.out, current)
+
+    def test_replay_detects_key_and_edge_changes_even_with_the_same_counts(self):
+        current = shutil.copytree(self.out, self.out.parent / "current")
+        for reason, shard, changes in [
+            ("INSTANCE_OF", "functions-one", {"key": "common.obj::Run", "source": ""}),
+            ("DEFINED_IN", "functions-one", {"source": "ui/previous.cpp"}),
+            ("Function.name", "functions-one", {"name": "OtherAlias"}),
+            ("CALLS", "calls-one", {"caller": "one:140002000"}),
+            ("PART_OF", "sourcefiles", {"subsystem": "other"}),
+        ]:
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                shutil.copytree(current, self.out, dirs_exist_ok=True)
+                self.change(shard, lambda rows: rows[0].update(changes))
+                validate.check_replay(self.out, current)
+
+    def test_replay_rejects_an_older_statement_and_damaged_snapshot(self):
+        previous = shutil.copytree(self.out, self.out.parent / "previous")
+        old = json.loads(self.manifest.read_text())
+        old["imports"][-1]["cypher"] = "older CALLS statement"
+        self.manifest.write_text(json.dumps(old))
+        with self.assertRaisesRegex(ValueError, "wrong import statement"):
+            validate.check_replay(self.out, previous)
+        shutil.copy(previous / "manifest.json", self.manifest)
+        path = self.out / "calls-one.jsonl"
+        path.write_bytes(b" " + path.read_bytes())
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            validate.check_replay(self.out, previous)

@@ -51,6 +51,17 @@ MAP symbols or the older `DEFINED_IN` and `CALLS` keys. Replaying the manifest
 updates matching keys and leaves obsolete relationships in place. The
 generator never contacts or clears a database.
 
+If you have the exact import set used to populate the existing graph, keep a
+copy outside `analysis/graph/` before regenerating. Check whether an update
+would retain obsolete data with
+`python3 tools/graph/validate.py --previous .work/previous-graph`.
+The check compares the old and new keys for every relationship, including
+call kinds, and the first display name assigned to each function. A status
+or line change alone can be updated in place. A retired relationship or a
+changed shared display name requires a fresh graph. This check assumes a
+complete prior import and no subsequent database changes. It reads local
+files only.
+
 The optional `tests/test_graph_import.py` exercises the import statements twice
 on a temporary local database with TCP disabled. It uses the `falkordblite` wheel
 (tested with 0.14.0 on Python 3.12). Run it with

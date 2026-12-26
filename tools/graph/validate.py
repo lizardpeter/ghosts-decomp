@@ -27,8 +27,8 @@ def read_manifest(directory, graph):
     return imports
 
 
-def check_rows(directory, imports, name, expected):
-    """Check one shard without retaining its JSON rows. Report the first differing field."""
+def read_rows(directory, imports, name):
+    """Stream a shard, verifying its import metadata and digest on exhaustion."""
     path = directory / f"{name}.jsonl"
     entry = imports.get(f"iw6/{path.name}")
     if not entry:
@@ -37,26 +37,36 @@ def check_rows(directory, imports, name, expected):
         raise ValueError(f"{path.name}: wrong import statement")
     digest, count = hashlib.sha256(), 0
     with path.open("rb") as stream:
-        for count, (raw, want) in enumerate(zip_longest(stream, expected), 1):
+        for count, raw in enumerate(stream, 1):
             where = f"{path.name}:{count}"
-            if raw is None:
-                raise ValueError(f"{where}: missing row {want}")
-            if want is None:
-                raise ValueError(f"{where}: extra row")
             digest.update(raw)
             try:
                 row = json.loads(raw.decode("utf-8"))
             except ValueError as error:
                 raise ValueError(f"{where}: invalid JSON: {error}") from error
-            if not isinstance(row, dict) or row.keys() != want.keys():
-                raise ValueError(f"{where}: expected fields {sorted(want)}")
-            for field, value in want.items():
-                if row[field] != value or type(row[field]) is not type(value):
-                    raise ValueError(f"{where}: {field} is {row[field]!r}, expected {value!r}")
+            if not isinstance(row, dict):
+                raise ValueError(f"{where}: expected a JSON object")
+            yield row
     if type(entry["rows"]) is not int or entry["rows"] != count:
         raise ValueError(f"{path.name}: manifest row count {entry['rows']!r}, found {count}")
     if entry["sha256"] != digest.hexdigest():
         raise ValueError(f"{path.name}: SHA-256 mismatch")
+
+
+def check_rows(directory, imports, name, expected):
+    """Check one shard against the source tables. Report the first differing field."""
+    rows = read_rows(directory, imports, name)
+    for count, (row, want) in enumerate(zip_longest(rows, expected), 1):
+        where = f"{name}.jsonl:{count}"
+        if row is None:
+            raise ValueError(f"{where}: missing row {want}")
+        if want is None:
+            raise ValueError(f"{where}: extra row")
+        if row.keys() != want.keys():
+            raise ValueError(f"{where}: expected fields {sorted(want)}")
+        for field, value in want.items():
+            if row[field] != value or type(row[field]) is not type(value):
+                raise ValueError(f"{where}: {field} is {row[field]!r}, expected {value!r}")
 
 
 def function_rows(bid, fns, keys):
@@ -113,15 +123,66 @@ def validate(directory):
     return {"builds": counts, "keys": len(keys), "sourcefiles": len(sources)}
 
 
+def merge_keys(name, rows, names):
+    """Everything the import can add but cannot remove or overwrite."""
+    for r in rows:
+        if name == "builds":
+            yield "Build", r["id"]
+        elif name == "sourcefiles":
+            yield "PART_OF", r["path"], r["subsystem"]
+        elif name.startswith("functions-"):
+            # The shared Function's name uses coalesce. Only its first value sticks.
+            names.setdefault(r["key"], r["name"])
+            yield "IN_BUILD", r["id"], r["build"]
+            yield "INSTANCE_OF", r["id"], r["key"]
+            if r["source"]:
+                yield "DEFINED_IN", r["id"], r["key"], r["source"]
+        elif name.startswith("calls-"):
+            yield "CALLS", r["caller"], r["callee"], r["kind"]
+
+
+def check_replay(previous, directory):
+    """Given a validated current directory, check a previous snapshot for stale keys after MERGE."""
+    graph = sync.config()["graph"]
+    old = read_manifest(previous, graph)
+    new = read_manifest(directory, graph)
+    if not {"iw6/builds.jsonl", "iw6/sourcefiles.jsonl"} <= old.keys():
+        raise ValueError("incomplete previous manifest")
+    removed = old.keys() - new.keys()
+    if removed:
+        raise ValueError(f"retired imports: {sorted(removed)}")
+    if list(old) != [path for path in new if path in old]:
+        raise ValueError("previous imports have a different order")
+    old_names, new_names = {}, {}
+    for path in new:
+        name = Path(path).stem
+        retained = set()
+        if path in old:
+            retained.update(merge_keys(name, read_rows(previous, old, name), old_names))
+        for key in merge_keys(name, read_rows(directory, new, name), new_names):
+            retained.discard(key)
+        if retained:
+            raise ValueError(f"{path}: {len(retained)} stale keys after MERGE, including {min(retained)}")
+    for key, old_name in old_names.items():
+        if new_names[key] != old_name:
+            raise ValueError(f"stale Function.name for {key}: {old_name!r} would remain")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", nargs="?", type=Path, default=sync.OUT)
     parser.add_argument("--json", action="store_true", help="print machine-readable counts")
+    parser.add_argument("--previous", type=Path, help="also check if MERGE can update this previous import set")
     args = parser.parse_args()
     try:
         report = validate(args.directory)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"graph validation failed: {error}\n")
+    if args.previous:
+        try:
+            check_replay(args.previous, args.directory)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            parser.exit(1, f"cannot verify an in-place update from {args.previous}: {error}. Use a fresh graph.\n")
     if args.json:
         print(json.dumps(report, indent=2))
         return
