@@ -1,0 +1,38 @@
+"""Run with python3 -m unittest discover -s tests -p test_matching_validate.py."""
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools.match import validate
+
+
+class ValidateTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        self.enterContext(patch.object(validate, "ROOT", root))
+        self.match = root / "analysis" / "target" / "match"
+        self.match.mkdir(parents=True)
+        ref = root / "analysis" / "second"
+        ref.mkdir()
+        header = "va\tmap_name\tpdb_name\n"
+        (ref / "functions.tsv").write_text(header + "140001000\tAlpha\t\n140001010\tBeta\t\n")
+        (self.match.parent / "functions.tsv").write_text(
+            header + "140002000\tAlpha\t\n140002010\tBeta\t\n")
+        self.columns = "target_va\tref_build\tref_va\tmethod\n"
+
+    def test_scores_even_pairs_superseded_by_an_earlier_reference(self):
+        # The first reference won both slots in the merged table. Its addresses
+        # also happen to exist in the second build, with different names.
+        (self.match / "functions.tsv").write_text(
+            self.columns + "140002000\tfirst\t140001010\tcaller\n140002010\tfirst\t140001000\tcaller\n")
+        (self.match / "second.tsv").write_text(
+            self.columns + "140002000\tsecond\t140001000\tstring\n140002010\tsecond\t140001010\tcallee\n")
+        self.assertEqual(validate.score("second", "target"), {"string": [1, 0, 0], "callee": [1, 0, 0]})
+
+    def test_rejects_mislabeled_reference(self):
+        (self.match / "second.tsv").write_text(self.columns + "140002000\tfirst\t140001000\tstring\n")
+        with self.assertRaisesRegex(ValueError, "first"):
+            validate.score("second", "target")

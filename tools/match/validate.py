@@ -41,12 +41,23 @@ def names(build):
     return out
 
 
-ref_id, tgt_id = sys.argv[1], sys.argv[2]
-truth, refn = names(tgt_id), names(ref_id)
-res = collections.defaultdict(lambda: [0, 0, 0])
-for m in rd(ROOT / "analysis" / tgt_id / "match" / "functions.tsv"):
-    t, r = truth.get(m["target_va"], set()), refn.get(m["ref_va"], set())
-    res[m["method"]][2 if not (t and r) else (0 if t & r else 1)] += 1
-tot = [sum(v[i] for v in res.values()) for i in range(3)]
-for k, (ok, bad, unk) in sorted(res.items()) + [("all", tot)]:
-    print(f"{k:8} correct {ok:6}  wrong {bad:5}  unverifiable {unk:4}  precision {100 * ok / max(ok + bad, 1):5.1f}%")
+def score(ref_id, tgt_id):
+    """Count correct, wrong and unverifiable pairs per method, before merging references."""
+    truth, refn = names(tgt_id), names(ref_id)
+    res = collections.defaultdict(lambda: [0, 0, 0])
+    # The merged table drops some of this reference's pairs and contains addresses
+    # in other references that can silently resolve to unrelated names in refn.
+    path = ROOT / "analysis" / tgt_id / "match" / f"{ref_id}.tsv"
+    for m in rd(path):
+        if m["ref_build"] != ref_id:
+            raise ValueError(f"{path}: unexpected reference {m['ref_build']}")
+        t, r = truth.get(m["target_va"], set()), refn.get(m["ref_va"], set())
+        res[m["method"]][2 if not (t and r) else (0 if t & r else 1)] += 1
+    return res
+
+
+if __name__ == "__main__":
+    res = score(sys.argv[1], sys.argv[2])
+    tot = [sum(v[i] for v in res.values()) for i in range(3)]
+    for k, (ok, bad, unk) in sorted(res.items()) + [("all", tot)]:
+        print(f"{k:8} correct {ok:6}  wrong {bad:5}  unverifiable {unk:4}  precision {100 * ok / max(ok + bad, 1):5.1f}%")
