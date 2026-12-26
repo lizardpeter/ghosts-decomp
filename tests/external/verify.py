@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 from listings import ROOT, load
+import deflate
 import flac
 import speex_bits
 import speex_filters
@@ -92,6 +93,9 @@ def check_records():
     for name, pair in flac.ROUTINES.items():
         for build, va in zip(BUILDS, pair, strict=True):
             expected[build, va] = "flac", "FLAC__" + name
+    for name, pair in {**deflate.BLOCKS, "adler32": deflate.ADLER}.items():
+        for build, va in zip(BUILDS, pair, strict=True):
+            expected[build, va] = "zlib", name
     recorded = {key: (row["suite"], row["name"]) for key, row in tested.items()}
     if expected != recorded:
         raise ValueError(f"test and record disagree: {sorted(expected.items() ^ recorded.items())}")
@@ -104,18 +108,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=int, default=128)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac"), action="append",
+    parser.add_argument("--suite", choices=("image", "bits", "filters", "flac", "zlib"), action="append",
                         help="limit the run to one or more suites (default all)")
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
     check_records()
-    suites = args.suite or ("image", "bits", "filters", "flac")
+    suites = args.suite or ("image", "bits", "filters", "flac", "zlib")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         image = compile_reference(out) if "image" in suites else None
         speex = speex_bits.compile_reference(out) if {"bits", "filters"}.intersection(suites) else None
         decoder = flac.compile_reference(out) if "flac" in suites else None
+        zlib = deflate.compile_reference(out) if "zlib" in suites else None
         for index, build in enumerate(BUILDS):
             selected = {}
             if index == 0 and image:
@@ -124,6 +129,8 @@ def main():
                 selected.update({va: "speex" for va in speex_bits.FUNCTIONS | speex_filters.FUNCTIONS})
             if decoder:
                 selected.update({pair[index]: "flac" for pair in flac.ROUTINES.values()})
+            if zlib:
+                selected.update({pair[index]: "zlib" for pair in [*deflate.BLOCKS.values(), deflate.ADLER]})
             if not selected:
                 continue
             machine = load(build, selected)
@@ -135,6 +142,8 @@ def main():
                 speex_filters.compare(machine, speex, args.cases, random.Random(args.seed), invoke)
             if decoder:
                 flac.compare(machine, decoder, args.cases, random.Random(args.seed), invoke, index)
+            if zlib:
+                deflate.compare(machine, zlib, args.cases, random.Random(args.seed), invoke, index)
 
 
 if __name__ == "__main__":

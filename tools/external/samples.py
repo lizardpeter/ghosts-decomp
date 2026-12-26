@@ -24,7 +24,25 @@ def cases(root=ROOT):
     return result
 
 
-def overlay(lines, tests):
+def same_body(key, case, tests, present, root):
+    """A second build can lack the surrounding library cluster. Require an identical known body."""
+    def signature(build, va):
+        path = root / "analysis" / build / "functions.tsv"
+        row = next(r for r in read_rows(path) if r["va"] == va)
+        return row["size"], row["instructions"], row["bytes_sha256"]
+
+    for other in present:
+        if other[0] == key[0] or tests[other]["name"] != case["name"]:
+            continue
+        if tests[other]["source"] != case["source"] or tests[other]["library"] != case["library"]:
+            continue
+        size, count, digest = signature(*other)
+        if int(count) >= 8 and digest and signature(*key) == (size, count, digest):
+            return True
+    return False
+
+
+def overlay(lines, tests, root=ROOT):
     """Keep corroborating identifications, fill gaps and correct the known FLAC direction error."""
     remaining = dict(tests)
     output = [lines[0]]
@@ -44,9 +62,11 @@ def overlay(lines, tests):
             if name != case["name"] or how == "sample":
                 row = "\t".join((build, va, library, "sample", case["name"], case["source"], "", upstream))
         output.append(row)
-    if remaining:
-        raise ValueError(f"missing library attributions for {sorted(remaining)}")
-    return output
+    for key, case in remaining.items():
+        if not same_body(key, case, tests, tests.keys() - remaining.keys(), root):
+            raise ValueError(f"missing independent library attribution for {key}")
+        output.append("\t".join((*key, case["library"], "sample", case["name"], case["source"], "", "yes")))
+    return [output[0], *sorted(output[1:])]
 
 
 if __name__ == "__main__":

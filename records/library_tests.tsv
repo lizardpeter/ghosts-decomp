@@ -1,4 +1,10 @@
 build	va	library	suite	name	source
+iw6mp64_MSStore_ship	14056A400	zlib	zlib	adler32	zlib-1.1.4/adler32.c
+iw6mp64_MSStore_ship	14056E8D0	zlib	zlib	_tr_stored_block	zlib-1.1.4/trees.c
+iw6mp64_MSStore_ship	14056EA20	zlib	zlib	bi_flush	zlib-1.1.4/trees.c
+iw6mp64_MSStore_ship	14056EAB0	zlib	zlib	bi_windup	zlib-1.1.4/trees.c
+iw6mp64_MSStore_ship	14056F560	zlib	zlib	init_block	zlib-1.1.4/trees.c
+iw6mp64_MSStore_ship	140570170	zlib	zlib	set_data_type	zlib-1.1.4/trees.c
 iw6mp64_MSStore_ship	140697CC0	stb_image	image	idct_block	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	140699890	stb_image	image	resample_row_1	stb_image-1.33/stb_image.c
 iw6mp64_MSStore_ship	1406998E0	stb_image	image	resample_row_h_2	stb_image-1.33/stb_image.c
@@ -35,6 +41,12 @@ iw6mp64_MSStore_ship	1407A7D00	speex	filters	comb_filter_mem_init	speex-1.1.9/li
 iw6mp64_MSStore_ship	1407A8600	speex	filters	fir_mem2	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A92E0	speex	filters	signal_mul	speex-1.1.9/libspeex/filters.c
 iw6mp64_MSStore_ship	1407A9530	speex	filters	scal_quant	speex-1.1.9/libspeex/vq.c
+iw6sp64_MSStore_ship	1404A31A0	zlib	zlib	adler32	zlib-1.1.4/adler32.c
+iw6sp64_MSStore_ship	1404A7550	zlib	zlib	_tr_stored_block	zlib-1.1.4/trees.c
+iw6sp64_MSStore_ship	1404A76A0	zlib	zlib	bi_flush	zlib-1.1.4/trees.c
+iw6sp64_MSStore_ship	1404A7730	zlib	zlib	bi_windup	zlib-1.1.4/trees.c
+iw6sp64_MSStore_ship	1404A81E0	zlib	zlib	init_block	zlib-1.1.4/trees.c
+iw6sp64_MSStore_ship	1404A8DF0	zlib	zlib	set_data_type	zlib-1.1.4/trees.c
 iw6sp64_MSStore_ship	140654BC0	flac	flac	FLAC__bitreader_bits_left_for_byte_alignment	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	140654BD0	flac	flac	FLAC__bitreader_clear	flac-1.2.1/src/libFLAC/bitreader.c
 iw6sp64_MSStore_ship	140654C60	flac	flac	FLAC__bitreader_get_input_bits_unconsumed	flac-1.2.1/src/libFLAC/bitreader.c

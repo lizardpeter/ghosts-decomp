@@ -9,7 +9,7 @@ iw6mp64_MSStore_ship	140545230	zlib	item				yes
 iw6mp64_MSStore_ship	1405452F0	zlib	item				yes
 iw6mp64_MSStore_ship	140546610	zlib	item				yes
 iw6mp64_MSStore_ship	140546A60	zlib	callee				yes
-iw6mp64_MSStore_ship	14056A400	zlib	callee				yes
+iw6mp64_MSStore_ship	14056A400	zlib	sample	adler32	zlib-1.1.4/adler32.c		yes
 iw6mp64_MSStore_ship	14056A570	zlib	callee				yes
 iw6mp64_MSStore_ship	14056A690	zlib	content	deflate_stored	zlib/deflate.c	0.89	yes
 iw6mp64_MSStore_ship	14056A940	zlib	content	deflate_fast	zlib/deflate.c	0.71	yes
@@ -41,18 +41,18 @@ iw6mp64_MSStore_ship	14056E110	zlib	between				yes
 iw6mp64_MSStore_ship	14056E250	zlib	content	_tr_align	zlib/trees.c	0.64	yes
 iw6mp64_MSStore_ship	14056E460	zlib	content	_tr_flush_block	zlib/trees.c	0.49	yes
 iw6mp64_MSStore_ship	14056E850	zlib	content	_tr_init	zlib/trees.c	0.62	yes
-iw6mp64_MSStore_ship	14056E8D0	zlib	between				yes
+iw6mp64_MSStore_ship	14056E8D0	zlib	sample	_tr_stored_block	zlib-1.1.4/trees.c		yes
 iw6mp64_MSStore_ship	14056EA20	zlib	content	bi_flush	zlib/trees.c	0.93	yes
-iw6mp64_MSStore_ship	14056EAB0	zlib	between				yes
+iw6mp64_MSStore_ship	14056EAB0	zlib	sample	bi_windup	zlib-1.1.4/trees.c		yes
 iw6mp64_MSStore_ship	14056EB20	zlib	between				yes
 iw6mp64_MSStore_ship	14056EEB0	zlib	content	compress_block	zlib/trees.c	0.49	yes
 iw6mp64_MSStore_ship	14056F350	zlib	content	gen_bitlen	zlib/trees.c	0.88	yes
-iw6mp64_MSStore_ship	14056F560	zlib	between				yes
+iw6mp64_MSStore_ship	14056F560	zlib	sample	init_block	zlib-1.1.4/trees.c		yes
 iw6mp64_MSStore_ship	14056F730	zlib	content	pqdownheap	zlib/trees.c	0.96	yes
 iw6mp64_MSStore_ship	14056F820	zlib	content	scan_tree	zlib/trees.c	0.71	yes
 iw6mp64_MSStore_ship	14056F930	zlib	content	send_all_trees	zlib/trees.c	0.55	yes
 iw6mp64_MSStore_ship	14056FBE0	zlib	content	send_tree	zlib/trees.c	0.65	yes
-iw6mp64_MSStore_ship	140570170	zlib	between				yes
+iw6mp64_MSStore_ship	140570170	zlib	sample	set_data_type	zlib-1.1.4/trees.c		yes
 iw6mp64_MSStore_ship	140570480	zlib	content	unzClose	zlib/unzip.c	1.00	yes
 iw6mp64_MSStore_ship	1405704C0	zlib	content	unzCloseCurrentFile	zlib/unzip.c	0.60	yes
 iw6mp64_MSStore_ship	140570560	zlib	content	unzOpenCurrentFile	zlib/unzip.c	0.98	yes
@@ -2535,6 +2535,7 @@ iw6sp64_MSStore_ship	1403EE010	ode	content	dRfromQ	physics/ode/src/rotation.cpp	
 iw6sp64_MSStore_ship	140480C00	zlib	item				yes
 iw6sp64_MSStore_ship	140481B30	zlib	item				yes
 iw6sp64_MSStore_ship	140481F70	zlib	callee				yes
+iw6sp64_MSStore_ship	1404A31A0	zlib	sample	adler32	zlib-1.1.4/adler32.c		yes
 iw6sp64_MSStore_ship	1404A3310	zlib	content	deflate_stored	zlib/deflate.c	1.00	yes
 iw6sp64_MSStore_ship	1404A35C0	zlib	content	deflate_fast	zlib/deflate.c	0.79	yes
 iw6sp64_MSStore_ship	1404A3970	zlib	content	deflate_slow	zlib/deflate.c	0.83	yes
@@ -2565,18 +2566,18 @@ iw6sp64_MSStore_ship	1404A6D90	zlib	between				yes
 iw6sp64_MSStore_ship	1404A6ED0	zlib	content	_tr_align	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A70E0	zlib	content	_tr_flush_block	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A74D0	zlib	content	_tr_init	zlib/trees.c	0.61	yes
-iw6sp64_MSStore_ship	1404A7550	zlib	between				yes
+iw6sp64_MSStore_ship	1404A7550	zlib	sample	_tr_stored_block	zlib-1.1.4/trees.c		yes
 iw6sp64_MSStore_ship	1404A76A0	zlib	content	bi_flush	zlib/trees.c	1.00	yes
-iw6sp64_MSStore_ship	1404A7730	zlib	between				yes
+iw6sp64_MSStore_ship	1404A7730	zlib	sample	bi_windup	zlib-1.1.4/trees.c		yes
 iw6sp64_MSStore_ship	1404A77A0	zlib	between				yes
 iw6sp64_MSStore_ship	1404A7B30	zlib	content	compress_block	zlib/trees.c	0.60	yes
 iw6sp64_MSStore_ship	1404A7FD0	zlib	content	gen_bitlen	zlib/trees.c	1.00	yes
-iw6sp64_MSStore_ship	1404A81E0	zlib	between				yes
+iw6sp64_MSStore_ship	1404A81E0	zlib	sample	init_block	zlib-1.1.4/trees.c		yes
 iw6sp64_MSStore_ship	1404A83B0	zlib	content	pqdownheap	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A84A0	zlib	content	scan_tree	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A85B0	zlib	content	send_all_trees	zlib/trees.c	1.00	yes
 iw6sp64_MSStore_ship	1404A8860	zlib	content	send_tree	zlib/trees.c	1.00	yes
-iw6sp64_MSStore_ship	1404A8DF0	zlib	between				yes
+iw6sp64_MSStore_ship	1404A8DF0	zlib	sample	set_data_type	zlib-1.1.4/trees.c		yes
 iw6sp64_MSStore_ship	1404A9100	zlib	content	unzClose	zlib/unzip.c	0.46	yes
 iw6sp64_MSStore_ship	1404A9180	zlib	content	unzCloseCurrentFile	zlib/unzip.c	0.45	yes
 iw6sp64_MSStore_ship	1404A9200	zlib	content	unzOpenCurrentFile	zlib/unzip.c	0.74	yes
