@@ -13,6 +13,14 @@ ROUTINES = {
     "bitreader_get_input_bits_unconsumed": ("1406CE310", "140654C60"),
     "bitreader_is_consumed_byte_aligned": ("1406CE460", "140654DB0"),
     "bitreader_reset_read_crc16": ("1406CF090", "1406559E0"),
+    "bitreader_read_raw_int32": ("1406CE580", "140654ED0"),
+    "bitreader_read_raw_uint32": ("1406CE5D0", "140654F20"),
+    "bitreader_read_raw_uint64": ("1406CE740", "140655090"),
+    "bitreader_read_utf8_uint32": ("1406CEDE0", "140655730"),
+    "bitreader_read_utf8_uint64": ("1406CEF20", "140655870"),
+    "bitreader_read_byte_block_aligned_no_crc": ("1406CE480", "140654DD0"),
+    "bitreader_skip_bits_no_crc": ("1406CF0A0", "1406559F0"),
+    "bitreader_skip_byte_block_aligned_no_crc": ("1406CF1C0", "140655B10"),
     "bitmath_ilog2": ("1406CF490", "140655DE0"),
     "format_entropy_coding_method_partitioned_rice_contents_init": ("1406CF710", "140656060"),
     "fixed_restore_signal": ("1406CF4D0", "140655E20"),
@@ -62,6 +70,52 @@ def prediction(name, fn, i, rng):
     return args, (None, [residual, coeff, dest.raw])
 
 
+def read_word(name, fn, i, rng):
+    # Keep the cursor inside a word. Consuming its last bit invokes CRC code
+    # that needs a separate lookup table absent from the instruction listings.
+    n = 1 + i % 31
+    offset = rng.randrange(32 - n)
+    block = rng.randbytes(32)
+    out = rng.randbytes(48)
+    result = ct.create_string_buffer(out, len(out))
+    if "utf8" in name:
+        # Valid one- to three-byte encodings, excluding UTF-16 surrogates.
+        lo, hi = [(0, 0x80), (0x80, 0x800), (0x800, 0xd800)][i % 3]
+        word = chr(rng.randrange(lo, hi)).encode().ljust(4, b"\0")
+        block = word[::-1] + block[4:]
+        offset = 0
+        raw = rng.randbytes(16)
+        rawlen = bytes(4)
+        raw_buf = ct.create_string_buffer(raw, len(raw))
+        raw_size = ct.c_uint(0)
+        extra = [out, raw, rawlen]
+        host_args = [result, raw_buf, ct.byref(raw_size)]
+        outputs = [result, raw_buf, raw_size]
+    elif "skip_bits" in name or "skip_byte" in name:
+        if "skip_byte" in name:
+            offset = 0
+            n = i % 24
+        extra = host_args = [n]
+        outputs = []
+    else:
+        if "byte_block" in name:
+            n = i % 24
+            offset = 0
+        extra = [out, n]
+        host_args = [result, n]
+        outputs = [result]
+    words = ct.create_string_buffer(block, len(block))
+    scalar = struct.pack("<7I", 8, 8, 0, 0, offset, 0, 0) + bytes(220)
+    br = ct.create_string_buffer(struct.pack("<Q", ct.addressof(words)) + scalar, 256)
+    guest = struct.pack("<Q", HEAP + 4096 * (len(outputs) + 1))
+    initial = guest + scalar
+    value = fn(br, *host_args)
+    if struct.unpack_from("<Q", br.raw)[0] != ct.addressof(words):
+        raise AssertionError(f"{name}: unexpected buffer replacement")
+    expected = [guest + br.raw[8:], *[bytes(x) for x in outputs], words.raw]
+    return [initial, *extra, block], (value, expected)
+
+
 def compare(machine, ref, count, rng, invoke, build_index):
     for name, pair in ROUTINES.items():
         va = pair[build_index]
@@ -73,6 +127,8 @@ def compare(machine, ref, count, rng, invoke, build_index):
         for i in range(count):
             if name.startswith(("lpc_", "fixed_")):
                 args, expected = prediction(name, fn, i, rng)
+            elif name.startswith(("bitreader_read_", "bitreader_skip_")):
+                args, expected = read_word(name, fn, i, rng)
             elif name == "bitmath_ilog2":
                 n = (1 << (i % 32)) if i % 3 else rng.randint(1, 0xffffffff)
                 args, expected = [n], (fn(ct.c_uint(n)), [])
