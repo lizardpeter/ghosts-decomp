@@ -24,6 +24,10 @@ class NativeSIMD(unittest.TestCase):
     def test_skinning(self):
         self.check_program([sys.executable, "tests/enhanced/skin_native.py", "-DIW6_VERIFY_ONLY"])
 
+    @unittest.skipUnless(CXX == "g++", "requires GCC -mabi=ms")
+    def test_skinning_ms_abi(self):
+        self.check_program([sys.executable, "tests/enhanced/skin_native.py", "--ms-abi", "-DIW6_VERIFY_ONLY"])
+
     def test_lighting(self):
         self.check_program([sys.executable, "tests/enhanced/lighting_native.py", "-DIW6_VERIFY_ONLY"])
 

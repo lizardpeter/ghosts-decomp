@@ -16,9 +16,17 @@ def main():
         directory = Path(tmp)
         (directory / "axis.inl").write_text(source[start:end] + "\n")
         exe = directory / "skin"
-        subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
-                        "-Ienhanced/include", "-Iinclude", "-Ienhanced/gfx_d3d", "-I" + tmp, *sys.argv[1:],
-                        "tests/enhanced/skin_native.cpp", "-o", exe], cwd=root, check=True)
+        flags = [os.environ.get("CXX", "g++"), "-std=c++17", "-O2", "-ffp-contract=off",
+                 "-Ienhanced/include", "-Iinclude", "-Ienhanced/gfx_d3d", "-I" + tmp]
+        extra = list(sys.argv[1:])
+        if "--ms-abi" in extra:
+            extra.remove("--ms-abi")
+            obj = directory / "skin.o"
+            subprocess.run([*flags, "-nostdinc++", "-mabi=ms", "-ffreestanding", "-fno-exceptions",
+                            "-fno-builtin", "-mno-red-zone", "-fno-strict-aliasing", "-fwrapv",
+                            "-c", "tests/enhanced/skin_msabi.cpp", "-o", obj], cwd=root, check=True)
+            extra.extend(["-DIW6_TEST_MS_ABI", obj])
+        subprocess.run([*flags, *extra, "tests/enhanced/skin_native.cpp", "-o", exe], cwd=root, check=True)
         return subprocess.run([exe]).returncode
 
 

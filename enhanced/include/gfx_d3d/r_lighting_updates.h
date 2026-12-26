@@ -36,12 +36,7 @@ static void R_WriteLightTail(const GfxModelLightingUpdate *u, unsigned count, un
 // empty, or arranged in long runs. Its branch is then cheap to predict.
 static inline bool R_MixedLightBatch(unsigned mask)
 {
-	unsigned x = (mask ^ (mask >> 1)) & 0x7fffffffu;
-	x -= (x >> 1) & 0x55555555u;
-	x = (x & 0x33333333u) + ((x >> 2) & 0x33333333u);
-	x = (x + (x >> 4)) & 0x0f0f0f0fu;
-	// Sum the four byte counts without requiring POPCNT on the host.
-	const unsigned changes = _mm_cvtsi128_si32(_mm_sad_epu8(_mm_cvtsi32_si128(x), _mm_setzero_si128()));
+	const unsigned changes = IW6_CountBits((mask ^ (mask >> 1)) & 0x7fffffffu);
 	return changes >= 13 && changes <= 19;
 }
 

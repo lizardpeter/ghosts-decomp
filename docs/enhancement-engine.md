@@ -122,6 +122,12 @@ The benchmark covers spectrum and pixel conversion only.
 The Store package selects the enhanced lighting, instance, matrix and water entries in addition to the
 existing skinning entries. The Vulkan build resolves the renderer entries to its own exports.
 
+With GCC, `python3 tests/enhanced/skin_native.py --ms-abi -DIW6_VERIFY_ONLY` builds the skinning
+object separately using the Microsoft x64 calling convention. This catches accidental Linux runtime
+dependencies in freestanding code. The shared bit count uses ordinary unsigned arithmetic so it needs
+neither a compiler runtime helper nor a global POPCNT target. The test runs on Linux and does not
+exercise the Windows loader or graphics driver.
+
 The item-list experiment in `tests/enhanced/item_filter_native.py` compares predicted pickup candidates
 on fixed and rotating snapshots. The results varied by item density, so it stays outside the game build.
 The Store frustum test, brush trace and lighting sample writer still need verified implementations.

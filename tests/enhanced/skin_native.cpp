@@ -1,4 +1,4 @@
-// Native differential test and microbenchmark for P0123.
+// Native differential test and microbenchmark for P0123, P0124 and P0128.
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -15,6 +15,15 @@ static DObjAnimMat base[256], pose[256];
 static int bits[8];
 static Output ref, got;
 
+#ifdef IW6_TEST_MS_ABI
+extern "C" __attribute__((ms_abi)) void SkinTestAxis(const float (*m)[4], float *q) { Axis4ToQuat(m, q); }
+extern "C" __attribute__((ms_abi)) void SkinTestMS(DObjSkelMat *, DObjSkelDQ *, const DObjAnimMat *,
+                                                  const DObjAnimMat *, const int *, int, int, int, int);
+static void run(Output &o, int first, int n, int mode, int path)
+{
+	SkinTestMS(o.m, o.q, base, pose, bits, first, n, mode, path);
+}
+#else
 __attribute__((noinline)) static void run(Output &o, int first, int n, int mode, int path)
 {
 	if (!mode)
@@ -22,6 +31,8 @@ __attribute__((noinline)) static void run(Output &o, int first, int n, int mode,
 	else
 		SkinRange<true>(base, pose, bits, first, n, mode == 1 ? nullptr : o.m, o.q, path != 0, path >= 2, path == 3);
 }
+
+#endif
 
 // Independent single-bone walk. A shared indexing bug in both vector paths
 // must not be able to make a comparison pass.

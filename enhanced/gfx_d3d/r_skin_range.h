@@ -158,7 +158,7 @@ static inline void SkinRange(const DObjAnimMat *base, const DObjAnimMat *pose, c
 			// remain, do not repeat the population count for the same word.
 			if (count - i < 32)
 				active &= ~0u << (32 - (count - i));
-			if (__builtin_popcount(active) >= 8)
+			if (IW6_CountBits(active) >= 8)
 			{
 				i += SkinSparseEight<gpu>(base + i, pose + bone, active, mats ? mats + i : nullptr, dq + i);
 				continue;

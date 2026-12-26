@@ -27,3 +27,13 @@ static inline bool IW6_HasAVX2()
 	}
 	return value > 0;
 }
+
+// The freestanding baseline cannot assume POPCNT or link a compiler runtime
+// population-count helper. Sum the four byte counts with unsigned arithmetic.
+static inline unsigned IW6_CountBits(unsigned x)
+{
+	x -= (x >> 1) & 0x55555555u;
+	x = (x & 0x33333333u) + ((x >> 2) & 0x33333333u);
+	x = (x + (x >> 4)) & 0x0f0f0f0fu;
+	return (x * 0x01010101u) >> 24;
+}
