@@ -107,7 +107,11 @@ def load(build: str) -> dict[str, Fn]:
         if r["build"] != build or r["va"] not in fns:
             continue
         f = fns[r["va"]]
-        if LADDER.index(r["status"]) > LADDER.index(f.status):
+        # Folded functions can have several records at one address. Keep the
+        # source and note associated with the highest status we report.
+        if LADDER.index(r["status"]) < LADDER.index(f.status):
+            continue
+        if r["status"] != f.status:
             # Even a tested reconstruction may still have only a Ghidra label.
             if f.status == "located":
                 f.extra["label_only"] = True

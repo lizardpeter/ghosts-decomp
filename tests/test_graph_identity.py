@@ -53,3 +53,12 @@ class GraphIdentityTests(unittest.TestCase):
         self.assertEqual(first["140001000"].key, "?Run@@YAXXZ")
         self.assertEqual(first["140001000"].key, second["140001010"].key)
         self.assertEqual(first["140001010"].key, "ui/example.cpp::Helper")
+
+    def test_folded_functions_keep_the_source_of_the_higher_status(self):
+        high = "first\t140001000\tcompiles\tsrc/first.cpp\tcompiled\n"
+        low = "first\t140001000\tdecompiled\tsrc/second.cpp\tfolded\n"
+        for records in (high + low, low + high):
+            with self.subTest(records=records):
+                (self.records / "functions.tsv").write_text("build\tva\tstatus\tsrc\tnote\n" + records)
+                f = model.load("first")["140001000"]
+                self.assertEqual((f.status, f.src, f.note), ("compiles", "src/first.cpp", "compiled"))
